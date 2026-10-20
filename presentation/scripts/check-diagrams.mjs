@@ -73,17 +73,28 @@ assert(newNorthernRecords.every(record => incoming.frame.after.rovers[0].known.g
 // whose renderer formerly clamped to an earlier, visually contradictory state.
 const researchAt = (id, fragment) => {
   const time = (cue(id, fragment) + cue(id, fragment, 'end')) / 2;
-  return researchSVG(id, time, visualState(id, time));
+  const state = visualState(id, time);
+  const name = id === 'baseline' && state.external ? 'baseline-external'
+    : id === 'training' && state.mode === 'optimisation' ? 'optimisation'
+    : id === 'experiment' && state.mode === 'scripts' ? 'scripts' : id;
+  return researchSVG(name, time, name === 'baseline-external' ? { stage: 0 } : state);
 };
 assert.match(researchAt('baseline', 'The proposed condition'), /Peer-enabled/, 'Enabling peers must reveal the comparison panel');
-assert.match(researchAt('baseline', 'We train the two'), /7 outputs/, 'Matched-policy narration must show matched outputs');
-assert.match(researchAt('baseline', 'The direct-only team'), /feasible direct return/i, 'The working baseline must retain a visible return route');
-assert.match(researchAt('evaluation', 'On the held-out maps'), /Final coverage/, 'The primary-outcome sentence must show final coverage');
+assert.match(researchAt('baseline', 'Both are trained'), /7 outputs/, 'Matched-policy narration must show matched outputs');
+assert.match(researchAt('baseline', 'It can return'), /Peer sends disabled/, 'The baseline must visibly disable peer sends');
+assert.match(researchAt('baseline', 'IR squared'), /Candidate/, 'The external method must remain a candidate');
+assert.match(researchAt('training', 'Generalised advantage'), /GAE/, 'The learning signal must appear with its explanation');
+assert.match(researchAt('training', 'PPO updates'), /clipped objective/, 'The clipped update must appear with PPO');
+assert.match(researchAt('training', 'We collect whole missions'), /Chunk boundary/, 'Delayed-credit narration must preserve the recurrent sequence');
+assert.match(researchAt('experiment', 'The other first'), /Choose a closer peer/, 'The relay script must use the peer-choice diagram');
+assert.match(researchAt('experiment', 'Fifty validation maps'), /Separate the map seeds/, 'Settings and test maps must stay separate');
+assert.match(researchAt('evaluation', 'On held-out maps'), /Final coverage/, 'The primary-outcome sentence must show final coverage');
 assert.match(researchAt('evaluation', 'Average coverage'), /Average coverage/, 'The time-dependent metric must show its illustrative trace');
-const informationGap = researchAt('evaluation', 'To explain the difference');
+const informationGap = researchAt('evaluation', 'Packet traces explain');
 assert.match(informationGap, /Known by rovers/);
 assert.match(informationGap, /Delivered to lander/);
-assert.match(researchAt('evaluation', 'Every trained run'), /Independent training runs/, 'The replication sentence must show independent runs');
+assert.match(researchAt('evaluation', 'We compare five'), /Independent training runs/, 'The replication sentence must show independent runs');
+assert.match(researchAt('evaluation', 'If direct reporting wins'), /Report the evidence/, 'Negative findings must remain visible');
 assert.match(researchAt('fallback', 'If MAPPO integration'), /IPPO: local critics/);
 assert.match(researchAt('fallback', 'If navigation still'), /Script movement, learn sending/);
 

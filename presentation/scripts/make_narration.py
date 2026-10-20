@@ -65,10 +65,10 @@ for c in data['chapters']:
         story += [p('Source: '+names,'small')]
 
 story += [PageBreak(),p('Demonstration notes','title'),
-    p('The main world assembly starts with a 16 by 16 grid, a corner lander, and three outward-facing rovers. Some rule shots reposition the vehicles to make one situation visible. These are separate explanatory excerpts, not a single research rollout. Other rovers are hidden in isolated movement and sensing close-ups for clarity.'),
+    p('The environment shot uses a 16 by 16 grid, a corner lander, and three outward-facing rovers. The opening relay uses a smaller illustrative layout. These are separate explanatory excerpts, not a single research rollout. The film shows the assembled world once, then narrows to one rover\'s local knowledge.'),
     p('The relay uses the proposal\'s 12 by 8 example. It begins after Rover 1 has already uploaded its own older records. This lets its next lander packet include records newly received from Rover 2. The simulator still uses fixed oldest-first queues, end-of-step delivery, and next-step forwarding.'),
     p('A point of interest can be observed without crossing it. Its first correct arrival at the lander earns ordinary tile coverage; a duplicate earns none. The four shared starting tiles remain excluded from scored coverage.'),
-    p('The agent-view excerpt hides unknown terrain and unseen peers. A received record can fill a tile the rover has not seen itself. Contact eligibility does not reveal a hidden peer\'s position; packet effects in that view enter or leave the local view without exposing that position.'),
+    p('The local-knowledge view hides unknown terrain and unseen peers. The actors receive their own observations and private maps, never the true map, another rover\'s map, or global coverage. Research diagrams are explanatory schematics; all measured learning results remain future work.'),
     p('Coverage traces are illustrative shapes. They contain no measured policy results. Final figures will come from the held-out evaluation described in the script.'),
     PageBreak(),p('Open team decisions','title')]
 decisions = [

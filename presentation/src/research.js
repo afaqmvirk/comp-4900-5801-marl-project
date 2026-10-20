@@ -70,6 +70,14 @@ function related(stage){
   return body+badge(600,607,stage===2?'Candidate adaptation; interfaces must match':'Controlled task · no performance ranking',C.gold,550);
 }
 
+function baselineExternal(){
+  let body=text(600,75,'An external candidate',C.ink,31)+panel(90,130,1020,465);
+  body+=text(305,204,'IR² rendezvous',C.purple,28)+map(170,258,20,C.gold,16)+map(340,258,20,C.teal,19)+rover(220,414,C.gold,.55)+rover(390,414,C.teal,.55)+arrow('M252 414H357',C.purple,2)+arrow('M357 434H252',C.purple,2)+badge(305,529,'Candidate',C.purple,190);
+  body+=arrow('M463 350H521',C.muted,2)+panel(540,292,140,116,C.muted)+text(610,360,'Adapt',C.ink,26)+arrow('M699 350H750',C.teal,2);
+  body+=text(905,204,'Our task',C.teal,28)+packet(799,350,C.teal,1.5)+arrow('M832 350H883',C.teal)+lander(927,350,C.gold,1.1)+map(975,303,15,C.gold,18)+text(907,456,'Packets · costs · lander goal',C.muted,21)+badge(867,529,'Match interfaces',C.teal,275);
+  return body;
+}
+
 function optimisation(stage,t,progress){
   let body=text(600,70,'Learning from missions',C.ink,31)+panel(90,125,1020,480);
   if(stage===0){
@@ -235,9 +243,9 @@ function evaluation(stage){
 
 /** Caption-aligned, deterministic research teaching diagrams. */
 export function researchSVG(name,t,options={}){
-  const limits={baseline:6,related:3,optimisation:5,scripts:3,experiment:3,fallback:5,ablations:8,evaluation:7};
+  const limits={baseline:6,'baseline-external':0,related:3,optimisation:5,scripts:3,experiment:3,fallback:5,ablations:8,evaluation:7};
   if(!(name in limits))return '';
   const stage=clamp(Math.floor(options.stage??0),0,limits[name]),progress=clamp(options.progress??1);
-  const renderers={baseline,related,optimisation:()=>optimisation(stage,t,progress),scripts:()=>scripts(stage,progress),experiment,fallback,ablations,evaluation};
+  const renderers={baseline,'baseline-external':baselineExternal,related,optimisation:()=>optimisation(stage,t,progress),scripts:()=>scripts(stage,progress),experiment,fallback,ablations,evaluation};
   return wrap(name,stage,renderers[name](stage),`${name}: explanatory schematic, stage ${stage+1}. Illustrative diagrams show the proposed method and experimental controls, not learned results.`);
 }

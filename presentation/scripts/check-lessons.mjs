@@ -72,12 +72,12 @@ assert.equal(peer.frame.before.lander.size, peer.frame.after.lander.size, 'The f
 assert(upload.frame.after.lander.size > upload.frame.before.lander.size, 'The subsequent upload changes the lander');
 
 assert(visualState('training', midpoint('training', 'During training')).critic > 0, 'The critic appears during training');
-assert.equal(visualState('training', cue('training', 'At execution time')).critic, 0, 'The critic is absent as execution begins');
-assert.equal(visualState('training', midpoint('training', 'At execution time')).update, 0, 'Execution has no central training update');
-const gap = visualState('evaluation', midpoint('evaluation', 'To explain the difference'));
-assert(gap.maps && !gap.chart, 'Show received versus known maps during the information-gap explanation');
+assert.equal(visualState('training', cue('training', 'During execution')).critic, 0, 'The critic is absent as execution begins');
+assert.equal(visualState('training', midpoint('training', 'During execution')).update, 0, 'Execution has no central training update');
+const gap = visualState('evaluation', midpoint('evaluation', 'Packet traces explain'));
+assert.equal(gap.stage, 3, 'Show received versus known maps during the information-gap explanation');
 const paths = visualState('evaluation', midpoint('evaluation', 'Average coverage over time'));
-assert(paths.chart && !paths.maps && paths.second > .9, 'Show both illustrative curves during the coverage-over-time explanation');
+assert.equal(paths.stage, 2, 'Show illustrative curves during the coverage-over-time explanation');
 
 // Packet and relay panels derive their concrete coordinates, duplicates, and
 // arrival states from the same snapshots that drive the 3D demonstration.

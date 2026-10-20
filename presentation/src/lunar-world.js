@@ -146,9 +146,9 @@ export class LunarCinema {
     const at=(x,y,o)=>{target=this.coord(x,y,.2);offset=V(...o);};
     if(name==='grid'){offset=V(0,25,.001);fov=42;}
     if(name==='world'){
-      const phase=visualState(name,t).phase;
-      if(phase==='grid'){offset=V(0,25,.001);fov=42;}
-      else {offset=V(8,18,18);const close=ramp(t,cue(name,'The lander'),cue(name,'Three identical')+2);target.lerp(this.coord(1,1.6,.2),close);offset.lerp(V(0,10,2),close);}
+      const ownView=ramp(t,cue(name,'Each rover has')-.5,cue(name,'Each rover has')+1.5);
+      target.lerp(r0.clone().add(V(0,0,-2).applyAxisAngle(V(0,1,0),this.rovers[0].root.rotation.y)),ownView);
+      offset=V(8,19,20).lerp(V(0,16,.001),ownView);
     }
     if(name==='surface'){offset=V(lerp(.01,10,ramp(t,0,17)),lerp(25,10,ramp(t,0,17)),lerp(.01,12,ramp(t,0,17)));}
     if(name==='hazards')at(6,6,[5-u,7,8-u]);
@@ -189,13 +189,13 @@ export class LunarCinema {
       if(name==='relay'&&t>20){target.lerp(lander,.38*ramp(t,20,29));offset=V(2,8,9);}
     }
     if(['reward','training','comparison','risks','evaluation'].includes(name)){target=V(0,0,0);offset=V(4,11,13);if(name==='evaluation'&&t>68)offset=V(lerp(4,13,ramp(t,68,85)),lerp(11,8,ramp(t,68,85)),lerp(13,18,ramp(t,68,85)));}
-    if(['packet','relay','lander','credit'].includes(name))offset.multiplyScalar(1.12);
+    if(['question','packet','relay','lander','credit'].includes(name))offset.multiplyScalar(1.12);
     if(this.camera.aspect<1)offset.multiplyScalar(1.3);
     const position=target.clone().add(offset);
     if(this.transitionFrom&&transitionProgress<1){position.lerp(this.transitionFrom.position,1-transitionProgress);target.lerp(this.transitionFrom.target,1-transitionProgress);}
     this.target.copy(target);this.camera.position.copy(position);this.camera.fov=fov;this.camera.lookAt(target);
     // Leave the right-hand teaching panel clear without moving any grid state.
-    if(['packet','relay','lander','credit'].includes(name)&&this.camera.aspect>1.4)this.camera.setViewOffset(this.host.clientWidth,this.host.clientHeight,this.host.clientWidth*.14,0,this.host.clientWidth,this.host.clientHeight);
+    if(['question','packet','relay','lander','credit'].includes(name)&&this.camera.aspect>1.4)this.camera.setViewOffset(this.host.clientWidth,this.host.clientHeight,this.host.clientWidth*.14,0,this.host.clientWidth,this.host.clientHeight);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
   }

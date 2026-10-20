@@ -6,17 +6,17 @@ export function focusState(id, time) {
   let target = null, secondary = null;
   const before = fragment => time < cue(id, fragment);
   if (id === 'question') {
-    target=before('That teammate')?1:before('The relay saves')?0:null;
+    target=before('That teammate')?1:before('Each send occupies')?0:before('Only a first arrival')?1:'L';
     if(time>=cue(id,'Or it could send')&&before('That teammate'))secondary=0;
-    if(!before('The relay saves')&&before('The question is')){target=1;secondary=0;}
+    if(!before('Each send occupies')&&before('Only a first arrival'))secondary=0;
+    if(!before('The question is'))target=null;
   } else if (id === 'relay') {
     target=before("The teammate's map changes")?1:before("Now the lander's map changes")?0:before('These are two separate')?'L':null;
     if(before("The teammate's map changes"))secondary=0;
     if(!before('The explorer can move')&&before('This delay matters')){target=1;secondary=0;}
     if(!before('This delay matters'))target='L';
   } else if(id==='world'){
-    if(!before('The lander stores')&&before('Three identical'))target='L';
-    if(!before('Each step')&&before('Moves resolve'))target=0;
+    if(!before('Each rover has'))target=0;
   } else if (id === 'credit') {
     target = before('The lander still') ? 0 : before('Now the rover sends') ? 'L' : before('When the packet arrives') ? 0 : before('Watch what happens') ? 'L' : before('We count each tile') ? 1 : 'L';
   } else if (id === 'packet') {

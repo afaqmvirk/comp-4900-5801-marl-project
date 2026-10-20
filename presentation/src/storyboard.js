@@ -22,7 +22,7 @@ export function storyboard(name) {
     events = [event(8, ['wait','send:0','wait'], 5), event(22, ['send:L','forward','forward'], 5)];
   }
   if (name === 'question') events = [event(14,['wait','send:0','wait'],4),event(21,['send:L','forward','forward'],4)];
-  if(name==='world')events=[drive(0),drive(0,'right'),drive(0,'send:L')];
+  if(name==='world')events=[drive(0)];
   if (['credit','reward'].includes(name)) {
     terrain = map([[4,1,0],[2,0,2],[1,2,0]], [[7,5],[8,5]], [[4,2],[5,2],[4,3]]);
     primeRelay = false;
@@ -78,8 +78,7 @@ export function storyboard(name) {
   if (name === 'mission-memory') events = [event(7,['wait','send:0','wait'],4),event(16,['send:L','wait','wait'],5)];
   if (name === 'reward') events = [drive(4),event(12,['send:L','wait','wait'],5),event(22,['wait','send:L','wait'],4)];
   if (name === 'relay') events = [event(6,['wait','send:0','wait'],7),event(25,['send:L','forward','wait'],7)];
-  if (name === 'training') events = [event(46,['forward','forward','forward'],3),event(52,['left','right','left'],3),event(58,['wait','send:0','forward'],3),event(64,['send:L','wait','wait'],3)];
-  if (name === 'evaluation') events = [event(8,['wait','send:0','forward'],4),event(20,['send:L','forward','right'],4),event(36,['forward','forward','forward'],4),event(47,['right','left','left'],4),event(58,['forward','wait','forward'],4)];
+  if (['training','evaluation'].includes(name)) events = [];
   const sim = new Simulation(terrain, { primeRelay });
   preparation.forEach(actions => sim.step(actions));
   const initial = sim.snapshot();

@@ -35,14 +35,21 @@ const relay = storyboard('relay'), relayExample = relayLesson(infoAt(relay, 0));
 assert(relayExample.spotlight, 'The relay must follow the same genuinely new tile through both sends');
 assert(relayExample.forward.packet.some(record => key(record) === key(relayExample.spotlight)));
 
+const question = storyboard('question'), openingExample = relayLesson(infoAt(question, 0));
+assert(openingExample.spotlight, 'The main opening follows a genuine new tile through both sends');
+assert.equal(question.events.length, 2, 'The opening contains exactly the narrated two-hop example');
+assert.deepEqual(question.events[0].frame.before.lander, question.events[0].frame.after.lander, 'The opening peer send cannot update the lander');
+assert(question.events[1].frame.after.lander.has(key(openingExample.spotlight)), 'The same opening record reaches the lander on the following step');
+
 const credit = storyboard('credit'), poi = { x: 4, y: 2 };
 assert(credit.initial.rovers[0].known.has(key(poi)));
 assert(!credit.initial.lander.has(key(poi)));
 assert(credit.events.find(event => event.frame.transfers.some(transfer => transfer.recipient === 'L')).frame.after.lander.has(key(poi)));
 assert(recordMemorySVG(credit.map, credit.initial.lander, '#e5c792', poi).includes('4,2'));
 
-const durationOf=id=>chapters.find(chapter=>chapter.id===id)?.duration??detailChapters.find(chapter=>chapter.id===id).duration;
-for (const [story, render, duration] of [[memory, missionMemorySVG, durationOf('mission-memory')], [packet, packetSVG, durationOf('packet')], [relay, relaySVG, durationOf('relay')]]) {
+const chapterById=new Map([...detailChapters,...chapters].map(chapter=>[chapter.id,chapter]));
+const durationOf=id=>chapterById.get(id).duration;
+for (const [story, render, duration] of [[memory, missionMemorySVG, durationOf('mission-memory')], [packet, packetSVG, durationOf('packet')], [relay, relaySVG, durationOf('relay')], [question, relaySVG, durationOf('question')]]) {
   for (let time = 0; time <= duration; time += .25) {
     const svg = render(infoAt(story, time), time);
     assert(svg.startsWith('<svg'));

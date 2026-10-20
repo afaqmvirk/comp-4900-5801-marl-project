@@ -1,13 +1,11 @@
 # Cooperative lunar mapping film
 
-A 15:00 browser film at **https://5801.afaq.mov/prelim**, built with Three.js
-and plain JavaScript. It begins with lunar and CADRE photographs, then assembles
-the world once. Sixteen timed chapters introduce the direct-only recurrent-MAPPO
-baseline at 1:50, then cover local information, fixed packets, delayed credit,
-reward, alternative environments, the actor and critic, PPO updates, scripts,
-experimental controls, fallbacks, five component comparisons, and evaluation.
-Repeated rule walkthroughs are outside the main cut; the learning explanation
-begins at 6:10 instead of 15:20.
+A 5:00 browser film at **https://5801.afaq.mov/prelim**, built with Three.js
+and plain JavaScript. It opens directly on one rover's return-versus-relay
+decision. Eight chapters cover the world, controlled baseline, learning method,
+experiment, fallback, component tests, and evaluation. The baseline begins at
+1:00 and the learning explanation at 1:35. Separate rule walkthroughs, photo
+introduction, protocol tutorials, and repeated recaps are outside the main cut.
 
 The viewport is the picture. There are no slide titles, numbers, course labels,
 transport bars, chapter menus, or speaker views. Map labels, short object callouts,
@@ -72,6 +70,8 @@ PDF after editing that file.
 - `src/storyboard.js`: once-only timed actions, computed through the rule simulator.
 - `src/detail-content.js`: archived detailed rule narration used by regression
   checks. These excerpts do not lengthen the main film.
+- `src/research-content.js`: archived 15-minute research cut, also outside main
+  playback. Retired cues remain available for focused regression checks.
 - `src/focus.js`: narration-selected subjects and actual peer-only reception
   highlights. Matching ground halos and subdued teammates resolve references
   such as "this rover" without extra explanatory text.

@@ -44,7 +44,7 @@ try{world=new LunarCinema($('#world'));}catch(error){console.error(error);$('#wo
 function showChapter(i,instant=false,quick=false){
   if(i===index)return;
   const hardCut=chapters[i].id==='question';
-  transition=!instant&&!hardCut&&index>=0&&!reduced?{elapsed:0,duration:quick?.52:1.7,hasFrame:false}:null;
+  transition=!instant&&!hardCut&&index>=0&&!reduced?{elapsed:0,duration:quick?.52:.85,hasFrame:false}:null;
   if(transition&&world){
     const photo=[...$('#prologue').children].sort((a,b)=>Number(b.style.opacity)-Number(a.style.opacity))[0];
     const photograph=getComputedStyle($('#prologue')).visibility==='visible'&&Number($('#prologue').style.opacity)>.5;
@@ -122,6 +122,7 @@ function draw(){
   }
   const communication=$('#communication');
   let communicationHTML='';
+  if(name==='question')communicationHTML=relaySVG(info,t,{showAt:cue(name,'Its discoveries'),focusAt:cue(name,'Or it could send')});
   if(name==='packet')communicationHTML=packetSVG(info,t,{showAt:0,detailAt:cue(name,'Our protocol picks'),orderAt:cue(name,'Our protocol picks'),duplicateAt:cue(name,'A duplicate'),historyAt:cue(name,'Copies remain')});
   if(name==='relay')communicationHTML=relaySVG(info,t);
   if(name==='mission-memory')communicationHTML=missionMemorySVG(info,t,{peerAt:cue(name,'A peer handoff'),landerAt:cue(name,'A packet to the lander'),spotlightAt:cue(name,'A rover might know')});
@@ -130,19 +131,22 @@ function draw(){
   if(name==='reward'&&!beats.chart){memory.className='memory-full';memory.style.opacity=ramp(t,0,2);putMarkup(memory,card(map,shown.lander,'Lander','#d9bf8f'));}
   let graphicHTML='';let graphicOpacity=0;
   if(name==='reward'&&beats.chart){graphicHTML=chartSVG(t,'reward',beats);graphicOpacity=beats.chart;}
-  if(name==='training'){graphicHTML=trainingSVG(t,beats);graphicOpacity=1;}
+  if(name==='training'){graphicHTML=beats.mode==='optimisation'?researchSVG('optimisation',t,beats):trainingSVG(t,beats);graphicOpacity=1;}
   if(name==='comparison'){graphicHTML=comparisonSVG(t,beats);graphicOpacity=ramp(t,0,2);}
   if(name==='risks'){graphicHTML=riskSVG(t,beats);graphicOpacity=ramp(t,0,2);}
   const research=['baseline','related','optimisation','scripts','experiment','fallback','ablations','evaluation'].includes(name);
-  if(research){graphicHTML=researchSVG(name,t,beats);graphicOpacity=name==='evaluation'?1-ramp(t,cue(name,'Success means'),cue(name,'Success means')+2):1;}
-  film.classList.toggle('research-on',research&&graphicOpacity>.05);
+  if(research){
+    const diagram=name==='baseline'&&beats.external?'baseline-external':name==='experiment'&&beats.mode==='scripts'?'scripts':name;
+    graphicHTML=researchSVG(diagram,t,beats);graphicOpacity=name==='evaluation'?1-ramp(t,cue(name,'If direct reporting wins'),cue(name,'If direct reporting wins')+2):1;
+  }
+  film.classList.toggle('research-on',(research||name==='training'&&beats.mode==='optimisation')&&graphicOpacity>.05);
   if(graphicHTML){putMarkup(graphic,graphicHTML);graphic.style.opacity=graphicOpacity;film.classList.toggle('diagram-on',graphicOpacity>.05);}
   film.dataset.diagram=graphicOpacity>.05?name:beats.maps?'maps':'';
   for(const overlay of [memory,graphic,glyph,credit])overlay.style.opacity=Number(overlay.style.opacity)*transitionProgress;
   const annotations=$('#annotations'),memoryVisible=Number(memory.style.opacity)>.5;
   const memoryFull=memoryVisible&&memory.className!=='projection';
   const memoryRect=memoryFull?memory.querySelector('svg')?.getBoundingClientRect():null;
-  putMarkup(annotations,graphicOpacity>.2||prologue||['packet','relay','mission-memory'].includes(name)?'':sketchAnnotations({world,info,name,time:t,paused:!playing,width:film.clientWidth,height:film.clientHeight,stageHeight:$('#world').clientHeight,memoryRect,memoryVisible:memoryFull}));
+  putMarkup(annotations,graphicOpacity>.2||prologue||['question','packet','relay','mission-memory'].includes(name)?'':sketchAnnotations({world,info,name,time:t,paused:!playing,width:film.clientWidth,height:film.clientHeight,stageHeight:$('#world').clientHeight,memoryRect,memoryVisible:memoryFull}));
   annotations.style.opacity=transitionProgress;
   memory.setAttribute('aria-hidden',Number(memory.style.opacity)>.05?'false':'true');
   const identities=$('#identities'),identify=['question','relay','packet','actions','collisions','peers'].includes(name)&&!prologue&&graphicOpacity<.2;
