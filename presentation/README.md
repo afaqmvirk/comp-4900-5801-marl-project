@@ -54,11 +54,16 @@ PDF after editing that file.
 
 - `src/lunar-world.js`: full-screen perspective camera director, textured lunar
   terrain, soft contact shading, vehicle motion, sensing masks, fog of war,
-  packet paths. A high soft light casts short, pale shadows so tile rules remain
-  visible. Warm silver and gold materials retain highlights and gentle shading.
+  packet paths. Directional lunar light keeps the darker surface, with gentle
+  fill and softer cast shadows to retain detail. A thick white grid makes tile
+  boundaries clear. Points of interest use floating warm-glowing beacons.
 - `src/lunar-assets.js`: matching rover models, lander, terrain material,
   solar-cell material, subtle thermal-foil relief, bevelled body edges, decorative
   terrain relief, and reflected-ground lighting.
+- `src/lunar-lines.js`: screen-space line widths for grid, sight rays, radio,
+  movement outlines, turns, and packet paths. Dynamic strokes reuse GPU buffers.
+- `src/annotations.js`: camera-anchored pen-style circles, curved arrows, and
+  short CMU Sans callouts. Marks draw during playback and hold fully when paused.
 - `src/storyboard.js`: once-only timed actions, computed through the rule simulator.
 - `src/simulation.js` and `src/rules.js`: exact visibility and corner occlusion,
   square radio bounds, simultaneous movement conflicts, private maps,

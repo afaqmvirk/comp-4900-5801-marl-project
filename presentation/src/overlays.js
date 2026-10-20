@@ -12,7 +12,7 @@ export function memorySVG(map, known, colour='#89cfc4', active=null) {
   for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++){
     const record=known.get(`${x},${y}`),[px,py]=cell(x,y);let fill=record?(record.label==='free'?colour:C[record.label]):C.unknown;
     rects+=`<rect x="${px+1}" y="${py+1}" width="15.5" height="15.5" rx="1" fill="${fill}" opacity="${record?record.self===false?.73:1:.7}" stroke="#728a8f" stroke-opacity="${record?0:.12}"/>`;
-    if(record?.label==='poi')rects+=`<path d="M${px+9} ${py+4}l5 5-5 5-5-5z" fill="none" stroke="#f3deaa" stroke-width="1"/>`;
+    if(record?.label==='poi')rects+=`<circle cx="${px+9}" cy="${py+9}" r="4.5" fill="none" stroke="#f3deaa" stroke-width="1.5"/><circle cx="${px+9}" cy="${py+9}" r="2" fill="#fff0ca"/>`;
     if(record?.label==='hazard')rects+=`<path d="M${px+4} ${py+12}l4-7 6 7z" fill="#433d3a"/>`;
   }
   const [lx,ly]=cell(...map.lander);rects+=`<path d="M${lx+5} ${ly+12}l1-8h6l1 8m-9 2 2-2m8 2-2-2" stroke="#fff0c6" stroke-width="1.3" fill="none"/>`;

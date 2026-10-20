@@ -5,6 +5,7 @@ import { ramp } from './lunar-assets.js';
 import { photos, memorySVG, trainingSVG, chartSVG, comparisonSVG, riskSVG } from './overlays.js';
 import { captionCues, captionWindow } from './captions.js';
 import { fastSeek, advanceSeek } from './playback.js';
+import { sketchAnnotations } from './annotations.js';
 
 const base=import.meta.env.BASE_URL;
 document.querySelector('#app').innerHTML=`<main id="film" class="film" aria-label="Cooperative lunar mapping film. Space pauses; arrow keys seek; Shift and arrows change chapters.">
@@ -17,7 +18,7 @@ document.querySelector('#app').innerHTML=`<main id="film" class="film" aria-labe
   <div id="memory" aria-label="Map memory"></div>
   <div id="glyph" aria-hidden="true"></div>
   <div id="credit" aria-hidden="true">+1</div>
-  <div id="object-label" aria-hidden="true"></div>
+  <div id="annotations" aria-hidden="true"></div>
   <div id="captions" aria-label="Narration with upcoming lines" aria-live="off">
     <p id="caption-current" aria-label="Current line"></p>
     <div id="caption-upcoming" aria-label="Upcoming lines"><p></p><p></p></div>
@@ -125,14 +126,11 @@ function draw(){
   }
   if(graphicHTML){graphic.innerHTML=graphicHTML;graphic.style.opacity=graphicOpacity;film.classList.toggle('diagram-on',graphicOpacity>.05);}
   for(const overlay of [memory,graphic,glyph,credit])overlay.style.opacity=Number(overlay.style.opacity)*transitionProgress;
-  const label=$('#object-label');label.style.opacity=0;
-  if(['hazards','points','lander','rovers'].includes(name)&&t>2){
-    const n=name==='rovers'?Math.min(2,Math.floor(t/5)):0;
-    const position=name==='hazards'?world.coord(...map.hazards[0],.65):name==='points'?world.coord(...map.pois[0],.18):(name==='lander'?world.lander.position:info.positions[n]).clone();
-    if(name==='lander')position.y+=1.65;if(name==='rovers')position.y+=1.2;
-    label.textContent=name==='hazards'?'Hazard':name==='points'?'Point of interest':name==='lander'?'Lander':`Rover ${n+1}`;
-    positionElement(label,position,-3);label.style.opacity=transitionProgress*(name==='rovers'?1-ramp(t,16,19):name==='lander'?1-ramp(t,9,12):1);
-  }
+  const annotations=$('#annotations'),memoryVisible=Number(memory.style.opacity)>.5;
+  const memoryFull=memoryVisible&&memory.className!=='projection';
+  const memoryRect=memoryFull?memory.querySelector('svg')?.getBoundingClientRect():null;
+  putMarkup(annotations,graphicOpacity>.2||prologue?'':sketchAnnotations({world,info,name,time:t,paused:!playing,width:film.clientWidth,height:film.clientHeight,memoryRect,memoryVisible:memoryFull}));
+  annotations.style.opacity=transitionProgress;
   memory.setAttribute('aria-hidden',Number(memory.style.opacity)>.05?'false':'true');
   film.dataset.ready='true';
 }
