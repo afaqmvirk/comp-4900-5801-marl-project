@@ -1,68 +1,93 @@
-# Cooperative lunar mapping explainer
+# Cooperative lunar mapping film
 
-A 19:40 web explainer at https://5801.afaq.mov/prelim, built with Three.js
-and plain JavaScript, with 35 timed chapters.
-The first 14:15 covers the rover task, rules, communication, and scoring.
-The final 5:25 covers learning, baselines, evaluation, and the plan.
+A 19:55 browser film at **https://5801.afaq.mov/prelim**, built with Three.js
+and plain JavaScript. It begins with lunar and CADRE photographs, then assembles
+the world one part at a time. Thirty timed chapters cover motivation, setup,
+movement, local sensing and memory, actions, packets, relay timing, agent-view
+gameplay, reward, training, comparisons, risks, and performance measurement.
 
-## Run
+The viewport is the picture. There are no slide titles, numbers, course labels,
+transport bars, chapter menus, or speaker views. The few necessary map and
+diagram labels use locally bundled **CMU Sans Serif**, as does the narration PDF.
+
+## Run and control
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Open the printed localhost URL. Playback begins automatically. Space pauses,
-arrows seek five seconds, Shift + arrows change chapters, and F opens fullscreen.
-There are no on-screen controls, headers, or scene numbers. The PDF chapter index
-contains clickable timestamps. Titles and diagrams dissolve between chapters.
-Playback and seeking use the same clock, including movement and packets.
+Open the printed URL. Click the picture or press Space to pause/resume.
+Left/right arrows seek five seconds; Shift + arrows change chapters; N jumps to
+the next action cue. Home opens the introduction, End opens evaluation, and F
+or double-click toggles fullscreen. Reduced-motion preference starts paused.
+The film pauses its clock while the browser tab is hidden.
+
+Every visual is driven by the same seekable clock. A shot plays once and holds
+its final state. Chapter changes dissolve across camera moves. Deep links such
+as `/prelim#view@20` open a precise point inside a chapter. Clickable timings
+are in the PDF, keeping the film free of navigation furniture.
 
 ## Narration
 
-Read `../output/pdf/lunar-mapping-narration.pdf` alongside the web player.
-It contains a natural script, alternative speaking points, visual cues, and
-matching timestamps. Rehearse and pause playback as needed for a human delivery.
-There is no audio recording or embedded text-to-speech track.
+[Narration and optional speaking points](https://5801.afaq.mov/prelim/narration.pdf)
+contains the new script, one chapter per page, camera cues, chapter timings,
+source/image credits, and open proposal decisions. Read it separately from the
+film. There is no recorded audio or text-to-speech track.
 
 ```powershell
 npm run export-notes
 python scripts/make_narration.py
+Copy-Item ../output/pdf/lunar-mapping-narration.pdf public/narration.pdf
 ```
 
-PDF generation requires reportlab and the local CMU font files in `public/fonts`.
-All text comes from `src/content.js`. Update that file, then regenerate the PDF
-so the timestamps stay in sync.
+PDF generation uses ReportLab and `public/fonts/cmunss.ttf` / `cmunsx.ttf`.
+`src/content.js` is the single source for narration and timing. Regenerate the
+PDF after editing that file.
 
-## Animation semantics
+## Rendering and rule semantics
 
-`src/simulation.js` is a small deterministic simulator used for the instructional
-replays. It implements discrete movement, simultaneous conflicts and following,
-forward visibility with corner occlusion, coordinate-wise radio bounds, local
-maps, recipient-specific oldest-first packets, free reception, delayed forwarding,
-and locked multi-step sends. `src/world.js` interpolates the states for display.
+- `src/lunar-world.js`: full-screen perspective camera director, textured lunar
+  terrain, shadows, vehicle motion, sensing masks, fog of war, packet paths.
+- `src/lunar-assets.js`: matching rover models, lander, terrain material,
+  solar-cell material, decorative relief, reflected-ground lighting.
+- `src/storyboard.js`: once-only timed actions, computed through the rule simulator.
+- `src/simulation.js` and `src/rules.js`: exact visibility and corner occlusion,
+  square radio bounds, simultaneous movement conflicts, private maps,
+  recipient-specific oldest-first packets, automatic reception, end-of-step
+  delivery, next-step forwarding, and locked multi-step sends.
+- `src/overlays.js`: photographs, actual private/lander map records, small action
+  glyphs, training diagram, and clearly illustrative coverage curves.
 
-The replays use scripted actions. They are not trained-policy demonstrations,
-research results, or a replacement for the proposed research environment.
-Some close views show one rover as a rule excerpt. The relay uses the proposal's
-12 by 8 figure and begins after R1's earlier direct upload, so its next outgoing
-packet includes received records instead of its own older backlog.
+These are scripted demonstrations, not learned policies or research results.
+The 16-by-16 assembly layout is illustrative, not an accepted generator output.
+Some close-ups reposition vehicles or hide others to isolate a rule. The relay
+uses the proposal's 12-by-8 example after Rover 1 has already uploaded its older
+records. A POI can be seen before crossing; it earns ordinary mapping credit
+only at first correct lander receipt. A peer can later send a duplicate.
 
-The proposal's four initially shared cells remain eligible for packets under its
-literal unsent-history rule. They are excluded from scored coverage. Open proposal
-questions are documented in the narration PDF; the proposal itself is unchanged.
+Shared starting records remain packet-eligible under the proposal's literal
+unsent-history wording, while excluded from coverage. Unresolved protocol and
+experiment choices remain in the proposal log and PDF. This explainer does not
+silently change the research proposal.
 
-## Check and build
+## Check, build, and publish
 
 ```powershell
 npm run check
 npm run build
 ```
 
-Vercel builds from the `presentation` root directory and serves `dist`.
-The explainer and its assets live under `/prelim`; the host root redirects there.
-`vite.config.js` sets both the asset base and the nested output directory.
-The earlier private Sites project identity remains in `.openai/hosting.json`
-for reference. The custom-domain deployment uses Vercel.
+Checks cover the rules and the actual film choreography, including POI credit,
+relay timing, receiving while moving, collision examples, radio obstruction,
+story order, narration density, event bounds, and final-state holds.
 
-The CMU fonts are bundled locally for playback without external font requests.
+Vercel's `comp5801` project builds from `presentation` on the production branch
+`codex/prelim-explainer`. Build output is `dist/prelim`. The host root redirects
+to `/prelim`; all asset paths use that base. Pushing this branch triggers the
+connected Git deployment. Verify the target commit, custom-domain assets, PDF,
+and rendered browser state after publishing.
+
+Photograph credits and the generated material's complete prompt are in
+[ASSETS.md](ASSETS.md). The previous private Sites identity is retained in
+`.openai/hosting.json` only as historical configuration.

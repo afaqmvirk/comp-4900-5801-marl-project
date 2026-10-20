@@ -1,72 +1,97 @@
+"""Read-off narration, generated from the film's single timing source."""
 from pathlib import Path
-import json
 from html import escape
-from reportlab.pdfgen import canvas
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, KeepTogether, Table, TableStyle
+import json
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle, KeepTogether
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.enums import TA_LEFT
 
 root = Path(__file__).resolve().parents[1]
 data = json.loads((root / 'qa/narration.json').read_text(encoding='utf-8'))
-fonts = root / 'public/fonts'
-for name, file in [('CMU', 'cmunrm.ttf'), ('CMUBold', 'cmunbx.ttf'), ('CMUSans', 'cmunss.ttf'), ('CMUSansBold', 'cmunsx.ttf')]:
-    pdfmetrics.registerFont(TTFont(name, str(fonts / file)))
-pdfmetrics.registerFontFamily('CMU', normal='CMU', bold='CMUBold', italic='CMU', boldItalic='CMUBold')
+for name, file in [('CMUSans', 'cmunss.ttf'), ('CMUSansBold', 'cmunsx.ttf')]:
+    pdfmetrics.registerFont(TTFont(name, str(root / 'public/fonts' / file)))
 pdfmetrics.registerFontFamily('CMUSans', normal='CMUSans', bold='CMUSansBold', italic='CMUSans', boldItalic='CMUSansBold')
-ink = HexColor('#34484c'); grey = HexColor('#738071'); teal = HexColor('#438b88')
+ink, grey, accent = HexColor('#25363c'), HexColor('#63747a'), HexColor('#2d716b')
 styles = {
-    'title': ParagraphStyle('title', fontName='CMU', fontSize=30, leading=34, textColor=ink, spaceAfter=18),
-    'chapter': ParagraphStyle('chapter', fontName='CMU', fontSize=18, leading=22, textColor=ink, spaceAfter=6),
-    'meta': ParagraphStyle('meta', fontName='CMUSans', fontSize=9, leading=12, textColor=teal, spaceAfter=10),
-    'body': ParagraphStyle('body', fontName='CMU', fontSize=11.5, leading=15, textColor=ink, spaceAfter=10),
-    'point': ParagraphStyle('point', fontName='CMUSans', fontSize=9.2, leading=12, textColor=ink, leftIndent=10, firstLineIndent=-10, spaceAfter=4),
-    'small': ParagraphStyle('small', fontName='CMUSans', fontSize=8.3, leading=11, textColor=grey, spaceAfter=7),
-    'label': ParagraphStyle('label', fontName='CMUSansBold', fontSize=8.3, leading=11, textColor=grey, spaceBefore=3, spaceAfter=6),
+    'title': ParagraphStyle('title', fontName='CMUSans', fontSize=29, leading=34, textColor=ink, spaceAfter=18),
+    'chapter': ParagraphStyle('chapter', fontName='CMUSans', fontSize=22, leading=27, textColor=ink, spaceAfter=10),
+    'meta': ParagraphStyle('meta', fontName='CMUSansBold', fontSize=10, leading=14, textColor=accent, spaceAfter=17),
+    'body': ParagraphStyle('body', fontName='CMUSans', fontSize=13, leading=18, textColor=ink, spaceAfter=15),
+    'point': ParagraphStyle('point', fontName='CMUSans', fontSize=11.5, leading=16, textColor=ink, leftIndent=11, firstLineIndent=-11, spaceAfter=5),
+    'small': ParagraphStyle('small', fontName='CMUSans', fontSize=9.5, leading=13, textColor=grey, spaceAfter=8),
+    'label': ParagraphStyle('label', fontName='CMUSansBold', fontSize=9, leading=12, textColor=accent, spaceBefore=9, spaceAfter=9),
 }
 def p(text, style='body'):
-    # Use ordinary hyphens in the read-off copy.
-    text = text.replace('–','-').replace('—','-').replace('‑','-')
-    return Paragraph(escape(text), styles[style])
+    return Paragraph(escape(text.replace('–','-').replace('—','-').replace('‑','-')), styles[style])
+def link(label, url, style='small'):
+    return Paragraph(f'<link color="#2d716b" href="{escape(url, quote=True)}">{escape(label)}</link>', styles[style])
+def timing(t):
+    return f'{int(t)//60}:{int(t)%60:02}'
 
 out = root.parent / 'output/pdf/lunar-mapping-narration.pdf'
 out.parent.mkdir(parents=True, exist_ok=True)
-doc = SimpleDocTemplate(str(out), pagesize=(612,792), rightMargin=52, leftMargin=52, topMargin=43, bottomMargin=43,
+doc = SimpleDocTemplate(str(out), pagesize=(612,792), leftMargin=48, rightMargin=48, topMargin=45, bottomMargin=45,
     title='Cooperative lunar mapping - narration and speaking points', author='Afaq Virk, Ian Abcarius, Raiqah Islam')
-story = [Spacer(1,36), p('Cooperative lunar mapping','title'), p('Narration and speaking points','chapter'),
-    p('19:40 web explainer | 20 October 2026','meta'),
-    p('The timestamps match the web player. Read the script, or use the speaking points directly beneath it. Brief pauses leave room for the rover animation. The same short rule replay repeats within a chapter so it remains visible while you explain.'),
-    p('The rover motion is a deterministic demonstration of the proposal rules. It is not a trained policy or an experimental result. The renderer shows an observer view of the world, while the proposed agents act from local observations.'),
-    p('Some close views show one rover to explain one rule. They are excerpts, not a change to the three-rover task. The relay uses the proposal\'s 12 by 8 example. It begins after R1 has already uploaded its own older records so the next packet can show forwarding.'),
-    p('The script follows the current proposal. Open protocol and experiment decisions are collected at the end, without silently changing the proposal.'),
-    Spacer(1,20), p('Playback','chapter'),
-    p('The web animation plays automatically without visible controls. Play/pause: Space. Seek: left/right arrows. Previous/next chapter: Shift plus an arrow. Fullscreen: F. Click a timestamp in this PDF index to open that chapter.'),
-    Spacer(1,15), p('Suggested division','chapter'),
-    p('Ian: the environment, movement, sensing, and communication rules. Afaq: the research question, reward, learning, and training plan. Raiqah: baselines, comparison, evaluation, and analysis. Adjust the handoffs for your rehearsal.'),
-    PageBreak(), p('Chapter timings','title')]
 site = 'https://5801.afaq.mov/prelim'
-rows = [[Paragraph(f'<link href="{site}#{c["id"]}">{c["timing"]}</link>',styles['small']), p(c['title'],'small')] for c in data['chapters']]
-table = Table(rows, colWidths=[95, 410], hAlign='LEFT')
-table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),1),('BOTTOMPADDING',(0,0),(-1,-1),1)]))
-story += [table, PageBreak()]
-for i,c in enumerate(data['chapters']):
-    block = [p(c['title'],'chapter'), p(c['timing'],'meta'), p(c['script']), p('Speaking points','label')]
-    block += [p('- '+point,'point') for point in c['points']]
-    block += [Spacer(1,4), p('Animation: '+c['cue'],'small'), Spacer(1,22)]
-    story.append(KeepTogether(block))
-    # Two complete chapters per page keeps timestamps easy to find while speaking.
-    if i % 2 == 1 and i < len(data['chapters'])-1: story.append(PageBreak())
-story += [PageBreak(),p('Open team decisions','title')]
+story = [Spacer(1,26), p('Cooperative lunar mapping','title'), p('Narration and speaking points','chapter'),
+    p(f'{timing(data["totalDuration"])} film | 20 October 2026 | CMU Sans Serif','meta'),
+    p('Open the film and read this document separately. Each chapter has a natural script, optional speaking points, and an animation cue. The next page has clickable chapter timings. The film carries the pictures and motion; this document carries the explanation.'),
+    p('The opening uses NASA lunar and CADRE photographs. It then moves into a textured 3D world, adding the environment one piece at a time. Close views and private-map views explain the rules before the complete gameplay excerpt.'),
+    p('The animation is a deterministic rule demonstration. It is not a trained policy, a validated terrain generator, or an experimental result. Surface texture, wheel detail, shadows, and smooth driving are visual illustrations of a discrete grid model. The proposed research uses exact sensing and localisation.'),
+    Spacer(1,5), p('Playback','chapter'),
+    p('Click anywhere or press Space to pause or resume. Left/right arrows seek five seconds. Shift plus an arrow changes chapter. N jumps to the next action cue. Home returns to the opening; End opens evaluation. F or a double-click opens fullscreen. Timing links also support an offset, for example #view@20.'),
+    p('The narration is about 144 words per minute overall. Rehearse the handoffs and use pause whenever a visual needs more time. There is no recorded narration or text-to-speech track.','small'),
+    PageBreak(), p('Chapter timings','title')]
+rows=[]
 for c in data['chapters']:
-    if c.get('caveat'): story += [p(c['title'],'chapter'),p(c['caveat']),Spacer(1,9)]
-story += [p('Initially shared records','chapter'),p('The proposal does not explicitly exclude the four initially shared cells from packets or reporting thresholds. The rule simulator includes them under the literal unsent-history rule. They do not count toward scored coverage. Decide this protocol detail before the research implementation.'),
-    PageBreak(),p('Sources and related work','title'),p('The main source is the project proposal dated 20 October 2026. The following are the works cited there. They motivate the task and method, without implying that learned exploration or communication is new.')]
+    rows.append([link(c['timing'], f'{site}#{c["id"]}'), p(c['title'],'small')])
+table=Table(rows,colWidths=[100,416],hAlign='LEFT')
+table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),0),('TOPPADDING',(0,0),(-1,-1),1),('BOTTOMPADDING',(0,0),(-1,-1),1)]))
+story += [table]
+for c in data['chapters']:
+    story += [PageBreak(), p(c['title'],'chapter'), link(c['timing'], f'{site}#{c["id"]}','meta'), p(c['script']),
+        p('Optional speaking points','label')]
+    story += [p('- '+point,'point') for point in c['points']]
+    story += [Spacer(1,8),p('Animation cue','label'),p(c['cue'],'small')]
+    if c.get('refs'):
+        names=', '.join(data['references'][ref]['label'] for ref in c['refs'])
+        story += [p('Source: '+names,'small')]
+
+story += [PageBreak(),p('Demonstration notes','title'),
+    p('The main world assembly starts with a 16 by 16 grid, a corner lander, and three outward-facing rovers. Some rule shots reposition the vehicles to make one situation visible. These are separate explanatory excerpts, not a single research rollout. Other rovers are hidden in isolated movement and sensing close-ups for clarity.'),
+    p('The relay uses the proposal\'s 12 by 8 example. It begins after Rover 1 has already uploaded its own older records. This lets its next lander packet include records newly received from Rover 2. The simulator still uses fixed oldest-first queues, end-of-step delivery, and next-step forwarding.'),
+    p('A point of interest can be seen before a rover crosses it. Crossing is permitted but is not required to record its label. Its first correct arrival at the lander earns ordinary tile coverage; a duplicate earns none. The +1 visual means one newly mapped tile, not an extra POI reward.'),
+    p('The agent-view excerpt hides unknown terrain and unseen peers. A received record can fill a tile the rover has not seen itself. Contact eligibility does not reveal a hidden peer\'s position; packet effects in that view enter or leave the local view without exposing that position.'),
+    p('Coverage traces are illustrative shapes. They contain no measured policy results. Final figures will come from the held-out evaluation described in the script.'),
+    PageBreak(),p('Open team decisions','title')]
+decisions = [
+    ('Map condition and radio range', 'The proposal\'s 20% condition can fail when radio range increases on fixed layouts. Decide how the condition is applied and report the changed fraction; do not silently regenerate a more convenient test set.'),
+    ('Long sends', 'A busy sender must continue its locked packet instead of selecting another action. Clarify that exception to the per-step action wording.'),
+    ('Simultaneous arrival', 'Define provenance when direct and relayed copies first arrive together. Keep this analysis choice separate from coverage, which counts the coordinate once.'),
+    ('Scripted reporting backlog', 'Define the trigger backlog separately from the actual oldest-first lander queue after a peer handoff. State return timing and when uploading stops.'),
+    ('Initially shared cells', 'The proposal does not explicitly exclude the four shared starting records from packets or thresholds. The demonstration follows the literal unsent-history rule and includes them; they never count toward scored coverage.'),
+    ('Compute budget', 'Twenty million environment steps covers two conditions times five runs times two million steps. Extra ablations, pilots, and retraining need a separate prioritised budget.'),
+    ('Coverage versus speed', 'The beta-weighted objective permits a trade between final coverage and early delivery. Decide whether that is intended; do not describe it as strictly coverage-first.'),
+]
+for title,body in decisions:
+    story += [KeepTogether([p(title,'label'),p(body,'small')])]
+story += [PageBreak(),p('Sources and images','title'),p('The project proposal is the main source for the rules and experiment plan. Related work motivates the project; the film does not claim that learned communication or cooperative exploration is new.','small')]
 for ref in data['references'].values():
-    story += [p(ref['label'],'chapter'),Paragraph(f'<link href="{escape(ref["url"],quote=True)}">{escape(ref["url"])}</link>',styles['small']),Spacer(1,12)]
-def footer(c, d):
-    c.setStrokeColor(HexColor('#d0d6cb')); c.setLineWidth(.5); c.line(52,36,560,36)
-    c.setFont('CMUSans',8); c.setFillColor(grey); c.drawString(52,24,'Cooperative lunar mapping - narration'); c.drawRightString(560,24,str(d.page))
+    story += [KeepTogether([p(ref['label'],'label'),link(ref['url'],ref['url'])])]
+story += [PageBreak(),p('Image credits','title')]
+for title,url,credit in [
+    ('Tycho crater oblique view','https://science.nasa.gov/resource/tycho-crater-oblique-view/','NASA/Goddard/Arizona State University. Lunar Reconnaissance Orbiter image.'),
+    ('Apollo 17 surface photograph AS17-145-22162','https://images.nasa.gov/details/as17-145-22162','NASA/JSC. Apollo 17 photograph at Taurus-Littrow.'),
+    ('CADRE rovers and hardware in a JPL clean room, PIA26346','https://www.jpl.nasa.gov/images/pia26346-cadre-rovers-hardware-in-jpl-clean-room/','NASA/JPL-Caltech. Flight hardware photographed on Earth; this is not a photograph of CADRE on the Moon.'),
+]:
+    story += [p(title,'label'),p(credit,'small'),link(url,url)]
+story += [p('Lunar regolith material','label'),p('AI-generated with the built-in image generation tool for this explainer. Prompt: a seamless top-down neutral-grey lunar-regolith material, dominated by fine dust and sparse angular grit, with even diffuse lighting, no horizon, vehicles, grid, text, footprints, large rocks, or large craters. The complete prompt and asset paths are recorded in presentation/ASSETS.md.','small'),
+    p('3D models and visual interpretation','label'),p('Rover and lander models, shaders, camera moves, and overlays are original code for the rule demonstration. They illustrate the proposal and are not engineering models of NASA hardware. CMU Sans Serif is bundled with its font licence.','small')]
+
+def footer(c,d):
+    c.setStrokeColor(HexColor('#d5dfdb'));c.setLineWidth(.5);c.line(48,34,564,34)
+    c.setFont('CMUSans',8);c.setFillColor(grey);c.drawString(48,22,'Cooperative lunar mapping | narration');c.drawRightString(564,22,str(d.page))
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 print(out)

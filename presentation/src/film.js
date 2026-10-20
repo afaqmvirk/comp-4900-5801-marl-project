@@ -1,97 +1,131 @@
 import './film.css';
 import { chapters, totalDuration, chapterStart } from './content.js';
-import { LunarWorld } from './world.js';
-import { diagram, worldFallback } from './diagrams.js';
-import { ruleDiagram, animateDiagram } from './rule-diagrams.js';
-const worldScenes = ['mission', 'rovers', 'grid', 'terrain', 'start', 'assumptions', 'forward', 'turns', 'view', 'occlusion', 'radio', 'contacts', 'knowledge', 'actions', 'collisions', 'receiving', 'step-order', 'relay', 'long-sends', 'confirmation', 'coverage'];
-const initial = Math.max(0, chapters.findIndex(c => c.id === location.hash.slice(1)));
-let clock = chapterStart(initial), index = -1, playing = true, switching = false, desired = initial;
-let previous = performance.now(), lastFrame = 0, transitionTimer, lastMapState = '';
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelector('#app').innerHTML = `
-<main class="film" id="film">
-  <section class="stage" aria-label="Cooperative lunar mapping explainer">
-    <div class="heading"><h1 id="title"></h1><p id="rule-label"></p></div>
-    <div id="world" role="img" aria-label="Animated rover rule demonstration"></div><div id="diagram"></div>
-    <div id="map-inset" aria-label="Map records"></div>
-    <div class="step-caption"><span id="step-label"></span><span id="step-action"></span></div>
-    <div id="scene-summary" class="sr-only"></div>
-  </section>
+import { LunarCinema } from './lunar-world.js';
+import { ramp } from './lunar-assets.js';
+import { photos, memorySVG, trainingSVG, chartSVG, comparisonSVG, riskSVG } from './overlays.js';
 
+const base=import.meta.env.BASE_URL;
+document.querySelector('#app').innerHTML=`<main id="film" class="film" aria-label="Cooperative lunar mapping film. Space pauses; arrow keys seek; Shift and arrows change chapters.">
+  <h1 class="sr-only">Cooperative lunar mapping</h1>
+  <div id="world" role="img" aria-label="Animated lunar rover demonstration"></div>
+  <div id="prologue">${photos.map(p=>`<img src="${base}images/${p.file}" alt="${p.alt}" draggable="false"/>`).join('')}</div>
+  <img id="dissolve" alt="" aria-hidden="true"/>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="graphic" aria-hidden="true"></div>
+  <div id="memory" aria-label="Map memory"></div>
+  <div id="glyph" aria-hidden="true"></div>
+  <div id="credit" aria-hidden="true">+1</div>
+  <p id="scene-summary" class="sr-only" aria-live="off"></p>
 </main>`;
-const $ = s => document.querySelector(s), film = $('#film');
-// Playback is intentionally free of on-screen controls. Keyboard shortcuts and
-// direct chapter URLs remain available, and the PDF carries the chapter index.
-let world;
-try { world = new LunarWorld($('#world')); } catch (e) { console.warn('Using 2D fallback:', e.message); }
-const rules = { grid: '16 × 16', forward: 'One tile', turns: '90°', view: '90° · 4 cells', radio: '6 cells in each coordinate', 'long-sends': 'Two-step example' };
-function render(i) {
-  index = i; const c = chapters[i];
-  $('#title').textContent = c.title; $('#rule-label').textContent = rules[c.scene] || '';
-  $('#scene-summary').textContent = c.points.join(' '); film.dataset.scene = c.scene;
-  const isWorld = worldScenes.includes(c.scene);
-  $('#world').hidden = !isWorld || !world; $('#diagram').hidden = isWorld && !!world;
-  $('#map-inset').hidden = !['knowledge', 'receiving', 'relay', 'confirmation', 'coverage'].includes(c.scene);
-  if (isWorld && world) world.setScene(c.scene);
-  else $('#diagram').innerHTML = isWorld ? worldFallback(c.scene) : ruleDiagram(c.scene) || diagram(c.scene);
-  $('#world').setAttribute('aria-label', `${c.title}. ${c.points.join(' ')}`);
-  history.replaceState(null, '', `${location.pathname}${location.search}#${c.id}`);
+const $=s=>document.querySelector(s),film=$('#film');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=!reduced,index=-1,clock=0,previous=performance.now(),lastFrame=0,transition=false,world;
+const aliases={mission:'motivation',terrain:'surface',start:'rovers',knowledge:'private-map','step-order':'relay',coverage:'reward',learning:'training',testing:'evaluation'};
+function parseHash(){const [raw,offset]=decodeURIComponent(location.hash.slice(1)).split('@');const id=aliases[raw]||raw;const i=Math.max(0,chapters.findIndex(c=>c.id===id));return {i,time:chapterStart(i)+Math.min(chapters[i].duration-.01,Math.max(0,Number(offset)||0))};}
+const initial=parseHash();clock=initial.time;
+try{world=new LunarCinema($('#world'));}catch(error){console.error(error);$('#world').innerHTML=`<p class="fallback">This animation needs WebGL. <a href="${base}narration.pdf">Open the narration and speaking notes.</a></p>`;}
+
+function showChapter(i,instant=false){
+  if(i===index)return;
+  transition=!instant&&index>=0;
+  if(transition&&world&&index>0){world.renderer.render(world.scene,world.camera);$('#dissolve').src=world.renderer.domElement.toDataURL('image/jpeg',.88);}else transition=false;
+  index=i;world?.setChapter(chapters[i],instant);film.dataset.scene=chapters[i].id;
+  $('#scene-summary').textContent=`${chapters[i].title}. ${chapters[i].points.join(' ')}`;
+  $('#world').setAttribute('aria-label',`${chapters[i].title}: ${chapters[i].cue}`);
 }
-function changeChapter(i, instant = false) {
-  desired = Math.max(0, Math.min(chapters.length - 1, i));
-  if (desired === index) return;
-  if (instant || reduced || index < 0) { clearTimeout(transitionTimer); render(desired); film.classList.remove('changing'); switching = false; return; }
-  if (switching) return;
-  switching = true; film.classList.add('changing');
-  transitionTimer = setTimeout(() => { render(desired); requestAnimationFrame(() => film.classList.remove('changing')); switching = false; }, 330);
+function currentChapter(){const i=chapters.findIndex((c,i)=>clock<chapterStart(i)+c.duration);return i<0?chapters.length-1:i;}
+function seek(time,instant=true){clock=Math.max(0,Math.min(totalDuration,time));const i=currentChapter();showChapter(i,instant);history.replaceState(null,'',`${location.pathname}${location.search}#${chapters[i].id}@${Math.round(clock-chapterStart(i))}`);previous=performance.now();draw();}
+function go(i){seek(chapterStart(Math.max(0,Math.min(chapters.length-1,i))));}
+function project(position){const p=position.clone().project(world.camera);return {left:(p.x*.5+.5)*100,top:(-p.y*.5+.5)*100};}
+function positionElement(el,pos,dy=0){const p=project(pos);el.style.left=`${p.left}%`;el.style.top=`${p.top+dy}%`;}
+function card(map,known,label,colour,active){return `<div class="map-card"><span>${label}</span>${memorySVG(map,known,colour,active)}</div>`;}
+const markupCache=new WeakMap();
+function putMarkup(element,html){if(markupCache.get(element)!==html){element.innerHTML=html;markupCache.set(element,html);}}
+function actionGlyph(action){
+  const d=action==='left'?'M30 47V25Q30 12 17 12H9m0 0 9-8m-9 8 9 8':action==='right'?'M18 47V25Q18 12 31 12h8m0 0-9-8m9 8-9 8':action==='forward'?'M24 46V8m0 0L11 21M24 8l13 13':action?.startsWith('send:')?'M6 26h35m-12-12 12 12-12 12M8 8h9v9H8zM8 36h9v9H8z':'M17 12v29m14-29v29';
+  return `<svg viewBox="0 0 48 54"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
-function currentChapter() { const found = chapters.findIndex((c, i) => clock < chapterStart(i) + c.duration); return found < 0 ? chapters.length - 1 : found; }
-function seek(time) { clock = Math.max(0, Math.min(totalDuration, time)); changeChapter(currentChapter()); updateTransport(); }
-function go(i) { seek(chapterStart(Math.max(0, Math.min(chapters.length - 1, i)))); }
-function setPlaying(value) {
-  if (value && clock >= totalDuration) seek(0);
-  playing = value; film.classList.toggle('paused', !playing);
+
+function draw(){
+  const c=chapters[index],t=Math.max(0,clock-chapterStart(index));film.dataset.time=clock.toFixed(2);film.dataset.localTime=t.toFixed(2);film.dataset.playing=String(playing);
+  const prologue=c.id==='motivation'||(c.id==='question'&&t<2.5);
+  $('#prologue').style.opacity=c.id==='motivation'?1:c.id==='question'?1-ramp(t,0,2.5):0;
+  $('#prologue').style.visibility=prologue?'visible':'hidden';
+  const photoTime=c.id==='motivation'?t:54.99;
+  [...$('#prologue').children].forEach((img,i)=>{
+    const p=photos[i],local=Math.max(0,Math.min(1,(photoTime-p.from)/(p.to-p.from)));
+    img.style.opacity=photoTime>=p.from?i===photos.length-1?1:ramp(photoTime,p.from,p.from+2)*(1-ramp(photoTime,p.to-2,p.to)):0;
+    if(i===0&&photoTime<2)img.style.opacity=1;
+    const zoom=reduced?1:1.04+local*.11;
+    img.style.transform=`scale(${zoom}) translate(${(i%2?1:-1)*local*1.8}%,${local*-.8}%)`;
+    img.style.objectPosition=i===1?'50% 64%':i===3?'75% 75%':'50% 50%';
+  });
+  $('#dissolve').style.opacity=transition?1-ramp(t,0,1.7):0;
+  if(!world)return;
+  const info=world.render(t),name=c.id,{map,shown,active,fraction}=info;
+  const memory=$('#memory'),graphic=$('#graphic'),glyph=$('#glyph'),credit=$('#credit');
+  memory.style.opacity=0;memory.style.left='';memory.style.top='';memory.className='';graphic.style.opacity=0;glyph.style.opacity=0;credit.style.opacity=0;
+  film.classList.remove('diagram-on');
+  if(['credit','relay','packet','lander'].includes(name)){
+    const local=name==='packet'||(name==='credit'&&t<13),target=name==='packet'?1:0,known=local?shown.rovers[target].known:shown.lander;
+    memory.className='projection';memory.style.opacity=ramp(t,name==='lander'?10:3,name==='lander'?13:6);
+    const anchor=local?info.positions[target]:world.lander.position;
+    positionElement(memory,anchor,-21);putMarkup(memory,card(map,known,local?`Rover ${target+1}`:'Lander',local?'#83d5cb':'#d9bf8f'));
+  }
+  if(name==='mission-memory'){
+    memory.className='memory-full';memory.style.opacity=ramp(t,0,3);putMarkup(memory,card(map,shown.lander,'Lander memory','#d9bf8f'));
+  }
+  if(name==='private-map'&&t>24){
+    memory.className='memory-three';memory.style.opacity=ramp(t,24,28);putMarkup(memory,shown.rovers.map((r,i)=>card(map,r.known,`Rover ${i+1}`,['#e6b383','#83d5cb','#bcaee2'][i],r)).join(''));
+  }
+  if(name==='credit'){
+    const record=shown.lander.get('4,2');credit.style.opacity=record?1-ramp(t,19,23):0;positionElement(credit,world.lander.position,-12);
+  }
+  if(name==='actions'||name==='forward'||name==='turns'){
+    glyph.style.opacity=active&&fraction<1?.9:0;positionElement(glyph,info.positions[0],-18);glyph.innerHTML=actionGlyph(active?.frame.actions[0]);
+  }
+  if(name==='peers'&&t>13){
+    glyph.style.opacity=ramp(t,13,16);positionElement(glyph,info.positions[0],-16);glyph.innerHTML='<svg viewBox="0 0 48 48"><circle cx="24" cy="35" r="3" fill="currentColor"/><path d="M16 28q8-8 16 0M10 21q14-14 28 0M5 14q19-19 38 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  }
+  if(name==='reward'&&t<25){memory.className='memory-full';memory.style.opacity=ramp(t,0,3)*(1-ramp(t,21,25));putMarkup(memory,card(map,shown.lander,'Lander coverage','#d9bf8f'));}
+  let graphicHTML='';let graphicOpacity=0;
+  if(name==='reward'&&t>=24){graphicHTML=chartSVG(t);graphicOpacity=ramp(t,24,28);}
+  if(name==='training'){graphicHTML=trainingSVG(t);graphicOpacity=(1-ramp(t,46,52));}
+  if(name==='comparison'){graphicHTML=comparisonSVG(t);graphicOpacity=ramp(t,0,3);}
+  if(name==='risks'){graphicHTML=riskSVG(t);graphicOpacity=ramp(t,0,3)*(1-ramp(t,65,70));}
+  if(name==='evaluation'){
+    if(t<50){graphicHTML=chartSVG(t,'evaluation');graphicOpacity=ramp(t,3,7)*(1-ramp(t,47,50));}
+    else if(t<69){const union=new Map();shown.rovers.forEach(r=>r.known.forEach((v,k)=>union.set(k,v)));memory.className='memory-two';memory.style.opacity=ramp(t,50,53)*(1-ramp(t,65,69));putMarkup(memory,card(map,union,'Rovers know','#8bcfc4')+card(map,shown.lander,'Lander received','#dec18d'));}
+  }
+  if(graphicHTML){graphic.innerHTML=graphicHTML;graphic.style.opacity=graphicOpacity;film.classList.toggle('diagram-on',graphicOpacity>.05);}
+  memory.setAttribute('aria-hidden',Number(memory.style.opacity)>.05?'false':'true');
+  film.dataset.ready='true';
 }
-function updateTransport() {
-  film.dataset.time = clock.toFixed(2);
-}
-function smallMap(map, known, color) {
-  return `<svg viewBox="0 0 ${map.width * 9} ${map.height * 9}" aria-hidden="true">${Array.from({ length: map.height }, (_, y) => Array.from({ length: map.width }, (_, x) => `<rect x="${x * 9}" y="${(map.height - 1 - y) * 9}" width="7.5" height="7.5" fill="${known.has(`${x},${y}`) ? color : '#d7d8ce'}"/>`).join('')).join('')}</svg>`;
-}
-function updateScene(localTime) {
-  const c = chapters[index];
-  if (worldScenes.includes(c.scene) && world) {
-    const info = world.render(localTime);
-    $('#step-label').textContent = c.scene === 'knowledge' || c.scene === 'contacts' ? '' : `Step ${info.step}`;
-    const actions = info.frame.actions.map((a, i) => {
-      const result = info.frame.after.rovers[i].result;
-      return result && result !== 'moved' ? `R${i + 1}: ${result}` : a.startsWith('send:') ? `R${i + 1} sends to ${a.slice(5) === 'L' ? 'L' : `R${Number(a.slice(5)) + 1}`}` : a === 'forward' ? `R${i + 1} moves` : a === 'continue' ? `R${i + 1} keeps sending` : a === 'left' || a === 'right' ? `R${i + 1} turns ${a}` : '';
-    }).filter(Boolean);
-    $('#step-action').textContent = c.scene === 'step-order' ? info.stage : c.scene === 'relay' ? info.step === 1 ? 'R2 sends. R1 receives at the end.' : info.step === 2 ? 'R1 forwards. L receives at the end.' : 'The lander keeps the records.' : actions.slice(0, 2).join(' · ');
-    if (!$('#map-inset').hidden) {
-      const signature = `${index}/${info.step}/${info.fraction > .94}/${info.shown.lander.size}`;
-      if (signature !== lastMapState) { lastMapState = signature; $('#map-inset').innerHTML = `<div><span>R1 map</span>${smallMap(world.map, info.shown.rovers[0].known, '#6d9f96')}</div><div><span>Lander map</span>${smallMap(world.map, info.shown.lander, '#cc8a5d')}</div>`; }
-    }
-  } else { $('#step-label').textContent = ''; $('#step-action').textContent = ''; animateDiagram($('#diagram'), c.scene, localTime); }
-}
-function fullscreen() { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())?.catch(() => {}); }
-$('.stage').ondblclick = fullscreen;
-document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT/.test(e.target.tagName)) return;
-  if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
-  if (e.key === 'ArrowRight') { e.preventDefault(); e.shiftKey ? go(index + 1) : seek(clock + 5); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? go(index - 1) : seek(clock - 5); }
-  if (e.key.toLowerCase() === 'f') fullscreen();
+
+function toggle(){if(clock>=totalDuration)seek(0);playing=!playing;previous=performance.now();draw();}
+function fullscreen(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch(()=>{});}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();toggle();}
+  if(e.key==='ArrowRight'){e.preventDefault();e.shiftKey?go(index+1):seek(clock+5);}
+  if(e.key==='ArrowLeft'){e.preventDefault();e.shiftKey?go(index-1):seek(clock-5);}
+  if(e.key==='Home'){e.preventDefault();go(0);}
+  if(e.key==='End'){e.preventDefault();go(chapters.length-1);}
+  if(e.key.toLowerCase()==='n'){
+    const local=clock-chapterStart(index),next=world?.story.events.find(e=>e.at>local+.1);next?seek(chapterStart(index)+next.at):go(index+1);
+  }
+  if(e.key.toLowerCase()==='f')fullscreen();
 });
-window.addEventListener('hashchange', () => { const i = chapters.findIndex(c => c.id === location.hash.slice(1)); if (i >= 0) go(i); });
-document.addEventListener('visibilitychange', () => { previous = performance.now(); });
-render(initial); updateTransport(); updateScene(clock - chapterStart(initial));
-function tick(now) {
-  requestAnimationFrame(tick); if (now - lastFrame < 32) return;
-  const delta = Math.min((now - previous) / 1000, .2); previous = now; lastFrame = now;
-  if (document.hidden) return;
-  if (playing) { clock = Math.min(totalDuration, clock + delta); if (clock >= totalDuration) setPlaying(false); }
-  if (currentChapter() !== index) changeChapter(currentChapter());
-  if (!switching) updateScene(Math.max(0, clock - chapterStart(index))); updateTransport();
+film.addEventListener('click',()=>toggle());film.addEventListener('dblclick',fullscreen);
+window.addEventListener('hashchange',()=>{const {time}=parseHash();seek(time);});
+window.addEventListener('resize',()=>{world?.resize();draw();});
+document.addEventListener('visibilitychange',()=>{previous=performance.now();});
+showChapter(initial.i,true);draw();
+function tick(now){
+  requestAnimationFrame(tick);if(now-lastFrame<32)return;
+  const delta=Math.min((now-previous)/1000,.18);lastFrame=now;previous=now;if(document.hidden)return;
+  if(playing){clock=Math.min(totalDuration,clock+delta);if(clock===totalDuration)playing=false;}
+  const i=currentChapter();if(i!==index){showChapter(i,false);history.replaceState(null,'',`${location.pathname}${location.search}#${chapters[i].id}`);}
+  if(playing)draw();
 }
 requestAnimationFrame(tick);
