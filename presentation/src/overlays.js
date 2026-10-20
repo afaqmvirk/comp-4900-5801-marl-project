@@ -22,32 +22,104 @@ export function memorySVG(map, known, colour='#89cfc4', active=null) {
 const roverIcon=(x,y,colour='#b7c3c4')=>`<g transform="translate(${x} ${y})" stroke="${colour}" stroke-width="3" fill="#121b21"><rect x="-27" y="-20" width="54" height="40" rx="4"/><path d="M-16-20v40M16-20v40M-27 0h54" stroke-opacity=".4"/><path d="M-35-13v10m0 6v10m70-26v10m0 6v10" stroke-width="9"/><path d="M0-20v-13m-9 0h18"/></g>`;
 const path=(d,c,width=3,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
 
-export function trainingSVG(t) {
-  const inputs=ramp(t,0,9),policies=ramp(t,9,18),critic=ramp(t,19,28)*(1-ramp(t,44,49)),update=ramp(t,29,38)*(1-ramp(t,44,49));
-  const pulse=(t*.09)%1;
-  let nodes='';for(let i=0;i<3;i++){const x=260+i*340,c=['#edbb87','#87cfc8','#bdafe4'][i];
-    nodes+=`<g opacity="${inputs}">${roverIcon(x,665,c)}<g transform="translate(${x-44} 478)">${Array.from({length:25},(_,k)=>`<rect x="${k%5*18}" y="${Math.floor(k/5)*18}" width="15" height="15" rx="1" fill="${k<(i+1)*5+6?c:'#18232b'}" opacity=".65"/>`).join('')}</g>${path(`M${x} 606V585`,c,2)}</g>`;
-    nodes+=`<g opacity="${policies}">${path(`M${x} 466V390`,c,2)}<circle cx="${x}" cy="345" r="43" fill="#101c23" stroke="${c}" stroke-width="2"/><g stroke="${c}" fill="${c}">${[-12,0,12].map((dy,k)=>`<circle cx="${x-16}" cy="${345+dy}" r="2"/><circle cx="${x+16}" cy="${345+dy}" r="2"/>${path(`M${x-16} ${345+dy}L${x+16} ${345-dy}`,c,1)}`).join('')}</g><text x="${x}" y="425" text-anchor="middle" fill="${c}">Local policy</text><circle cx="${x}" cy="${460-pulse*65}" r="4" fill="${c}"/></g>`;
-    nodes+=`<g opacity="${critic}">${path(`M${x} 302Q${x} 170 600 180`,'#d4b884',2,'stroke-dasharray="4 8"')}</g>`;
+const colours=['#edbb87','#87cfc8','#bdafe4'];
+const clamp=value=>Math.max(0,Math.min(1,value));
+const arrow=(d,c='#a9c1bb',width=2,extra='')=>path(d,c,width,`marker-end="url(#arrowhead)" ${extra}`);
+const arrowDef='<defs><marker id="arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="context-stroke"/></marker></defs>';
+const label=(x,y,text,colour='#c5d9d1',extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${colour}" ${extra}>${text}</text>`;
+const tileMap=(x,y,colour,index=0,size=16)=>`<g transform="translate(${x} ${y})">${Array.from({length:25},(_,k)=>{
+  const known=index<0||(k+index*7)%25<13,obstacle=k===(7+index*3)%25;
+  return `<rect x="${k%5*size}" y="${Math.floor(k/5)*size}" width="${size-2}" height="${size-2}" rx="1" fill="${known?(obstacle?'#b88c7d':colour):'#1b2c35'}" opacity="${known?.85:.7}"/>`;
+}).join('')}</g>`;
+const network=(x,y,c)=>`<g>${[-16,0,16].map((dy,i)=>[-13,13].map(dx=>`<circle cx="${x+dx}" cy="${y+dy}" r="3" fill="${c}"/>`).join('')+path(`M${x-13} ${y+dy}L${x+13} ${y-dy}`,c,1.2)+path(`M${x-13} ${y+dy}H${x+13}`,c,1.2)).join('')}</g>`;
+const landerIcon=(x,y,c='#e6c58d',scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})" fill="#1a2325" stroke="${c}" stroke-width="2"><path d="M-11 8l3-19H8l3 19zM-11 8l-7 9m29-9 7 9M0-11v-12m0 1 11-7M-18 17h8m20 0h8"/></g>`;
+const packetIcon=(x,y,c='#9cdaca',scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${[0,1,2,3].map(k=>`<rect x="${k%2*9-8}" y="${Math.floor(k/2)*9-8}" width="7" height="7" rx="1" fill="${c}"/>`).join('')}</g>`;
+
+// The timeline may override each stage with a caption-aligned 0..1 value.
+// Every rover has its own coloured recurrent state; only the parameters θ match.
+export function trainingSVG(t,options={}) {
+  const inputs=options.inputs??ramp(t,0,5),policies=options.policies??ramp(t,6,12);
+  const execution=options.execution??ramp(t,29,31);
+  const critic=(options.critic??ramp(t,15,19))*(1-execution);
+  const update=(options.update??ramp(t,22,25))*(1-execution);
+  const flow=options.flow??1,pulse=(t*.15)%1;
+  let rows='';
+  for(let i=0;i<3;i++){
+    const y=165+i*145,c=colours[i],chosen=(Math.floor(t*.5)+i*2)%7;
+    const actions=Array.from({length:7},(_,a)=>{
+      const x=905+a*36,active=a===chosen;
+      let glyph=a===0?path(`M${x} ${y+9}v-18m-7 7 7-7 7 7`,c,2)
+        :a===1?path(`M${x+8} ${y+9}V${y-3}q0-7-7-7h-9m6-6-6 6 6 6`,c,2)
+        :a===2?path(`M${x-8} ${y+9}V${y-3}q0-7 7-7h9m-6-6 6 6-6 6`,c,2)
+        :a===3?path(`M${x-4} ${y-9}v18m8-18v18`,c,3)
+        :a===4?landerIcon(x,y,c,.53)
+        :`<g transform="translate(${x} ${y}) scale(.29)">${roverIcon(0,0,colours[[0,1,2].filter(peer=>peer!==i)[a-5]])}</g>`;
+      return `<g opacity="${active?1:.45}"><rect x="${x-16}" y="${y-25}" width="32" height="50" rx="5" fill="${active?c:'#12232b'}" fill-opacity="${active?.15:.4}" stroke="${c}" stroke-opacity="${active?.8:.12}"/>${glyph}</g>`;
+    }).join('');
+    rows+=`<g opacity="${inputs}"><g transform="translate(80 ${y}) scale(.66)">${roverIcon(0,0,c)}</g>${tileMap(165,y-39,c,i)}${arrow(`M112 ${y}H151`,c)}</g>`;
+    rows+=`<g opacity="${policies}">${arrow(`M257 ${y}H346`,c)}<rect x="358" y="${y-49}" width="415" height="98" rx="12" fill="#10212b" fill-opacity=".86" stroke="${c}" stroke-opacity=".42"/><circle cx="410" cy="${y}" r="32" fill="#152b32" stroke="#c8d9d2" stroke-opacity=".6"/>${network(410,y,'#c8d9d2')}${arrow(`M454 ${y}H585`,c)}<rect x="602" y="${y-28}" width="87" height="56" rx="8" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="2"/>${label(645,y+8,`h<tspan baseline-shift="sub" style="font-size:16px">${i+1}</tspan>`,c,'style="font-style:italic;font-size:29px"')}${arrow(`M685 ${y-20}q35-22-40-22q-60 0-42 18`,c,1.8)}${arrow(`M705 ${y}H865`,c)}${label(748,y-27,'θ','#d9e5dc','class="small"')}${actions}<circle cx="${460+pulse*122}" cy="${y}" r="4" fill="${c}" opacity="${flow}"/></g>`;
   }
-  return `<svg viewBox="0 0 1200 800" class="training-diagram" aria-label="Shared local policy with separate rover memory; central critic only during training">${nodes}<g opacity="${critic}"><rect x="474" y="116" width="252" height="90" rx="7" fill="#1b2023" stroke="#d7ba87" stroke-width="1.5"/><text x="600" y="154" text-anchor="middle" fill="#eed6ac">Central critic</text><text x="600" y="181" text-anchor="middle" class="small" fill="#ad9d84">Training only</text></g><g opacity="${update}">${path('M600 220v52M600 272H260m340 0h340M260 272v30M940 272v30','#cee8d6',2)}<text x="600" y="247" text-anchor="middle" fill="#d3e4db" class="small">Shared update</text></g></svg>`;
+  return `<svg viewBox="0 0 1200 720" class="training-diagram" role="img" aria-label="Three private maps feed matching encoders and separate recurrent memories, then seven action outputs. Shared weights do not share memory. The full-world critic appears only during training.">${arrowDef}<g opacity="${inputs}">${label(205,65,'Private map')}</g><g opacity="${policies}">${label(410,65,'Encoder')}${label(645,65,'Memory')}${label(1010,65,'7 actions')}${path('M375 86H760m-385 0v12m385-12v12','#b7c9c1',1.3,'opacity=".55"')}${label(565,113,'Shared weights θ','#a7bfb4','class="small"')}</g>${rows}<g opacity="${critic}">${tileMap(220,578,'#b7bcab',-1,13)}${label(250,673,'Full world','#bdc2b2','class="small"')}${arrow('M301 612H472','#d5bc8b')}<rect x="490" y="568" width="224" height="88" rx="9" fill="#252b29" stroke="#d5bc8b" stroke-width="1.5"/>${label(602,604,'Critic','#e4cca0')}${label(602,633,'Training only','#bda986','class="small"')}${arrow('M730 612H858','#d5bc8b',2,'stroke-dasharray="4 7"')}${label(921,620,'Value estimate','#d8c8a9','class="small"')}</g><g opacity="${update}">${arrow('M602 562V528H785V122H761','#cee8d6',2,'stroke-dasharray="4 7"')}${label(852,545,'PPO update','#cee8d6','class="small"')}</g></svg>`;
 }
 
-export function chartSVG(t,kind='reward') {
-  const progress=ramp(t,kind==='evaluation'?13:26,kind==='evaluation'?35:42);
-  const d1='M160 584L235 570L300 535L365 501L430 465L495 380L560 358L625 300L690 260L760 210L840 190L1040 190';
-  const d2='M160 584L310 580L400 560L500 510L590 472L680 410L780 320L880 230L950 190L1040 190';
-  const second=ramp(t,kind==='evaluation'?36:40,kind==='evaluation'?47:49);
-  return `<svg viewBox="0 0 1200 800" class="coverage-chart" aria-label="Illustrative coverage over time; not experimental results"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8bd0c7" stop-opacity=".18"/><stop offset="1" stop-color="#8bd0c7" stop-opacity="0"/></linearGradient><clipPath id="reveal"><rect x="155" y="120" width="${900*progress}" height="485"/></clipPath></defs><g opacity=".38">${[190,320,450,584].map(y=>path(`M160 ${y}H1040`,'#718189',1)).join('')}</g>${path('M160 155V584H1040','#a0aaa9',1.5)}<g clip-path="url(#reveal)"><path d="${d1}V584H160Z" fill="url(#area)"/>${path(d1,'#9bded0',4)}<g opacity="${second}">${path(d2,'#e1b483',3,'stroke-dasharray="7 8"')}</g></g><text x="160" y="110" fill="#d6e6df">Lander coverage</text><text x="1040" y="632" text-anchor="end" fill="#b7c2c1">Time</text><text x="1040" y="110" text-anchor="end" class="small" fill="#909d9e">Illustration</text><g opacity="${ramp(t,kind==='evaluation'?45:45,kind==='evaluation'?50:50)}"><circle cx="1040" cy="190" r="6" fill="#f1d1a0"/><text x="1030" y="166" text-anchor="end" fill="#edcf9f" class="small">Final coverage</text></g></svg>`;
+export function chartSVG(t,kind='reward',options={}) {
+  const evaluation=kind==='evaluation';
+  const progress=clamp(options.progress??ramp(t,evaluation?13:26,evaluation?35:42));
+  const second=clamp(options.second??ramp(t,evaluation?36:40,evaluation?47:49));
+  const comparison=clamp(options.comparison??second),final=clamp(options.final??ramp(t,45,50));
+  const d1='M150 550H195V532H235V505H285V460H335V420H385V340H445V300H500V260H560V215H640V177H745V160H1045';
+  const d2='M150 550H260V542H345V525H425V500H505V455H580V410H660V350H740V282H815V225H885V185H955V160H1045';
+  const uid=`coverage-${kind}`;
+  return `<svg viewBox="0 0 1200 680" class="coverage-chart" role="img" aria-label="Illustration, not experimental results. Earlier and later delivery attain the same final lander coverage. Earlier delivery has a larger area under the coverage curve."><defs><clipPath id="${uid}-reveal"><rect x="145" y="80" width="${910*progress}" height="480"/></clipPath><linearGradient id="${uid}-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#93d8c7" stop-opacity=".15"/><stop offset="1" stop-color="#93d8c7" stop-opacity="0"/></linearGradient></defs><g opacity=".2">${[75,312.5,550].map(y=>path(`M150 ${y}H1045`,'#97aaa5',1)).join('')}</g>${path('M150 75V550H1063','#bccbc3',2)}${label(105,84,'100%','#b8c9bf','class="small"')}${label(111,558,'0%','#b8c9bf','class="small"')}${label(150,32,'Coverage','#d6e6df')}${label(1024,610,'Time','#bccbc3')}${label(992,32,'Illustration','#91a49b','class="small"')}<g clip-path="url(#${uid}-reveal)"><path d="${d1}V550H150Z" fill="url(#${uid}-area)" opacity="${1-comparison*.6}"/><path d="${d1}L955 160V185H885V225H815V282H740V350H660V410H580V455H505V500H425V525H345V542H260V550H150Z" fill="#93d8c7" fill-opacity="${.15*comparison}"/>${path(d1,'#9bded0',4)}<g opacity="${second}">${path(d2,'#e8b77e',4,'stroke-dasharray="10 7"')}</g></g><g opacity="${ramp(progress,.5,.75)}">${label(500,235,'Earlier','#9bded0')}</g><g opacity="${second*ramp(progress,.65,.85)}">${label(725,397,'Later','#e8b77e')}</g><g opacity="${final}">${path('M1072 550V160h-10m10 0h10','#d7cfab',1.7,'stroke-dasharray="3 7"')}<circle cx="1045" cy="160" r="7" fill="#e3d9b5" stroke="#0d2027" stroke-width="2"/></g></svg>`;
 }
 
-export function comparisonSVG(t) {
-  const a=ramp(t,0,10),b=ramp(t,13,23);
-  return `<svg viewBox="0 0 1200 800" aria-label="Matched direct reporting and peer relay comparison">${path('M600 220V630','#8da19f',1,'opacity=".3"')}<g opacity="${a}">${roverIcon(250,300,'#e3b784')}${path('M250 345V530H440','#e3b784',3,'stroke-dasharray="6 8"')}<rect x="420" y="509" width="43" height="43" rx="3" fill="#272925" stroke="#dec99d"/><text x="300" y="610" text-anchor="middle" fill="#ead5b2">Direct reporting</text></g><g opacity="${b}">${roverIcon(800,300,'#8bd2c8')}${roverIcon(970,440,'#c2afe0')}${path('M825 320Q960 300 970 402M970 483V530H1120','#8bd2c8',3)}<rect x="1100" y="509" width="43" height="43" rx="3" fill="#272925" stroke="#dec99d"/><text x="900" y="610" text-anchor="middle" fill="#a7dfd5">Peer communication</text></g><text x="600" y="710" text-anchor="middle" fill="#aebfba" class="small" opacity="${ramp(t,28,34)}">Same maps · same budget · same reward</text></svg>`;
+const pointOnRoute=(route,progress)=>{
+  const p=clamp(progress)*(route.length-1),i=Math.min(route.length-2,Math.floor(p)),f=p-i;
+  return [route[i][0]+(route[i+1][0]-route[i][0])*f,route[i][1]+(route[i+1][1]-route[i][1])*f];
+};
+const miniTerrain=(x,y)=>`<g transform="translate(${x} ${y})">${Array.from({length:35},(_,k)=>{
+  const gx=k%7,gy=Math.floor(k/7),hazard=[[2,1],[3,1],[3,2]].some(([hx,hy])=>gx===hx&&gy===hy);
+  return `<rect x="${gx*50+1}" y="${gy*50+1}" width="48" height="48" rx="2" fill="${hazard?'#6f6458':'#243c3e'}" fill-opacity="${hazard?.9:.7}" stroke="#a3b6a6" stroke-opacity=".14"/>${hazard?`<path d="M${gx*50+10} ${gy*50+38}l10-24 12 4 10 20z" fill="#a79983" opacity=".6"/>`:''}`;
+}).join('')}</g>`;
+export function comparisonSVG(t,options={}) {
+  const direct=options.direct??ramp(t,0,3),relay=options.relay??ramp(t,5,8);
+  const dp=clamp(options.directProgress??ramp(t,3,13)),rp=clamp(options.relayProgress??ramp(t,8,18));
+  const matched=options.matched??ramp(t,17,20),scripts=options.scripts??ramp(t,25,30);
+  const left=[5,1],route=[[5,1],[5,2],[5,3],[5,4],[4,4],[3,4],[2,4]],pos=pointOnRoute(route,dp/.8);
+  const right=[5,1-clamp((rp-.5)*2)];
+  const lx=125,rx=725,top=200,pt=(base,p)=>[base+p[0]*50+25,top+p[1]*50+25];
+  const [dx,dy]=pt(lx,pos),[ex,ey]=pt(rx,right),[sx,sy]=pt(rx,left),[mx,my]=pt(rx,[4,3]),[bx,by]=pt(rx,[1,4]);
+  const first=clamp(rp*2),last=clamp((rp-.5)*2);
+  const [px,py]=first<1?[sx+(mx-sx)*first,sy+(my-sy)*first]:[mx+(bx-mx)*last,my+(by-my)*last];
+  const directPacket=clamp((dp-.8)/.2);
+  const stillPeers=base=>[[[4,3],'#87cfc8'],[[1,0],'#bdafe4']].map(([p,c])=>{const [x,y]=pt(base,p);return `<g transform="translate(${x} ${y}) scale(.52)">${roverIcon(0,0,c)}</g>`;}).join('');
+  const [thirdX,thirdY]=pt(rx,[1,0]);
+  return `<svg viewBox="0 0 1200 720" role="img" aria-label="The same three rovers and terrain in two conditions: a direct reporter drives home, while a peer relay forwards the record in two sends and the explorer continues. Maps, reward, and training budget are matched.">${arrowDef}${path('M600 130V520','#a4b9ad',1,'opacity=".2"')}<g opacity="${direct}">${label(300,115,'Direct reporting','#edc397')}${miniTerrain(lx,top)}${landerIcon(...pt(lx,[1,4]))}${path('M400 275V425H250','#e2b17f',3,'stroke-dasharray="5 8" opacity=".7"')}${stillPeers(lx)}<g transform="translate(${dx} ${dy}) scale(.52)">${roverIcon(0,0,'#edbb87')}</g>${packetIcon(250-directPacket*50,425,'#edbb87',dp>.8&&dp<1?1:0)}${path('M200 450V490H297V516','#e5bd8b',1.5,'opacity=".5"')}<g transform="translate(197 525)">${Array.from({length:16},(_,i)=>`<rect x="${i%8*25}" y="${Math.floor(i/8)*25}" width="21" height="21" rx="2" fill="${dp>=1?'#e5bd8b':'#1b2c32'}"/>`).join('')}</g></g><g opacity="${relay}">${label(900,115,'Peer handoff','#9bded0')}${miniTerrain(rx,top)}${landerIcon(bx,by)}${path(`M${sx} ${sy}L${mx} ${my}L${bx} ${by}`,'#9bded0',3,'stroke-dasharray="5 8" opacity=".7"')}${arrow(`M${sx} ${sy}V${top+25}`,'#e4b88a',2,'opacity=".55"')}<g transform="translate(${ex} ${ey}) scale(.52)">${roverIcon(0,0,'#edbb87')}</g><g transform="translate(${mx} ${my}) scale(.52)">${roverIcon(0,0,'#87cfc8')}</g><g transform="translate(${thirdX} ${thirdY}) scale(.52)">${roverIcon(0,0,'#bdafe4')}</g>${[0,1,2,3].map(k=>`<rect x="${mx+25+k%2*9}" y="${my-10+Math.floor(k/2)*9}" width="7" height="7" rx="1" fill="${first>=1?'#b6eee0':'#1b2c32'}"/>`).join('')}${packetIcon(px,py,'#b6eee0',rp>0&&rp<1?1:0)}${path(`M${bx} 450V490H897V516`,'#9bded0',1.5,'opacity=".5"')}<g transform="translate(797 525)">${Array.from({length:16},(_,i)=>`<rect x="${i%8*25}" y="${Math.floor(i/8)*25}" width="21" height="21" rx="2" fill="${rp>=1?'#9bded0':'#1b2c32'}"/>`).join('')}</g></g><g opacity="${matched}">${path('M205 596v15H995v-15','#adbaad',1.4,'opacity=".65"')}${label(600,648,'Same maps · reward · budget','#c4d2c4','class="small"')}</g><g opacity="${scripts}"><rect x="495" y="531" width="210" height="42" rx="5" fill="#182c32" stroke="#b8c9bd" stroke-opacity=".5"/>${label(600,559,'Fixed rules','#c1d3c5','class="small"')}</g></svg>`;
 }
 
-export function riskSVG(t) {
-  const p=Math.min(2,Math.floor(Math.max(0,t-5)/20));const labels=['Check the rules','Check delayed credit','Simplify the task'];
-  const progress=(t-5-p*20)/20;
-  return `<svg viewBox="0 0 1200 800" aria-label="Rule verification, delayed credit diagnosis, and simpler fallback tasks"><g transform="translate(600 390)"><circle r="122" fill="#0a1218" fill-opacity=".8" stroke="#a8c8be" stroke-opacity=".35"/>${p===0?`${path('M-62 0l38 38L65-50','#9fd8be',6)}<circle r="96" fill="none" stroke="#9fd8be" stroke-width="2" stroke-dasharray="${Math.max(0,progress)*604} 604" transform="rotate(-90)"/>`:p===1?`${[-60,-20,20,60].map((x,i)=>`<rect x="${x-12}" y="-12" width="24" height="24" rx="2" fill="${i<=Math.floor(progress*4)?'#d7bb86':'#253136'}"/>`).join('')}${path('M-70 40H70','#8caba2',2)}`:`${roverIcon(-30,0,'#a2dbcc')}${path('M25 0H80M63-17l17 17-17 17','#d8bf90',3)}`}</g><text x="600" y="585" text-anchor="middle" fill="#cfdfd7">${labels[p]}</text></svg>`;
+export function riskSVG(t,options={}) {
+  const beat=options.beat??Math.min(3,Math.floor(Math.max(0,t-3)/17));
+  const progress=clamp(options.progress??((t-3-beat*17)/17));
+  let diagram='',title='';
+  if(beat===0){
+    title='Reachable terrain';
+    diagram=`${miniTerrain(425,200)}<g transform="translate(500 425) scale(.6)">${roverIcon(0,0,'#edbb87')}</g>${path('M500 425V275H700','#de9a87',3,'stroke-dasharray="5 8" opacity=".5"')}${path('M500 425H750V275H700','#9bded0',4,`pathLength="1" stroke-dasharray="${progress} 1"`)}<circle cx="700" cy="275" r="9" fill="#d7bc83"/>${path('M965 330l18 18 34-43','#a7e2c6',4,`opacity="${ramp(progress,.7,1)}"`)}`;
+  }else if(beat===1){
+    title='One hop per step';
+    const phase=progress*2,first=clamp(phase),second=clamp(phase-1);
+    diagram=`${path('M215 330H985','#819b92',2,'stroke-dasharray="4 8"')}${landerIcon(985,330)}<g transform="translate(215 330) scale(.8)">${roverIcon(0,0,'#edbb87')}</g><g transform="translate(600 330) scale(.8)">${roverIcon(0,0,'#87cfc8')}</g>${packetIcon(phase<1?215+first*385:600+second*385,330,'#b6eee0',1.2)}${label(400,235,'t','#d7e6db')}${label(785,235,'t + 1','#d7e6db')}${path('M600 400V445','#87cfc8',2)}<rect x="578" y="448" width="44" height="44" rx="4" fill="${phase>=1?'#87cfc8':'#1e3038'}" stroke="#87cfc8" stroke-opacity=".5"/><rect x="963" y="448" width="44" height="44" rx="4" fill="${phase>=2?'#e6c58d':'#1e3038'}" stroke="#e6c58d" stroke-opacity=".5"/>`;
+  }else if(beat===2){
+    title='Local information';
+    diagram=`${tileMap(220,220,'#a0c8b9',2,38)}<rect x="211" y="211" width="199" height="199" rx="7" fill="none" stroke="#8ec6b5" stroke-width="2"/><g opacity="${1-ramp(progress,.2,.8)}">${tileMap(465,220,'#bfaedb',1,38)}${path('M650 310H850','#c3aeda',2,'stroke-dasharray="5 8"')}${path('M714 285l45 50m0-50-45 50','#db9e8c',3)}</g>${arrow('M423 435H864','#a0d1c1',3)}<circle cx="920" cy="435" r="44" fill="#152b32" stroke="#9bded0" stroke-width="2"/>${network(920,435,'#a0d1c1')}${label(311,473,'Private map','#9bded0','class="small"')}`;
+  }else if(beat===4){
+    title='Local critics';
+    diagram=colours.map((c,i)=>{
+      const x=280+i*320;
+      return `<g><g transform="translate(${x} 225) scale(.65)">${roverIcon(0,0,c)}</g>${tileMap(x-39,285,c,i)}${arrow(`M${x} 376V417`,c)}<rect x="${x-74}" y="430" width="148" height="100" rx="10" fill="#12272d" stroke="${c}" stroke-width="2"/>${network(x-30,480,c)}<circle cx="${x+37}" cy="480" r="19" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="1.5"/>${label(x+37,487,'V',c,'class="small"')}${arrow(`M${x+37} 456q0-39-67-39v25`,c,1.5,'stroke-dasharray="3 5"')}</g>`;
+    }).join('');
+  }else{
+    title='Learn the send decision';
+    diagram=`${miniTerrain(215,200)}${path('M290 425H490V275','#a0b5a8',3,'stroke-dasharray="5 8"')}<g transform="translate(490 275) scale(.65)">${roverIcon(0,0,'#edbb87')}</g>${arrow('M600 325H770','#9bded0',2)}<rect x="790" y="266" width="195" height="118" rx="10" fill="#12272d" stroke="#9bded0" stroke-width="2"/>${network(840,325,'#9bded0')}${packetIcon(935,325,'#9bded0',1.5)}${label(390,510,'Scripted route','#bac9bc','class="small"')}${label(887,510,'Learned sending','#9bded0','class="small"')}`;
+  }
+  return `<svg viewBox="0 0 1200 720" role="img" aria-label="Verification: reachable map routes, one radio hop per step, private policy inputs, local critics, and scripted navigation as a fallback.">${arrowDef}${label(600,100,title,'#d0e1d4')}${diagram}</svg>`;
 }

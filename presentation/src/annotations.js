@@ -4,10 +4,10 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 
 // Small deterministic pen strokes: the same frame always gives the same marks,
 // including after a seek. Text keeps the film's CMU Sans face.
-export function sketchAnnotations({world,info,name,time,paused,width,height,memoryRect,memoryVisible}){
+export function sketchAnnotations({world,info,name,time,paused,width,height,stageHeight=height,memoryRect,memoryVisible}){
   const ink='#f5e8cf',mint='#b5edda',coral='#ffb49b';
   let marks='',progress=paused?1:ramp(time,1.5,3.5);
-  const project=p=>{const q=p.clone().project(world.camera);return {x:(q.x*.5+.5)*width,y:(-q.y*.5+.5)*height};};
+  const project=p=>{const q=p.clone().project(world.camera);return {x:(q.x*.5+.5)*width,y:(-q.y*.5+.5)*stageHeight};};
   const line=(d,colour=ink,w=3)=>`<path d="${d}" fill="none" stroke="${colour}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-progress}"/>`;
   const circle=(p,r=25,colour=ink)=>line(`M${p.x-r} ${p.y+3}C${p.x-r-4} ${p.y-r},${p.x+r-2} ${p.y-r-5},${p.x+r+2} ${p.y-2}C${p.x+r+5} ${p.y+r},${p.x-r+2} ${p.y+r+4},${p.x-r} ${p.y+3}M${p.x-r+4} ${p.y-7}Q${p.x-2} ${p.y-r-7},${p.x+r-4} ${p.y-7}`,colour,2.8);
   const text=(label,x,y,colour)=>`<text x="${x}" y="${y}" fill="${colour}" opacity="${progress}" text-anchor="middle">${label}</text>`;
@@ -47,8 +47,8 @@ export function sketchAnnotations({world,info,name,time,paused,width,height,memo
     const a=info.shown.rovers[0];callout(project(tile([a.x,a.y],.05)),'Current tile',-130,-35,mint,26);
   }else if(['forward','turns','actions'].includes(name)&&info.active&&info.fraction<1){
     const action=info.active.frame.actions[0];
-    const labels={forward:'1 tile',left:'90° left',right:'90° right',wait:'Wait'};
-    callout(project(rover(0)),labels[action]||'Send to one rover',-145,-95,action.startsWith('send:')?mint:ink,29);
+    const labels={forward:'1 tile',left:'90°',right:'90°'};
+    if(labels[action])callout(project(rover(0)),labels[action],-145,-95,ink,29);
   }else if(['question','relay','packet','credit'].includes(name)&&info.active&&info.fraction<1&&world.packet.visible){
     callout(project(world.packet.position),'Tile records',130,-75,mint,20);
   }

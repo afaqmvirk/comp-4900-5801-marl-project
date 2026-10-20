@@ -9,8 +9,9 @@ gameplay, reward, training, comparisons, risks, and performance measurement.
 The viewport is the picture. There are no slide titles, numbers, course labels,
 transport bars, chapter menus, or speaker views. Map labels, short object callouts,
 and timed spoken captions use locally bundled **CMU Sans Serif**, as does the
-narration PDF. Captions show the current spoken line and the next two lines,
-including across chapter boundaries. C hides or shows the whole caption panel.
+narration PDF. The primary composition is 1920 by 1080. Only the current
+spoken line is shown by default; A optionally enables two read-ahead lines.
+C hides or shows captions. The 3D world and diagrams reserve caption space.
 
 ## Run and control
 
@@ -37,7 +38,7 @@ are in the PDF, keeping the film free of navigation furniture.
 [Narration and optional speaking points](https://5801.afaq.mov/prelim/narration.pdf)
 contains the new script, one chapter per page, camera cues, chapter timings,
 source/image credits, and open proposal decisions. Read it separately from the
-film, or follow the conversational captions and read ahead on screen. There is no
+film, or follow the conversational captions on screen. There is no
 recorded audio or text-to-speech track.
 
 ```powershell
@@ -55,8 +56,9 @@ PDF after editing that file.
 - `src/lunar-world.js`: full-screen perspective camera director, textured lunar
   terrain, soft contact shading, vehicle motion, sensing masks, fog of war,
   packet paths. Directional lunar light keeps the darker surface, with gentle
-  fill and softer cast shadows to retain detail. A thick white grid makes tile
-  boundaries clear. Points of interest use floating warm-glowing beacons.
+  fill and softer cast shadows to retain detail. The white grid dims during
+  teaching close-ups so the sensing and packet highlights remain clear.
+  Points of interest use floating warm-glowing beacons.
 - `src/lunar-assets.js`: matching rover models, lander, terrain material,
   solar-cell material, subtle thermal-foil relief, bevelled body edges, decorative
   terrain relief, and reflected-ground lighting.
@@ -77,7 +79,9 @@ The 16-by-16 assembly layout is illustrative, not an accepted generator output.
 Some close-ups reposition vehicles or hide others to isolate a rule. The relay
 uses the proposal's 12-by-8 example after Rover 1 has already uploaded its older
 records. A POI can be seen before crossing; it earns ordinary mapping credit
-only at first correct lander receipt. A peer can later send a duplicate.
+only at first correct lander receipt. The duplicate example begins after
+R2 has received the same packet; its later upload contains no fresh records.
+Incoming packets in the actions and rover-view examples reveal genuinely new cells.
 
 Shared starting records remain packet-eligible under the proposal's literal
 unsent-history wording, while excluded from coverage. Unresolved protocol and
@@ -93,7 +97,9 @@ npm run build
 
 Checks cover the rules and the actual film choreography, including POI credit,
 relay timing, receiving while moving, collision examples, radio obstruction,
-story order, narration density, event bounds, and final-state holds.
+story order, narration density, event bounds, and final-state holds. Lesson
+checks also verify zero-credit duplicates, useful reception while moving,
+caption-aligned row reveals, relay arrivals, and training/evaluation transitions.
 
 Vercel's `comp5801` project builds from `presentation` on the production branch
 `codex/prelim-explainer`. Build output is `dist/prelim`. The host root redirects

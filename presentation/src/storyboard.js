@@ -1,4 +1,5 @@
 import { Simulation, example } from './simulation.js';
+import { retimeEvents } from './timeline.js';
 
 export const lunarMap = {
   width: 16, height: 16, lander: [1, 1],
@@ -14,15 +15,21 @@ const drive = (at, a = 'forward', b = 'wait', c = 'wait') => event(at, [a,b,c]);
 // Every state and packet is computed with the rule simulator. Each shot plays
 // once and holds its final state; there is no looping/resetting mini-episode.
 export function storyboard(name) {
-  let terrain = structuredClone(lunarMap), events = [], primeRelay = false;
+  let terrain = structuredClone(lunarMap), events = [], primeRelay = false, preparation = [];
   const focus = () => map([[5,3,0],[8,5,3],[2,5,0]], [[4,7],[5,7],[11,10],[12,10]]);
   if (['question','relay','packet','mission-memory','reward','training','comparison','risks','evaluation'].includes(name)) {
     terrain = structuredClone(example); primeRelay = true;
     events = [event(8, ['wait','send:0','wait'], 5), event(22, ['send:L','forward','forward'], 5)];
   }
   if (name === 'question') events = [event(14,['wait','send:0','wait'],4),event(21,['send:L','forward','forward'],4)];
-  if (name === 'credit') {
-    terrain = map([[4,1,0],[2,1,1],[1,2,0]], [[7,5],[8,5]], [[4,2],[5,2],[4,3]]);
+  if (['credit','reward'].includes(name)) {
+    terrain = map([[4,1,0],[2,0,2],[1,2,0]], [[7,5],[8,5]], [[4,2],[5,2],[4,3]]);
+    primeRelay = false;
+    // This excerpt begins after R2 reported the shared starting cells, then
+    // received R1's first packet. Those are real simulator steps: its later
+    // report repeats the same records R1 delivers to the lander on screen.
+    // Facing out of the grid prevents R2 from adding unrelated discoveries.
+    preparation = [['wait','send:L','wait'], ['send:1','wait','wait']];
     events = [drive(4), drive(13,'send:L'), event(24,['wait','send:L','wait'])];
   }
   if (['sight-block','occlusion'].includes(name)) {
@@ -47,20 +54,24 @@ export function storyboard(name) {
   if (name === 'peers') { terrain = map([[7,7,0],[9,9,3],[2,5,0]], [[13,10],[14,10]]); events = [drive(11,'right'),drive(16,'right')]; }
   if (['private-map','actions','perspective'].includes(name)) {
     terrain = map([[5,2,0],[8,4,0],[2,5,0]], [[4,6],[5,6],[10,8],[11,8]], [[5,3],[6,3],[7,3]]);
+    // R2's northern discoveries lie beyond R1's explored footprint, making
+    // the incoming packet reveal genuinely new cells while R1 keeps moving.
+    if (name === 'perspective') terrain.rovers[1] = [8,7,0];
     events = name === 'actions'
-      ? [drive(2),drive(7,'left'),drive(12,'right'),drive(17,'wait'),event(23,['send:1','forward','wait'],5)]
+      ? [drive(2),drive(7,'left'),drive(12,'right'),drive(17,'wait'),event(23,['send:1','wait','wait'],5),event(29,['forward','send:0','wait'],4)]
       : [drive(3),drive(8),drive(13,'right'),drive(18),drive(23,'left'),event(28,['send:1','left','forward'],4),event(35,['forward','send:0','forward'],4),drive(43,'right')];
   }
   if (name === 'packet') events = [event(15,['wait','send:0','wait'],7)];
   if (name === 'private-map') events = events.filter(e=>e.at<40);
   if (name === 'mission-memory') events = [event(7,['wait','send:0','wait'],4),event(16,['send:L','wait','wait'],5)];
-  if (name === 'reward') events = [event(4,['wait','send:0','wait'],4),event(12,['send:L','wait','wait'],5),event(22,['send:L','wait','wait'],4)];
+  if (name === 'reward') events = [drive(4),event(12,['send:L','wait','wait'],5),event(22,['wait','send:L','wait'],4)];
   if (name === 'relay') events = [event(6,['wait','send:0','wait'],7),event(25,['send:L','forward','wait'],7),event(43,['wait','right','forward'],4)];
   if (name === 'training') events = [event(46,['forward','forward','forward'],3),event(52,['left','right','left'],3),event(58,['wait','send:0','forward'],3),event(64,['send:L','wait','wait'],3)];
   if (name === 'evaluation') events = [event(8,['wait','send:0','forward'],4),event(20,['send:L','forward','right'],4),event(36,['forward','forward','forward'],4),event(47,['right','left','left'],4),event(58,['forward','wait','forward'],4)];
   const sim = new Simulation(terrain, { primeRelay });
+  preparation.forEach(actions => sim.step(actions));
   const initial = sim.snapshot();
-  return { map: terrain, initial, events: events.map(e => ({ ...e, frame: sim.step(e.actions) })) };
+  return { map: terrain, initial, events: retimeEvents(name,events).map(e => ({ ...e, frame: sim.step(e.actions) })) };
 }
 
 export function sampleStory(story, time) {

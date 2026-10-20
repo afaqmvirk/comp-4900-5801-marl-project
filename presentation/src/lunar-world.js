@@ -3,6 +3,7 @@ import { storyboard, sampleStory } from './storyboard.js';
 import { colours, surfaceTextures, makeModels, elevation, random, smooth, ramp } from './lunar-assets.js';
 import { directions, key, visibleCells, clearLine, canContact, touchesCell } from './rules.js';
 import { stroke, setStrokePoints } from './lunar-lines.js';
+import { cue, visualState } from './timeline.js';
 
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 const lerp = THREE.MathUtils.lerp;
@@ -43,7 +44,7 @@ export class LunarCinema {
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(host);this.resize();
     this.textures.ready.then(result=>{this.rockTexture.image=this.textures.albedo.image;this.rockTexture.needsUpdate=true;this.host.dataset.material=result;if(this.chapter)this.render(this.lastTime||0,this.lastTransitionProgress??1);});
   }
-  resize(){const w=this.host.clientWidth,h=this.host.clientHeight;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
+  resize(){const w=this.host.clientWidth,h=this.host.clientHeight;if(w===this.renderWidth&&h===this.renderHeight)return;this.renderWidth=w;this.renderHeight=h;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
   coord(x,y,height=0){const p=V(x-this.map.width/2+.5,0,this.map.height/2-y-.5);p.y=elevation(p.x,p.z)+height;return p;}
   makeGround(){
     const geometry=new THREE.PlaneGeometry(95,95,220,220);geometry.rotateX(-Math.PI/2);const p=geometry.attributes.position;
@@ -80,7 +81,7 @@ export class LunarCinema {
     const glowContext=glowCanvas.getContext('2d'),radial=glowContext.createRadialGradient(64,64,0,64,64,64);
     radial.addColorStop(0,'#ffffffee');radial.addColorStop(.16,'#ffffffb0');radial.addColorStop(.42,'#ffffff38');radial.addColorStop(1,'#ffffff00');
     glowContext.fillStyle=radial;glowContext.fillRect(0,0,128,128);this.beaconTexture=new THREE.CanvasTexture(glowCanvas);
-    this.glowMat=new THREE.MeshBasicMaterial({color:0x70b9a4,transparent:true,opacity:.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+    this.glowMat=new THREE.MeshBasicMaterial({color:0x70b9a4,transparent:true,opacity:.36,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
     this.memoryMat=new THREE.MeshBasicMaterial({color:0x62988f,transparent:true,opacity:.10,depthWrite:false});
     this.blockMat=new THREE.MeshBasicMaterial({color:0xf38c68,transparent:true,opacity:.25,depthWrite:false});
     this.hiddenMat=new THREE.MeshBasicMaterial({color:0x887896,transparent:true,opacity:.30,depthWrite:false});
@@ -111,7 +112,7 @@ export class LunarCinema {
     const gridPoints=[];for(let i=0;i<positions.length;i+=3)gridPoints.push(V(...positions.slice(i,i+3)));
     this.grid=stroke(gridPoints,{colour:0xf4f5f3,width:2.4,opacity:.62,depthTest:true,segments:true});this.gridSegments=positions.length/6;this.staticGroup.add(this.grid);
     this.hazards=[];this.pois=[];
-    const rng=random(231),rockMaterial=new THREE.MeshStandardMaterial({color:0x85888c,map:this.rockTexture,bumpMap:this.rockTexture,bumpScale:.012,roughness:.96});
+    const rng=random(231),rockMaterial=new THREE.MeshStandardMaterial({color:0x92969c,map:this.rockTexture,bumpMap:this.rockTexture,bumpScale:.012,roughness:.96});
     for(const cell of this.map.hazards){const group=new THREE.Group();group.position.copy(this.coord(...cell));
       const footprint=new THREE.Mesh(new THREE.PlaneGeometry(.96,.96),new THREE.MeshBasicMaterial({color:0xb48b75,transparent:true,opacity:.08,depthWrite:false}));footprint.rotation.x=-Math.PI/2;footprint.position.y=.07;group.add(footprint);
       const outline=stroke([V(-.47,.075,-.47),V(.47,.075,-.47),V(.47,.075,.47),V(-.47,.075,.47),V(-.47,.075,-.47)],{colour:0xbaa18e,width:1.8,opacity:.3,depthTest:true});group.add(outline);
@@ -149,7 +150,8 @@ export class LunarCinema {
     }
     if(name==='credit'){target=r0.clone().lerp(lander,ramp(t,12,21)*.55);offset=V(3.1,4.1+u*2,4.7);}
     if(['sight-block','view','occlusion','peers'].includes(name)){at(5.5,5.1,[0,name==='peers'?12:10.5,.001]);}
-    if(name==='peers'){const zoom=ramp(t,19,27);at(7.5,lerp(9,7,zoom),[0,lerp(12,22,zoom),.001]);}
+    if(name==='view'){target=r0.clone().add(V(0,0,-2.2).applyAxisAngle(V(0,1,0),this.rovers[0].root.rotation.y));offset=V(0,16,.001);}
+    if(name==='peers'){const start=cue(name,'For the radio range'),zoom=ramp(t,start,start+4);at(7.5,lerp(9,7,zoom),[0,lerp(12,22,zoom),.001]);}
     if(name==='collisions')at(5,3,[0,8,.001]);
     if(name==='radio-block')at(6,3.9,[1.5,9,6]);
     if(name==='boundaries'){target=lander.clone().add(V(.5,.1,0));offset=V(3.2,3.2,4.3);}
@@ -159,26 +161,33 @@ export class LunarCinema {
     if(name==='mission-memory'){target=lander.clone();offset=V(3,6,6);}
     if(['question','relay'].includes(name)){target=this.coord(5.5,3,.2);offset=V(1,10,10);if(name==='relay'&&t>20){target.lerp(lander,.38*ramp(t,20,29));offset=V(2,8,9);}}
     if(['reward','training','comparison','risks','evaluation'].includes(name)){target=V(0,0,0);offset=V(4,11,13);if(name==='evaluation'&&t>68)offset=V(lerp(4,13,ramp(t,68,85)),lerp(11,8,ramp(t,68,85)),lerp(13,18,ramp(t,68,85)));}
+    if(['packet','relay','lander','credit'].includes(name))offset.multiplyScalar(1.12);
     if(this.camera.aspect<1)offset.multiplyScalar(1.3);
     const position=target.clone().add(offset);
     if(this.transitionFrom&&transitionProgress<1){position.lerp(this.transitionFrom.position,1-transitionProgress);target.lerp(this.transitionFrom.target,1-transitionProgress);}
-    this.target.copy(target);this.camera.position.copy(position);this.camera.fov=fov;this.camera.lookAt(target);this.camera.updateProjectionMatrix();
+    this.target.copy(target);this.camera.position.copy(position);this.camera.fov=fov;this.camera.lookAt(target);
+    // Leave the right-hand teaching panel clear without moving any grid state.
+    if(['packet','relay','lander','credit'].includes(name)&&this.camera.aspect>1.4)this.camera.setViewOffset(this.host.clientWidth,this.host.clientHeight,this.host.clientWidth*.14,0,this.host.clientWidth,this.host.clientHeight);
+    else this.camera.clearViewOffset();
+    this.camera.updateProjectionMatrix();
   }
   render(t,transitionProgress=1){
     this.lastTime=t;this.lastTransitionProgress=transitionProgress;
     const name=this.name,sample=sampleStory(this.story,t),{active,fraction,shown}=sample,sightStops=[];
     let radioEnd=null,radioOkay=false;
-    this.paths.forEach(p=>p.visible=false);this.tiles.forEach(m=>m.visible=false);this.packet.visible=false;this.halo.visible=false;this.destination.visible=false;this.turnArc.visible=false;this.ring.visible=false;
+    this.paths.forEach(p=>p.visible=false);this.tiles.forEach(m=>{m.visible=false;m.rotation.y=0;});this.packet.visible=false;this.halo.visible=false;this.halo.material.opacity=.8;this.destination.visible=false;this.turnArc.visible=false;this.ring.visible=false;
     const stage=assembly.indexOf(name),isAssembly=stage>=0;
     this.ground.visible=name!=='grid';this.gravel.visible=!['grid','perspective','private-map'].includes(name);this.craters.visible=name!=='grid';
     this.groundMat.transparent=name==='surface';this.groundMat.opacity=name==='surface'?ramp(t,0,6):1;
-    this.grid.visible=true;this.grid.material.color.setHex(0xf4f5f3);this.grid.material.linewidth=name==='grid'?2.8:2.4;this.grid.material.opacity=name==='grid'?.9:['perspective','private-map'].includes(name)?.4:.62;
+    const teaching=['sight-block','view','occlusion','peers','private-map','perspective','packet','relay'].includes(name);
+    this.grid.visible=true;this.grid.material.color.setHex(0xf4f5f3);this.grid.material.linewidth=name==='grid'?2.8:teaching?1.6:2.1;this.grid.material.opacity=name==='grid'?.9:teaching?.27:.5;
+    this.groundMat.bumpScale=teaching?.007:.012;
     this.grid.geometry.instanceCount=name==='grid'?Math.floor(ramp(t,0,9)*this.gridSegments):this.gridSegments;
     const fog=['perspective','private-map'].includes(name);this.uniforms.uFog.value=fog?ramp(t,0,3):0;
     this.maskData.fill(0);const actor=shown.rovers[0],known=actor.known,current=new Set(actor.visible.map(key));
     for(const [k]of known){const [x,y]=k.split(',').map(Number);const i=(y*16+x)*4;this.maskData[i]=current.has(k)?255:100;this.maskData[i+3]=255;}this.mask.needsUpdate=true;
     this.hazards.forEach(({group,cell},i)=>{const a=name==='hazards'?ramp(t,i*.22,i*.22+1.4):1;group.visible=(!isAssembly||stage>=2)&&(!fog||known.has(key(cell)));group.scale.setScalar(Math.max(.001,a));});
-    this.pois.forEach(({group,cell,beacon,core,orbit},i)=>{group.visible=(!isAssembly||stage>=3)&&(!fog||known.has(key(cell)));group.scale.setScalar(name==='points'?Math.max(.001,ramp(t,i*.4,i*.4+1.6)):1);beacon.position.y=.72+Math.sin(t*1.4+i*.8)*.065;core.rotation.set(t*.2,t*.35,0);orbit.rotation.z=t*.35;});
+    this.pois.forEach(({group,cell,beacon,core,orbit},i)=>{group.visible=(!isAssembly||stage>=3)&&(!fog||known.has(key(cell)));group.scale.setScalar(name==='points'?Math.max(.001,ramp(t,i*.4,i*.4+1.6)):1);beacon.scale.setScalar(teaching?.62:1);beacon.position.y=.72+Math.sin(t*1.4+i*.8)*.065;core.rotation.set(t*.2,t*.35,0);orbit.rotation.z=t*.35;});
     this.lander.visible=(!isAssembly||stage>=4)&&!(name==='rovers'&&t<16);this.lander.scale.setScalar(name==='lander'?Math.max(.001,ramp(t,0,2)):name==='rovers'?Math.max(.001,ramp(t,16,18)):1);
     shown.rovers.forEach((r,i)=>{
       const model=this.rovers[i],before=active?.frame.before.rovers[i]||r,after=active?.frame.after.rovers[i]||r,a=smooth(fraction);
@@ -202,8 +211,10 @@ export class LunarCinema {
     const showSight=['sight-block','view','occlusion','peers','private-map','perspective'].includes(name);
     if(showSight){
       let cells=actor.visible;
-      if(name==='view'&&t<23){const d=directions[actor.heading],rows=Math.floor(Math.max(0,t-2)/4);cells=cells.filter(([x,y])=>(x-actor.x)*d[0]+(y-actor.y)*d[1]<=rows);}
-      cells.forEach(([x,y],i)=>{const tile=this.tiles[i];tile.visible=true;tile.position.copy(this.coord(x,y,.075));tile.material=this.glowMat;});
+      if(name==='view'){const d=directions[actor.heading],rows=visualState(name,t).rows;cells=cells.filter(([x,y])=>(x-actor.x)*d[0]+(y-actor.y)*d[1]<=rows);}
+      const action=active?.frame.actions[0],turning=active&&fraction<1&&['left','right'].includes(action)&&['view','peers'].includes(name);
+      const angle=turning?(action==='left'?1:-1)*smooth(fraction)*Math.PI/2:0,origin=this.coord(actor.x,actor.y,.075);
+      cells.forEach(([x,y],i)=>{const tile=this.tiles[i];tile.visible=true;tile.position.copy(this.coord(x,y,.075));tile.material=this.glowMat;if(turning){tile.position.sub(origin).applyAxisAngle(V(0,1,0),angle).add(origin);tile.rotation.y=angle;}});
       if(['occlusion','sight-block'].includes(name)){
         const candidates=visibleCells([actor.x,actor.y],directions[actor.heading],this.map.width,this.map.height,[]);let i=3;
         let shadowIndex=cells.length;
@@ -228,7 +239,7 @@ export class LunarCinema {
       radioEnd=end;radioOkay=okay;
       this.halo.visible=true;this.halo.position.copy(end);this.halo.scale.setScalar(1+(Math.sin(t*2)+1)*.5);this.halo.material.color.setHex(okay?0x9de5d1:0xef8e70);
     }
-    if(name==='peers'&&t>20){
+    if(name==='peers'&&t>cue(name,'For the radio range')){
       const corners=[[actor.x-6,actor.y-6],[actor.x+6,actor.y-6],[actor.x+6,actor.y+6],[actor.x-6,actor.y+6],[actor.x-6,actor.y-6]].map(([x,y])=>this.coord(x,y,.10));this.line(0,corners,0x9bd3c5,.55);
     }
     if(['question','comparison'].includes(name)&&t<13){

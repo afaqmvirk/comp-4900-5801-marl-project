@@ -4,8 +4,10 @@ import { LunarCinema } from './lunar-world.js';
 import { ramp } from './lunar-assets.js';
 import { photos, memorySVG, trainingSVG, chartSVG, comparisonSVG, riskSVG } from './overlays.js';
 import { captionCues, captionWindow } from './captions.js';
-import { fastSeek, advanceSeek } from './playback.js';
+import { fastSeek, advanceSeek, sceneTime, playbackTime } from './playback.js';
 import { sketchAnnotations } from './annotations.js';
+import { cue, ease, visualState } from './timeline.js';
+import { packetSVG, relaySVG } from './communication.js';
 
 const base=import.meta.env.BASE_URL;
 document.querySelector('#app').innerHTML=`<main id="film" class="film" aria-label="Cooperative lunar mapping film. Space pauses; arrow keys seek; Shift and arrows change chapters.">
@@ -16,18 +18,20 @@ document.querySelector('#app').innerHTML=`<main id="film" class="film" aria-labe
   <div id="vignette" aria-hidden="true"></div>
   <div id="graphic" aria-hidden="true"></div>
   <div id="memory" aria-label="Map memory"></div>
+  <div id="communication" aria-label="Packet and relay demonstration"></div>
+  <div id="identities" aria-hidden="true"></div>
   <div id="glyph" aria-hidden="true"></div>
   <div id="credit" aria-hidden="true">+1</div>
   <div id="annotations" aria-hidden="true"></div>
-  <div id="captions" aria-label="Narration with upcoming lines" aria-live="off">
+  <div id="captions" aria-label="Narration" aria-live="off">
     <p id="caption-current" aria-label="Current line"></p>
-    <div id="caption-upcoming" aria-label="Upcoming lines"><p></p><p></p></div>
+    <div id="caption-upcoming" aria-label="Upcoming lines" hidden><p></p><p></p></div>
   </div>
   <p id="scene-summary" class="sr-only" aria-live="off"></p>
 </main>`;
 const $=s=>document.querySelector(s),film=$('#film');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let playing=!reduced,index=-1,clock=0,previous=performance.now(),lastFrame=0,transition=null,seekMotion=null,world,captionsVisible=true;
+let playing=!reduced,index=-1,clock=0,previous=performance.now(),lastFrame=0,transition=null,seekMotion=null,world,captionsVisible=true,readAhead=false;
 const captions=chapters.flatMap((c,i)=>captionCues(c.script,c.duration).map(cue=>({...cue,start:cue.start+chapterStart(i),end:cue.end+chapterStart(i)})));
 const aliases={mission:'motivation',terrain:'surface',start:'rovers',knowledge:'private-map','step-order':'relay',coverage:'reward',learning:'training',testing:'evaluation'};
 function parseHash(){const [raw,offset]=decodeURIComponent(location.hash.slice(1)).split('@');const id=aliases[raw]||raw;const i=Math.max(0,chapters.findIndex(c=>c.id===id));return {i,time:chapterStart(i)+Math.min(chapters[i].duration-.01,Math.max(0,Number(offset)||0))};}
@@ -44,7 +48,7 @@ function showChapter(i,instant=false,quick=false){
     else{world.renderer.render(world.scene,world.camera);$('#dissolve').src=world.renderer.domElement.toDataURL('image/jpeg',.88);$('#dissolve').style.objectPosition='50% 50%';$('#dissolve').style.transform='none';}
     transition.hasFrame=true;
   }
-  index=i;world?.setChapter(chapters[i],instant);film.dataset.scene=chapters[i].id;
+  index=i;world?.setChapter({...chapters[i],duration:chapters[i].sceneDuration??chapters[i].duration},instant);film.dataset.scene=chapters[i].id;
   $('#scene-summary').textContent=`${chapters[i].title}. ${chapters[i].points.join(' ')}`;
   $('#world').setAttribute('aria-label',`${chapters[i].title}: ${chapters[i].cue}`);
 }
@@ -57,7 +61,7 @@ function seek(time){
 }
 const seekTarget=()=>seekMotion?.to??clock;
 function go(i){seek(chapterStart(Math.max(0,Math.min(chapters.length-1,i))));}
-function project(position){const p=position.clone().project(world.camera);return {left:(p.x*.5+.5)*100,top:(-p.y*.5+.5)*100};}
+function project(position){const p=position.clone().project(world.camera);return {left:(p.x*.5+.5)*100,top:(-p.y*.5+.5)*$('#world').clientHeight/film.clientHeight*100};}
 function positionElement(el,pos,dy=0){const p=project(pos);el.style.left=`${p.left}%`;el.style.top=`${p.top+dy}%`;}
 function card(map,known,label,colour,active){return `<div class="map-card"><span>${label}</span>${memorySVG(map,known,colour,active)}</div>`;}
 const markupCache=new WeakMap();
@@ -68,13 +72,16 @@ function actionGlyph(action){
 }
 
 function draw(){
-  const c=chapters[index],t=Math.max(0,clock-chapterStart(index));film.dataset.time=clock.toFixed(2);film.dataset.localTime=t.toFixed(2);film.dataset.playing=String(playing);
+  const c=chapters[index],localTime=Math.max(0,clock-chapterStart(index)),t=sceneTime(c,localTime);film.dataset.time=clock.toFixed(2);film.dataset.localTime=localTime.toFixed(2);film.dataset.sceneTime=t.toFixed(2);film.dataset.playing=String(playing);
   const transitionProgress=transition?ramp(transition.elapsed,0,transition.duration):1;
   film.dataset.seeking=String(!!seekMotion||!!transition);film.dataset.transition=transitionProgress.toFixed(3);
   const caption=captionWindow(captions,clock),lines=[$('#caption-current'),...$('#caption-upcoming').children];
   [caption.current,...caption.upcoming].forEach((text,i)=>{if(lines[i].textContent!==text)lines[i].textContent=text;});
   for(let i=caption.upcoming.length+1;i<lines.length;i++)lines[i].textContent='';
-  $('#captions').hidden=!captionsVisible;$('#captions').style.opacity=transitionProgress;
+  $('#captions').hidden=!captionsVisible;$('#captions').style.opacity=transitionProgress;$('#caption-upcoming').hidden=!readAhead;
+  const layoutChanged=film.classList.contains('captions-off')===captionsVisible||film.classList.contains('read-ahead')!==(readAhead&&captionsVisible);
+  film.classList.toggle('captions-off',!captionsVisible);film.classList.toggle('read-ahead',readAhead&&captionsVisible);
+  if(layoutChanged)world?.resize();
   const prologue=c.id==='motivation'||(c.id==='question'&&t<2.5);
   $('#prologue').style.opacity=(c.id==='motivation'?1:c.id==='question'?1-ramp(t,0,2.5):0)*transitionProgress;
   $('#prologue').style.visibility=prologue?'visible':'hidden';
@@ -89,24 +96,24 @@ function draw(){
   });
   $('#dissolve').style.opacity=transition?.hasFrame?1-transitionProgress:0;
   if(!world)return;
-  const info=world.render(t,transitionProgress),name=c.id,{map,shown,active,fraction}=info;
+  const info=world.render(t,transitionProgress),name=c.id,{map,shown,active,fraction}=info,beats=visualState(name,t);
+  info.story=world.story;
   const memory=$('#memory'),graphic=$('#graphic'),glyph=$('#glyph'),credit=$('#credit');
   memory.style.opacity=0;memory.style.left='';memory.style.top='';memory.className='';graphic.style.opacity=0;glyph.style.opacity=0;credit.style.opacity=0;
   film.classList.remove('diagram-on');
-  if(['credit','relay','packet','lander'].includes(name)){
-    const local=name==='packet'||(name==='credit'&&t<13),target=name==='packet'?1:0,known=local?shown.rovers[target].known:shown.lander;
+  if(['credit','lander'].includes(name)){
+    const local=name==='credit'&&t<cue(name,'Now the rover sends'),target=0,known=local?shown.rovers[target].known:shown.lander;
     memory.className='projection';memory.style.opacity=ramp(t,name==='lander'?10:3,name==='lander'?13:6);
-    const anchor=local?info.positions[target]:world.lander.position;
-    positionElement(memory,anchor,-21);putMarkup(memory,card(map,known,local?`Rover ${target+1}`:'Lander',local?'#83d5cb':'#d9bf8f'));
+    putMarkup(memory,card(map,known,local?'R1':'Lander',local?'#edbb87':'#d9bf8f'));
   }
   if(name==='mission-memory'){
     memory.className='memory-full';memory.style.opacity=ramp(t,0,3);putMarkup(memory,card(map,shown.lander,'Lander memory','#d9bf8f'));
   }
-  if(name==='private-map'&&t>24){
-    memory.className='memory-three';memory.style.opacity=ramp(t,24,28);putMarkup(memory,shown.rovers.map((r,i)=>card(map,r.known,`Rover ${i+1}`,['#e6b383','#83d5cb','#bcaee2'][i],r)).join(''));
+  if(name==='private-map'&&t>cue(name,"Now let's compare")){
+    const start=cue(name,"Now let's compare");memory.className='memory-three';memory.style.opacity=ramp(t,start,start+1);putMarkup(memory,shown.rovers.map((r,i)=>card(map,r.known,`R${i+1}`,['#e6b383','#83d5cb','#bcaee2'][i],r)).join(''));
   }
   if(name==='credit'){
-    const record=shown.lander.get('4,2');credit.style.opacity=record?1-ramp(t,19,23):0;positionElement(credit,world.lander.position,-12);
+    const record=shown.lander.get('4,2'),arrival=world.story.events[1].at+world.story.events[1].length;credit.style.opacity=record?1-ramp(t,arrival+2,arrival+4):0;positionElement(credit,world.lander.position,-12);
   }
   if(name==='actions'||name==='forward'||name==='turns'){
     glyph.style.opacity=active&&fraction<1?.9:0;positionElement(glyph,info.positions[0],-18);glyph.innerHTML=actionGlyph(active?.frame.actions[0]);
@@ -114,24 +121,34 @@ function draw(){
   if(name==='peers'&&t>13){
     glyph.style.opacity=ramp(t,13,16);positionElement(glyph,info.positions[0],-16);glyph.innerHTML='<svg viewBox="0 0 48 48"><circle cx="24" cy="35" r="3" fill="currentColor"/><path d="M16 28q8-8 16 0M10 21q14-14 28 0M5 14q19-19 38 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   }
-  if(name==='reward'&&t<25){memory.className='memory-full';memory.style.opacity=ramp(t,0,3)*(1-ramp(t,21,25));putMarkup(memory,card(map,shown.lander,'Lander coverage','#d9bf8f'));}
+  const communication=$('#communication');
+  putMarkup(communication,name==='packet'?packetSVG(info,t,{showAt:0,detailAt:cue(name,'Our protocol picks'),orderAt:cue(name,'It starts with the oldest'),duplicateAt:cue(name,'A duplicate'),historyAt:cue(name,'The sender keeps')}):name==='relay'?relaySVG(info,t):'');
+  communication.style.opacity=transitionProgress;
+  if(name==='reward'&&!beats.chart){memory.className='memory-full';memory.style.opacity=ramp(t,0,2);putMarkup(memory,card(map,shown.lander,'Lander','#d9bf8f'));}
   let graphicHTML='';let graphicOpacity=0;
-  if(name==='reward'&&t>=24){graphicHTML=chartSVG(t);graphicOpacity=ramp(t,24,28);}
-  if(name==='training'){graphicHTML=trainingSVG(t);graphicOpacity=(1-ramp(t,46,52));}
-  if(name==='comparison'){graphicHTML=comparisonSVG(t);graphicOpacity=ramp(t,0,3);}
-  if(name==='risks'){graphicHTML=riskSVG(t);graphicOpacity=ramp(t,0,3)*(1-ramp(t,65,70));}
+  if(name==='reward'&&beats.chart){graphicHTML=chartSVG(t,'reward',beats);graphicOpacity=beats.chart;}
+  if(name==='training'){graphicHTML=trainingSVG(t,beats);graphicOpacity=1;}
+  if(name==='comparison'){graphicHTML=comparisonSVG(t,beats);graphicOpacity=ramp(t,0,2);}
+  if(name==='risks'){graphicHTML=riskSVG(t,beats);graphicOpacity=ramp(t,0,2);}
   if(name==='evaluation'){
-    if(t<50){graphicHTML=chartSVG(t,'evaluation');graphicOpacity=ramp(t,3,7)*(1-ramp(t,47,50));}
-    else if(t<69){const union=new Map();shown.rovers.forEach(r=>r.known.forEach((v,k)=>union.set(k,v)));memory.className='memory-two';memory.style.opacity=ramp(t,50,53)*(1-ramp(t,65,69));putMarkup(memory,card(map,union,'Rovers know','#8bcfc4')+card(map,shown.lander,'Lander received','#dec18d'));}
+    if(beats.chart){graphicHTML=chartSVG(t,'evaluation',beats);graphicOpacity=1;}
+    else if(beats.maps){const union=new Map();shown.rovers.forEach(r=>r.known.forEach((v,k)=>union.set(k,v)));memory.className='memory-two';memory.style.opacity=1;putMarkup(memory,card(map,union,'Known','#8bcfc4')+card(map,shown.lander,'Delivered','#dec18d'));}
   }
-  if(graphicHTML){graphic.innerHTML=graphicHTML;graphic.style.opacity=graphicOpacity;film.classList.toggle('diagram-on',graphicOpacity>.05);}
+  if(graphicHTML){putMarkup(graphic,graphicHTML);graphic.style.opacity=graphicOpacity;film.classList.toggle('diagram-on',graphicOpacity>.05);}
+  film.dataset.diagram=graphicOpacity>.05?name:beats.maps?'maps':'';
   for(const overlay of [memory,graphic,glyph,credit])overlay.style.opacity=Number(overlay.style.opacity)*transitionProgress;
   const annotations=$('#annotations'),memoryVisible=Number(memory.style.opacity)>.5;
   const memoryFull=memoryVisible&&memory.className!=='projection';
   const memoryRect=memoryFull?memory.querySelector('svg')?.getBoundingClientRect():null;
-  putMarkup(annotations,graphicOpacity>.2||prologue?'':sketchAnnotations({world,info,name,time:t,paused:!playing,width:film.clientWidth,height:film.clientHeight,memoryRect,memoryVisible:memoryFull}));
+  putMarkup(annotations,graphicOpacity>.2||prologue||name==='packet'||name==='relay'?'':sketchAnnotations({world,info,name,time:t,paused:!playing,width:film.clientWidth,height:film.clientHeight,stageHeight:$('#world').clientHeight,memoryRect,memoryVisible:memoryFull}));
   annotations.style.opacity=transitionProgress;
   memory.setAttribute('aria-hidden',Number(memory.style.opacity)>.05?'false':'true');
+  const identities=$('#identities'),identify=['question','relay','packet','actions','collisions','peers'].includes(name)&&graphicOpacity<.2;
+  putMarkup(identities,identify?`<svg viewBox="0 0 ${film.clientWidth} ${film.clientHeight}">${info.positions.map((p,i)=>{
+    if(!world.rovers[i].root.visible)return '';const q=project(p.clone().add({x:0,y:.8,z:0})),x=q.left*film.clientWidth/100,y=q.top*film.clientHeight/100-24;
+    return x>30&&x<film.clientWidth-30&&y>30&&y<$('#world').clientHeight-20?`<text x="${x}" y="${y}" fill="${['#edbb87','#87cfc8','#bdafe4'][i]}" text-anchor="middle">R${i+1}</text>`:'';
+  }).join('')}</svg>`:'');
+  identities.style.opacity=transitionProgress;
   film.dataset.ready='true';
 }
 
@@ -145,10 +162,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Home'){e.preventDefault();go(0);}
   if(e.key==='End'){e.preventDefault();go(chapters.length-1);}
   if(e.key.toLowerCase()==='n'){
-    const local=seekTarget()-chapterStart(index),next=world?.story.events.find(e=>e.at>local+.1);next?seek(chapterStart(index)+next.at):go(index+1);
+    const c=chapters[index],local=sceneTime(c,seekTarget()-chapterStart(index)),next=world?.story.events.find(e=>e.at>local+.1);next?seek(chapterStart(index)+playbackTime(c,next.at)):go(index+1);
   }
   if(e.key.toLowerCase()==='f')fullscreen();
   if(e.key.toLowerCase()==='c'){captionsVisible=!captionsVisible;draw();}
+  if(e.key.toLowerCase()==='a'){readAhead=!readAhead;draw();}
 });
 film.addEventListener('click',()=>toggle());film.addEventListener('dblclick',fullscreen);
 window.addEventListener('hashchange',()=>{const {time}=parseHash();seek(time);});

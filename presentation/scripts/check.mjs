@@ -4,7 +4,7 @@ import { canContact, visibleCells, clearLine } from '../src/rules.js';
 import { Simulation, example, makeEpisode } from '../src/simulation.js';
 import { storyboard, sampleStory } from '../src/storyboard.js';
 import { captionCues, captionAt, captionWindow } from '../src/captions.js';
-import { fastSeek, advanceSeek } from '../src/playback.js';
+import { fastSeek, advanceSeek, sceneTime, playbackTime } from '../src/playback.js';
 assert(totalDuration >= 900 && totalDuration <= 1200, '15–20 minute runtime');
 assert.equal(new Set(chapters.map(c => c.id)).size, chapters.length);
 chapters.forEach(c => { assert(c.script && c.points.length && c.cue); assert(c.script.split(/\s+/).length / c.duration * 60 <= 165, `${c.id}: narration too dense`); });
@@ -42,8 +42,16 @@ assert.deepEqual(chapters.slice(0,8).map(c=>c.id), ['motivation','question','gri
 assert.equal(chapters.at(-1).id,'evaluation', 'Measure performance at the end');
 for(const chapter of chapters){
   const shot=storyboard(chapter.id);
-  for(const event of shot.events)assert(event.at+event.length<=chapter.duration, `${chapter.id}: action extends past chapter`);
-  const end=sampleStory(shot,chapter.duration),later=sampleStory(shot,chapter.duration+100);
+  assert(chapter.duration>0,`${chapter.id}: missing chapter duration`);
+  assert(Math.abs(sceneTime(chapter,chapter.duration)-(chapter.sceneDuration??chapter.duration))<1e-10,`${chapter.id}: playback must reach the final scene cue`);
+  for(const event of shot.events){
+    assert(playbackTime(chapter,event.at+event.length)<=chapter.duration, `${chapter.id}: action extends past chapter`);
+    const cueTime=playbackTime(chapter,event.at+event.length/2);
+    const sample=sampleStory(shot,sceneTime(chapter,cueTime));
+    assert.equal(sample.active,event,`${chapter.id}: retimed seek must select the expected action`);
+    assert(Math.abs(sample.fraction-.5)<1e-10,`${chapter.id}: retimed action must play continuously`);
+  }
+  const end=sampleStory(shot,sceneTime(chapter,chapter.duration)),later=sampleStory(shot,sceneTime(chapter,chapter.duration+100));
   assert.deepEqual(end.shown,later.shown,`${chapter.id}: final state must hold without looping`);
 }
 const credit=storyboard('credit');

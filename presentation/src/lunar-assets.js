@@ -108,7 +108,8 @@ export function makeModels(textures) {
     for(const x of [-.071,.071]) {const tube=mesh(new THREE.CylinderGeometry(.037,.037,.045,16),m.dark,body,[x,1.01,-.32]);tube.rotation.x=Math.PI/2;mesh(new THREE.SphereGeometry(.029,12,10),m.lens,body,[x,1.01,-.346]);}
     rod([.19,.52,.24],[.19,1.05,.24],.009,m.metal,body);
     mesh(new THREE.SphereGeometry(.027,12,8),new THREE.MeshStandardMaterial({color:colour,emissive:colour,emissiveIntensity:.6}),body,[.19,1.06,.24]);
-    box([.08,.012,.13],new THREE.MeshStandardMaterial({color:colour,roughness:.7}),body,[.18,.52,-.04]);
+    const identity=new THREE.MeshStandardMaterial({color:colour,emissive:colour,emissiveIntensity:.16,roughness:.65});
+    box([.09,.016,.48],identity,body,[0,.576,.04]);
     // Small bolts and thermal blanket seams retain detail in close shots.
     for(const x of [-.23,.23]) for(const z of [-.29,.29]) mesh(new THREE.SphereGeometry(.012,6,6),m.metal,body,[x,.53,z]);
     return {root,body,wheels};
