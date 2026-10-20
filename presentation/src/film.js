@@ -10,6 +10,7 @@ import { cue, ease, visualState } from './timeline.js';
 import { packetSVG, relaySVG, missionMemorySVG, recordMemorySVG } from './communication.js';
 import { canContact } from './rules.js';
 import { receptionEmphasis } from './focus.js';
+import { researchSVG } from './research.js';
 
 const base=import.meta.env.BASE_URL;
 document.querySelector('#app').innerHTML=`<main id="film" class="film" aria-label="Cooperative lunar mapping film. Space pauses; arrow keys seek; Shift and arrows change chapters.">
@@ -95,7 +96,7 @@ function draw(){
     if(i===0&&photoTime<2)img.style.opacity=1;
     const zoom=reduced?1:1.04+local*.11;
     img.style.transform=`scale(${zoom}) translate(${(i%2?1:-1)*local*1.8}%,${local*-.8}%)`;
-    img.style.objectPosition=i===1?'50% 64%':i===3?'75% 75%':'50% 50%';
+    img.style.objectPosition=p.file==='cadre-rovers.jpg'?'50% 50%':'50% 64%';
   });
   $('#dissolve').style.opacity=transition?.hasFrame?1-transitionProgress:0;
   if(!world)return;
@@ -121,7 +122,7 @@ function draw(){
   }
   const communication=$('#communication');
   let communicationHTML='';
-  if(name==='packet')communicationHTML=packetSVG(info,t,{showAt:0,detailAt:cue(name,'Our protocol picks'),orderAt:cue(name,'It starts with the oldest'),duplicateAt:cue(name,'A duplicate'),historyAt:cue(name,'The sender keeps')});
+  if(name==='packet')communicationHTML=packetSVG(info,t,{showAt:0,detailAt:cue(name,'Our protocol picks'),orderAt:cue(name,'Our protocol picks'),duplicateAt:cue(name,'A duplicate'),historyAt:cue(name,'Copies remain')});
   if(name==='relay')communicationHTML=relaySVG(info,t);
   if(name==='mission-memory')communicationHTML=missionMemorySVG(info,t,{peerAt:cue(name,'A peer handoff'),landerAt:cue(name,'A packet to the lander'),spotlightAt:cue(name,'A rover might know')});
   putMarkup(communication,communicationHTML);
@@ -132,10 +133,9 @@ function draw(){
   if(name==='training'){graphicHTML=trainingSVG(t,beats);graphicOpacity=1;}
   if(name==='comparison'){graphicHTML=comparisonSVG(t,beats);graphicOpacity=ramp(t,0,2);}
   if(name==='risks'){graphicHTML=riskSVG(t,beats);graphicOpacity=ramp(t,0,2);}
-  if(name==='evaluation'){
-    if(beats.chart){graphicHTML=chartSVG(t,'evaluation',beats);graphicOpacity=1;}
-    else if(beats.maps){const union=new Map();shown.rovers.forEach(r=>r.known.forEach((v,k)=>union.set(k,v)));memory.className='memory-two';memory.style.opacity=1;putMarkup(memory,card(map,union,'Known','#8bcfc4')+card(map,shown.lander,'Delivered','#dec18d'));}
-  }
+  const research=['baseline','related','optimisation','scripts','experiment','fallback','ablations','evaluation'].includes(name);
+  if(research){graphicHTML=researchSVG(name,t,beats);graphicOpacity=name==='evaluation'?1-ramp(t,cue(name,'Success means'),cue(name,'Success means')+2):1;}
+  film.classList.toggle('research-on',research&&graphicOpacity>.05);
   if(graphicHTML){putMarkup(graphic,graphicHTML);graphic.style.opacity=graphicOpacity;film.classList.toggle('diagram-on',graphicOpacity>.05);}
   film.dataset.diagram=graphicOpacity>.05?name:beats.maps?'maps':'';
   for(const overlay of [memory,graphic,glyph,credit])overlay.style.opacity=Number(overlay.style.opacity)*transitionProgress;
@@ -156,9 +156,10 @@ function draw(){
       return x>30&&x<film.clientWidth-30&&y>30&&y<$('#world').clientHeight-20?`<text class="identity-${primary?'focused':'secondary'}" x="${x}" y="${y}" fill="${entity.colour}" opacity="${primary?1:.4}" text-anchor="middle">${entity.label}</text>`:'';
     }).join('');
   }
-  if(name==='peers'&&t>=cue(name,'The radio gives')){
+  const contactAt=name==='peers'?cue(name,'The radio gives'):name==='perspective'?cue(name,'A contact list'):Infinity;
+  if(t>=contactAt){
     const actor=shown.rovers[0],peer=shown.rovers[1],available=canContact([actor.x,actor.y],[peer.x,peer.y],map.hazards),colour=available?'#87cfc8':'#c89281';
-    identityHTML+=`<g class="contact-indicator" data-recipient="1" data-available="${available}" transform="translate(${film.clientWidth-230} 64)" opacity="${ramp(t,cue(name,'The radio gives'),cue(name,'The radio gives')+.6)}"><title>R2 radio contact ${available?'available':'unavailable'}</title><rect width="166" height="56" rx="8" fill="#071117" fill-opacity=".94" stroke="${colour}" stroke-opacity=".4"/><g transform="translate(24 29)" stroke="${colour}" fill="none" stroke-width="1.8"><circle cy="11" r="1.7" fill="${colour}"/><path d="M-6 5q6-6 12 0M-11 0q11-11 22 0"/></g><text x="59" y="36" fill="${colour}">R2</text><path d="${available?'M121 29l7 7 13-16':'M123 21l15 15m0-15-15 15'}" fill="none" stroke="${colour}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    identityHTML+=`<g class="contact-indicator" data-recipient="1" data-available="${available}" transform="translate(${film.clientWidth-230} 64)" opacity="${ramp(t,contactAt,contactAt+.6)}"><title>R2 radio contact ${available?'available':'unavailable'}</title><rect width="166" height="56" rx="8" fill="#071117" fill-opacity=".94" stroke="${colour}" stroke-opacity=".4"/><g transform="translate(24 29)" stroke="${colour}" fill="none" stroke-width="1.8"><circle cy="11" r="1.7" fill="${colour}"/><path d="M-6 5q6-6 12 0M-11 0q11-11 22 0"/></g><text x="59" y="36" fill="${colour}">R2</text><path d="${available?'M121 29l7 7 13-16':'M123 21l15 15m0-15-15 15'}" fill="none" stroke="${colour}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   }
   putMarkup(identities,identityHTML?`<svg viewBox="0 0 ${film.clientWidth} ${film.clientHeight}">${identityHTML}</svg>`:'');
   identities.style.opacity=transitionProgress;

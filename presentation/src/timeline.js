@@ -1,9 +1,10 @@
-import { chapters } from './content.js';
+import { chapters, detailChapters } from './content.js';
 import { captionCues } from './captions.js';
 
-// Visual beats use the same sentence boundaries as the unchanged narration.
-// Seeking, the PDF, captions, and simulator events therefore share one clock.
-const tracks = new Map(chapters.map(c => [c.id, captionCues(c.script, c.duration)]));
+// Main playback overrides reused chapter IDs. Removed demonstrations retain
+// their archived narration clocks for focused simulator and geometry checks.
+const tracks = new Map([...detailChapters,...chapters].map(c => [c.id, captionCues(c.script, c.duration)]));
+const durations = new Map([...detailChapters,...chapters].map(c => [c.id,c.duration]));
 export function cue(id, fragment, edge = 'start') {
   const found = tracks.get(id)?.find(c => c.text.includes(fragment));
   if (!found) throw new Error(`Missing narration cue: ${id}: ${fragment}`);
@@ -20,6 +21,7 @@ const span = (id, fragment, a = 0, b = 1) => {
 export function retimeEvents(id, events) {
   const plans = {
     question: () => [span(id,'Or it could send',.12,.85),span(id,'That teammate',.05,.85)],
+    world: () => [span(id,'Each step',.02,.25),span(id,'Each step',.3,.52),span(id,'A send keeps',.08,.78)],
     credit: () => [span(id, 'As it drives'), span(id, 'Now the rover sends'), span(id, 'Watch what happens', 0, .7)],
     'radio-block': () => [span(id, 'Watch the sender', 0, .48), span(id, 'Watch the sender', .5, 1)],
     boundaries: () => [span(id,'Watch this attempt',.08,.75),span(id,'Hazards and the grid',.15,.6),span(id,'After each move',.08,.7)],
@@ -31,11 +33,11 @@ export function retimeEvents(id, events) {
     peers: () => [span(id, 'A teammate can stay', 0, .4), span(id, 'Turning the camera', 0, .9)],
     'private-map': () => [[.8, 2.5], [2.7, 4.5], [4.7, 6.8], [7.1, 9.1], [9.3, 11.4], [23.8, 26.4], [34.1, 37.5]],
     actions: () => [[3.15, 4], [4.05, 4.9], [4.95, 5.9], span(id, 'It can also wait'), span(id, 'Or it can send', 0, .95), span(id, 'Watch this rover', 0, .95)],
-    packet: () => [span(id, 'The protocol picks the contents')],
+    packet: () => [span(id, 'Contents are selected',.08,.8)],
     'mission-memory': () => [span(id,'A peer handoff',0,.75),span(id,'A packet to the lander',0,.75)],
-    relay: () => [span(id, 'In the first step'), span(id, 'On the next step'), [42, 45]],
-    perspective: () => [[6.94, 8.7], [8.8, 10.6], [10.76, 12.7], [12.8, 14.7], [15, 17.5], [18.06, 21.5], [22.22, 26.6], [28, 30.7]],
-    reward: () => [[1, 3], [11.8, cue(id, 'A new correct record')], span(id, 'A duplicate', 0, .8)],
+    relay: () => [span(id, 'In the first step',.04,.84), span(id, 'On the next step',.05,.85)],
+    perspective: () => [span(id,'As it moves',.02,.40),span(id,'As it moves',.45,.90),span(id,'Turning changes',.02,.40),span(id,'Turning changes',.45,.90),span(id,'A contact list',.03,.30),span(id,'A contact list',.42,.68),span(id,'An incoming packet',.05,.80),span(id,'Those records remain',.08,.68)],
+    reward: () => [[.7,2.4],span(id,'Each first correct arrival',.02,.40),span(id,'Each first correct arrival',.48,.84)],
   };
   // Only compute fragments belonging to this chapter. The lazy switch avoids
   // looking up another chapter's vocabulary while building a different shot.
@@ -43,15 +45,38 @@ export function retimeEvents(id, events) {
   return events.map((event, i) => plan?.[i] ? { ...event, at: plan[i][0], length: plan[i][1] - plan[i][0] } : event);
 }
 
+// These zero-based stages are shared by the research figures and caption QA.
+// Their progress never loops: a completed stage holds until its successor.
+const researchStages={
+  baseline:['Its goal','Its algorithm','The baseline can','The proposed condition','We train the two','The direct-only team'],
+  related:['ForMIC studies','IR squared is closer','The main controlled comparison'],
+  optimisation:['Imagine an explorer','We use the critic','PPO then changes','We initially collect','If collection stops'],
+  scripts:['The direct script returns','It then sends','Otherwise, it chooses'],
+  experiment:['Each condition gets','With five independent','The same fifty'],
+  fallback:['First come rule','Small missions and packet traces','If learning stalls','If MAPPO integration','If navigation still'],
+  ablations:['Second, keep peer','Third, set','Fourth, replace','Fifth, remove','If a component has no reliable effect','These comparisons can reveal contributions','The twenty-million-step figure','If we later add'],
+  evaluation:['On the held-out maps','Average coverage','To explain the difference','Every trained run','Our hypothesis','We can vary radio range','If the relay policy performs worse'],
+};
+function researchState(id,time){
+  const starts=[0,...researchStages[id].map(fragment=>cue(id,fragment))];
+  let stage=0;for(let i=1;i<starts.length;i++)if(time>=starts[i])stage=i;
+  return {stage,progress:ease(time,starts[stage],starts[stage+1]??durations.get(id))};
+}
+
 export function visualState(id, t) {
   const on = (fragment, length = 1) => ease(t, cue(id, fragment), cue(id, fragment) + length);
+  if(id==='world'){
+    const phases=['grid','hazards','points','lander','rovers'],starts=[0,cue(id,'Rock clusters'),cue(id,'Gold patches'),cue(id,'The lander stores'),cue(id,'Three identical')];
+    let stage=0;for(let i=1;i<starts.length;i++)if(t>=starts[i])stage=i;
+    return {phase:phases[stage],stage,progress:ease(t,starts[stage],starts[stage]+1)};
+  }
   if (id === 'view') {
     const a = cue(id, 'One cell ahead'), b = cue(id, 'Two cells ahead'), c = cue(id, 'The next rows');
     return { rows: t < a ? 0 : t < b ? 1 : t < c ? 2 : t < c + 2 ? 3 : 4 };
   }
   if (id === 'training') {
     const end = cue(id, 'At execution time');
-    return { inputs: on('Each runs it'), policies: on('All three rovers'), critic: on('During training') * (1 - ease(t, end - .7, end)), update: on('PPO uses') * (1 - ease(t, end - .7, end)), execution: on('At execution time'), flow: on('The network reads') };
+    return { inputs:1,encoder:on('A small convolutional encoder'),local:on('That encoding joins'),recurrent:on('A recurrent state'),shared:on('All three actors'),policies:on('A small convolutional encoder'),actions:on('The network outputs'),mask:on('Invalid choices'),critic:on('During training')*(1-ease(t,end-.7,end)),update:0,execution:on('At execution time'),flow:on('That encoding joins') };
   }
   if (id === 'comparison') return {
     direct: 1, relay: on('One condition allows'), matched: on('We keep the observation'), scripts: on('We also compare'),
@@ -59,21 +84,18 @@ export function visualState(id, t) {
     relayProgress: ease(t, cue(id, 'The second can pass'), cue(id, 'The second can pass', 'end')),
   };
   if (id === 'reward') return {
-    chart: on('We also give a small'), progress: ease(t, cue(id, 'We also give a small'), cue(id, 'Across the mission')),
-    second: on('Each coverage gain'), comparison: on('Across the mission'), final: on('Across the mission'),
+    chart:on('The shared reward'),progress:ease(t,cue(id,'The shared reward'),cue(id,'Over a mission')),
+    second:on('Over a mission'),comparison:on('That can favour'),final:on('That can favour'),
   };
   if (id === 'evaluation') {
-    const maps = cue(id, "we'll compare what the rovers know"), paths = cue(id, 'These two paths');
-    return { maps: t >= maps && t < cue(id, "We'll look at new records"),
-      chart: t >= cue(id, 'Our main measurements') && t < maps || t >= paths && t < cue(id, 'After the main experiment'),
-      progress: ease(t, cue(id, 'Our main measurements'), cue(id, 'Our main measurements') + 3),
-      second: t >= paths ? ease(t, paths, paths + 1.5) : 0,
-      comparison: t >= paths ? 1 : 0, final: 1 };
+    const state=researchState(id,t),maps=cue(id,'To explain the difference'),diagnostics=cue(id,'New records per send'),chart=cue(id,'On the held-out maps');
+    return {...state,maps:t>=maps&&t<diagnostics,chart:t>=chart&&t<maps,traceProgress:ease(t,chart,chart+3),second:on('Average coverage'),comparison:on('Average coverage'),final:1};
   }
   if (id === 'risks') {
     const local = cue(id, 'If MAPPO stalls'), fallback = cue(id, 'If navigation causes');
     const beat = t >= fallback ? 3 : t >= local ? 4 : t >= cue(id, 'During training') ? 1 : t >= cue(id, "We'll also check") && t < cue(id, 'Our map generator') ? 2 : 0;
     return { beat, progress: ease(t, beat === 4 ? local : beat === 3 ? fallback : beat === 1 ? cue(id, 'During training') : beat === 2 ? cue(id, "We'll also check") : 0, beat === 4 ? fallback : beat === 3 ? fallback + 5 : beat === 1 ? cue(id, 'Small missions', 'end') : beat === 2 ? cue(id, "We'll also check", 'end') : cue(id, 'Our map generator', 'end')) };
   }
+  if(researchStages[id])return {...researchState(id,t),...(id==='optimisation'?{terminal:on('At a genuine completion')}:{})};
   return {};
 }

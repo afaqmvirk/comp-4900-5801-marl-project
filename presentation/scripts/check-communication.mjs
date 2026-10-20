@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { chapters, detailChapters } from '../src/content.js';
 import { storyboard, sampleStory } from '../src/storyboard.js';
 import { packetLesson, packetSVG, relayLesson, relaySVG, missionMemoryLesson, missionMemorySVG, recordMemorySVG } from '../src/communication.js';
 
@@ -40,7 +41,8 @@ assert(!credit.initial.lander.has(key(poi)));
 assert(credit.events.find(event => event.frame.transfers.some(transfer => transfer.recipient === 'L')).frame.after.lander.has(key(poi)));
 assert(recordMemorySVG(credit.map, credit.initial.lander, '#e5c792', poi).includes('4,2'));
 
-for (const [story, render, duration] of [[memory, missionMemorySVG, 25], [packet, packetSVG, 45], [relay, relaySVG, 55]]) {
+const durationOf=id=>chapters.find(chapter=>chapter.id===id)?.duration??detailChapters.find(chapter=>chapter.id===id).duration;
+for (const [story, render, duration] of [[memory, missionMemorySVG, durationOf('mission-memory')], [packet, packetSVG, durationOf('packet')], [relay, relaySVG, durationOf('relay')]]) {
   for (let time = 0; time <= duration; time += .25) {
     const svg = render(infoAt(story, time), time);
     assert(svg.startsWith('<svg'));

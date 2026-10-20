@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chartSVG, comparisonSVG, riskSVG } from '../src/overlays.js';
+import { researchSVG } from '../src/research.js';
 import { cue, visualState } from '../src/timeline.js';
 import { storyboard } from '../src/storyboard.js';
 import { canContact } from '../src/rules.js';
@@ -10,9 +11,10 @@ for (const progress of [0, .5, .9, .99, .9999]) {
   assert.equal(finalOpacity(chartSVG(0, 'evaluation', { progress, final: 1 })), 0);
 }
 assert.equal(finalOpacity(chartSVG(0, 'evaluation', { progress: 1, final: 1 })), 1);
-const measurements = cue('evaluation', 'Our main measurements');
-assert.equal(finalOpacity(chartSVG(measurements + 2.4, 'evaluation', visualState('evaluation', measurements + 2.4))), 0);
-assert.equal(finalOpacity(chartSVG(measurements + 3.01, 'evaluation', visualState('evaluation', measurements + 3.01))), 1);
+const curveStart = cue('reward', 'The shared reward'), curveEnd = cue('reward', 'Over a mission');
+const drawingTime = curveStart + (curveEnd - curveStart) * .8;
+assert.equal(finalOpacity(chartSVG(drawingTime, 'reward', { ...visualState('reward', drawingTime), final: 1 })), 0);
+assert.equal(finalOpacity(chartSVG(curveEnd + .01, 'reward', { ...visualState('reward', curveEnd + .01), final: 1 })), 1);
 
 // Complete the second hop and hold its delivered record before the critic cut.
 const landerFill = svg => svg.match(/<rect x="963" y="448"[^>]*fill="([^"]+)"/)[1];
@@ -49,7 +51,7 @@ for (let action = 0; action < 9; action++) {
 assert.deepEqual(directPose(.8), directPose(.9));
 assert.deepEqual(directPose(.9), directPose(1));
 
-// "Now a teammate comes into radio contact" needs a real contact transition.
+// The contact-list lesson needs a real contact transition during its cue.
 // The subsequent report must still teach reception beyond the local camera.
 const perspective = storyboard('perspective'), contact = perspective.events[4];
 const linked = state => {
@@ -59,12 +61,30 @@ const linked = state => {
 assert(!linked(perspective.initial), 'The peer starts outside radio contact');
 perspective.events.slice(0, 4).forEach(event => assert(!linked(event.frame.after), 'Contact cannot happen before its cue'));
 assert(!linked(contact.frame.before) && linked(contact.frame.after), 'The narrated peer move creates contact');
-assert(contact.at >= cue('perspective', 'Now a teammate'));
-assert(contact.at + contact.length <= cue('perspective', 'Now a teammate', 'end'));
+assert(contact.at >= cue('perspective', 'A contact list'));
+assert(contact.at + contact.length <= cue('perspective', 'A contact list', 'end'));
 const incoming = perspective.events[6];
 const newNorthernRecords = incoming.frame.transfers.flatMap(transfer => transfer.packet)
   .filter(record => record.y === 10 && !incoming.frame.before.rovers[0].known.has(`${record.x},${record.y}`));
 assert(newNorthernRecords.length > 0, 'The packet includes new northern cells');
 assert(newNorthernRecords.every(record => incoming.frame.after.rovers[0].known.get(`${record.x},${record.y}`).self === false), 'Northern cells arrive through radio, not local sight');
 
-console.log('Diagram checks passed: endpoint reveal, completed delivery hold, cardinal turns, and cue-aligned radio contact with unseen received records.');
+// Main-film diagrams must describe the current sentence, including stages
+// whose renderer formerly clamped to an earlier, visually contradictory state.
+const researchAt = (id, fragment) => {
+  const time = (cue(id, fragment) + cue(id, fragment, 'end')) / 2;
+  return researchSVG(id, time, visualState(id, time));
+};
+assert.match(researchAt('baseline', 'The proposed condition'), /Peer-enabled/, 'Enabling peers must reveal the comparison panel');
+assert.match(researchAt('baseline', 'We train the two'), /7 outputs/, 'Matched-policy narration must show matched outputs');
+assert.match(researchAt('baseline', 'The direct-only team'), /feasible direct return/i, 'The working baseline must retain a visible return route');
+assert.match(researchAt('evaluation', 'On the held-out maps'), /Final coverage/, 'The primary-outcome sentence must show final coverage');
+assert.match(researchAt('evaluation', 'Average coverage'), /Average coverage/, 'The time-dependent metric must show its illustrative trace');
+const informationGap = researchAt('evaluation', 'To explain the difference');
+assert.match(informationGap, /Known by rovers/);
+assert.match(informationGap, /Delivered to lander/);
+assert.match(researchAt('evaluation', 'Every trained run'), /Independent training runs/, 'The replication sentence must show independent runs');
+assert.match(researchAt('fallback', 'If MAPPO integration'), /IPPO: local critics/);
+assert.match(researchAt('fallback', 'If navigation still'), /Script movement, learn sending/);
+
+console.log('Diagram checks passed: endpoint reveal, completed delivery hold, cardinal turns, cue-aligned radio contact, and main research stages.');

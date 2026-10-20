@@ -145,6 +145,11 @@ export class LunarCinema {
     let target=V(0,0,0),offset=V(10,15,17),fov=43;
     const at=(x,y,o)=>{target=this.coord(x,y,.2);offset=V(...o);};
     if(name==='grid'){offset=V(0,25,.001);fov=42;}
+    if(name==='world'){
+      const phase=visualState(name,t).phase;
+      if(phase==='grid'){offset=V(0,25,.001);fov=42;}
+      else {offset=V(8,18,18);const close=ramp(t,cue(name,'The lander'),cue(name,'Three identical')+2);target.lerp(this.coord(1,1.6,.2),close);offset.lerp(V(0,10,2),close);}
+    }
     if(name==='surface'){offset=V(lerp(.01,10,ramp(t,0,17)),lerp(25,10,ramp(t,0,17)),lerp(.01,12,ramp(t,0,17)));}
     if(name==='hazards')at(6,6,[5-u,7,8-u]);
     if(name==='points')at(4.7,2.6,[2.6,4.3,4.8-u]);
@@ -172,14 +177,14 @@ export class LunarCinema {
     if(['private-map','perspective'].includes(name)){
       target=r0.clone().add(V(0,0,-1.5));offset=V(.01,13,1.1);
       if(name==='perspective'){
-        const incoming=receptionEmphasis(name,t,this.story),pull=ramp(t,cue(name,'Now a teammate'),cue(name,'Now a teammate')+2);
+        const incoming=receptionEmphasis(name,t,this.story),pull=ramp(t,cue(name,'A contact list'),cue(name,'A contact list')+2);
         if(incoming.records.length){const centre=incoming.records.reduce((sum,r)=>sum.add(this.coord(r.x,r.y)),V(0,0,0)).multiplyScalar(1/incoming.records.length);target.lerp(r0.clone().lerp(centre,.55),pull);offset.y=lerp(13,17,pull);}
       }
     }
     if(name==='packet'){target=this.coord(7,3,.3);offset=V(3,7,9);}
     if(name==='mission-memory'){target=lander.clone();offset=V(3,6,6);}
     if(['question','relay'].includes(name)){
-      const explorer=this.rovers[1].root.position.clone(),wide=ramp(t,name==='question'?3:1.2,name==='question'?7:3.35);
+      const explorer=this.rovers[1].root.position.clone(),wide=name==='relay'?1:ramp(t,3,7);
       target=explorer.lerp(this.coord(5.5,3,.2),wide);offset=V(1,6.2,6.2).lerp(V(1,10,10),wide);
       if(name==='relay'&&t>20){target.lerp(lander,.38*ramp(t,20,29));offset=V(2,8,9);}
     }
@@ -196,7 +201,7 @@ export class LunarCinema {
   }
   render(t,transitionProgress=1){
     this.lastTime=t;this.lastTransitionProgress=transitionProgress;
-    const name=this.name,sample=sampleStory(this.story,t),{active,fraction,shown}=sample,sightStops=[],clearSightEnds=[],focus=focusState(name,t);
+    const name=this.name==='world'?visualState('world',t).phase:this.name,sample=sampleStory(this.story,t),{active,fraction,shown}=sample,sightStops=[],clearSightEnds=[],focus=focusState(this.name,t);
     let radioEnd=null,radioOkay=false;
     this.paths.forEach(p=>p.visible=false);this.tiles.forEach(m=>{m.visible=false;m.rotation.y=0;});this.packet.visible=false;this.halo.visible=false;this.halo.material.opacity=.8;this.destination.visible=false;this.turnArc.visible=false;this.ring.visible=false;
     const stage=assembly.indexOf(name),isAssembly=stage>=0;

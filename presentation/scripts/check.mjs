@@ -5,7 +5,7 @@ import { Simulation, example, makeEpisode } from '../src/simulation.js';
 import { storyboard, sampleStory } from '../src/storyboard.js';
 import { captionCues, captionAt, captionWindow } from '../src/captions.js';
 import { fastSeek, advanceSeek, sceneTime, playbackTime } from '../src/playback.js';
-assert(totalDuration >= 900 && totalDuration <= 1200, '15–20 minute runtime');
+assert(totalDuration >= 900 && totalDuration <= 960, 'Focused 15–16 minute main cut');
 assert.equal(new Set(chapters.map(c => c.id)).size, chapters.length);
 chapters.forEach(c => { assert(c.script && c.points.length && c.cue); assert(c.script.split(/\s+/).length / c.duration * 60 <= 165, `${c.id}: narration too dense`); });
 assert.equal(canContact([9, 4], [1, 1], example.hazards), false);
@@ -38,7 +38,9 @@ assert.equal(new Simulation(swapMap).step(['forward', 'forward']).after.rovers[0
 const sim = new Simulation(example);
 const step = sim.step(['send:L', 'send:0', 'wait']);
 assert(step.transfers[0].packet.every(r => step.before.rovers[0].known.has(`${r.x},${r.y}`)), 'Packets are chosen before reception');
-assert.deepEqual(chapters.slice(0,8).map(c=>c.id), ['motivation','question','grid','surface','hazards','points','lander','rovers'], 'Motivation precedes the sequential setup');
+assert(chapterStart(chapters.findIndex(c=>c.id==='baseline'))<180, 'Name the environment-goal-algorithm baseline within three minutes');
+assert(chapterStart(chapters.findIndex(c=>c.id==='training'))<450, 'Reach the learning mechanism before the halfway point');
+assert(chapters.some(c=>c.id==='ablations'), 'Component comparisons get a dedicated explanation');
 assert.equal(chapters.at(-1).id,'evaluation', 'Measure performance at the end');
 for(const chapter of chapters){
   const shot=storyboard(chapter.id);

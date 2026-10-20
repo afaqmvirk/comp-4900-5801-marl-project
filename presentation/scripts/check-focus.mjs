@@ -60,7 +60,10 @@ assert.equal(opening.target, 1, 'The opening phrase selects teal R2, the rover o
 assert.equal(opening.strength, 1);
 assert(openingLevels[1] > openingLevels[0] && openingLevels[1] > openingLevels[2], 'The selected explorer is more prominent than both teammates');
 assert.equal(focusState('question', cue('question', 'That teammate') + .1).target, 0, 'Attention transfers to the forwarding teammate as it is named');
-assert.equal(focusState('relay', cue('relay', 'Now the lander fills') + .1).target, 'L', 'The lander receives attention when its map updates');
+assert.equal(focusState('relay', cue('relay', "Now the lander's map changes") + .1).target, 'L', 'The lander receives attention when its map updates');
+assert.equal(focusState('question', cue('question', 'The relay saves') + .1).secondary, 0, 'The forwarding teammate stays identifiable during the travel-versus-actions comparison');
+assert.equal(focusState('world', cue('world', 'The lander stores') + .1).target, 'L', 'World assembly selects the lander while its role is explained');
+assert.equal(focusState('world', cue('world', 'Each step') + .1).target, 0, 'The compact action demonstration selects the actual moving rover');
 assert.equal(focusState('boundaries', cue('boundaries', 'Watch this attempt') + .1).target, 0, 'The attempted move selects the actual moving rover');
 
 const received = receivedRecords(privateMap), arrival = privateMap.events[6].at + privateMap.events[6].length;

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { chapters } from '../src/content.js';
+import { chapters, detailChapters } from '../src/content.js';
 import { storyboard, sampleStory } from '../src/storyboard.js';
 import { canContact } from '../src/rules.js';
 import { cue, visualState } from '../src/timeline.js';
@@ -41,7 +41,7 @@ assert.deepEqual(
 
 // Real protocol eligibility and packet contents must still underlie every
 // teaching animation after the scenario changes.
-for (const chapter of chapters) {
+for (const chapter of new Map([...detailChapters, ...chapters].map(chapter => [chapter.id, chapter])).values()) {
   const story = storyboard(chapter.id);
   for (const event of story.events) for (const transfer of event.frame.transfers) {
     const sender = event.frame.before.rovers[transfer.sender];
@@ -64,18 +64,20 @@ assert.equal(visualState('view', cue('view', 'The next rows', 'end') - .01).rows
 sameTime(storyboard('view').events[0].at, cue('view', 'Now turn the rover'), 'The footprint turns with its narration cue');
 
 const relay = storyboard('relay'), peer = relay.events[0], upload = relay.events[1];
-sameTime(peer.at + peer.length, cue('relay', "Watch the teammate's map"), 'The teammate map fills at the narrated arrival');
-sameTime(upload.at + upload.length, cue('relay', 'Now the lander fills'), 'The lander fills at the narrated arrival');
+assert(peer.at >= cue('relay', 'In the first step'), 'The peer send begins within its narrated step');
+assert(peer.at + peer.length < cue('relay', "The teammate's map changes"), 'The teammate map is filled before the narration points to its change');
+assert(upload.at >= cue('relay', 'On the next step'), 'Forwarding waits for the next narrated step');
+assert(upload.at + upload.length < cue('relay', "Now the lander's map changes"), 'The lander is filled before the narration points to its change');
 assert.equal(peer.frame.before.lander.size, peer.frame.after.lander.size, 'The first handoff cannot alter the lander');
 assert(upload.frame.after.lander.size > upload.frame.before.lander.size, 'The subsequent upload changes the lander');
 
 assert(visualState('training', midpoint('training', 'During training')).critic > 0, 'The critic appears during training');
 assert.equal(visualState('training', cue('training', 'At execution time')).critic, 0, 'The critic is absent as execution begins');
 assert.equal(visualState('training', midpoint('training', 'At execution time')).update, 0, 'Execution has no central training update');
-const gap = visualState('evaluation', midpoint('evaluation', "we'll compare what the rovers know"));
+const gap = visualState('evaluation', midpoint('evaluation', 'To explain the difference'));
 assert(gap.maps && !gap.chart, 'Show received versus known maps during the information-gap explanation');
-const paths = visualState('evaluation', midpoint('evaluation', 'These two paths'));
-assert(paths.chart && !paths.maps && paths.second > .9, 'Both curves return for the narrated speed comparison');
+const paths = visualState('evaluation', midpoint('evaluation', 'Average coverage over time'));
+assert(paths.chart && !paths.maps && paths.second > .9, 'Show both illustrative curves during the coverage-over-time explanation');
 
 // Packet and relay panels derive their concrete coordinates, duplicates, and
 // arrival states from the same snapshots that drive the 3D demonstration.

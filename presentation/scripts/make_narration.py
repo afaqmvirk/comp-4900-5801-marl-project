@@ -23,10 +23,15 @@ styles = {
     'small': ParagraphStyle('small', fontName='CMUSans', fontSize=9.5, leading=13, textColor=grey, spaceAfter=8),
     'label': ParagraphStyle('label', fontName='CMUSansBold', fontSize=9, leading=12, textColor=accent, spaceBefore=9, spaceAfter=9),
 }
+def plain(text):
+    # CMU Sans has no glyphs for these mathematical symbols. Keep the notes
+    # readable in the same face while browser diagrams use actual notation.
+    return text.translate(str.maketrans({'–':'-', '—':'-', '‑':'-', '−':'-', '∈':'in', '×':'x', '→':'to', '²':'2'}))
+
 def p(text, style='body'):
-    return Paragraph(escape(text.replace('–','-').replace('—','-').replace('‑','-')), styles[style])
+    return Paragraph(escape(plain(text)), styles[style])
 def link(label, url, style='small'):
-    return Paragraph(f'<link color="#2d716b" href="{escape(url, quote=True)}">{escape(label)}</link>', styles[style])
+    return Paragraph(f'<link color="#2d716b" href="{escape(url, quote=True)}">{escape(plain(label))}</link>', styles[style])
 def timing(t):
     return f'{int(t)//60}:{int(t)%60:02}'
 
@@ -37,11 +42,11 @@ doc = SimpleDocTemplate(str(out), pagesize=(612,792), leftMargin=48, rightMargin
 site = 'https://5801.afaq.mov/prelim'
 story = [Spacer(1,26), p('Cooperative lunar mapping','title'), p('Narration and speaking points','chapter'),
     p(f'{timing(data["totalDuration"])} film | 20 October 2026 | CMU Sans Serif','meta'),
-    p('Follow the current spoken line on screen, with the next two lines underneath so you can read ahead. This document keeps the full scripts, optional speaking points, and animation cues together for rehearsal. The next page has clickable chapter timings. The film and this document use the same script.'),
-    p('The opening uses NASA lunar and CADRE photographs. It then moves into a textured 3D world, adding the environment one piece at a time. Close views and private-map views explain the rules before the complete gameplay excerpt.'),
-    p('The film walks through the proposal\'s movement, sensing, and communication rules. The narration follows one idea at a time, from the team\'s motivation to the planned performance measurements. Technical demonstration notes and open team decisions appear after the scripts.'),
+    p('The screen shows the current spoken line. Press A to add two read-ahead lines. This document keeps the full narration, optional speaking points, and animation cues together for rehearsal. The next page has clickable chapter timings. The film and this document use the same script.'),
+    p('A short lunar-world and packet example establishes the problem. The baseline appears near the beginning. Most of the film explains the learning mechanism, controlled experiment, fallback plan, component comparisons, and evidence needed to interpret the results.'),
+    p('All learning and evaluation descriptions are plans. The animations are explanatory demonstrations, not trained policies or experimental results. The main experiment follows the proposal. The external IR2 adaptation is labelled as a candidate to assess, not an implemented method or an approved replacement baseline.'),
     Spacer(1,5), p('Playback','chapter'),
-    p('Click anywhere or press Space to pause or resume. C hides or shows captions. Left/right arrows seek five seconds with a quick animation. Shift plus an arrow changes chapter with a short camera transition. N advances to the next action cue. Home returns to the opening; End opens evaluation. F or a double-click opens fullscreen. Timing links also support an offset, for example #view@20.'),
+    p('Click anywhere or press Space to pause or resume. C hides or shows captions; A enables read-ahead. Left/right arrows seek five seconds. Shift plus an arrow changes chapter. N advances to the next action cue. Home returns to the opening; End opens evaluation. F or a double-click opens fullscreen. Timing links support an offset, for example #baseline@20.'),
     p(f'The narration averages about {round(sum(len(c["script"].split()) for c in data["chapters"])/data["totalDuration"]*60)} words per minute. Rehearse the handoffs and pause whenever a visual needs more time. Read the narration aloud as you follow the film.','small'),
     PageBreak(), p('Chapter timings','title')]
 rows=[]
@@ -62,7 +67,7 @@ for c in data['chapters']:
 story += [PageBreak(),p('Demonstration notes','title'),
     p('The main world assembly starts with a 16 by 16 grid, a corner lander, and three outward-facing rovers. Some rule shots reposition the vehicles to make one situation visible. These are separate explanatory excerpts, not a single research rollout. Other rovers are hidden in isolated movement and sensing close-ups for clarity.'),
     p('The relay uses the proposal\'s 12 by 8 example. It begins after Rover 1 has already uploaded its own older records. This lets its next lander packet include records newly received from Rover 2. The simulator still uses fixed oldest-first queues, end-of-step delivery, and next-step forwarding.'),
-    p('A point of interest can be seen before a rover crosses it. Crossing is permitted but is not required to record its label. Its first correct arrival at the lander earns ordinary tile coverage; a duplicate earns none. The +1 visual means one newly mapped tile, not an extra POI reward.'),
+    p('A point of interest can be observed without crossing it. Its first correct arrival at the lander earns ordinary tile coverage; a duplicate earns none. The four shared starting tiles remain excluded from scored coverage.'),
     p('The agent-view excerpt hides unknown terrain and unseen peers. A received record can fill a tile the rover has not seen itself. Contact eligibility does not reveal a hidden peer\'s position; packet effects in that view enter or leave the local view without exposing that position.'),
     p('Coverage traces are illustrative shapes. They contain no measured policy results. Final figures will come from the held-out evaluation described in the script.'),
     PageBreak(),p('Open team decisions','title')]

@@ -1,10 +1,13 @@
 # Cooperative lunar mapping film
 
-A 19:55 browser film at **https://5801.afaq.mov/prelim**, built with Three.js
+A 15:00 browser film at **https://5801.afaq.mov/prelim**, built with Three.js
 and plain JavaScript. It begins with lunar and CADRE photographs, then assembles
-the world one part at a time. Thirty timed chapters cover motivation, setup,
-movement, local sensing and memory, actions, packets, relay timing, agent-view
-gameplay, reward, training, comparisons, risks, and performance measurement.
+the world once. Sixteen timed chapters introduce the direct-only recurrent-MAPPO
+baseline at 1:50, then cover local information, fixed packets, delayed credit,
+reward, alternative environments, the actor and critic, PPO updates, scripts,
+experimental controls, fallbacks, five component comparisons, and evaluation.
+Repeated rule walkthroughs are outside the main cut; the learning explanation
+begins at 6:10 instead of 15:20.
 
 The viewport is the picture. There are no slide titles, numbers, course labels,
 transport bars, chapter menus, or speaker views. Map labels, short object callouts,
@@ -30,7 +33,7 @@ dissolve, including when playback is paused.
 
 Every visual is driven by the same seekable clock. A shot plays once and holds
 its final state. Chapter changes dissolve across camera moves. Deep links such
-as `/prelim#view@20` open a precise point inside a chapter. Clickable timings
+as `/prelim#baseline@20` open a precise point inside a chapter. Clickable timings
 are in the PDF, keeping the film free of navigation furniture.
 
 ## Narration
@@ -67,6 +70,8 @@ PDF after editing that file.
 - `src/annotations.js`: camera-anchored pen-style circles, curved arrows, and
   short CMU Sans callouts. Marks draw during playback and hold fully when paused.
 - `src/storyboard.js`: once-only timed actions, computed through the rule simulator.
+- `src/detail-content.js`: archived detailed rule narration used by regression
+  checks. These excerpts do not lengthen the main film.
 - `src/focus.js`: narration-selected subjects and actual peer-only reception
   highlights. Matching ground halos and subdued teammates resolve references
   such as "this rover" without extra explanatory text.
@@ -78,6 +83,9 @@ PDF after editing that file.
   glyphs, training diagram, and clearly illustrative coverage curves.
 - `src/communication.js`: real packet contents, separate peer and lander map
   updates, and a shared coordinate followed through consecutive deliveries.
+- `src/research.js`: caption-aligned baseline, delayed-credit and PPO diagrams,
+  scripted reference policies, matched budgets, fallback paths, component tests,
+  and evaluation design. No diagram presents invented experimental results.
 
 These are scripted demonstrations, not learned policies or research results.
 The 16-by-16 assembly layout is illustrative, not an accepted generator output.
@@ -92,6 +100,9 @@ Shared starting records remain packet-eligible under the proposal's literal
 unsent-history wording, while excluded from coverage. Unresolved protocol and
 experiment choices remain in the proposal log and PDF. This explainer does not
 silently change the research proposal.
+The external IR² adaptation is explicitly a candidate to assess in pilots,
+with sensing, action, protocol, and scoring differences still to reconcile;
+it is not a replacement for the proposal's controlled main baseline.
 
 ## Check, build, and publish
 

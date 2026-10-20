@@ -1,10 +1,8 @@
 import { ramp } from './lunar-assets.js';
 
 export const photos = [
-  { file:'tycho.png', alt:'An oblique Lunar Reconnaissance Orbiter photograph of Tycho crater', from:0, to:6.5 },
-  { file:'apollo-terrain.jpg', alt:'Apollo 17 photograph of the lunar surface at Taurus-Littrow', from:4.5, to:10.62 },
-  { file:'cadre-rovers.jpg', alt:'Three NASA CADRE rovers and their base-station hardware in a JPL clean room', from:8.62, to:23 },
-  { file:'apollo-terrain.jpg', alt:'Distant rover and rough lunar terrain photographed during Apollo 17', from:21, to:55 },
+  { file:'cadre-rovers.jpg', alt:'Three NASA CADRE rovers and their base-station hardware in a JPL clean room', from:0, to:12 },
+  { file:'apollo-terrain.jpg', alt:'Apollo 17 photograph of the lunar surface at Taurus-Littrow', from:10, to:25 },
 ];
 const C={unknown:'#17242c',free:'#87b8b0',hazard:'#b88c7d',poi:'#cfb67f',lander:'#f0d29b'};
 export function memorySVG(map, known, colour='#89cfc4', active=null, options={}) {
@@ -47,9 +45,10 @@ export function trainingSVG(t,options={}) {
   const critic=(options.critic??ramp(t,15,19))*(1-execution);
   const update=(options.update??ramp(t,22,25))*(1-execution);
   const flow=options.flow??1,pulse=(t*.15)%1;
+  const encoder=options.encoder??policies,recurrent=options.recurrent??policies,shared=options.shared??policies,actionHead=options.actions??policies,mask=options.mask??0;
   let rows='';
   for(let i=0;i<3;i++){
-    const y=165+i*145,c=colours[i],chosen=(Math.floor(t*.5)+i*2)%7;
+    const y=165+i*145,c=colours[i],chosen=(Math.floor(t*.5)+i*2)%(mask>.5?6:7);
     const actions=Array.from({length:7},(_,a)=>{
       const x=905+a*36,active=a===chosen;
       let glyph=a===0?path(`M${x} ${y+9}v-18m-7 7 7-7 7 7`,c,2)
@@ -58,12 +57,14 @@ export function trainingSVG(t,options={}) {
         :a===3?path(`M${x-4} ${y-9}v18m8-18v18`,c,3)
         :a===4?landerIcon(x,y,c,.53)
         :`<g transform="translate(${x} ${y}) scale(.29)">${roverIcon(0,0,colours[[0,1,2].filter(peer=>peer!==i)[a-5]])}</g>`;
-      return `<g opacity="${active?1:.45}"><rect x="${x-16}" y="${y-25}" width="32" height="50" rx="5" fill="${active?c:'#12232b'}" fill-opacity="${active?.15:.4}" stroke="${c}" stroke-opacity="${active?.8:.12}"/>${glyph}</g>`;
+      return `<g opacity="${a===6&&mask>.5?.16:active?1:.45}"><rect x="${x-16}" y="${y-25}" width="32" height="50" rx="5" fill="${active?c:'#12232b'}" fill-opacity="${active?.15:.4}" stroke="${c}" stroke-opacity="${active?.8:.12}"/>${glyph}</g>${a===6?path(`M${x-12} ${y+22}l24-44`,'#edaa91',2,`opacity="${mask}"`):''}`;
     }).join('');
     rows+=`<g opacity="${inputs}"><g transform="translate(80 ${y}) scale(.66)">${roverIcon(0,0,c)}</g>${tileMap(165,y-39,c,i)}${arrow(`M112 ${y}H151`,c)}</g>`;
-    rows+=`<g opacity="${policies}">${arrow(`M257 ${y}H346`,c)}<rect x="358" y="${y-49}" width="415" height="98" rx="12" fill="#10212b" fill-opacity=".86" stroke="${c}" stroke-opacity=".42"/><circle cx="410" cy="${y}" r="32" fill="#152b32" stroke="#c8d9d2" stroke-opacity=".6"/>${network(410,y,'#c8d9d2')}${arrow(`M454 ${y}H585`,c)}<rect x="602" y="${y-28}" width="87" height="56" rx="8" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="2"/>${label(645,y+8,`h<tspan baseline-shift="sub" style="font-size:16px">${i+1}</tspan>`,c,'style="font-style:italic;font-size:29px"')}${arrow(`M685 ${y-20}q35-22-40-22q-60 0-42 18`,c,1.8)}${arrow(`M705 ${y}H865`,c)}${label(748,y-27,'θ','#d9e5dc','class="small"')}${actions}<circle cx="${460+pulse*122}" cy="${y}" r="4" fill="${c}" opacity="${flow}"/></g>`;
+    rows+=`<g data-encoder="${i}" opacity="${encoder}">${arrow(`M257 ${y}H346`,c)}<circle cx="410" cy="${y}" r="32" fill="#152b32" stroke="#c8d9d2" stroke-opacity=".6"/>${network(410,y,'#c8d9d2')}</g>`;
+    rows+=`<g data-recurrent="${i}" opacity="${recurrent}">${arrow(`M454 ${y}H585`,c)}<rect x="602" y="${y-28}" width="87" height="56" rx="8" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="2"/>${label(645,y+8,`h<tspan baseline-shift="sub" style="font-size:16px">${i+1}</tspan>`,c,'style="font-style:italic;font-size:29px"')}${arrow(`M685 ${y-20}q35-22-40-22q-60 0-42 18`,c,1.8)}<circle cx="${460+pulse*122}" cy="${y}" r="4" fill="${c}" opacity="${flow}"/></g>`;
+    rows+=`<g data-action-head="${i}" opacity="${actionHead}">${arrow(`M705 ${y}H865`,c)}${actions}</g>`;
   }
-  return `<svg viewBox="0 0 1200 720" class="training-diagram" role="img" aria-label="Three private maps feed matching encoders and separate recurrent memories, then seven action outputs. Shared weights do not share memory. The full-world critic appears only during training.">${arrowDef}<g opacity="${inputs}">${label(205,65,'Private map')}</g><g opacity="${policies}">${label(410,65,'Encoder')}${label(645,65,'Memory')}${label(1010,65,'7 actions')}${path('M375 86H760m-385 0v12m385-12v12','#b7c9c1',1.3,'opacity=".55"')}${label(565,113,'Shared weights θ','#a7bfb4','class="small"')}</g>${rows}<g opacity="${critic}">${tileMap(220,578,'#b7bcab',-1,13)}${label(250,673,'Full world','#bdc2b2','class="small"')}${arrow('M301 612H472','#d5bc8b')}<rect x="490" y="568" width="224" height="88" rx="9" fill="#252b29" stroke="#d5bc8b" stroke-width="1.5"/>${label(602,604,'Critic','#e4cca0')}${label(602,633,'Training only','#bda986','class="small"')}${arrow('M730 612H858','#d5bc8b',2,'stroke-dasharray="4 7"')}${label(921,620,'Value estimate','#d8c8a9','class="small"')}</g><g opacity="${update}">${arrow('M602 562V528H785V122H761','#cee8d6',2,'stroke-dasharray="4 7"')}${label(852,545,'PPO update','#cee8d6','class="small"')}</g></svg>`;
+  return `<svg viewBox="0 0 1200 720" class="training-diagram" role="img" aria-label="Three private maps feed matching encoders and separate recurrent memories, then seven action outputs. Shared weights do not share memory. The full-world critic appears only during training.">${arrowDef}<g opacity="${inputs}">${label(205,65,'Private map')}</g><g opacity="${encoder}">${label(410,65,'Encoder')}</g><g opacity="${recurrent}">${label(645,65,'Memory')}</g><g opacity="${actionHead}">${label(1010,65,'7 actions')}</g><g opacity="${shared}">${path('M375 86H760m-385 0v12m385-12v12','#b7c9c1',1.3,'opacity=".55"')}${label(565,113,'Shared weights θ','#a7bfb4','class="small"')}</g>${rows}<g opacity="${critic}">${tileMap(220,578,'#b7bcab',-1,13)}${label(250,673,'Full world','#bdc2b2','class="small"')}${arrow('M301 612H472','#d5bc8b')}<rect x="490" y="568" width="224" height="88" rx="9" fill="#252b29" stroke="#d5bc8b" stroke-width="1.5"/>${label(602,604,'Critic','#e4cca0')}${label(602,633,'Training only','#bda986','class="small"')}${arrow('M730 612H858','#d5bc8b',2,'stroke-dasharray="4 7"')}${label(921,620,'Value estimate','#d8c8a9','class="small"')}</g><g opacity="${update}">${arrow('M602 562V528H785V122H761','#cee8d6',2,'stroke-dasharray="4 7"')}${label(852,545,'PPO update','#cee8d6','class="small"')}</g></svg>`;
 }
 
 export function chartSVG(t,kind='reward',options={}) {
