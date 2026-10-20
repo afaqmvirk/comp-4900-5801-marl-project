@@ -3,6 +3,8 @@ import { chapters, totalDuration, chapterStart } from '../src/content.js';
 import { canContact, visibleCells, clearLine } from '../src/rules.js';
 import { Simulation, example, makeEpisode } from '../src/simulation.js';
 import { storyboard, sampleStory } from '../src/storyboard.js';
+import { captionCues, captionAt } from '../src/captions.js';
+import { fastSeek, advanceSeek } from '../src/playback.js';
 assert(totalDuration >= 900 && totalDuration <= 1200, '15–20 minute runtime');
 assert.equal(new Set(chapters.map(c => c.id)).size, chapters.length);
 chapters.forEach(c => { assert(c.script && c.points.length && c.cue); assert(c.script.split(/\s+/).length / c.duration * 60 <= 165, `${c.id}: narration too dense`); });
@@ -64,5 +66,22 @@ const traffic=storyboard('collisions');
 assert.equal(traffic.events[0].frame.after.rovers[0].result,'same destination');
 assert.equal(traffic.events[2].frame.after.rovers[0].result,'swap blocked');
 assert(traffic.events[5].frame.after.rovers.slice(0,2).every(r=>r.result==='moved'),'Both followers and leaders advance');
+for(const chapter of chapters){
+  const cues=captionCues(chapter.script,chapter.duration);
+  assert.equal(cues.map(c=>c.text).join(' '),chapter.script.replace(/\s+/g,' ').trim(),'Captions preserve the full natural script');
+  assert(cues.every(c=>c.text.split(/\s+/).length<=24),'Captions stay readable');
+  assert.equal(cues[0].start,0);assert.equal(cues.at(-1).end,chapter.duration);
+  for(const cue of cues)assert.equal(captionAt(cues,(cue.start+cue.end)/2),cue.text,'Seeking selects the correct spoken caption');
+}
+for(const [from,to] of [[0,5],[20,15],[4,27]]){
+  const motion=fastSeek(from,to);let previous=from;
+  for(let i=0;i<100;i++){
+    const next=advanceSeek(motion,.016);
+    assert(next.time>=Math.min(from,to)&&next.time<=Math.max(from,to),'Fast-forward never overshoots');
+    assert(to>=from?next.time>=previous:next.time<=previous,'Seeking moves continuously toward its target');
+    previous=next.time;
+  }
+  assert.equal(previous,to,'Forward and reverse skips settle exactly');
+}
 console.log(`${chapters.length} chapters, ${totalDuration}s, ${chapters.reduce((n,c)=>n+c.script.split(/\s+/).length,0)} narration words. Rule and relay checks passed.`);
 console.log(chapters.map((c,i)=>`${String(i+1).padStart(2,'0')} ${chapterStart(i)}s ${c.title}`).join('\n'));

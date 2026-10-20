@@ -7,7 +7,7 @@
 #world canvas{display:block;width:100%;height:100%}#prologue{z-index:3;background:#030406;overflow:hidden}
 #prologue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.77) contrast(1.05);will-change:transform,opacity}
 #prologue img:first-child{filter:contrast(1.07)}#dissolve{object-fit:cover;z-index:2;opacity:0}
-#vignette{z-index:4;background:radial-gradient(ellipse at 50% 43%,transparent 35%,#0000002b 100%);mix-blend-mode:multiply}
+#vignette{z-index:4;background:radial-gradient(ellipse at 50% 43%,transparent 55%,#27344d0d 100%);mix-blend-mode:multiply}
 #graphic{z-index:5;display:grid;place-items:center;background:#050d16bd;opacity:0}
 #graphic>svg{width:100%;height:100%;max-width:1700px;max-height:1100px;overflow:visible}#graphic svg text{font-size:24px;letter-spacing:.02em}#graphic svg text.small{font-size:18px}
 #memory{position:absolute;z-index:5;pointer-events:none;opacity:0;will-change:opacity}
@@ -21,6 +21,8 @@
 .memory-three .map-card{width:27vw}.memory-two .map-card{width:39vw}
 #glyph{position:absolute;width:42px;height:46px;z-index:5;color:#d8eee3;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 7px #000);pointer-events:none}
 #glyph svg{width:100%;height:100%}#credit{position:absolute;z-index:5;font-size:clamp(24px,2.4vw,42px);color:#d9edc8;transform:translate(-50%,-50%);text-shadow:0 0 22px #9bdb9566;pointer-events:none}
+#captions{position:absolute;z-index:8;bottom:clamp(18px,3.5vh,42px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(1040px,86vw);margin:0;padding:12px 22px;border-radius:5px;background:#172335e8;color:#f4f7f8;text-align:center;font:400 clamp(18px,1.55vw,26px)/1.42 'CMU Sans',sans-serif;text-wrap:balance;pointer-events:none}
+#captions[hidden]{display:none}#object-label{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:5px 9px;border-radius:3px;background:#f2f5f3ee;color:#405366;border:1px solid #8096aa55;font-size:clamp(12px,1vw,17px);white-space:nowrap;pointer-events:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fallback{margin:40vh auto;max-width:500px;font-size:24px;padding:24px}.fallback a{color:#a5d9c9}
 @media(max-aspect-ratio:4/5){#graphic>svg{width:150%;max-width:none}#memory.memory-three{flex-direction:column;gap:2vh;padding:4vh 10vw}.memory-three .map-card{width:58vw;max-height:27vh}.memory-three .map-card svg{height:21vh}.map-card>span{margin-bottom:5px}#memory.memory-two{padding:8vh 3vw;gap:3vw}.memory-two .map-card{width:45vw}#memory.projection{width:25vw}#glyph{width:32px}}

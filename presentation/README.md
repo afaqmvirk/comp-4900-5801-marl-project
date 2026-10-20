@@ -7,8 +7,9 @@ movement, local sensing and memory, actions, packets, relay timing, agent-view
 gameplay, reward, training, comparisons, risks, and performance measurement.
 
 The viewport is the picture. There are no slide titles, numbers, course labels,
-transport bars, chapter menus, or speaker views. The few necessary map and
-diagram labels use locally bundled **CMU Sans Serif**, as does the narration PDF.
+transport bars, chapter menus, or speaker views. Map labels, short object callouts,
+and timed spoken captions use locally bundled **CMU Sans Serif**, as does the
+narration PDF. Captions are visible by default; C hides or shows them.
 
 ## Run and control
 
@@ -21,7 +22,9 @@ Open the printed URL. Click the picture or press Space to pause/resume.
 Left/right arrows seek five seconds; Shift + arrows change chapters; N jumps to
 the next action cue. Home opens the introduction, End opens evaluation, and F
 or double-click toggles fullscreen. Reduced-motion preference starts paused.
-The film pauses its clock while the browser tab is hidden.
+The film pauses its clock while the browser tab is hidden. Skips within a scene
+play the intervening motion quickly. Scene skips use a short camera glide and
+dissolve, including when playback is paused.
 
 Every visual is driven by the same seekable clock. A shot plays once and holds
 its final state. Chapter changes dissolve across camera moves. Deep links such
@@ -33,7 +36,8 @@ are in the PDF, keeping the film free of navigation furniture.
 [Narration and optional speaking points](https://5801.afaq.mov/prelim/narration.pdf)
 contains the new script, one chapter per page, camera cues, chapter timings,
 source/image credits, and open proposal decisions. Read it separately from the
-film. There is no recorded audio or text-to-speech track.
+film, or follow the short natural spoken captions on screen. There is no
+recorded audio or text-to-speech track.
 
 ```powershell
 npm run export-notes
@@ -48,7 +52,9 @@ PDF after editing that file.
 ## Rendering and rule semantics
 
 - `src/lunar-world.js`: full-screen perspective camera director, textured lunar
-  terrain, shadows, vehicle motion, sensing masks, fog of war, packet paths.
+  terrain, soft contact shading, vehicle motion, sensing masks, fog of war,
+  packet paths. Long ground shadows are disabled so tile rules remain visible;
+  vehicles retain gentle self-shading.
 - `src/lunar-assets.js`: matching rover models, lander, terrain material,
   solar-cell material, decorative relief, reflected-ground lighting.
 - `src/storyboard.js`: once-only timed actions, computed through the rule simulator.

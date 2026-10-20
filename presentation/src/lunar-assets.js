@@ -4,6 +4,16 @@ export const colours = [0xf4b274, 0x70d6ce, 0xc3b5ef];
 export const smooth = v => { v = Math.max(0,Math.min(1,v)); return v*v*(3-2*v); };
 export const ramp = (t,a,b) => smooth((t-a)/(b-a));
 export const random = seed => { let s = seed; return () => { s = (Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; }; };
+const contactMaterial = new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  uniforms:{colour:{value:new THREE.Color(0x7185a7)}},
+  vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec2 vUv; uniform vec3 colour; void main(){float d=length((vUv-.5)*2.);float a=(1.-smoothstep(.1,1.,d))*.14;gl_FragColor=vec4(colour,a);}',
+});
+export function contactShadow(width=1.15,depth=1.05){
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),contactMaterial);
+  mesh.rotation.x=-Math.PI/2;mesh.position.y=.065;return mesh;
+}
 const noise = (x,y) => {
   const hash = (a,b) => { let n = Math.imul(a,374761393)+Math.imul(b,668265263); n = Math.imul(n^(n>>>13),1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
   const a=Math.floor(x),b=Math.floor(y),u=smooth(x-a),v=smooth(y-b);
@@ -53,12 +63,12 @@ export function surfaceTextures() {
 
 export function makeModels(textures) {
   const m={
-    white:new THREE.MeshStandardMaterial({color:0xd0cfca,metalness:.25,roughness:.48}),
-    metal:new THREE.MeshStandardMaterial({color:0x9a9da0,metalness:.8,roughness:.34}),
-    dark:new THREE.MeshStandardMaterial({color:0x262a2e,metalness:.55,roughness:.75}),
-    wheel:new THREE.MeshStandardMaterial({color:0x777977,metalness:.76,roughness:.62}),
-    foil:new THREE.MeshStandardMaterial({color:0x97845a,metalness:.50,roughness:.49,bumpMap:textures.bump,bumpScale:.025}),
-    solar:new THREE.MeshStandardMaterial({map:textures.solar,metalness:.6,roughness:.28}),
+    white:new THREE.MeshStandardMaterial({color:0xd5d9dc,metalness:.25,roughness:.52}),
+    metal:new THREE.MeshStandardMaterial({color:0x9aabb6,metalness:.5,roughness:.45}),
+    dark:new THREE.MeshStandardMaterial({color:0x42536a,metalness:.05,roughness:.9}),
+    wheel:new THREE.MeshStandardMaterial({color:0x64748a,metalness:.1,roughness:.85}),
+    foil:new THREE.MeshStandardMaterial({color:0xc4b491,metalness:.12,roughness:.85}),
+    solar:new THREE.MeshStandardMaterial({color:0x8faed6,map:textures.solar,metalness:.15,roughness:.75}),
     lens:new THREE.MeshPhysicalMaterial({color:0x111c22,metalness:.9,roughness:.08,clearcoat:1}),
   };
   const mesh=(geo,mat,parent,pos=[0,0,0])=>{const o=new THREE.Mesh(geo,mat);o.position.set(...pos);o.castShadow=o.receiveShadow=true;parent.add(o);return o;};
@@ -66,7 +76,9 @@ export function makeModels(textures) {
   function rod(a,b,r,mat,parent) { const from=new THREE.Vector3(...a),to=new THREE.Vector3(...b),d=to.clone().sub(from); const o=mesh(new THREE.CylinderGeometry(r,r,d.length(),8),mat,parent,from.add(to).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o; }
   function rover(colour) {
     const root=new THREE.Group(), body=new THREE.Group();root.add(body);const wheels=[];
+    root.add(contactShadow());
     box([.52,.22,.68],m.foil,body,[0,.38,0]);box([.58,.045,.72],m.white,body,[0,.51,0]);
+    box([.54,.045,.70],new THREE.MeshStandardMaterial({color:colour,roughness:.9}),body,[0,.468,0]);
     box([.44,.06,.53],m.dark,body,[0,.25,0]);
     for(const x of [-.38,.38]) for(const z of [-.25,.25]) {
       rod([x*.45,.34,z],[x,.21,z],.024,m.metal,body);
@@ -92,7 +104,7 @@ export function makeModels(textures) {
     return {root,body,wheels};
   }
   function lander() {
-    const root=new THREE.Group();mesh(new THREE.CylinderGeometry(.30,.40,.6,8),m.foil,root,[0,.63,0]);box([.66,.06,.63],m.white,root,[0,.95,0]);
+    const root=new THREE.Group();root.add(contactShadow(1.4,1.3));mesh(new THREE.CylinderGeometry(.30,.40,.6,8),m.foil,root,[0,.63,0]);box([.66,.06,.63],m.white,root,[0,.95,0]);
     for(const x of [-1,1])for(const z of [-1,1]) {rod([x*.28,.71,z*.26],[x*.44,.06,z*.43],.022,m.metal,root);rod([x*.3,.47,z*.3],[x*.44,.06,z*.43],.013,m.metal,root);const pad=mesh(new THREE.CylinderGeometry(.11,.14,.025,12),m.metal,root,[x*.44,.04,z*.43]);pad.rotation.x=.04;}
     rod([0,.96,0],[0,1.37,0],.018,m.white,root);const dish=mesh(new THREE.SphereGeometry(.23,24,12,0,Math.PI*2,0,.95),m.white,root,[0,1.39,0]);dish.rotation.z=-.55;
     rod([0,1.37,0],[.11,1.62,0],.009,m.metal,root);mesh(new THREE.SphereGeometry(.025,8,8),m.dark,root,[.11,1.62,0]);

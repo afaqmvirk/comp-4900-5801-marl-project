@@ -13,36 +13,40 @@ export class LunarCinema {
     this.scene.fog=new THREE.FogExp2(0x08090b,.012);
     this.renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));this.renderer.outputColorSpace=THREE.SRGBColorSpace;
-    this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.12;
+    this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.08;
+    // Gentle self-shading preserves vehicle detail. Ground shading is handled
+    // by short soft contacts, so long cast shadows cannot obscure tile rules.
     this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     // Reflected regolith makes the shaded metal readable against a black sky.
     const envCanvas=document.createElement('canvas');envCanvas.width=128;envCanvas.height=64;const ec=envCanvas.getContext('2d'),gradient=ec.createLinearGradient(0,0,0,64);
-    gradient.addColorStop(0,'#030407');gradient.addColorStop(.48,'#08090c');gradient.addColorStop(.52,'#9a9c9e');gradient.addColorStop(1,'#626568');ec.fillStyle=gradient;ec.fillRect(0,0,128,64);
+    gradient.addColorStop(0,'#151a24');gradient.addColorStop(.48,'#303945');gradient.addColorStop(.52,'#acb1b6');gradient.addColorStop(1,'#7e8791');ec.fillStyle=gradient;ec.fillRect(0,0,128,64);
     const env=new THREE.CanvasTexture(envCanvas);env.colorSpace=THREE.SRGBColorSpace;env.mapping=THREE.EquirectangularReflectionMapping;
     const pmrem=new THREE.PMREMGenerator(this.renderer);this.scene.environment=pmrem.fromEquirectangular(env).texture;this.scene.environmentIntensity=.85;env.dispose();pmrem.dispose();
     host.append(this.renderer.domElement);
     this.camera=new THREE.PerspectiveCamera(43,1,.05,180);this.camera.position.set(0,18,16);this.target=V(0,0,0);
-    this.scene.add(new THREE.HemisphereLight(0xcbd8ed,0x35312a,.5));
-    this.sun=new THREE.DirectionalLight(0xfafaff,3.8);this.sun.position.set(-16,15,-10);this.sun.castShadow=true;
-    this.sun.shadow.mapSize.set(2048,2048);Object.assign(this.sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18,near:.1,far:75});
-    this.sun.shadow.bias=-.0002;this.sun.shadow.normalBias=.018;this.scene.add(this.sun);
+    this.scene.add(new THREE.HemisphereLight(0xe8eef8,0x8793a3,1.05));
+    this.scene.add(new THREE.AmbientLight(0xe5eaf0,.12));
+    this.sun=new THREE.DirectionalLight(0xfff8ef,2.8);this.sun.position.set(-12,20,8);this.sun.castShadow=true;this.sun.shadow.intensity=.3;
+    this.sun.shadow.mapSize.set(1024,1024);Object.assign(this.sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18,near:.1,far:75});this.sun.shadow.normalBias=.025;this.sun.shadow.bias=-.0002;this.scene.add(this.sun);
     this.textures=surfaceTextures();this.models=makeModels(this.textures);
+    // Independent storage avoids reusing the fallback's smaller GPU allocation.
+    this.rockTexture=new THREE.Texture();this.rockTexture.colorSpace=THREE.SRGBColorSpace;this.rockTexture.wrapS=this.rockTexture.wrapT=THREE.RepeatWrapping;this.rockTexture.repeat.set(2,2);this.rockTexture.anisotropy=8;
     this.staticGroup=new THREE.Group();this.dynamicGroup=new THREE.Group();this.effects=new THREE.Group();
     this.scene.add(this.staticGroup,this.dynamicGroup,this.effects);
     this.makeGround();this.rovers=colours.map(c=>this.models.rover(c));this.rovers.forEach(r=>this.dynamicGroup.add(r.root));
     this.lander=this.models.lander();this.dynamicGroup.add(this.lander);
     this.makeEffects();
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(host);this.resize();
-    this.textures.ready.then(result=>{this.host.dataset.material=result;if(this.chapter)this.render(this.lastTime||0);});
+    this.textures.ready.then(result=>{this.rockTexture.image=this.textures.albedo.image;this.rockTexture.needsUpdate=true;this.host.dataset.material=result;if(this.chapter)this.render(this.lastTime||0,this.lastTransitionProgress??1);});
   }
   resize(){const w=this.host.clientWidth,h=this.host.clientHeight;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
   coord(x,y,height=0){const p=V(x-this.map.width/2+.5,0,this.map.height/2-y-.5);p.y=elevation(p.x,p.z)+height;return p;}
   makeGround(){
-    const geometry=new THREE.PlaneGeometry(95,95,300,300);geometry.rotateX(-Math.PI/2);const p=geometry.attributes.position;
+    const geometry=new THREE.PlaneGeometry(95,95,220,220);geometry.rotateX(-Math.PI/2);const p=geometry.attributes.position;
     for(let i=0;i<p.count;i++)p.setY(i,elevation(p.getX(i),p.getZ(i)));geometry.computeVertexNormals();
     this.maskData=new Uint8Array(16*16*4).fill(255);this.mask=new THREE.DataTexture(this.maskData,16,16,THREE.RGBAFormat);this.mask.needsUpdate=true;
     this.uniforms={uKnowledge:{value:this.mask},uFog:{value:0},uGridSize:{value:new THREE.Vector2(16,16)}};
-    this.groundMat=new THREE.MeshStandardMaterial({color:0xb5b6b8,map:this.textures.albedo,bumpMap:this.textures.bump,bumpScale:.025,roughness:1});
+    this.groundMat=new THREE.MeshStandardMaterial({color:0xb9bdc2,map:this.textures.albedo,bumpMap:this.textures.bump,bumpScale:.012,roughness:1});
     this.groundMat.onBeforeCompile=shader=>{
       Object.assign(shader.uniforms,this.uniforms);
       shader.vertexShader='varying vec3 vTerrain;\n'+shader.vertexShader;
@@ -53,12 +57,12 @@ export class LunarCinema {
         vec2 uv=(floor(cell)+.5)/16.;
         float k=texture2D(uKnowledge,uv).r;
         if(cell.x<0.||cell.y<0.||cell.x>=uGridSize.x||cell.y>=uGridSize.y)k=0.;
-        diffuseColor.rgb*=mix(1.,.018+.982*k,uFog);`);
+        diffuseColor.rgb*=mix(1.,.055+.945*k,uFog);`);
     };
-    this.ground=new THREE.Mesh(geometry,this.groundMat);this.ground.receiveShadow=true;this.scene.add(this.ground);
-    const rng=random(41),rockGeo=new THREE.DodecahedronGeometry(1,0),rockMat=new THREE.MeshStandardMaterial({color:0x77766f,map:this.textures.albedo,roughness:1});
-    this.gravel=new THREE.InstancedMesh(rockGeo,rockMat,900);const dummy=new THREE.Object3D();
-    for(let i=0;i<900;i++){const x=(rng()-.5)*70,z=(rng()-.5)*70,s=.016+rng()*.055;dummy.position.set(x,elevation(x,z)+s*.18,z);dummy.rotation.set(rng()*3,rng()*6,rng()*3);dummy.scale.set(s,s*(.3+rng()*.6),s*(.7+rng()));dummy.updateMatrix();this.gravel.setMatrixAt(i,dummy.matrix);}this.gravel.receiveShadow=true;this.scene.add(this.gravel);
+    this.ground=new THREE.Mesh(geometry,this.groundMat);this.ground.receiveShadow=false;this.scene.add(this.ground);
+    const rng=random(41),rockGeo=new THREE.DodecahedronGeometry(1,0),rockMat=new THREE.MeshStandardMaterial({color:0x717982,roughness:1,flatShading:true});
+    this.gravel=new THREE.InstancedMesh(rockGeo,rockMat,500);const dummy=new THREE.Object3D();
+    for(let i=0;i<500;i++){const x=(rng()-.5)*70,z=(rng()-.5)*70,s=.012+rng()*.04;dummy.position.set(x,elevation(x,z)+s*.18,z);dummy.rotation.set(rng()*3,rng()*6,rng()*3);dummy.scale.set(s,s*(.3+rng()*.6),s*(.7+rng()));dummy.updateMatrix();this.gravel.setMatrixAt(i,dummy.matrix);}this.gravel.receiveShadow=true;this.scene.add(this.gravel);
     // Far craters break up the horizon, without creating extra blocked tiles.
     this.craters=new THREE.Group();this.scene.add(this.craters);
     for(const [x,z,r]of[[-19,-17,4.2],[22,-11,3.4],[-17,16,2.8],[7,-25,5.5],[27,21,4.7]]){
@@ -68,10 +72,10 @@ export class LunarCinema {
     }
   }
   makeEffects(){
-    this.glowMat=new THREE.MeshBasicMaterial({color:0x73d3cb,transparent:true,opacity:.22,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+    this.glowMat=new THREE.MeshBasicMaterial({color:0x70b9a4,transparent:true,opacity:.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
     this.memoryMat=new THREE.MeshBasicMaterial({color:0x62988f,transparent:true,opacity:.10,depthWrite:false});
     this.blockMat=new THREE.MeshBasicMaterial({color:0xf38c68,transparent:true,opacity:.25,depthWrite:false});
-    this.hiddenMat=new THREE.MeshBasicMaterial({color:0x02070c,transparent:true,opacity:.64,depthWrite:false});
+    this.hiddenMat=new THREE.MeshBasicMaterial({color:0x887896,transparent:true,opacity:.30,depthWrite:false});
     const geom=new THREE.PlaneGeometry(.94,.94);geom.rotateX(-Math.PI/2);this.tiles=[];
     for(let i=0;i<256;i++){const tile=new THREE.Mesh(geom,this.glowMat);tile.visible=false;this.effects.add(tile);this.tiles.push(tile);}
     this.ring=new THREE.Mesh(new THREE.RingGeometry(.56,.58,64),new THREE.MeshBasicMaterial({color:0x94ded5,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));this.ring.rotation.x=-Math.PI/2;this.effects.add(this.ring);
@@ -99,12 +103,14 @@ export class LunarCinema {
     const gridGeo=new THREE.BufferGeometry();gridGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
     this.grid=new THREE.LineSegments(gridGeo,new THREE.LineBasicMaterial({color:0xaaa99f,transparent:true,opacity:.16,depthWrite:false}));this.staticGroup.add(this.grid);
     this.hazards=[];this.pois=[];
-    const rng=random(231),rockMaterial=new THREE.MeshStandardMaterial({color:0x787872,map:this.textures.albedo,bumpMap:this.textures.bump,bumpScale:.12,roughness:.98});
+    const rng=random(231),rockMaterial=new THREE.MeshStandardMaterial({color:0x8a8e94,map:this.rockTexture,roughness:.96,flatShading:true});
     for(const cell of this.map.hazards){const group=new THREE.Group();group.position.copy(this.coord(...cell));
-      for(let i=0;i<4;i++){const geo=new THREE.SphereGeometry(.38+rng()*.15,16,10),p=geo.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j),y=p.getY(j),z=p.getZ(j),factor=1+.16*Math.sin(x*13+z*7)*Math.cos(y*9-x*3);p.setXYZ(j,x*factor,y*factor,z*factor);}geo.computeVertexNormals();const rock=new THREE.Mesh(geo,rockMaterial);rock.position.set((rng()-.5)*.43,.17+i*.075,(rng()-.5)*.44);rock.rotation.set(rng(),rng()*6,rng());rock.scale.y=.6+rng()*.6;rock.castShadow=rock.receiveShadow=true;group.add(rock);}this.staticGroup.add(group);this.hazards.push({group,cell});}
+      const footprint=new THREE.Mesh(new THREE.PlaneGeometry(.96,.96),new THREE.MeshBasicMaterial({color:0xb48b75,transparent:true,opacity:.08,depthWrite:false}));footprint.rotation.x=-Math.PI/2;footprint.position.y=.07;group.add(footprint);
+      const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V(-.47,.075,-.47),V(.47,.075,-.47),V(.47,.075,.47),V(-.47,.075,.47)]),new THREE.LineBasicMaterial({color:0xbaa18e,transparent:true,opacity:.25}));group.add(outline);
+      for(let i=0;i<3;i++){const geo=new THREE.IcosahedronGeometry(.3+rng()*.09,1),points=geo.attributes.position;for(let j=0;j<points.count;j++){const x=points.getX(j),y=points.getY(j),z=points.getZ(j),f=1+.12*Math.sin(x*11+z*7)*Math.cos(y*9);points.setXYZ(j,x*f,y*f,z*f);}geo.computeVertexNormals();const rock=new THREE.Mesh(geo,rockMaterial);rock.position.set((rng()-.5)*.27,.16+i*.06,(rng()-.5)*.27);rock.rotation.set(rng(),rng()*6,rng());rock.scale.y=.7+rng()*.5;group.add(rock);}this.staticGroup.add(group);this.hazards.push({group,cell});}
     for(const cell of this.map.pois){const group=new THREE.Group();group.position.copy(this.coord(...cell,.025));
-      const patch=new THREE.Mesh(new THREE.CircleGeometry(.39,24),new THREE.MeshStandardMaterial({color:0x9c8562,map:this.textures.albedo,roughness:.9,transparent:true,opacity:.8}));patch.rotation.x=-Math.PI/2;group.add(patch);
-      for(let i=0;i<7;i++){const mineral=new THREE.Mesh(new THREE.DodecahedronGeometry(.04+rng()*.045,0),new THREE.MeshStandardMaterial({color:0xb29b6b,roughness:.65,metalness:.15}));mineral.position.set((rng()-.5)*.6,.025,(rng()-.5)*.6);mineral.rotation.set(rng()*3,rng()*3,rng()*3);group.add(mineral);}
+      const patch=new THREE.Mesh(new THREE.CircleGeometry(.39,32),new THREE.MeshStandardMaterial({color:0x999087,map:this.rockTexture,roughness:1,transparent:true,opacity:.65}));patch.rotation.x=-Math.PI/2;group.add(patch);
+      for(let i=0;i<7;i++){const mineral=new THREE.Mesh(new THREE.DodecahedronGeometry(.04+rng()*.045,0),new THREE.MeshStandardMaterial({color:0xada082,roughness:.9,metalness:.05}));mineral.position.set((rng()-.5)*.6,.025,(rng()-.5)*.6);mineral.rotation.set(rng()*3,rng()*3,rng()*3);group.add(mineral);}
       const marker=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V(0,.10,-.22),V(.22,.1,0),V(0,.1,.22),V(-.22,.1,0)]),new THREE.LineBasicMaterial({color:0xe9be79,transparent:true,opacity:.65}));group.add(marker);this.staticGroup.add(group);this.pois.push({group,cell});}
   }
   line(index,points,colour=0x9fddd3,opacity=.7){
@@ -113,7 +119,7 @@ export class LunarCinema {
     points.forEach((p,i)=>attr.setXYZ(i,p.x,p.y,p.z));attr.needsUpdate=true;line.material.color.setHex(colour);line.material.opacity=opacity;return line;
   }
   arc(a,b){return new THREE.QuadraticBezierCurve3(a.clone(),a.clone().add(b).multiplyScalar(.5).add(V(0,1.6,0)),b.clone());}
-  shot(t,sample){
+  shot(t,sample,transitionProgress=1){
     const name=this.name,u=t/this.chapter.duration,r0=this.rovers[0].root.position.clone(),lander=this.lander.position.clone();
     let target=V(0,0,0),offset=V(10,15,17),fov=43;
     const at=(x,y,o)=>{target=this.coord(x,y,.2);offset=V(...o);};
@@ -124,7 +130,11 @@ export class LunarCinema {
     if(name==='lander')at(1,1,[2.6+u*2,2.5+u*2,3.6+u*2]);
     if(name==='rovers'||name==='assumptions'){
       at(1,1.6,[Math.sin(u*.65+.2)*6,4.5,Math.cos(u*.65+.2)*6]);
-      if(name==='rovers'&&t<16){const i=Math.min(2,Math.floor(t/5));target=this.rovers[i].root.position.clone();offset=V(2.1,1.6,2.7);}
+      if(name==='rovers'){
+        const i=Math.min(2,Math.floor(t/5)),previous=Math.max(0,i-1),handoff=i===0?1:ramp(t,i*5,i*5+1.2),wide=ramp(t,14,19);
+        const close=this.rovers[previous].root.position.clone().lerp(this.rovers[i].root.position,handoff);
+        target=close.lerp(target,wide);offset=V(2.1,1.6,2.7).lerp(offset,wide);
+      }
     }
     if(name==='credit'){target=r0.clone().lerp(lander,ramp(t,12,21)*.55);offset=V(3.1,4.1+u*2,4.7);}
     if(['sight-block','view','occlusion','peers'].includes(name)){at(5.5,5.1,[0,name==='peers'?12:10.5,.001]);}
@@ -140,24 +150,24 @@ export class LunarCinema {
     if(['reward','training','comparison','risks','evaluation'].includes(name)){target=V(0,0,0);offset=V(4,11,13);if(name==='evaluation'&&t>68)offset=V(lerp(4,13,ramp(t,68,85)),lerp(11,8,ramp(t,68,85)),lerp(13,18,ramp(t,68,85)));}
     if(this.camera.aspect<1)offset.multiplyScalar(1.3);
     const position=target.clone().add(offset);
-    if(this.transitionFrom&&t<2){const a=ramp(t,0,2);position.lerp(this.transitionFrom.position,1-a);target.lerp(this.transitionFrom.target,1-a);}
+    if(this.transitionFrom&&transitionProgress<1){position.lerp(this.transitionFrom.position,1-transitionProgress);target.lerp(this.transitionFrom.target,1-transitionProgress);}
     this.target.copy(target);this.camera.position.copy(position);this.camera.fov=fov;this.camera.lookAt(target);this.camera.updateProjectionMatrix();
   }
-  render(t){
-    this.lastTime=t;
+  render(t,transitionProgress=1){
+    this.lastTime=t;this.lastTransitionProgress=transitionProgress;
     const name=this.name,sample=sampleStory(this.story,t),{active,fraction,shown}=sample;
     this.paths.forEach(p=>p.visible=false);this.tiles.forEach(m=>m.visible=false);this.packet.visible=false;this.halo.visible=false;this.destination.visible=false;this.turnArc.visible=false;this.ring.visible=false;
     const stage=assembly.indexOf(name),isAssembly=stage>=0;
     this.ground.visible=name!=='grid';this.gravel.visible=!['grid','perspective','private-map'].includes(name);this.craters.visible=name!=='grid';
     this.groundMat.transparent=name==='surface';this.groundMat.opacity=name==='surface'?ramp(t,0,6):1;
-    this.grid.visible=true;this.grid.material.opacity=name==='grid'?.55:isAssembly?.18:['perspective','private-map'].includes(name)?.10:.18;
+    this.grid.visible=true;this.grid.material.color.setHex(name==='grid'?0xb2ced6:0x536d81);this.grid.material.opacity=name==='grid'?.7:isAssembly?.35:['perspective','private-map'].includes(name)?.22:.34;
     this.grid.geometry.setDrawRange(0,name==='grid'?Math.floor(ramp(t,0,9)*this.grid.geometry.attributes.position.count/2)*2:Infinity);
     const fog=['perspective','private-map'].includes(name);this.uniforms.uFog.value=fog?ramp(t,0,3):0;
     this.maskData.fill(0);const actor=shown.rovers[0],known=actor.known,current=new Set(actor.visible.map(key));
     for(const [k]of known){const [x,y]=k.split(',').map(Number);const i=(y*16+x)*4;this.maskData[i]=current.has(k)?255:100;this.maskData[i+3]=255;}this.mask.needsUpdate=true;
     this.hazards.forEach(({group,cell},i)=>{const a=name==='hazards'?ramp(t,i*.22,i*.22+1.4):1;group.visible=(!isAssembly||stage>=2)&&(!fog||known.has(key(cell)));group.scale.setScalar(Math.max(.001,a));});
     this.pois.forEach(({group,cell},i)=>{group.visible=(!isAssembly||stage>=3)&&(!fog||known.has(key(cell)));group.scale.setScalar(name==='points'?Math.max(.001,ramp(t,i*.4,i*.4+1.6)):1);});
-    this.lander.visible=(!isAssembly||stage>=4)&&!(name==='rovers'&&t<16);this.lander.scale.setScalar(name==='lander'?Math.max(.001,ramp(t,0,2)):1);
+    this.lander.visible=(!isAssembly||stage>=4)&&!(name==='rovers'&&t<16);this.lander.scale.setScalar(name==='lander'?Math.max(.001,ramp(t,0,2)):name==='rovers'?Math.max(.001,ramp(t,16,18)):1);
     shown.rovers.forEach((r,i)=>{
       const model=this.rovers[i],before=active?.frame.before.rovers[i]||r,after=active?.frame.after.rovers[i]||r,a=smooth(fraction);
       const from=this.coord(before.x,before.y),to=this.coord(after.x,after.y);model.root.position.copy(from).lerp(to,a);
@@ -167,7 +177,7 @@ export class LunarCinema {
       model.wheels.forEach(w=>w.rotation.x=moving?-a*5.4:0);model.body.rotation.z=moving?Math.sin(a*Math.PI*6)*.008:0;
       if(active&&fraction<1&&action==='forward'&&after.result!=='moved'){const d=directions[before.heading];model.root.position.add(V(d[0],0,-d[1]).multiplyScalar(Math.sin(a*Math.PI)*.11));}
       const isolate=['view','forward','turns','occlusion','sight-block'].includes(name);
-      model.root.visible=(!isAssembly||stage>=5)&&(name!=='rovers'||t>=16||i===Math.min(2,Math.floor(t/5)))&&(!isolate||i===0)&&(!fog||i===0||current.has(key([r.x,r.y])));
+      model.root.visible=(!isAssembly||stage>=5)&&(!isolate||i===0)&&(!fog||i===0||current.has(key([r.x,r.y])));
       if(i===0&&['forward','turns','actions','perspective','boundaries','collisions'].includes(name)){
         this.ring.visible=true;this.ring.position.copy(model.root.position).add(V(0,.09,0));
         if(active&&fraction<1&&action==='forward'){
@@ -191,7 +201,7 @@ export class LunarCinema {
           if(name==='sight-block'&&clear)continue;
           let end=this.coord(...cell,.09);
           if(!clear){const blocks=this.map.hazards.filter(([x,y])=>touchesCell([actor.x,actor.y],cell,x,y)).sort((a,b)=>Math.hypot(a[0]-actor.x,a[1]-actor.y)-Math.hypot(b[0]-actor.x,b[1]-actor.y));if(blocks.length)end=this.coord(...blocks[0],.24);}
-          this.line(i++,[this.coord(actor.x,actor.y,.25),end],clear?0x9bd8ca:0xf49c7e,clear?.28:.42);
+          this.line(i++,[this.coord(actor.x,actor.y,.25),end],clear?0x327f72:0xb96853,clear?.75:.9);
         }
       }
     }
@@ -227,7 +237,7 @@ export class LunarCinema {
       const transfer=active.frame.transfers[0],p=(transfer.recipient==='L'?this.lander:this.rovers[Number(transfer.recipient)].root).position;
       this.halo.visible=true;this.halo.position.copy(p).add(V(0,.10,0));this.halo.scale.setScalar(1+(t-active.at-active.length)*.5);this.halo.material.color.setHex(0xa9e8d4);this.halo.material.opacity=Math.max(0,.8-(t-active.at-active.length)*.25);
     }
-    this.shot(t,sample);this.renderer.render(this.scene,this.camera);
+    this.shot(t,sample,transitionProgress);this.renderer.render(this.scene,this.camera);
     return {...sample,map:this.map,positions:this.rovers.map(r=>r.root.position.clone()),camera:this.camera};
   }
 }
