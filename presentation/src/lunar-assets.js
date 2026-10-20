@@ -1,14 +1,15 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const colours = [0xf4b274, 0x70d6ce, 0xc3b5ef];
+export const colours = [0xd9a268, 0x69b8ae, 0xa69acb];
 export const smooth = v => { v = Math.max(0,Math.min(1,v)); return v*v*(3-2*v); };
 export const ramp = (t,a,b) => smooth((t-a)/(b-a));
 export const random = seed => { let s = seed; return () => { s = (Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; }; };
 const contactMaterial = new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,
-  uniforms:{colour:{value:new THREE.Color(0x7185a7)}},
+  uniforms:{colour:{value:new THREE.Color(0x536171)}},
   vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying vec2 vUv; uniform vec3 colour; void main(){float d=length((vUv-.5)*2.);float a=(1.-smoothstep(.1,1.,d))*.14;gl_FragColor=vec4(colour,a);}',
+  fragmentShader:'varying vec2 vUv; uniform vec3 colour; void main(){float d=length((vUv-.5)*2.);float a=(1.-smoothstep(.05,1.,d))*.10;gl_FragColor=vec4(colour,a);}',
 });
 export function contactShadow(width=1.15,depth=1.05){
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),contactMaterial);
@@ -48,6 +49,15 @@ export function surfaceTextures() {
   p.fillStyle='#111d31';p.fillRect(0,0,256,256);
   for(let x=0;x<4;x++) for(let y=0;y<8;y++) { p.fillStyle=`hsl(${220+rng()*12},29%,${15+rng()*9}%)`;p.fillRect(x*64+3,y*32+2,58,27);p.fillStyle='#a4a2ad66';p.fillRect(x*64+18,y*32+2,1,27);p.fillRect(x*64+45,y*32+2,1,27); }
   const solar=new THREE.CanvasTexture(panel);solar.colorSpace=THREE.SRGBColorSpace;solar.anisotropy=8;
+  const foilCanvas=document.createElement('canvas');foilCanvas.width=foilCanvas.height=256;
+  const foilContext=foilCanvas.getContext('2d'),foilData=foilContext.createImageData(256,256);
+  for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+    const crease=Math.sin(x*.12+noise(x*.04,y*.04)*12)*Math.sin(y*.09+x*.025);
+    const shade=128+crease*26+noise(x*.25,y*.25)*12,k=(y*256+x)*4;
+    foilData.data[k]=foilData.data[k+1]=foilData.data[k+2]=shade;foilData.data[k+3]=255;
+  }
+  foilContext.putImageData(foilData,0,0);
+  const foilBump=new THREE.CanvasTexture(foilCanvas);foilBump.wrapS=foilBump.wrapT=THREE.RepeatWrapping;
   const ready=new Promise(resolve=>{
     new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}images/regolith.png`,loaded=>{
       // The generated bitmap has different dimensions from the immediate
@@ -58,27 +68,27 @@ export function surfaceTextures() {
       albedo.needsUpdate=bump.needsUpdate=true;loaded.dispose();resolve('generated');
     },undefined,()=>resolve('procedural-fallback'));
   });
-  return {albedo,bump,solar,ready};
+  return {albedo,bump,solar,foilBump,ready};
 }
 
 export function makeModels(textures) {
   const m={
-    white:new THREE.MeshStandardMaterial({color:0xd5d9dc,metalness:.25,roughness:.52}),
-    metal:new THREE.MeshStandardMaterial({color:0x9aabb6,metalness:.5,roughness:.45}),
-    dark:new THREE.MeshStandardMaterial({color:0x42536a,metalness:.05,roughness:.9}),
-    wheel:new THREE.MeshStandardMaterial({color:0x64748a,metalness:.1,roughness:.85}),
-    foil:new THREE.MeshStandardMaterial({color:0xc4b491,metalness:.12,roughness:.85}),
-    solar:new THREE.MeshStandardMaterial({color:0x8faed6,map:textures.solar,metalness:.15,roughness:.75}),
+    white:new THREE.MeshStandardMaterial({color:0xe5e7e5,metalness:.22,roughness:.38}),
+    metal:new THREE.MeshStandardMaterial({color:0xc5cdd1,metalness:.88,roughness:.29}),
+    dark:new THREE.MeshStandardMaterial({color:0x303942,metalness:.5,roughness:.52}),
+    wheel:new THREE.MeshStandardMaterial({color:0x56616a,metalness:.7,roughness:.58}),
+    foil:new THREE.MeshStandardMaterial({color:0xc9a568,metalness:.78,roughness:.43,bumpMap:textures.foilBump,bumpScale:.006}),
+    solar:new THREE.MeshPhysicalMaterial({color:0xb6c8e2,map:textures.solar,metalness:.38,roughness:.32,clearcoat:.35,clearcoatRoughness:.3}),
     lens:new THREE.MeshPhysicalMaterial({color:0x111c22,metalness:.9,roughness:.08,clearcoat:1}),
   };
   const mesh=(geo,mat,parent,pos=[0,0,0])=>{const o=new THREE.Mesh(geo,mat);o.position.set(...pos);o.castShadow=o.receiveShadow=true;parent.add(o);return o;};
-  const box=(s,mat,p,pos)=>mesh(new THREE.BoxGeometry(...s),mat,p,pos);
+  const box=(s,mat,p,pos)=>mesh(Math.min(...s)>.05?new RoundedBoxGeometry(...s,2,.015):new THREE.BoxGeometry(...s),mat,p,pos);
   function rod(a,b,r,mat,parent) { const from=new THREE.Vector3(...a),to=new THREE.Vector3(...b),d=to.clone().sub(from); const o=mesh(new THREE.CylinderGeometry(r,r,d.length(),8),mat,parent,from.add(to).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o; }
   function rover(colour) {
     const root=new THREE.Group(), body=new THREE.Group();root.add(body);const wheels=[];
     root.add(contactShadow());
     box([.52,.22,.68],m.foil,body,[0,.38,0]);box([.58,.045,.72],m.white,body,[0,.51,0]);
-    box([.54,.045,.70],new THREE.MeshStandardMaterial({color:colour,roughness:.9}),body,[0,.468,0]);
+    box([.54,.045,.70],new THREE.MeshStandardMaterial({color:colour,metalness:.4,roughness:.4}),body,[0,.468,0]);
     box([.44,.06,.53],m.dark,body,[0,.25,0]);
     for(const x of [-.38,.38]) for(const z of [-.25,.25]) {
       rod([x*.45,.34,z],[x,.21,z],.024,m.metal,body);

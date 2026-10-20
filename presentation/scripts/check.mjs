@@ -3,7 +3,7 @@ import { chapters, totalDuration, chapterStart } from '../src/content.js';
 import { canContact, visibleCells, clearLine } from '../src/rules.js';
 import { Simulation, example, makeEpisode } from '../src/simulation.js';
 import { storyboard, sampleStory } from '../src/storyboard.js';
-import { captionCues, captionAt } from '../src/captions.js';
+import { captionCues, captionAt, captionWindow } from '../src/captions.js';
 import { fastSeek, advanceSeek } from '../src/playback.js';
 assert(totalDuration >= 900 && totalDuration <= 1200, '15–20 minute runtime');
 assert.equal(new Set(chapters.map(c => c.id)).size, chapters.length);
@@ -83,5 +83,13 @@ for(const [from,to] of [[0,5],[20,15],[4,27]]){
   }
   assert.equal(previous,to,'Forward and reverse skips settle exactly');
 }
+const captionTrack=chapters.flatMap((c,i)=>captionCues(c.script,c.duration).map(cue=>({...cue,start:cue.start+chapterStart(i),end:cue.end+chapterStart(i)})));
+for(let i=0;i<captionTrack.length;i++){
+  const cue=captionTrack[i],window=captionWindow(captionTrack,(cue.start+cue.end)/2);
+  assert.equal(window.current,cue.text);
+  assert.deepEqual(window.upcoming,captionTrack.slice(i+1,i+3).map(c=>c.text),'Read-ahead stays correct across chapter boundaries and seeks');
+}
+assert.deepEqual(captionWindow([],0),{current:'',upcoming:[]});
+assert.deepEqual(captionWindow(captionTrack,totalDuration).upcoming,[],'The end of the film has no stale preview lines');
 console.log(`${chapters.length} chapters, ${totalDuration}s, ${chapters.reduce((n,c)=>n+c.script.split(/\s+/).length,0)} narration words. Rule and relay checks passed.`);
 console.log(chapters.map((c,i)=>`${String(i+1).padStart(2,'0')} ${chapterStart(i)}s ${c.title}`).join('\n'));

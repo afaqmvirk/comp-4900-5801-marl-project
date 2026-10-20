@@ -16,3 +16,10 @@ export function captionCues(script,duration){
   return chunks.map((c,i)=>{const start=at;at+=duration*c.weight/total;return {text:c.text,start,end:i===chunks.length-1?duration:at};});
 }
 export function captionAt(cues,time){return (cues.find(c=>time<c.end)||cues.at(-1))?.text||'';}
+
+// A single timeline lets the read-ahead continue into the next chapter.
+export function captionWindow(cues,time,previewCount=2){
+  if(!cues.length)return {current:'',upcoming:[]};
+  const found=cues.findIndex(c=>time<c.end),index=found<0?cues.length-1:found;
+  return {current:cues[index].text,upcoming:cues.slice(index+1,index+1+previewCount).map(c=>c.text)};
+}

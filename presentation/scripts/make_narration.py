@@ -37,12 +37,12 @@ doc = SimpleDocTemplate(str(out), pagesize=(612,792), leftMargin=48, rightMargin
 site = 'https://5801.afaq.mov/prelim'
 story = [Spacer(1,26), p('Cooperative lunar mapping','title'), p('Narration and speaking points','chapter'),
     p(f'{timing(data["totalDuration"])} film | 20 October 2026 | CMU Sans Serif','meta'),
-    p('The film shows the natural narration as short timed captions. This document keeps the full scripts, optional speaking points, and animation cues together for rehearsal. The next page has clickable chapter timings. Captions and this document use the same script.'),
+    p('Follow the current spoken line on screen, with the next two lines underneath so you can read ahead. This document keeps the full scripts, optional speaking points, and animation cues together for rehearsal. The next page has clickable chapter timings. The film and this document use the same script.'),
     p('The opening uses NASA lunar and CADRE photographs. It then moves into a textured 3D world, adding the environment one piece at a time. Close views and private-map views explain the rules before the complete gameplay excerpt.'),
-    p('The animation is a deterministic rule demonstration. It is not a trained policy, a validated terrain generator, or an experimental result. Surface texture, wheel detail, shadows, and smooth driving are visual illustrations of a discrete grid model. The proposed research uses exact sensing and localisation.'),
+    p('The film walks through the proposal\'s movement, sensing, and communication rules. The narration follows one idea at a time, from the team\'s motivation to the planned performance measurements. Technical demonstration notes and open team decisions appear after the scripts.'),
     Spacer(1,5), p('Playback','chapter'),
     p('Click anywhere or press Space to pause or resume. C hides or shows captions. Left/right arrows seek five seconds with a quick animation. Shift plus an arrow changes chapter with a short camera transition. N advances to the next action cue. Home returns to the opening; End opens evaluation. F or a double-click opens fullscreen. Timing links also support an offset, for example #view@20.'),
-    p('The narration is about 144 words per minute overall. Rehearse the handoffs and use pause whenever a visual needs more time. There is no recorded narration or text-to-speech track.','small'),
+    p(f'The narration averages about {round(sum(len(c["script"].split()) for c in data["chapters"])/data["totalDuration"]*60)} words per minute. Rehearse the handoffs and pause whenever a visual needs more time. Read the narration aloud as you follow the film.','small'),
     PageBreak(), p('Chapter timings','title')]
 rows=[]
 for c in data['chapters']:

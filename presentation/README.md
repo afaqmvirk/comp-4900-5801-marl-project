@@ -9,7 +9,8 @@ gameplay, reward, training, comparisons, risks, and performance measurement.
 The viewport is the picture. There are no slide titles, numbers, course labels,
 transport bars, chapter menus, or speaker views. Map labels, short object callouts,
 and timed spoken captions use locally bundled **CMU Sans Serif**, as does the
-narration PDF. Captions are visible by default; C hides or shows them.
+narration PDF. Captions show the current spoken line and the next two lines,
+including across chapter boundaries. C hides or shows the whole caption panel.
 
 ## Run and control
 
@@ -36,7 +37,7 @@ are in the PDF, keeping the film free of navigation furniture.
 [Narration and optional speaking points](https://5801.afaq.mov/prelim/narration.pdf)
 contains the new script, one chapter per page, camera cues, chapter timings,
 source/image credits, and open proposal decisions. Read it separately from the
-film, or follow the short natural spoken captions on screen. There is no
+film, or follow the conversational captions and read ahead on screen. There is no
 recorded audio or text-to-speech track.
 
 ```powershell
@@ -53,10 +54,11 @@ PDF after editing that file.
 
 - `src/lunar-world.js`: full-screen perspective camera director, textured lunar
   terrain, soft contact shading, vehicle motion, sensing masks, fog of war,
-  packet paths. Long ground shadows are disabled so tile rules remain visible;
-  vehicles retain gentle self-shading.
+  packet paths. A high soft light casts short, pale shadows so tile rules remain
+  visible. Warm silver and gold materials retain highlights and gentle shading.
 - `src/lunar-assets.js`: matching rover models, lander, terrain material,
-  solar-cell material, decorative relief, reflected-ground lighting.
+  solar-cell material, subtle thermal-foil relief, bevelled body edges, decorative
+  terrain relief, and reflected-ground lighting.
 - `src/storyboard.js`: once-only timed actions, computed through the rule simulator.
 - `src/simulation.js` and `src/rules.js`: exact visibility and corner occlusion,
   square radio bounds, simultaneous movement conflicts, private maps,

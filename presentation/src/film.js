@@ -3,7 +3,7 @@ import { chapters, totalDuration, chapterStart } from './content.js';
 import { LunarCinema } from './lunar-world.js';
 import { ramp } from './lunar-assets.js';
 import { photos, memorySVG, trainingSVG, chartSVG, comparisonSVG, riskSVG } from './overlays.js';
-import { captionCues, captionAt } from './captions.js';
+import { captionCues, captionWindow } from './captions.js';
 import { fastSeek, advanceSeek } from './playback.js';
 
 const base=import.meta.env.BASE_URL;
@@ -18,13 +18,16 @@ document.querySelector('#app').innerHTML=`<main id="film" class="film" aria-labe
   <div id="glyph" aria-hidden="true"></div>
   <div id="credit" aria-hidden="true">+1</div>
   <div id="object-label" aria-hidden="true"></div>
-  <p id="captions" aria-label="Spoken narration" aria-live="off"></p>
+  <div id="captions" aria-label="Narration with upcoming lines" aria-live="off">
+    <p id="caption-current" aria-label="Current line"></p>
+    <div id="caption-upcoming" aria-label="Upcoming lines"><p></p><p></p></div>
+  </div>
   <p id="scene-summary" class="sr-only" aria-live="off"></p>
 </main>`;
 const $=s=>document.querySelector(s),film=$('#film');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let playing=!reduced,index=-1,clock=0,previous=performance.now(),lastFrame=0,transition=null,seekMotion=null,world,captionsVisible=true;
-const captions=chapters.map(c=>captionCues(c.script,c.duration));
+const captions=chapters.flatMap((c,i)=>captionCues(c.script,c.duration).map(cue=>({...cue,start:cue.start+chapterStart(i),end:cue.end+chapterStart(i)})));
 const aliases={mission:'motivation',terrain:'surface',start:'rovers',knowledge:'private-map','step-order':'relay',coverage:'reward',learning:'training',testing:'evaluation'};
 function parseHash(){const [raw,offset]=decodeURIComponent(location.hash.slice(1)).split('@');const id=aliases[raw]||raw;const i=Math.max(0,chapters.findIndex(c=>c.id===id));return {i,time:chapterStart(i)+Math.min(chapters[i].duration-.01,Math.max(0,Number(offset)||0))};}
 const initial=parseHash();clock=initial.time;
@@ -67,7 +70,9 @@ function draw(){
   const c=chapters[index],t=Math.max(0,clock-chapterStart(index));film.dataset.time=clock.toFixed(2);film.dataset.localTime=t.toFixed(2);film.dataset.playing=String(playing);
   const transitionProgress=transition?ramp(transition.elapsed,0,transition.duration):1;
   film.dataset.seeking=String(!!seekMotion||!!transition);film.dataset.transition=transitionProgress.toFixed(3);
-  const caption=captionAt(captions[index],t);if($('#captions').textContent!==caption)$('#captions').textContent=caption;
+  const caption=captionWindow(captions,clock),lines=[$('#caption-current'),...$('#caption-upcoming').children];
+  [caption.current,...caption.upcoming].forEach((text,i)=>{if(lines[i].textContent!==text)lines[i].textContent=text;});
+  for(let i=caption.upcoming.length+1;i<lines.length;i++)lines[i].textContent='';
   $('#captions').hidden=!captionsVisible;$('#captions').style.opacity=transitionProgress;
   const prologue=c.id==='motivation'||(c.id==='question'&&t<2.5);
   $('#prologue').style.opacity=(c.id==='motivation'?1:c.id==='question'?1-ramp(t,0,2.5):0)*transitionProgress;
