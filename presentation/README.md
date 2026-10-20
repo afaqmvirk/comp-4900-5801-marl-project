@@ -67,12 +67,17 @@ PDF after editing that file.
 - `src/annotations.js`: camera-anchored pen-style circles, curved arrows, and
   short CMU Sans callouts. Marks draw during playback and hold fully when paused.
 - `src/storyboard.js`: once-only timed actions, computed through the rule simulator.
+- `src/focus.js`: narration-selected subjects and actual peer-only reception
+  highlights. Matching ground halos and subdued teammates resolve references
+  such as "this rover" without extra explanatory text.
 - `src/simulation.js` and `src/rules.js`: exact visibility and corner occlusion,
   square radio bounds, simultaneous movement conflicts, private maps,
   recipient-specific oldest-first packets, automatic reception, end-of-step
   delivery, next-step forwarding, and locked multi-step sends.
 - `src/overlays.js`: photographs, actual private/lander map records, small action
   glyphs, training diagram, and clearly illustrative coverage curves.
+- `src/communication.js`: real packet contents, separate peer and lander map
+  updates, and a shared coordinate followed through consecutive deliveries.
 
 These are scripted demonstrations, not learned policies or research results.
 The 16-by-16 assembly layout is illustrative, not an accepted generator output.

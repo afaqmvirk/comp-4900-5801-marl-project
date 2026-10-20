@@ -19,8 +19,10 @@ const span = (id, fragment, a = 0, b = 1) => {
 };
 export function retimeEvents(id, events) {
   const plans = {
+    question: () => [span(id,'Or it could send',.12,.85),span(id,'That teammate',.05,.85)],
     credit: () => [span(id, 'As it drives'), span(id, 'Now the rover sends'), span(id, 'Watch what happens', 0, .7)],
     'radio-block': () => [span(id, 'Watch the sender', 0, .48), span(id, 'Watch the sender', .5, 1)],
+    boundaries: () => [span(id,'Watch this attempt',.08,.75),span(id,'Hazards and the grid',.15,.6),span(id,'After each move',.08,.7)],
     forward: () => [span(id, 'Watch the next tile', .2, 1), span(id, 'At the next step', 0, .9)],
     turns: () => [span(id, 'Here it turns left', 0, .42), span(id, 'Here it turns left', .48, 1), span(id, 'Now it turns right', 0, .43), span(id, 'Now it turns right', .48, 1)],
     collisions: () => [[2.39, 4.1], [4.3, 6.3], [6.48, 9.5], [9.9, 10.9], [11, 12], [12.2, 14.3]],
@@ -30,7 +32,7 @@ export function retimeEvents(id, events) {
     'private-map': () => [[.8, 2.5], [2.7, 4.5], [4.7, 6.8], [7.1, 9.1], [9.3, 11.4], [23.8, 26.4], [34.1, 37.5]],
     actions: () => [[3.15, 4], [4.05, 4.9], [4.95, 5.9], span(id, 'It can also wait'), span(id, 'Or it can send', 0, .95), span(id, 'Watch this rover', 0, .95)],
     packet: () => [span(id, 'The protocol picks the contents')],
-    'mission-memory': () => [span(id,'A peer handoff'),span(id,'A packet to the lander')],
+    'mission-memory': () => [span(id,'A peer handoff',0,.75),span(id,'A packet to the lander',0,.75)],
     relay: () => [span(id, 'In the first step'), span(id, 'On the next step'), [42, 45]],
     perspective: () => [[6.94, 8.7], [8.8, 10.6], [10.76, 12.7], [12.8, 14.7], [15, 17.5], [18.06, 21.5], [22.22, 26.6], [28, 30.7]],
     reward: () => [[1, 3], [11.8, cue(id, 'A new correct record')], span(id, 'A duplicate', 0, .8)],

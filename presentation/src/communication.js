@@ -39,6 +39,12 @@ function mapPanel(map, known, x, y, width, colour, highlights = [], spotlight = 
   return { html: `<g>${cells}</g>`, width, height, cell: size, point: record => ({ x: x + (record.x + .5) * size, y: y + (map.height - record.y - .5) * size }) };
 }
 
+/** A small existing inset can keep the same coordinate marked before and after delivery. */
+export function recordMemorySVG(map, known, colour = C.lander, spotlight = null) {
+  const width = map.width * 18, height = map.height * 18;
+  return `<svg viewBox="-5 -5 ${width + 10} ${height + 10}" role="img" aria-label="Stored records; the outlined coordinate is ${spotlight ? escape(key(spotlight)) : 'the current example'}">${mapPanel(map, known, 0, 0, width, colour, [], spotlight).html}</svg>`;
+}
+
 const wrap = (kind, contents, opacity = 1) => `<svg viewBox="0 0 1920 1080" class="communication-diagram" role="img" aria-label="${kind}" style="overflow:visible"><g opacity="${opacity}">${contents}</g></svg>`;
 const panel = (x, y, width, height) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="12" fill="#061117" fill-opacity=".92" stroke="#a5c9bf" stroke-opacity=".19"/>`;
 
@@ -135,8 +141,11 @@ export function relaySVG(info, time, timing = {}) {
   const left = mapPanel(info.map, peerKnown, 1260, 170, 264, C.rover[relay], peerDone ? newRecords : [], spotlight);
   const right = mapPanel(info.map, landerKnown, 1562, 170, 264, C.lander, landerDone ? forward.packet : [], spotlight);
   const opacity = ramp(time, timing.showAt ?? 0, (timing.showAt ?? 0) + 1.2) * (timing.fadeAt === undefined ? 1 : 1 - ramp(time, timing.fadeAt, timing.fadeAt + 1.5));
+  const mapFocus = .28 + .72 * ramp(time, (timing.focusAt ?? peer.at) - .8, (timing.focusAt ?? peer.at) + .8);
   let contents = panel(1230, 82, 632, 540);
-  contents += text(1260, 133, `R${relay + 1}`, C.rover[relay], 28) + text(1826, 133, 'Lander', C.lander, 28, 'text-anchor="end"');
+  // During “this explorer”, the actual rover in the world takes visual priority.
+  // Receiver maps become prominent when the first transmission begins.
+  contents += `<g opacity="${mapFocus}">` + text(1260, 133, `R${relay + 1}`, C.rover[relay], 28) + text(1826, 133, 'Lander', C.lander, 28, 'text-anchor="end"');
   contents += left.html + right.html;
   if (spotlight) {
     contents += text(1544, 404, `(${spotlight.x}, ${spotlight.y})`, '#ecdfbd', 24, 'text-anchor="middle"');
@@ -145,6 +154,7 @@ export function relaySVG(info, time, timing = {}) {
     const landerPulse = landerDone ? 1 - ramp(time, lander.at + lander.length, lander.at + lander.length + 3) : 0;
     for (const [point, pulse] of [[a, peerPulse], [b, landerPulse]]) if (pulse > 0) contents += `<circle cx="${point.x}" cy="${point.y}" r="${left.cell * .65 + (1 - pulse) * 15}" fill="none" stroke="#fff0c9" stroke-width="2.5" opacity="${pulse}"/>`;
   }
+  contents += '</g>';
   const phaseRow = (event, y, label, senderName, receiverName, colour, done) => {
     if (!event) return '';
     const progress = ramp(time, event.at, event.at + event.length), alpha = time >= event.at ? 1 : .35;
@@ -157,4 +167,59 @@ export function relaySVG(info, time, timing = {}) {
   contents += phaseRow(peer, 477, 't', `R${handoff.sender + 1}`, `R${relay + 1}`, C.rover[handoff.sender], peerDone);
   contents += phaseRow(lander, 552, 't + 1', `R${relay + 1}`, 'Lander', C.rover[relay], landerDone);
   return wrap('Two consecutive relay steps: first the teammate map changes, then the same record reaches the lander', contents, opacity);
+}
+
+/**
+ * The chosen cell must be absent from both receiving maps before their own
+ * addressed deliveries. Initially shared cells can never become the spotlight.
+ */
+export function missionMemoryLesson(info, timing = {}) {
+  const lesson = relayLesson(info, timing);
+  if (!lesson?.spotlight || !lesson.lander) return null;
+  const { peer, relay, lander, spotlight } = lesson, recordKey = key(spotlight);
+  if (peer.frame.before.rovers[relay].known.has(recordKey) || peer.frame.before.lander.has(recordKey) || lander.frame.before.lander.has(recordKey)) return null;
+  return { ...lesson, recordKey, peerKnown: info.shown.rovers[relay].known, landerKnown: info.shown.lander };
+}
+
+/**
+ * Mission memory begins with the lander alone. At `peerAt`, the same lander map
+ * slides right while the teammate map appears on the left. `landerAt` shifts
+ * emphasis to the lander; all actual fills still use the sampled simulator.
+ * Optional cues: showAt, peerAt, landerAt, spotlightAt, fadeAt.
+ */
+export function missionMemorySVG(info, time, timing = {}) {
+  const lesson = missionMemoryLesson(info, timing);
+  if (!lesson) return '';
+  const { peer, handoff, relay, lander, forward, newRecords, spotlight, recordKey, peerKnown, landerKnown } = lesson;
+  const peerAt = timing.peerAt ?? peer.at, landerAt = timing.landerAt ?? lander.at;
+  const paired = ramp(time, peerAt, peerAt + .9), landerFocus = ramp(time, landerAt, landerAt + .65);
+  const showSpotlight = time >= (timing.spotlightAt ?? peerAt);
+  const peerDone = time >= peer.at + peer.length, landerDone = time >= lander.at + lander.length;
+  const opacity = ramp(time, timing.showAt ?? 0, (timing.showAt ?? 0) + 1.1) * (timing.fadeAt === undefined ? 1 : 1 - ramp(time, timing.fadeAt, timing.fadeAt + 1.2));
+  const leftX = 380, leftY = 182, leftWidth = 450;
+  const landerX = 660 + (1090 - 660) * paired, landerY = 164 + 18 * paired, landerWidth = 600 - 150 * paired;
+  const left = mapPanel(info.map, peerKnown, leftX, leftY, leftWidth, C.rover[relay], peerDone ? newRecords : [], showSpotlight ? spotlight : null);
+  const right = mapPanel(info.map, landerKnown, landerX, landerY, landerWidth, C.lander, landerDone ? forward.packet : [], showSpotlight ? spotlight : null);
+  const leftOpacity = paired * (1 - .38 * landerFocus), rightOpacity = 1 - .38 * paired * (1 - landerFocus);
+  let contents = `<rect x="292" y="88" width="1336" height="666" rx="16" fill="#061117" fill-opacity=".92" stroke="#a5c9bf" stroke-opacity=".15"/>`;
+  contents += `<g data-map-owner="R${relay + 1}" data-record="${recordKey}" data-record-known="${peerKnown.has(recordKey)}" opacity="${leftOpacity}">${text(leftX + leftWidth / 2, 143, `R${relay + 1}`, C.rover[relay], 30, 'text-anchor="middle"')}${left.html}</g>`;
+  contents += `<g data-map-owner="L" data-record="${recordKey}" data-record-known="${landerKnown.has(recordKey)}" opacity="${rightOpacity}">${text(landerX + landerWidth / 2, 125 + 18 * paired, 'Lander', C.lander, 30, 'text-anchor="middle"')}${right.html}</g>`;
+  // Only a coordinate is needed: the same outlined cell links the two memories.
+  contents += `<g opacity="${showSpotlight ? 1 : 0}">${text(960, 610 - 35 * paired, `(${spotlight.x}, ${spotlight.y})`, '#ecdfbd', 27, 'text-anchor="middle"')}</g>`;
+  const pulse = (map, event, colour) => {
+    const progress = ramp(time, event.at + event.length, event.at + event.length + 2.5);
+    if (time < event.at + event.length || progress >= 1) return '';
+    const point = map.point(spotlight);
+    return `<circle cx="${point.x}" cy="${point.y}" r="${map.cell * .63 + progress * 18}" fill="none" stroke="${colour}" stroke-width="3" opacity="${1 - progress}"/>`;
+  };
+  contents += `<g opacity="${paired}">${pulse(left, peer, C.rover[relay])}${pulse(right, lander, C.lander)}</g>`;
+  const link = (event, x1, x2, colour) => {
+    const progress = ramp(time, event.at, event.at + event.length), done = time >= event.at + event.length;
+    let html = arrow(x1, 658, x2, colour, .25) + line(`M${x1} 658H${x1 + (x2 - x1) * progress}`, colour, 3);
+    if (progress > 0 && progress < 1) html += tileSymbol(spotlight, x1 + (x2 - x1) * progress - 11, 647, 22, colour);
+    if (done) html += text((x1 + x2) / 2, 705, '✓', colour, 28, 'text-anchor="middle"');
+    return html;
+  };
+  contents += `<g opacity="${paired}">${text(342, 666, `R${handoff.sender + 1}`, C.rover[handoff.sender], 26)}${text(605, 666, `R${relay + 1}`, C.rover[relay], 26, 'text-anchor="middle"')}${text(1535, 666, 'Lander', C.lander, 26, 'text-anchor="end"')}${link(peer, 397, 556, C.rover[handoff.sender])}${link(lander, 660, 1390, C.rover[relay])}</g>`;
+  return wrap('The teammate map changes after a peer handoff; the lander changes only after its addressed delivery', contents, opacity);
 }

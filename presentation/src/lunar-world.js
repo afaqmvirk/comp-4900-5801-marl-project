@@ -4,6 +4,7 @@ import { colours, surfaceTextures, makeModels, elevation, random, smooth, ramp }
 import { directions, key, visibleCells, clearLine, canContact, touchesCell } from './rules.js';
 import { stroke, setStrokePoints } from './lunar-lines.js';
 import { cue, visualState } from './timeline.js';
+import { focusState, attentionLevels, receptionEmphasis } from './focus.js';
 
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 const lerp = THREE.MathUtils.lerp;
@@ -40,6 +41,14 @@ export class LunarCinema {
     this.scene.add(this.staticGroup,this.dynamicGroup,this.effects);
     this.makeGround();this.rovers=colours.map(c=>this.models.rover(c));this.rovers.forEach(r=>this.dynamicGroup.add(r.root));
     this.lander=this.models.lander();this.dynamicGroup.add(this.lander);
+    // Model factories share metal materials. Give each subject its own copies
+    // so directing attention cannot change another rover or the lander.
+    this.subjectMaterials=[...this.rovers.map(r=>r.root),this.lander].map(root=>{
+      const copies=new Map();root.traverse(mesh=>{if(!mesh.material)return;
+        const copy=material=>{if(!copies.has(material)){const clone=material.clone();clone.userData.baseColour=clone.color?.clone();clone.userData.baseEmissive=clone.emissive?.clone();copies.set(material,clone);}return copies.get(material);};
+        mesh.material=Array.isArray(mesh.material)?mesh.material.map(copy):copy(mesh.material);
+      });return [...copies.values()];
+    });
     this.makeEffects();
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(host);this.resize();
     this.textures.ready.then(result=>{this.rockTexture.image=this.textures.albedo.image;this.rockTexture.needsUpdate=true;this.host.dataset.material=result;if(this.chapter)this.render(this.lastTime||0,this.lastTransitionProgress??1);});
@@ -143,23 +152,37 @@ export class LunarCinema {
     if(name==='rovers'||name==='assumptions'){
       at(1,1.6,[Math.sin(u*.65+.2)*6,4.5,Math.cos(u*.65+.2)*6]);
       if(name==='rovers'){
-        const i=Math.min(2,Math.floor(t/5)),previous=Math.max(0,i-1),handoff=i===0?1:ramp(t,i*5,i*5+1.2),wide=ramp(t,14,19);
-        const close=this.rovers[previous].root.position.clone().lerp(this.rovers[i].root.position,handoff);
-        target=close.lerp(target,wide);offset=V(2.1,1.6,2.7).lerp(offset,wide);
+        const focus=focusState(name,t),close=focus.target!==null;
+        target=close?this.rovers[focus.target].root.position.clone():this.coord(1,1.5,.2);
+        offset=close?V(.01,7,1.6):V(0,9,.001);
       }
     }
     if(name==='credit'){target=r0.clone().lerp(lander,ramp(t,12,21)*.55);offset=V(3.1,4.1+u*2,4.7);}
     if(['sight-block','view','occlusion','peers'].includes(name)){at(5.5,5.1,[0,name==='peers'?12:10.5,.001]);}
-    if(name==='view'){target=r0.clone().add(V(0,0,-2.2).applyAxisAngle(V(0,1,0),this.rovers[0].root.rotation.y));offset=V(0,16,.001);}
-    if(name==='peers'){const start=cue(name,'For the radio range'),zoom=ramp(t,start,start+4);at(7.5,lerp(9,7,zoom),[0,lerp(12,22,zoom),.001]);}
+    if(['view','occlusion','sight-block'].includes(name)){target=r0.clone().add(V(0,0,-2).applyAxisAngle(V(0,1,0),this.rovers[0].root.rotation.y));offset=V(0,16,.001);}
+    if(name==='peers'){
+      const start=cue(name,'For the radio range'),zoom=ramp(t,start,start+4);
+      target=r0.clone().add(V(0,0,-2).applyAxisAngle(V(0,1,0),this.rovers[0].root.rotation.y)).lerp(this.coord(7,7,.2),zoom);
+      offset=V(0,lerp(16,22,zoom),.001);
+    }
     if(name==='collisions')at(5,3,[0,8,.001]);
     if(name==='radio-block')at(6,3.9,[1.5,9,6]);
     if(name==='boundaries'){target=lander.clone().add(V(.5,.1,0));offset=V(3.2,3.2,4.3);}
     if(['forward','turns','actions'].includes(name)){target=r0.clone().add(V(0,.15,-.35));offset=V(lerp(2.2,.1,ramp(t,0,12)),lerp(5,8,ramp(t,0,12)),lerp(5,.5,ramp(t,0,12)));}
-    if(['private-map','perspective'].includes(name)){target=r0.clone().add(V(0,0,-1.5));offset=V(.01,name==='perspective'?8.3:10,1.1);}
+    if(['private-map','perspective'].includes(name)){
+      target=r0.clone().add(V(0,0,-1.5));offset=V(.01,13,1.1);
+      if(name==='perspective'){
+        const incoming=receptionEmphasis(name,t,this.story),pull=ramp(t,cue(name,'Now a teammate'),cue(name,'Now a teammate')+2);
+        if(incoming.records.length){const centre=incoming.records.reduce((sum,r)=>sum.add(this.coord(r.x,r.y)),V(0,0,0)).multiplyScalar(1/incoming.records.length);target.lerp(r0.clone().lerp(centre,.55),pull);offset.y=lerp(13,17,pull);}
+      }
+    }
     if(name==='packet'){target=this.coord(7,3,.3);offset=V(3,7,9);}
     if(name==='mission-memory'){target=lander.clone();offset=V(3,6,6);}
-    if(['question','relay'].includes(name)){target=this.coord(5.5,3,.2);offset=V(1,10,10);if(name==='relay'&&t>20){target.lerp(lander,.38*ramp(t,20,29));offset=V(2,8,9);}}
+    if(['question','relay'].includes(name)){
+      const explorer=this.rovers[1].root.position.clone(),wide=ramp(t,name==='question'?3:1.2,name==='question'?7:3.35);
+      target=explorer.lerp(this.coord(5.5,3,.2),wide);offset=V(1,6.2,6.2).lerp(V(1,10,10),wide);
+      if(name==='relay'&&t>20){target.lerp(lander,.38*ramp(t,20,29));offset=V(2,8,9);}
+    }
     if(['reward','training','comparison','risks','evaluation'].includes(name)){target=V(0,0,0);offset=V(4,11,13);if(name==='evaluation'&&t>68)offset=V(lerp(4,13,ramp(t,68,85)),lerp(11,8,ramp(t,68,85)),lerp(13,18,ramp(t,68,85)));}
     if(['packet','relay','lander','credit'].includes(name))offset.multiplyScalar(1.12);
     if(this.camera.aspect<1)offset.multiplyScalar(1.3);
@@ -173,12 +196,14 @@ export class LunarCinema {
   }
   render(t,transitionProgress=1){
     this.lastTime=t;this.lastTransitionProgress=transitionProgress;
-    const name=this.name,sample=sampleStory(this.story,t),{active,fraction,shown}=sample,sightStops=[];
+    const name=this.name,sample=sampleStory(this.story,t),{active,fraction,shown}=sample,sightStops=[],clearSightEnds=[],focus=focusState(name,t);
     let radioEnd=null,radioOkay=false;
     this.paths.forEach(p=>p.visible=false);this.tiles.forEach(m=>{m.visible=false;m.rotation.y=0;});this.packet.visible=false;this.halo.visible=false;this.halo.material.opacity=.8;this.destination.visible=false;this.turnArc.visible=false;this.ring.visible=false;
     const stage=assembly.indexOf(name),isAssembly=stage>=0;
     this.ground.visible=name!=='grid';this.gravel.visible=!['grid','perspective','private-map'].includes(name);this.craters.visible=name!=='grid';
-    this.groundMat.transparent=name==='surface';this.groundMat.opacity=name==='surface'?ramp(t,0,6):1;
+    this.groundMat.opacity=name==='surface'?ramp(t,0,6):1;
+    const groundTransparent=this.groundMat.opacity<1;
+    if(this.groundMat.transparent!==groundTransparent){this.groundMat.transparent=groundTransparent;this.groundMat.needsUpdate=true;}
     const teaching=['sight-block','view','occlusion','peers','private-map','perspective','packet','relay'].includes(name);
     this.grid.visible=true;this.grid.material.color.setHex(0xf4f5f3);this.grid.material.linewidth=name==='grid'?2.8:teaching?1.6:2.1;this.grid.material.opacity=name==='grid'?.9:teaching?.27:.5;
     this.groundMat.bumpScale=teaching?.007:.012;
@@ -188,7 +213,7 @@ export class LunarCinema {
     for(const [k]of known){const [x,y]=k.split(',').map(Number);const i=(y*16+x)*4;this.maskData[i]=current.has(k)?255:100;this.maskData[i+3]=255;}this.mask.needsUpdate=true;
     this.hazards.forEach(({group,cell},i)=>{const a=name==='hazards'?ramp(t,i*.22,i*.22+1.4):1;group.visible=(!isAssembly||stage>=2)&&(!fog||known.has(key(cell)));group.scale.setScalar(Math.max(.001,a));});
     this.pois.forEach(({group,cell,beacon,core,orbit},i)=>{group.visible=(!isAssembly||stage>=3)&&(!fog||known.has(key(cell)));group.scale.setScalar(name==='points'?Math.max(.001,ramp(t,i*.4,i*.4+1.6)):1);beacon.scale.setScalar(teaching?.62:1);beacon.position.y=.72+Math.sin(t*1.4+i*.8)*.065;core.rotation.set(t*.2,t*.35,0);orbit.rotation.z=t*.35;});
-    this.lander.visible=(!isAssembly||stage>=4)&&!(name==='rovers'&&t<16);this.lander.scale.setScalar(name==='lander'?Math.max(.001,ramp(t,0,2)):name==='rovers'?Math.max(.001,ramp(t,16,18)):1);
+    this.lander.visible=(!isAssembly||stage>=4);this.lander.scale.setScalar(name==='lander'?Math.max(.001,ramp(t,0,2)):1);
     shown.rovers.forEach((r,i)=>{
       const model=this.rovers[i],before=active?.frame.before.rovers[i]||r,after=active?.frame.after.rovers[i]||r,a=smooth(fraction);
       const from=this.coord(before.x,before.y),to=this.coord(after.x,after.y);model.root.position.copy(from).lerp(to,a);
@@ -207,6 +232,18 @@ export class LunarCinema {
         if(active&&fraction<1&&['left','right'].includes(action)){this.turnArc.visible=true;this.turnArc.position.copy(model.root.position);this.turnArc.rotation.y=-before.heading*Math.PI/2+(action==='left'?Math.PI/2:0);}
       }
     });
+    const brightness=[...attentionLevels(focus),focus.target==='L'||!focus.strength?1:.5];
+    this.subjectMaterials.forEach((materials,i)=>materials.forEach(material=>{
+      const level=brightness[i]**3;
+      if(material.userData.baseColour)material.color.copy(material.userData.baseColour).multiplyScalar(level);
+      if(material.userData.baseEmissive)material.emissive.copy(material.userData.baseEmissive).multiplyScalar(level);
+      if('envMapIntensity' in material)material.envMapIntensity=level;
+    }));
+    if(focus.strength){
+      const selected=focus.target==='L'?this.lander:this.rovers[focus.target].root;
+      this.ring.visible=selected.visible;this.ring.position.copy(selected.position).add(V(0,.11,0));this.ring.scale.setScalar(focus.target==='L'?1.4:1.12);
+      this.ring.material.color.setHex(focus.target==='L'?0xe4c48d:colours[focus.target]);this.ring.material.opacity=.95;
+    }else this.ring.scale.setScalar(1);
     if(['view','forward','turns','occlusion','sight-block'].includes(name))this.lander.visible=false;
     const showSight=['sight-block','view','occlusion','peers','private-map','perspective'].includes(name);
     if(showSight){
@@ -224,13 +261,18 @@ export class LunarCinema {
           if(name==='sight-block'&&clear)continue;
           let end=this.coord(...cell,.09);
           if(!clear){const blocks=this.map.hazards.filter(([x,y])=>touchesCell([actor.x,actor.y],cell,x,y)).sort((a,b)=>Math.hypot(a[0]-actor.x,a[1]-actor.y)-Math.hypot(b[0]-actor.x,b[1]-actor.y));if(blocks.length)end=this.coord(...blocks[0],.24);}
-          this.line(i++,[this.coord(actor.x,actor.y,.25),end],clear?0x88d3bd:0xf1a78b,clear?.65:.95);
+          this.line(i++,[this.rovers[0].root.position.clone().add(V(0,.25,0)),end],clear?0x88d3bd:0xf1a78b,clear?.65:.95);
           if(!clear)sightStops.push(end);
+          else {
+            const original=this.story.initial.rovers[0];
+            const originalFootprint=visibleCells([original.x,original.y],directions[original.heading],this.map.width,this.map.height,[]);
+            if(originalFootprint.some(p=>key(p)===key(cell))&&!original.visible.some(p=>key(p)===key(cell))&&!this.map.hazards.some(p=>key(p)===key(cell)))clearSightEnds.push(end);
+          }
         }
       }
     }
     if(name==='rovers'){
-      [this.map.lander,...this.map.rovers].forEach(([x,y],i)=>{const tile=this.tiles[i];tile.visible=t>17;tile.position.copy(this.coord(x,y,.08));tile.material=this.glowMat;});
+      [this.map.lander,...this.map.rovers].forEach(([x,y],i)=>{const tile=this.tiles[i];tile.visible=focus.target===null;tile.position.copy(this.coord(x,y,.08));tile.material=this.glowMat;});
     }
     if(name==='radio-block'){
       const a=this.rovers[0].root.position.clone().add(V(0,.9,0)),b=this.rovers[1].root.position.clone().add(V(0,.9,0));
@@ -242,8 +284,8 @@ export class LunarCinema {
     if(name==='peers'&&t>cue(name,'For the radio range')){
       const corners=[[actor.x-6,actor.y-6],[actor.x+6,actor.y-6],[actor.x+6,actor.y+6],[actor.x-6,actor.y+6],[actor.x-6,actor.y-6]].map(([x,y])=>this.coord(x,y,.10));this.line(0,corners,0x9bd3c5,.55);
     }
-    if(['question','comparison'].includes(name)&&t<13){
-      this.line(1,[[9,4],[9,3],[8,3],[7,3],[6,3],[5,3],[4,3],[3,3],[3,2],[2,2]].map(p=>this.coord(...p,.11)),0xeec48d,.8);
+    if(name==='question'&&t>=cue(name,'It could drive')&&t<cue(name,'Or it could send')){
+      this.line(1,[[9,4],[9,3],[8,3],[7,3]].map(p=>this.coord(...p,.11)),colours[1],.8);
     }
     if(active&&fraction<1){
       active.frame.transfers.forEach((transfer,i)=>{
@@ -262,7 +304,12 @@ export class LunarCinema {
       const transfer=active.frame.transfers[0],p=(transfer.recipient==='L'?this.lander:this.rovers[Number(transfer.recipient)].root).position;
       this.halo.visible=true;this.halo.position.copy(p).add(V(0,.10,0));this.halo.scale.setScalar(1+(t-active.at-active.length)*.5);this.halo.material.color.setHex(0xa9e8d4);this.halo.material.opacity=Math.max(0,.8-(t-active.at-active.length)*.25);
     }
+    const incoming=receptionEmphasis(name,t,this.story);
+    if(incoming.strength>0){
+      incoming.records.forEach((r,i)=>{const tile=this.tiles[160+i];tile.visible=true;tile.position.copy(this.coord(r.x,r.y,.1));tile.material=this.memoryMat;});
+      this.memoryMat.opacity=(.35+.18*Math.sin(t*5))*incoming.strength;
+    }
     this.shot(t,sample,transitionProgress);this.renderer.render(this.scene,this.camera);
-    return {...sample,map:this.map,positions:this.rovers.map(r=>r.root.position.clone()),camera:this.camera,sightStops,radioEnd,radioOkay};
+    return {...sample,map:this.map,positions:this.rovers.map(r=>r.root.position.clone()),camera:this.camera,sightStops,clearSightEnds,radioEnd,radioOkay,focus};
   }
 }

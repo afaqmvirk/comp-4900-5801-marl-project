@@ -1,23 +1,27 @@
 import { ramp } from './lunar-assets.js';
 
 export const photos = [
-  { file:'tycho.png', alt:'An oblique Lunar Reconnaissance Orbiter photograph of Tycho crater', from:0, to:12 },
-  { file:'apollo-terrain.jpg', alt:'Apollo 17 photograph of the lunar surface at Taurus-Littrow', from:10, to:21 },
-  { file:'cadre-rovers.jpg', alt:'Three NASA CADRE rovers and their base-station hardware in a JPL clean room', from:19, to:36 },
-  { file:'apollo-terrain.jpg', alt:'Distant rover and rough lunar terrain photographed during Apollo 17', from:34, to:55 },
+  { file:'tycho.png', alt:'An oblique Lunar Reconnaissance Orbiter photograph of Tycho crater', from:0, to:6.5 },
+  { file:'apollo-terrain.jpg', alt:'Apollo 17 photograph of the lunar surface at Taurus-Littrow', from:4.5, to:10.62 },
+  { file:'cadre-rovers.jpg', alt:'Three NASA CADRE rovers and their base-station hardware in a JPL clean room', from:8.62, to:23 },
+  { file:'apollo-terrain.jpg', alt:'Distant rover and rough lunar terrain photographed during Apollo 17', from:21, to:55 },
 ];
 const C={unknown:'#17242c',free:'#87b8b0',hazard:'#b88c7d',poi:'#cfb67f',lander:'#f0d29b'};
-export function memorySVG(map, known, colour='#89cfc4', active=null) {
+export function memorySVG(map, known, colour='#89cfc4', active=null, options={}) {
+  const highlights=Array.isArray(options)?options:options.highlights||options.records||[],strength=Math.max(0,Math.min(1,options.strength??1));
+  const received=new Set(strength>0?highlights.map(record=>`${record.x},${record.y}`).filter(k=>known.has(k)):[]);
+  const age=options.time===undefined?0:Math.max(0,options.time-(options.arrival??options.time)),pulse=.78+.22*Math.cos(age*Math.PI*2);
   const size=18,cell=(x,y)=>[x*size,(map.height-1-y)*size];let rects='';
   for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++){
     const record=known.get(`${x},${y}`),[px,py]=cell(x,y);let fill=record?(record.label==='free'?colour:C[record.label]):C.unknown;
     rects+=`<rect x="${px+1}" y="${py+1}" width="15.5" height="15.5" rx="1" fill="${fill}" opacity="${record?record.self===false?.73:1:.7}" stroke="#728a8f" stroke-opacity="${record?0:.12}"/>`;
     if(record?.label==='poi')rects+=`<circle cx="${px+9}" cy="${py+9}" r="4.5" fill="none" stroke="#f3deaa" stroke-width="1.5"/><circle cx="${px+9}" cy="${py+9}" r="2" fill="#fff0ca"/>`;
     if(record?.label==='hazard')rects+=`<path d="M${px+4} ${py+12}l4-7 6 7z" fill="#433d3a"/>`;
+    if(received.has(`${x},${y}`))rects+=`<rect class="received-record" data-received-record="${x},${y}" x="${px+.6}" y="${py+.6}" width="16.3" height="16.3" rx="1.4" fill="none" stroke="#bdf4df" stroke-width="${1.1+strength*.45}" opacity="${strength*pulse}"/>`;
   }
   const [lx,ly]=cell(...map.lander);rects+=`<path d="M${lx+5} ${ly+12}l1-8h6l1 8m-9 2 2-2m8 2-2-2" stroke="#fff0c6" stroke-width="1.3" fill="none"/>`;
   if(active){const [x,y]=cell(active.x,active.y);rects+=`<path d="M${x+9} ${y+3}l5 10-5-2-5 2z" fill="#e8fcf1" transform="rotate(${active.heading*90} ${x+9} ${y+9})"/>`;}
-  return `<svg viewBox="0 0 ${map.width*size} ${map.height*size}" role="img" aria-label="Stored tile records; dark cells are unknown">${rects}</svg>`;
+  return `<svg viewBox="0 0 ${map.width*size} ${map.height*size}" data-received-count="${received.size}" role="img" aria-label="Stored tile records; dark cells are unknown">${rects}</svg>`;
 }
 const roverIcon=(x,y,colour='#b7c3c4')=>`<g transform="translate(${x} ${y})" stroke="${colour}" stroke-width="3" fill="#121b21"><rect x="-27" y="-20" width="54" height="40" rx="4"/><path d="M-16-20v40M16-20v40M-27 0h54" stroke-opacity=".4"/><path d="M-35-13v10m0 6v10m70-26v10m0 6v10" stroke-width="9"/><path d="M0-20v-13m-9 0h18"/></g>`;
 const path=(d,c,width=3,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
@@ -67,15 +71,18 @@ export function chartSVG(t,kind='reward',options={}) {
   const progress=clamp(options.progress??ramp(t,evaluation?13:26,evaluation?35:42));
   const second=clamp(options.second??ramp(t,evaluation?36:40,evaluation?47:49));
   const comparison=clamp(options.comparison??second),final=clamp(options.final??ramp(t,45,50));
+  // The end marker belongs to the completed trace, including when the timeline
+  // requests final coverage before the line has finished drawing.
+  const finalOpacity=progress===1?final:0;
   const d1='M150 550H195V532H235V505H285V460H335V420H385V340H445V300H500V260H560V215H640V177H745V160H1045';
   const d2='M150 550H260V542H345V525H425V500H505V455H580V410H660V350H740V282H815V225H885V185H955V160H1045';
   const uid=`coverage-${kind}`;
-  return `<svg viewBox="0 0 1200 680" class="coverage-chart" role="img" aria-label="Illustration, not experimental results. Earlier and later delivery attain the same final lander coverage. Earlier delivery has a larger area under the coverage curve."><defs><clipPath id="${uid}-reveal"><rect x="145" y="80" width="${910*progress}" height="480"/></clipPath><linearGradient id="${uid}-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#93d8c7" stop-opacity=".15"/><stop offset="1" stop-color="#93d8c7" stop-opacity="0"/></linearGradient></defs><g opacity=".2">${[75,312.5,550].map(y=>path(`M150 ${y}H1045`,'#97aaa5',1)).join('')}</g>${path('M150 75V550H1063','#bccbc3',2)}${label(105,84,'100%','#b8c9bf','class="small"')}${label(111,558,'0%','#b8c9bf','class="small"')}${label(150,32,'Coverage','#d6e6df')}${label(1024,610,'Time','#bccbc3')}${label(992,32,'Illustration','#91a49b','class="small"')}<g clip-path="url(#${uid}-reveal)"><path d="${d1}V550H150Z" fill="url(#${uid}-area)" opacity="${1-comparison*.6}"/><path d="${d1}L955 160V185H885V225H815V282H740V350H660V410H580V455H505V500H425V525H345V542H260V550H150Z" fill="#93d8c7" fill-opacity="${.15*comparison}"/>${path(d1,'#9bded0',4)}<g opacity="${second}">${path(d2,'#e8b77e',4,'stroke-dasharray="10 7"')}</g></g><g opacity="${ramp(progress,.5,.75)}">${label(500,235,'Earlier','#9bded0')}</g><g opacity="${second*ramp(progress,.65,.85)}">${label(725,397,'Later','#e8b77e')}</g><g opacity="${final}">${path('M1072 550V160h-10m10 0h10','#d7cfab',1.7,'stroke-dasharray="3 7"')}<circle cx="1045" cy="160" r="7" fill="#e3d9b5" stroke="#0d2027" stroke-width="2"/></g></svg>`;
+  return `<svg viewBox="0 0 1200 680" class="coverage-chart" role="img" aria-label="Illustration, not experimental results. Earlier and later delivery attain the same final lander coverage. Earlier delivery has a larger area under the coverage curve."><defs><clipPath id="${uid}-reveal"><rect x="145" y="80" width="${910*progress}" height="480"/></clipPath><linearGradient id="${uid}-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#93d8c7" stop-opacity=".15"/><stop offset="1" stop-color="#93d8c7" stop-opacity="0"/></linearGradient></defs><g opacity=".2">${[75,312.5,550].map(y=>path(`M150 ${y}H1045`,'#97aaa5',1)).join('')}</g>${path('M150 75V550H1063','#bccbc3',2)}${label(105,84,'100%','#b8c9bf','class="small"')}${label(111,558,'0%','#b8c9bf','class="small"')}${label(150,32,'Coverage','#d6e6df')}${label(1024,610,'Time','#bccbc3')}${label(992,32,'Illustration','#91a49b','class="small"')}<g clip-path="url(#${uid}-reveal)"><path d="${d1}V550H150Z" fill="url(#${uid}-area)" opacity="${1-comparison*.6}"/><path d="${d1}L955 160V185H885V225H815V282H740V350H660V410H580V455H505V500H425V525H345V542H260V550H150Z" fill="#93d8c7" fill-opacity="${.15*comparison}"/>${path(d1,'#9bded0',4)}<g opacity="${second}">${path(d2,'#e8b77e',4,'stroke-dasharray="10 7"')}</g></g><g opacity="${ramp(progress,.5,.75)}">${label(500,235,'Earlier','#9bded0')}</g><g opacity="${second*ramp(progress,.65,.85)}">${label(725,397,'Later','#e8b77e')}</g><g data-coverage-final="true" opacity="${finalOpacity}">${path('M1072 550V160h-10m10 0h10','#d7cfab',1.7,'stroke-dasharray="3 7"')}<circle cx="1045" cy="160" r="7" fill="#e3d9b5" stroke="#0d2027" stroke-width="2"/></g></svg>`;
 }
 
 const pointOnRoute=(route,progress)=>{
   const p=clamp(progress)*(route.length-1),i=Math.min(route.length-2,Math.floor(p)),f=p-i;
-  return [route[i][0]+(route[i+1][0]-route[i][0])*f,route[i][1]+(route[i+1][1]-route[i][1])*f];
+  return route[i].map((value,axis)=>value+(route[i+1][axis]-value)*f);
 };
 const miniTerrain=(x,y)=>`<g transform="translate(${x} ${y})">${Array.from({length:35},(_,k)=>{
   const gx=k%7,gy=Math.floor(k/7),hazard=[[2,1],[3,1],[3,2]].some(([hx,hy])=>gx===hx&&gy===hy);
@@ -85,7 +92,9 @@ export function comparisonSVG(t,options={}) {
   const direct=options.direct??ramp(t,0,3),relay=options.relay??ramp(t,5,8);
   const dp=clamp(options.directProgress??ramp(t,3,13)),rp=clamp(options.relayProgress??ramp(t,8,18));
   const matched=options.matched??ramp(t,17,20),scripts=options.scripts??ramp(t,25,30);
-  const left=[5,1],route=[[5,1],[5,2],[5,3],[5,4],[4,4],[3,4],[2,4]],pos=pointOnRoute(route,dp/.8);
+  // Repeated coordinates are turning actions: face south before returning,
+  // then turn west in place at the corner before moving along the bottom row.
+  const left=[5,1],route=[[5,1,0],[5,1,90],[5,1,180],[5,2,180],[5,3,180],[5,4,180],[5,4,270],[4,4,270],[3,4,270],[2,4,270]],pos=pointOnRoute(route,dp/.8);
   const right=[5,1-clamp((rp-.5)*2)];
   const lx=125,rx=725,top=200,pt=(base,p)=>[base+p[0]*50+25,top+p[1]*50+25];
   const [dx,dy]=pt(lx,pos),[ex,ey]=pt(rx,right),[sx,sy]=pt(rx,left),[mx,my]=pt(rx,[4,3]),[bx,by]=pt(rx,[1,4]);
@@ -94,7 +103,7 @@ export function comparisonSVG(t,options={}) {
   const directPacket=clamp((dp-.8)/.2);
   const stillPeers=base=>[[[4,3],'#87cfc8'],[[1,0],'#bdafe4']].map(([p,c])=>{const [x,y]=pt(base,p);return `<g transform="translate(${x} ${y}) scale(.52)">${roverIcon(0,0,c)}</g>`;}).join('');
   const [thirdX,thirdY]=pt(rx,[1,0]);
-  return `<svg viewBox="0 0 1200 720" role="img" aria-label="The same three rovers and terrain in two conditions: a direct reporter drives home, while a peer relay forwards the record in two sends and the explorer continues. Maps, reward, and training budget are matched.">${arrowDef}${path('M600 130V520','#a4b9ad',1,'opacity=".2"')}<g opacity="${direct}">${label(300,115,'Direct reporting','#edc397')}${miniTerrain(lx,top)}${landerIcon(...pt(lx,[1,4]))}${path('M400 275V425H250','#e2b17f',3,'stroke-dasharray="5 8" opacity=".7"')}${stillPeers(lx)}<g transform="translate(${dx} ${dy}) scale(.52)">${roverIcon(0,0,'#edbb87')}</g>${packetIcon(250-directPacket*50,425,'#edbb87',dp>.8&&dp<1?1:0)}${path('M200 450V490H297V516','#e5bd8b',1.5,'opacity=".5"')}<g transform="translate(197 525)">${Array.from({length:16},(_,i)=>`<rect x="${i%8*25}" y="${Math.floor(i/8)*25}" width="21" height="21" rx="2" fill="${dp>=1?'#e5bd8b':'#1b2c32'}"/>`).join('')}</g></g><g opacity="${relay}">${label(900,115,'Peer handoff','#9bded0')}${miniTerrain(rx,top)}${landerIcon(bx,by)}${path(`M${sx} ${sy}L${mx} ${my}L${bx} ${by}`,'#9bded0',3,'stroke-dasharray="5 8" opacity=".7"')}${arrow(`M${sx} ${sy}V${top+25}`,'#e4b88a',2,'opacity=".55"')}<g transform="translate(${ex} ${ey}) scale(.52)">${roverIcon(0,0,'#edbb87')}</g><g transform="translate(${mx} ${my}) scale(.52)">${roverIcon(0,0,'#87cfc8')}</g><g transform="translate(${thirdX} ${thirdY}) scale(.52)">${roverIcon(0,0,'#bdafe4')}</g>${[0,1,2,3].map(k=>`<rect x="${mx+25+k%2*9}" y="${my-10+Math.floor(k/2)*9}" width="7" height="7" rx="1" fill="${first>=1?'#b6eee0':'#1b2c32'}"/>`).join('')}${packetIcon(px,py,'#b6eee0',rp>0&&rp<1?1:0)}${path(`M${bx} 450V490H897V516`,'#9bded0',1.5,'opacity=".5"')}<g transform="translate(797 525)">${Array.from({length:16},(_,i)=>`<rect x="${i%8*25}" y="${Math.floor(i/8)*25}" width="21" height="21" rx="2" fill="${rp>=1?'#9bded0':'#1b2c32'}"/>`).join('')}</g></g><g opacity="${matched}">${path('M205 596v15H995v-15','#adbaad',1.4,'opacity=".65"')}${label(600,648,'Same maps · reward · budget','#c4d2c4','class="small"')}</g><g opacity="${scripts}"><rect x="495" y="531" width="210" height="42" rx="5" fill="#182c32" stroke="#b8c9bd" stroke-opacity=".5"/>${label(600,559,'Fixed rules','#c1d3c5','class="small"')}</g></svg>`;
+  return `<svg viewBox="0 0 1200 720" role="img" aria-label="The same three rovers and terrain in two conditions: a direct reporter drives home, while a peer relay forwards the record in two sends and the explorer continues. Maps, reward, and training budget are matched.">${arrowDef}${path('M600 130V520','#a4b9ad',1,'opacity=".2"')}<g opacity="${direct}">${label(300,115,'Direct reporting','#edc397')}${miniTerrain(lx,top)}${landerIcon(...pt(lx,[1,4]))}${path('M400 275V425H250','#e2b17f',3,'stroke-dasharray="5 8" opacity=".7"')}${stillPeers(lx)}<g data-comparison-rover="direct" transform="translate(${dx} ${dy}) rotate(${pos[2]}) scale(.52)">${roverIcon(0,0,'#edbb87')}</g>${packetIcon(250-directPacket*50,425,'#edbb87',dp>.8&&dp<1?1:0)}${path('M200 450V490H297V516','#e5bd8b',1.5,'opacity=".5"')}<g transform="translate(197 525)">${Array.from({length:16},(_,i)=>`<rect x="${i%8*25}" y="${Math.floor(i/8)*25}" width="21" height="21" rx="2" fill="${dp>=1?'#e5bd8b':'#1b2c32'}"/>`).join('')}</g></g><g opacity="${relay}">${label(900,115,'Peer handoff','#9bded0')}${miniTerrain(rx,top)}${landerIcon(bx,by)}${path(`M${sx} ${sy}L${mx} ${my}L${bx} ${by}`,'#9bded0',3,'stroke-dasharray="5 8" opacity=".7"')}${arrow(`M${sx} ${sy}V${top+25}`,'#e4b88a',2,'opacity=".55"')}<g transform="translate(${ex} ${ey}) scale(.52)">${roverIcon(0,0,'#edbb87')}</g><g transform="translate(${mx} ${my}) scale(.52)">${roverIcon(0,0,'#87cfc8')}</g><g transform="translate(${thirdX} ${thirdY}) scale(.52)">${roverIcon(0,0,'#bdafe4')}</g>${[0,1,2,3].map(k=>`<rect x="${mx+25+k%2*9}" y="${my-10+Math.floor(k/2)*9}" width="7" height="7" rx="1" fill="${first>=1?'#b6eee0':'#1b2c32'}"/>`).join('')}${packetIcon(px,py,'#b6eee0',rp>0&&rp<1?1:0)}${path(`M${bx} 450V490H897V516`,'#9bded0',1.5,'opacity=".5"')}<g transform="translate(797 525)">${Array.from({length:16},(_,i)=>`<rect x="${i%8*25}" y="${Math.floor(i/8)*25}" width="21" height="21" rx="2" fill="${rp>=1?'#9bded0':'#1b2c32'}"/>`).join('')}</g></g><g opacity="${matched}">${path('M205 596v15H995v-15','#adbaad',1.4,'opacity=".65"')}${label(600,648,'Same maps · reward · budget','#c4d2c4','class="small"')}</g><g opacity="${scripts}"><rect x="495" y="531" width="210" height="42" rx="5" fill="#182c32" stroke="#b8c9bd" stroke-opacity=".5"/>${label(600,559,'Fixed rules','#c1d3c5','class="small"')}</g></svg>`;
 }
 
 export function riskSVG(t,options={}) {
@@ -106,8 +115,10 @@ export function riskSVG(t,options={}) {
     diagram=`${miniTerrain(425,200)}<g transform="translate(500 425) scale(.6)">${roverIcon(0,0,'#edbb87')}</g>${path('M500 425V275H700','#de9a87',3,'stroke-dasharray="5 8" opacity=".5"')}${path('M500 425H750V275H700','#9bded0',4,`pathLength="1" stroke-dasharray="${progress} 1"`)}<circle cx="700" cy="275" r="9" fill="#d7bc83"/>${path('M965 330l18 18 34-43','#a7e2c6',4,`opacity="${ramp(progress,.7,1)}"`)}`;
   }else if(beat===1){
     title='One hop per step';
-    const phase=progress*2,first=clamp(phase),second=clamp(phase-1);
-    diagram=`${path('M215 330H985','#819b92',2,'stroke-dasharray="4 8"')}${landerIcon(985,330)}<g transform="translate(215 330) scale(.8)">${roverIcon(0,0,'#edbb87')}</g><g transform="translate(600 330) scale(.8)">${roverIcon(0,0,'#87cfc8')}</g>${packetIcon(phase<1?215+first*385:600+second*385,330,'#b6eee0',1.2)}${label(400,235,'t','#d7e6db')}${label(785,235,'t + 1','#d7e6db')}${path('M600 400V445','#87cfc8',2)}<rect x="578" y="448" width="44" height="44" rx="4" fill="${phase>=1?'#87cfc8':'#1e3038'}" stroke="#87cfc8" stroke-opacity=".5"/><rect x="963" y="448" width="44" height="44" rx="4" fill="${phase>=2?'#e6c58d':'#1e3038'}" stroke="#e6c58d" stroke-opacity=".5"/>`;
+    // With caption progress eased by the timeline, .9 is reached about 80%
+    // through the span. Complete the report there and hold the filled memory.
+    const phase=clamp(progress/.9)*2,first=clamp(phase),second=clamp(phase-1);
+    diagram=`${path('M215 330H985','#819b92',2,'stroke-dasharray="4 8"')}${landerIcon(985,330)}<g transform="translate(215 330) scale(.8)">${roverIcon(0,0,'#edbb87')}</g><g transform="translate(600 330) scale(.8)">${roverIcon(0,0,'#87cfc8')}</g>${packetIcon(phase<1?215+first*385:600+second*385,330,'#b6eee0',phase<2?1.2:0)}${label(400,235,'t','#d7e6db')}${label(785,235,'t + 1','#d7e6db')}${path('M600 400V445','#87cfc8',2)}<rect x="578" y="448" width="44" height="44" rx="4" fill="${phase>=1?'#87cfc8':'#1e3038'}" stroke="#87cfc8" stroke-opacity=".5"/><rect x="963" y="448" width="44" height="44" rx="4" fill="${phase>=2?'#e6c58d':'#1e3038'}" stroke="#e6c58d" stroke-opacity=".5"/>`;
   }else if(beat===2){
     title='Local information';
     diagram=`${tileMap(220,220,'#a0c8b9',2,38)}<rect x="211" y="211" width="199" height="199" rx="7" fill="none" stroke="#8ec6b5" stroke-width="2"/><g opacity="${1-ramp(progress,.2,.8)}">${tileMap(465,220,'#bfaedb',1,38)}${path('M650 310H850','#c3aeda',2,'stroke-dasharray="5 8"')}${path('M714 285l45 50m0-50-45 50','#db9e8c',3)}</g>${arrow('M423 435H864','#a0d1c1',3)}<circle cx="920" cy="435" r="44" fill="#152b32" stroke="#9bded0" stroke-width="2"/>${network(920,435,'#a0d1c1')}${label(311,473,'Private map','#9bded0','class="small"')}`;

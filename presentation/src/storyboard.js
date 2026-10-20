@@ -51,18 +51,29 @@ export function storyboard(name) {
     events = [event(3,['forward','forward','wait']),drive(8),event(12,['forward','forward','wait']),event(17,['wait','right','wait']),event(21,['wait','right','wait']),event(25,['forward','forward','wait'])];
   }
   if (name === 'view') { terrain = focus(); events = [drive(29,'right'),drive(38)]; }
-  if (name === 'peers') { terrain = map([[7,7,0],[9,9,3],[2,5,0]], [[13,10],[14,10]]); events = [drive(11,'right'),drive(16,'right')]; }
+  if (name === 'peers') { terrain = map([[7,7,0],[5,9,3],[2,5,0]], [[13,10],[14,10]]); events = [drive(11,'right'),drive(16,'right')]; }
   if (['private-map','actions','perspective'].includes(name)) {
     terrain = map([[5,2,0],[8,4,0],[2,5,0]], [[4,6],[5,6],[10,8],[11,8]], [[5,3],[6,3],[7,3]]);
     // R2's northern discoveries lie beyond R1's explored footprint, making
     // the incoming packet reveal genuinely new cells while R1 keeps moving.
-    if (name === 'perspective') terrain.rovers[1] = [8,7,0];
+    if (name === 'perspective') {
+      // The peer begins outside radio range, then moves one tile into range
+      // during the contact cue. Its northern records remain beyond R1's view.
+      terrain.rovers[1] = [13,10,3];
+      terrain.hazards = [[4,6],[5,6],[12,12],[13,12]];
+    }
+    if (name === 'private-map') terrain.rovers[1] = [8,8,0];
     events = name === 'actions'
       ? [drive(2),drive(7,'left'),drive(12,'right'),drive(17,'wait'),event(23,['send:1','wait','wait'],5),event(29,['forward','send:0','wait'],4)]
-      : [drive(3),drive(8),drive(13,'right'),drive(18),drive(23,'left'),event(28,['send:1','left','forward'],4),event(35,['forward','send:0','forward'],4),drive(43,'right')];
+      : [drive(3),drive(8),drive(13,'right'),drive(18),drive(23,'left',name==='perspective'?'forward':'wait'),event(28,['send:1','left','forward'],4),event(35,['forward','send:0','forward'],4),drive(43,'right')];
   }
   if (name === 'packet') events = [event(15,['wait','send:0','wait'],7)];
-  if (name === 'private-map') events = events.filter(e=>e.at<40);
+  if (name === 'private-map') {
+    events = events.filter(e=>e.at<40);
+    // The narration asks us to watch exploration grow the map here. The
+    // subsequent peer upload adds cells still outside R1's new camera view.
+    events[5] = event(events[5].at,['forward','left','forward'],events[5].length);
+  }
   if (name === 'mission-memory') events = [event(7,['wait','send:0','wait'],4),event(16,['send:L','wait','wait'],5)];
   if (name === 'reward') events = [drive(4),event(12,['send:L','wait','wait'],5),event(22,['wait','send:L','wait'],4)];
   if (name === 'relay') events = [event(6,['wait','send:0','wait'],7),event(25,['send:L','forward','wait'],7),event(43,['wait','right','forward'],4)];
