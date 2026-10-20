@@ -1,0 +1,146 @@
+Proposal inconsistencies and open decisions
+20 October 2026
+
+This log records the current rules and experiment plan in proposal.tex.
+The proposed resolutions below have not been applied to the proposal.
+
+Conflicting or incomplete rules
+
+1. Changing radio range can invalidate the 20% map condition.
+
+In World and initial conditions, maps with hazards must have at least 20%
+of scored tiles that no rover can see while connected to the lander.
+Performance and interpretation varies radio range over 3, 6, and 10 on
+fixed maps. A map that passes at range 6 need not pass at range 10.
+
+I checked a concrete 16 by 16 example with the stated sensing range of 4.
+It has 38 hazard tiles, clusters of 2 to 6 tiles, a clear lander neighbourhood,
+connected walkable terrain, no tile whose removal disconnects that terrain,
+and no permanently hidden tiles. At radio range 6, 112 of its 252 scored
+tiles lie outside the combined view from lander-connected positions.
+At range 10, only one does. That changes the fraction from 44.44% to 0.40%.
+
+Proposed resolution, apply the 20% condition at the main radio range of 6.
+Keep layouts fixed for the range experiment and report the resulting
+fraction at each range. Do not silently regenerate maps during the sweep.
+
+2. The per-step action rule needs an exception for an ongoing send.
+
+Actions and transition timing says every rover chooses an action every step.
+The same section allows sends lasting 2 or 4 steps that cannot be interrupted.
+The action set does not say what a busy sender chooses on intervening steps.
+
+Proposed resolution, only a rover that is not already sending chooses a new
+action. A busy sender automatically continues, remains stationary, can
+receive messages, and still consumes an environment step.
+
+Definitions still needed
+
+3. The first-delivery metric does not handle simultaneous copies.
+
+Performance and interpretation measures the fraction of tiles first
+delivered through a peer. Two packets can deliver the same tile to the
+lander in the same step, one directly and one through a relay. Merging by
+coordinate and ignoring duplicates leaves the route classification undefined.
+This does not change coverage or reward, but it can change the reported
+amount of relay use. A rover can also learn the same tile through several
+routes before reporting it.
+
+Proposed resolution, preserve packet routes in analysis logs even when maps
+discard duplicates. Define how a sender records the source of a tile it
+learns more than once. Report simultaneous direct and relayed first arrivals
+as a separate category, and record separately whether the sender had seen
+the tile itself.
+
+4. The scripted reporting backlog differs from the actual lander packet queue.
+
+In Baseline environment, goal, and algorithm, a handoff removes records from
+the script's reporting backlog but leaves copies available for the lander.
+Communication and map updates still selects the oldest records not sent to
+the lander. For example, 16 old records handed to a peer can precede 16 new
+records in the lander queue. Reporting the new records then needs two
+packets, even though the trigger backlog contains only 16 records.
+
+The script does not specify which set determines return timing or when it
+stops uploading. These choices can cause different behaviour under the
+same written rules.
+
+Proposed resolution, define the trigger backlog separately from the actual
+outgoing queue. Estimate upload time from the packets the fixed protocol
+will really send, including retained copies. State whether a lander visit
+drains that whole queue or stops when the trigger backlog is cleared.
+
+5. The four initially shared cells need an explicit sending rule.
+
+Every map initially knows the lander and three starting cells. The protocol
+selects records not previously sent to a recipient, but the proposal does
+not say whether those four cells enter outgoing packets or count towards
+reporting thresholds. They could consume capacity although every recipient
+already knows them.
+
+Proposed resolution, exclude the four shared cells from outgoing packets
+and reporting thresholds. Give other observations made at reset their
+initial acquisition time, and apply the same rule to all methods.
+
+Experiment planning and objective choices
+
+6. The quoted compute budget covers only the main comparison.
+
+Training progression and fallback budgets 20 million environment steps for
+two conditions, five runs each, at 2 million steps per run. Comparing
+individual components lists five more trained variants without a combined
+budget or a selected mandatory subset.
+
+If each additional variant uses five runs at the same per-run cap, it adds
+10 million steps. All five add 50 million, making 70 million before pilots,
+range or duration studies, and any extra variants. The 20 million arithmetic
+is correct for the main comparison, but it is not a total project budget.
+
+Proposed resolution, name the required component comparisons and budget
+them explicitly. Mark the remaining comparisons as conditional on measured
+runtime. Keep training and tuning effort matched within every comparison.
+
+7. Final coverage is the primary reported metric, but the training reward
+also trades coverage against speed.
+
+The identity sum(r_t) = C_T + beta*A_T is correct under the stated gamma of
+1, initial coverage of 0, and scoring after early completion. With beta of
+0.05, the speed bonus can outweigh a one-tile final-coverage difference
+of 1/252. The objective therefore does not strictly rank final coverage
+ahead of speed.
+
+This is an objective choice, not an algebra error. Confirm whether the team
+wants the weighted trade-off. If final coverage must always win, bound the
+bonus so it cannot outweigh one tile, or rank coverage first and use speed
+only to break ties.
+
+Checks that do not currently identify a contradiction
+
+- The checkpoints now use Weeks 8 and 9, matching the W7 to W12 chart.
+- The figure explicitly identifies its 12 by 8 grid as an example.
+- The depicted relay meets range and line-of-sight rules, and R2 has no
+  direct lander link in that example.
+- The three forward-view tile sets match the stated sensing and corner
+  occlusion rules. The figure now uses digits 1, 2, and 3 instead of vision
+  hatching. This presentation change does not resolve the open rules above.
+- Free reception and local knowledge are compatible with centralised
+  critic training. The shared reward must still stay out of actor inputs
+  and memory updates, as the proposal states.
+
+Reproducible map for item 1
+
+Coordinates are zero-based, with lander at (1,1). Hazard locations are
+  y = 15, x = 0 through 5 and 8 through 11
+  x = 15, y = 0 through 5 and 8 through 13
+  x = 0, y = 4 through 9
+  y = 0, x = 3 through 8 and 11 through 12
+  y = 12, x = 8 and 9
+
+Thirteen walkable POI cells can occupy these three clusters without
+changing the visibility or connectivity checks
+  (5,5), (6,5), (7,5), (5,6), (6,6)
+  (9,8), (10,8), (11,8), (9,9), (10,9)
+  (3,12), (4,12), (5,12)
+
+All other non-lander cells are ordinary terrain. The four initially shared
+cells are (1,1), (1,2), (2,1), and (0,1), leaving 252 scored cells.

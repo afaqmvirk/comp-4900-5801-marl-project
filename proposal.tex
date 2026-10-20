@@ -1,0 +1,578 @@
+% Self-contained preliminary project proposal. Compile with pdfLaTeX twice.
+% Sources for the project definition: supplied team chat, meeting transcript,
+% whiteboard, and Preliminary Project Design instructions.
+% The original rover rules are retained. Protocol details and the evaluation
+% design incorporate the subsequent discussion. Numerical settings are
+% finalised after pilots.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\workperiod}{\tikz[baseline=-0.5ex]{%
+  \path[draw=black,line width=0.3pt,pattern=north east lines]
+  (0,0) rectangle (0.38,0.18);}}
+\newcommand{\mapkey}[2][black]{\tikz[baseline=-0.6ex]{%
+  \path[draw=black,line width=0.4pt,pattern=#2,pattern color=#1]
+  (0,0) rectangle (0.4,0.4);}}
+\newcommand{\viewkey}[1]{\tikz[baseline=-0.6ex]{%
+  \draw[black,line width=0.4pt] (0,0) rectangle (0.4,0.4);
+  \node[font=\scriptsize,inner sep=0pt] at (0.28,0.28) {#1};}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlist[itemize]{leftmargin=1.35em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{
+  pdftitle={Learning When and Whom to Contact in Cooperative Lunar Mapping},
+  pdfauthor={Afaq Virk; Ian Abcarius; Raiqah Islam},
+  pdfsubject={COMP 4900 / COMP 5801 Preliminary Project Design}
+}
+
+\begin{document}
+
+\begin{center}
+  {\large COMP 4900 / COMP 5801\par}
+  \vspace{3pt}
+  {\small Preliminary Project Design\par}
+  \vspace{10pt}
+  {\LARGE\bfseries Learning When and Whom to Contact\\[3pt]
+  in Cooperative Lunar Mapping\par}
+  \vspace{9pt}
+  Afaq Virk \quad Ian Abcarius \quad Raiqah Islam\par
+  \vspace{3pt}
+  {\small Carleton University \enspace $\cdot$ \enspace 20 October 2026}
+\end{center}
+\vspace{4pt}
+
+We will use multi-agent reinforcement learning (MARL) to train lunar rovers
+to map unknown terrain and report to a stationary lander. Sending a message
+uses time that a rover could spend exploring. We will compare learned
+handoffs with direct reporting and fixed relay rules.
+
+\section{Motivation and significance}
+
+Outside the lander's range, a rover can return to report or pass its
+observations to a peer and keep exploring. A relay can save a return trip,
+but the receiver must spend actions forwarding the records.
+
+NASA JPL's Cooperative Autonomous Distributed Robotic Exploration (CADRE)
+project studies rover coordination through radios and a lander-mounted
+base station~\cite{cadre}. We model this coordination problem on a grid.
+
+ForMIC studies foraging with learned
+communication~\cite{formic}, while $IR^2$ learns when to reconnect and exchange
+maps~\cite{ir2}. Other exploration methods learn compact map
+messages~\cite{bandwidth} or assign relay roles~\cite{cara}.
+
+\section{Environment and agent interaction model}
+
+\subsection{World and initial conditions}
+
+The bounded grid contains ordinary terrain, hazards, points of interest
+(POIs), and the lander. Hazards and POIs form clusters. Rovers can cross
+POIs, which earn the same mapping credit as other tiles. Hazards block
+movement, vision, and radio without damaging rovers. The lander stores
+the mission map, and rovers cannot enter its tile.
+
+The rovers are identical, terrain is static, sensing and localisation are
+exact, and links are reliable. We model no batteries or hardware failures.
+Three rovers start at the lander's north, east, and west neighbours, facing
+outwards. Each knows the grid dimensions, lander coordinates, and its own
+starting offset and heading. It tracks movement exactly and receives
+feedback on failed moves. Every map initially contains the lander and
+starting tiles. Other observations remain private until sent.
+
+We will generate two map families using zero-based coordinates.
+\begin{itemize}
+  \item Open maps contain no hazards and place the lander at
+  $(\lfloor W/2\rfloor,\lfloor H/2\rfloor)$.
+  \item Maps with hazards place the lander at $(1,1)$. At least $20\%$ of
+  scored tiles must be unobservable from any reachable position and heading
+  with a direct lander link. Rovers must leave contact to see those tiles.
+\end{itemize}
+The generator checks the second condition using the true map and does not
+expose the result to rovers.
+
+For maps with hazards, we round the proportions in Table~\ref{tab:settings}
+to tile counts. Each cluster starts on a random unassigned tile and grows
+through horizontal or vertical neighbours towards a uniformly sampled size
+of two to six, capped by the remaining count. Growth stops when no adjacent
+tile is available. Hazards and POIs cannot overlap, and the lander's
+$3\times3$ neighbourhood stays clear. Open maps use the same POI procedure.
+We will log seeds, rejection counts, and accepted terrain distributions.
+
+We reject maps with disconnected walkable regions, permanently hidden tiles,
+or single tiles whose removal disconnects walkable space. Main maps need
+$2\times2$ open areas where rovers can pass (narrow corridors are a separate
+test). We will set the time limit using scripted exploration and reporting
+on pilot and validation maps, and verify complete missions on small test maps.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Initial settings.}\label{tab:settings}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Parameter & Meaning & Initial value \\
+\midrule
+$W\times H$ & Grid dimensions & $16\times16$ \\
+$n$ & Number of identical rovers & $3$ \\
+$T$ & Maximum synchronous environment steps & $512$ \\
+$R_s$ & Forward sensing range in cells & $4$ \\
+$R_c$ & Communication range in cells & $6$ \\
+$B$ & Maximum labelled tile records per transmission & $16$ \\
+Maps with hazards & Hazard / POI proportions of grid tiles & $15\%$ / $5\%$ \\
+$\beta$ & Weight of the early-delivery bonus & $0.05$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Observations and private knowledge}
+
+A rover sees its current tile and a forward $90^\circ$ view. The forward view
+contains tiles with forward offset $1\leq f\leq R_s$ and lateral offset
+$|l|\leq f$, unless a hazard blocks the line between tile centres.
+The first hazard remains visible. A hazard touched at a corner also blocks
+the line. Rover bodies block neither vision nor radio.
+
+A rover observes its ID, position relative to the lander, heading, visible
+tile labels, visible peers' IDs and positions, its own map, inbox, remaining
+time, and previous action and result. Its map records unknown tiles and
+which tiles it has seen itself. It also observes when it first learned each
+tile, which records it has sent to each recipient, how many records await
+each recipient, and the next packet it would send.
+
+Each rover automatically learns which recipients it can contact, even
+outside its camera view. This reveals no unseen positions or maps
+(link availability can indicate an obstruction).
+
+The inbox holds the previous step's messages, including sender IDs and tile
+records. It clears after the observation, while the rover retains the map
+information. A rover can receive up to $n-1$ peer packets per step. We keep
+other maps, global coverage, analysis logs, and the shared reward out of
+actor inputs and memory updates.
+
+\begin{samepage}
+\subsection{Actions and transition timing}
+
+At each synchronous step, every rover independently selects exactly one
+action from
+\[
+\mathcal A_i=\{\text{forward},\ \text{left }90^\circ,\
+\text{right }90^\circ,\ \text{wait}\}
+\ \cup\ \{\text{send}(j):j\in\{1,\ldots,n,L\}\setminus\{i\}\}.
+\]
+Forward moves one tile in the current heading. Sending targets one rover
+or the lander $L$. Receiving uses no action, including while moving or sending.
+\end{samepage}
+
+A rover can contact a recipient when their horizontal and vertical
+separations are both at most $R_c$ and no hazard blocks the line between
+them. Links follow the same occlusion rule as vision, apply equally to the
+lander, and do not depend on camera orientation. We disable send choices
+without permission, a valid link, or records waiting for that recipient.
+Simultaneous sends do not interfere.
+
+All rovers choose actions and packets at the start of each step. The simulator
+checks links, resolves movement, delivers packets at the end of the step,
+and produces the next observations. A rover can forward a newly received
+record from the next step onwards.
+
+Moves into hazards, the lander, or outside the grid fail. Rovers choosing
+the same destination or swapping tiles also fail. A rover can enter a tile
+another rover successfully vacates. If the leading rover cannot move, its
+followers cannot move either. Chains ending in empty tiles and cycles of
+three or more rovers advance together. Waiting, turning, and sending leave
+the rover in place. Failed moves still use the step.
+
+Main sends take one step. In experiments with duration $d\in\{1,2,4\}$,
+the sender stays stationary with its packet and recipient locked for $d$
+steps. It can receive and observe the remaining transmission time, but
+cannot interrupt the send. Delivery follows the last step. The mission
+discards unfinished sends when it ends. We check the link only when the
+send starts, even if the recipient later moves.
+
+\subsection{Communication and map updates}
+
+A packet holds up to $B$ records from the sender's map, each giving a tile's
+coordinates and label.
+The protocol chooses records the rover has not sent to that recipient,
+oldest first, breaking ties by grid order. Receiving a duplicate does not
+reset when the rover first learned the tile. The rover previews each packet
+before acting and cannot invent labels.
+
+After delivery, the sender records which tiles it sent to that recipient.
+It knows only that the addressed recipient received them. The sender keeps
+copies for other recipients and receives no global acknowledgement or
+lander-map download. Records the recipient learned through another route
+still consume packet space.
+
+Recipients merge records by coordinate and ignore duplicates. Only packets
+addressed to the lander update its map. We log observation times and packet
+routes. Packet selection, storage, and merging follow fixed rules.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[t]{0.53\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[
+  x=0.65cm,y=0.65cm,>=Latex,font=\small,
+  rover/.style={circle,draw=black,fill=white,line width=0.6pt,
+    minimum size=18pt,inner sep=1pt},
+  link/.style={->,line width=0.7pt}]
+  % R1 faces west. Omit the lander tile from the free-terrain markers.
+  \foreach \x/\y in {4/0,4/1,4/2,3/0,3/1,3/2,3/3,
+    2/0,2/1,2/2,2/3,2/4,1/0,1/2,1/3,1/4,1/5}
+    {\node[font=\scriptsize,inner sep=0pt]
+      at ({\x+0.72},{\y+0.72}) {1};}
+  % R2 faces north. The hazard at (8,5) hides tiles to its upper left.
+  \foreach \x/\y in {9/5,10/5,9/6,10/6,11/6,9/7,10/7,11/7}
+    {\node[font=\scriptsize,inner sep=0pt]
+      at ({\x+0.72},{\y+0.72}) {2};}
+  % R3 faces north. The grid boundary clips its view.
+  \foreach \x/\y in {1/6,2/6,3/6,0/7,1/7,2/7,3/7,4/7}
+    {\node[font=\scriptsize,inner sep=0pt]
+      at ({\x+0.72},{\y+0.72}) {3};}
+  \foreach \x/\y in {7/6,8/6,8/5}
+    {\path[pattern=north east lines] (\x,\y) rectangle +(1,1);}
+  \foreach \x/\y in {10/1,10/2,11/1}
+    {\path[pattern=dots] (\x,\y) rectangle +(1,1);}
+  \draw[step=1,black!25,line width=0.25pt] (0,0) grid (12,8);
+  \draw[black,line width=0.5pt] (0,0) rectangle (12,8);
+  \foreach \x/\y in {7/6,8/6,8/5,10/1,10/2,11/1}
+    {\draw[black,line width=0.35pt] (\x,\y) rectangle +(1,1);}
+  \node[draw=black,fill=white,minimum size=18pt,inner sep=1pt,
+    line width=0.6pt] (lander) at (1.5,1.5) {$L$};
+  \node[rover] (r1) at (5.5,1.5) {$R_1$};
+  \node[rover] (r2) at (9.5,4.5) {$R_2$};
+  \node[rover] (r3) at (2.5,5.5) {$R_3$};
+  \draw[link] (r2)--node[midway,above left,fill=white,inner sep=1pt] {$t$} (r1);
+  \draw[link] (r1)--node[midway,below,fill=white,font=\footnotesize,
+    inner sep=0.6pt] {$t+1$} (lander);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}
+\vspace{0pt}
+\small
+\textbf{Two-step relay}\par
+$R_2$ sends to $R_1$ at $t$.\\
+$R_1$ forwards to $L$ at $t+1$.
+
+$R_2$ is outside $L$'s radio range.
+
+\medskip
+\begin{tabular}{@{}l@{\hspace{7pt}}l@{}}
+\mapkey{north east lines} & Hazard \\[4pt]
+\mapkey{dots} & Point of interest \\[4pt]
+\viewkey{1} & Free tiles seen by $R_1$ \\[4pt]
+\viewkey{2} & Free tiles seen by $R_2$ \\[4pt]
+\viewkey{3} & Free tiles seen by $R_3$ \\
+\end{tabular}
+\end{minipage}
+\caption{Forward views and a relay on a $12\times8$ example grid.
+$R_1$ faces west, and $R_2$ and $R_3$ face north.}
+\end{figure}
+
+\begin{samepage}
+\section{Agent goal and reward}
+
+Let $G(c)$ be tile $c$'s true label, $M_t(c)$ the label stored at the lander,
+and $U$ the set of tiles excluding the lander and known starting tiles.
+We measure the fraction of $U$ correctly recorded at the lander,
+\[
+C_t=\frac{1}{|U|}\sum_{c\in U}
+\mathbf{1}\!\left[M_t(c)=G(c)\right],
+\qquad \text{with an unknown entry contributing zero.}
+\]
+\end{samepage}
+The mission ends at full coverage ($C_t=1$) or $T$ steps. After an early
+finish, we hold the completed map fixed through $T$ for scoring.
+
+All rovers share the following reward, where $\Delta C_t=C_{t+1}-C_t$,
+\[
+r_t=\Delta C_t\left[1+\beta\left(1-\frac{t}{T}\right)\right],
+\qquad \beta=0.05.
+\]
+A tile earns reward when the lander first receives its correct label.
+Earlier receipt earns a bonus. Duplicate reports earn nothing.
+With $\gamma=1$ and $C_0=0$, total reward is
+\[
+\sum_{t=0}^{T-1}r_t=C_T+\beta A_T,\qquad
+A_T=\frac{1}{T}\sum_{k=1}^{T}C_k.
+\]
+$A_T$ measures the lander's average coverage over time. We will tune $\beta$
+on validation maps and report $C_T$ and $A_T$ separately. Sending uses mission
+time, with no extra communication penalty.
+
+Rovers act on local histories and share a reward, forming a decentralised
+partially observable Markov decision process (Dec-POMDP). The simulator
+tracks terrain, rover positions and headings, each rover's map, which tiles
+it has seen itself, when it first learned each tile, what it has sent to
+each recipient, packets in transit, remaining send times, the lander map,
+and mission time.
+
+\section{Baseline environment, goal, and algorithm}
+
+We will train policies with and without peer communication in the same
+environment, using the same observations, reward, recurrent MAPPO network,
+output dimensions, and training and tuning budgets. The baseline disables
+peer sends during training and evaluation but retains the same contact
+list and records of past transmissions.
+
+We will also test two scripts. Both navigate through their own known terrain
+to the nearest free tile beside unknown terrain, turn to reveal tiles,
+remember positions with a lander link, and replan after blocked moves.
+\begin{itemize}
+  \item With direct reporting, a rover returns when it has $Q$ records to
+  report, no unexplored boundary remains, or it must return now to finish
+  its known route and upload before $T$. It sends successive packets until it
+  has reported every waiting record.
+  \item With peer relaying, a rover uses the same trigger and sends directly
+  to the lander when possible. Otherwise, it sends to the visible, reachable
+  rover closest to the lander, measuring distance as the sum of horizontal
+  and vertical distances. That rover must be strictly closer than the sender
+  (breaking ties by ID). If none qualifies, it returns to lander contact.
+  Handed-off records leave its reporting backlog but remain available for
+  later direct delivery, without confirmation that they reached the lander.
+\end{itemize}
+Both scripts use local observations and transmission history. We will tune
+their reporting thresholds $Q\in\{B,2B,4B\}$ on validation maps with equal effort.
+
+\section{Proposed solution and contingency plan}
+
+\subsection{Initial learning method}
+
+We will use Multi-Agent Proximal Policy Optimisation (MAPPO)~\cite{mappo}.
+Rovers share actor parameters but keep their own observations and recurrent
+memory. A small convolutional network encodes the rover's map and records
+of past observations and transmissions. The recurrent actor combines this
+encoding with the remaining local observations to choose an action.
+
+A centralised critic reads the full simulator state to estimate future team
+reward during training. We will train with PPO's clipped objective and
+generalised advantage estimation. At execution, each actor chooses its own
+actions without the critic or central commands.
+
+We will measure the delay from observation to lander receipt and adjust how
+training assigns later rewards to earlier actions. We will initially collect
+whole missions for each update, preserving recurrent memory and recorded
+actions across data-collection chunks. If collection stops during an
+unfinished mission, we will include the critic's estimate of later rewards.
+After completion or the deadline, we will include no future rewards.
+
+\subsection{Training progression and fallback}
+
+We will verify direct reporting and short relays with scripts, then train
+on a case where one rover explores beyond lander contact and another can
+forward its discoveries. The baseline must still be able to return and report.
+
+Training will progress to larger maps and longer delivery delays. Both
+conditions use the same map distributions, training stages, and budgets,
+including initial practice. Main runs use an equal mixture of both map families.
+
+We plan $2\times10^6$ synchronous environment steps per run, or 20 million
+across two conditions and five runs each. After pilots, we will finalise the
+step limit, hardware, evaluation frequency, runtime budget, and environment
+and reward settings. Independent runs of the main comparison take priority
+over extra variants.
+
+If learning fails, we will check observations, packets, reward timing, and
+exploration on small cases, then adjust the training stages and how we
+credit earlier actions. Any smaller map or longer time limit applies to
+both conditions. If we temporarily reward rovers for discovering new tiles,
+we will reduce that bonus to zero before final training.
+
+If MAPPO integration stalls, we will try independent PPO (IPPO) with shared
+actor parameters and local critics in both communication conditions. If
+rovers still fail to learn navigation, we will use scripted navigation and
+train only the sending decisions. Learning message contents, sensor noise,
+different vehicle types, and energy use remain extensions.
+
+\section{Testing and comparison}
+
+\subsection{Correctness and experimental controls}
+
+Before training, we will test vision and occlusion, rotations and starting
+offsets, following other rovers, blocked moves, destination conflicts, and
+swaps. We will test recipient discovery separately from send permissions,
+along with packet previews and limits, single-recipient sends, free reception,
+forwarding delay, delivery confirmations, duplicates, and lander-only updates.
+We will verify identical observations in identical local states across both
+conditions and check that actor inputs exclude the true map, global logs,
+lander coverage, and shared rewards. Reward tests will check the identity
+above, earlier delivery, duplicates, and early completion.
+
+We will build cases where direct reporting works, a short relay helps, and
+returning directly costs less. We will also check a policy that chooses
+random permitted actions. The renderer will show the true world, each
+rover's map, and the lander map. Packet logs will show what each relay delivered.
+
+We will use separate training, validation, and test seeds. All methods share
+50 fixed validation maps and 100 test maps, split equally between the two
+families. We will select settings and checkpoints without test results and
+will not filter test maps by learned performance. Primary evaluation chooses
+the highest-probability permitted action. We will label any additional
+evaluation that samples actions. Scripts use their validation-selected
+thresholds and the same test maps and time limits.
+
+\subsection{Performance and interpretation}
+
+Our primary measure is final lander coverage, $C_T$. We will also measure
+\begin{itemize}
+  \item $A_T$, the lander's average coverage over time.
+  \item The fraction of missions reaching full coverage and steps to
+  $90\%$ coverage, counting misses as unfinished at $T$.
+  \item Fractions of hazard and POI tiles recorded at the lander.
+  \item The number of tiles known by at least one rover compared with the
+  number recorded at the lander, new records per send, repeated records,
+  and delivery delay.
+  \item The fraction of tiles first delivered to the lander through a peer,
+  and the number delivered by a rover that had not seen the tile itself.
+  \item Time spent on each action, blocked moves, distance travelled,
+  training curves, and successful and failed mission traces.
+\end{itemize}
+
+We will average each training run's results over the common test maps, then
+report the individual means, their mean and standard deviation, and confidence
+intervals for differences by resampling training runs~\cite{evaluation}.
+We will report total reward alongside coverage and delivery speed, separately
+for each map family and overall. If we resample maps, we will use the same
+map IDs across methods.
+
+We expect handoffs to help most when returning to the lander takes substantial
+travel and relays cost little. We will vary either radio range
+($R_c\in\{3,6,10\}$) or send duration ($d\in\{1,2,4\}$), changing one factor
+at a time on fixed maps. We will distinguish changing settings only at test
+time from retraining both policies under new settings with matched budgets.
+
+If peer communication lowers scores, we will check exploration, record
+ordering, and optimisation against scripts and training curves. The policy
+can still choose every action available to the baseline.
+
+\subsection{Comparing individual components}
+
+We will change one component at a time, keeping the task and training and
+tuning budgets matched.
+\begin{enumerate}
+  \item Cycle through eligible recipients in a fixed order, while learning
+  movement and when to send.
+  \item Keep peer exchanges, but let each rover send the lander only tiles
+  it has seen itself. A received tile becomes eligible after that rover
+  sees it. Rovers can still use peer information to navigate.
+  \item Set $\beta=0$, keeping the evaluation metrics fixed.
+  \item Replace the centralised critic with local IPPO critics.
+  \item Remove recurrent memory, keeping the actor's explicit map.
+\end{enumerate}
+
+If we add a discovery bonus or learn which records to send, we will compare
+each against the original method. We will compare rover paths and message
+routes to see whether rovers repeatedly split exploration and reporting duties.
+
+\section{Team responsibilities and timeline}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Team responsibilities.}\label{tab:team}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Member & Primary responsibility & Concrete deliverables \\
+\midrule
+Ian Abcarius & Environment and communication & Map generation, visibility
+and collision rules, packet handling, renderer and tests \\
+Afaq Virk & Learning system and integration & MAPPO/IPPO interface, observation
+encoders, training configuration, reproducible runs and experiment automation \\
+Raiqah Islam & Baselines and empirical analysis & Direct and peer-relay
+scripts, test maps, metrics, component comparisons and message-route analysis \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Schedule (course weeks).}
+\begin{tabularx}{\linewidth}{@{}Y*{6}{>{\centering\arraybackslash}p{0.58cm}}}
+\toprule
+Work package & W7 & W8 & W9 & W10 & W11 & W12 \\
+\midrule
+Specify rules, interfaces, and small-map tests & \workperiod & & & & & \\
+Environment, messaging, renderer, and scripts & \workperiod & \workperiod & & & & \\
+Learning pilots and final experiment settings & & \workperiod & \workperiod & & & \\
+Train and evaluate both communication conditions & & & \workperiod & \workperiod & & \\
+Component comparisons, radio tests, and route analysis & & & & \workperiod & \workperiod & \\
+Report, slides, recording, and reproducibility & & & & & \workperiod & \workperiod \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+By Week~8, we will have working scripts and verified direct and relay runs.
+By Week~9, we will complete short-relay learning pilots, estimate hardware
+and runtime needs, finalise the main experiment, and choose a fallback if
+needed. We will begin implementation after a \emph{Complete} mark and seek
+instructor approval for substantive design changes.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{cadre}
+NASA Jet Propulsion Laboratory.
+\emph{CADRE: Cooperative Autonomous Distributed Robotic Exploration}.
+\href{https://www.jpl.nasa.gov/missions/cadre/}{JPL mission overview}.
+Accessed 20 October 2026.
+
+\bibitem{mappo}
+C.~Yu, A.~Velu, E.~Vinitsky, J.~Gao, Y.~Wang, A.~Bayen, and Y.~Wu.
+``The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games.''
+\emph{NeurIPS Datasets and Benchmarks}, 2022.
+\href{https://arxiv.org/abs/2103.01955}{arXiv:2103.01955}.
+
+\bibitem{formic}
+S.~Shaw, E.~Wenzel, A.~Walker, and G.~Sartoretti.
+``ForMIC: Foraging via Multiagent RL with Implicit Communication.''
+2020, revised 2022.
+\href{https://arxiv.org/abs/2006.08152}{arXiv:2006.08152}.
+
+\bibitem{ir2}
+D.~M.~S.~Tan, Y.~Ma, J.~Liang, Y.~C.~Chng, Y.~Cao, and G.~Sartoretti.
+``$IR^2$: Implicit Rendezvous for Robotic Exploration Teams under Sparse
+Intermittent Connectivity.'' 2024, revised 2025.
+\href{https://arxiv.org/abs/2409.04730}{arXiv:2409.04730}.
+
+\bibitem{bandwidth}
+Y.~Ma, J.~Liang, Y.~Cao, D.~M.~S.~Tan, and G.~Sartoretti.
+``Privileged Reinforcement and Communication Learning for Distributed,
+Bandwidth-limited Multi-robot Exploration.'' DARS, 2024.
+\href{https://arxiv.org/abs/2407.20203}{arXiv:2407.20203}.
+
+\bibitem{cara}
+R.~Abu-Aisheh, F.~Bronzino, L.~Sala\"un, and T.~Watteyne.
+``CARA: Connectivity-Aware Relay Algorithm for Multi-Robot Expeditions.''
+\emph{Sensors}, 22(23), 9042, 2022.
+\href{https://doi.org/10.3390/s22239042}{doi:10.3390/s22239042}.
+
+\bibitem{evaluation}
+R.~Agarwal, M.~Schwarzer, P.~S.~Castro, A.~Courville, and M.~G.~Bellemare.
+``Deep Reinforcement Learning at the Edge of the Statistical Precipice.''
+2021.
+\href{https://arxiv.org/abs/2108.13264}{arXiv:2108.13264}.
+\end{thebibliography}
+
+\end{document}
