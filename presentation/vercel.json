@@ -7,5 +7,11 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/", "destination": "/prelim", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/prelim-video", "destination": "/prelim/prelim-video" }
+  ],
+  "headers": [
+    { "source": "/prelim-video", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
   ]
 }
