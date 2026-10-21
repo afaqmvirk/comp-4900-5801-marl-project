@@ -305,16 +305,8 @@ of credit assignment: \emph{who} earned a reward and \emph{when} it was earned.
   has been combined with difference rewards before~\cite{devlin2014}.
 \end{enumerate}
 
-\subsection{Other algorithms to explore}
-
-We may also try the value-decomposition methods VDN and QMIX~\cite{marlbook}.
-They learn one utility per rover and combine them into a team value, which
-is a learned alternative to hand-built difference rewards for assigning
-credit. They are also off-policy, so they reuse past experience and may need
-fewer samples than MAPPO on long episodes. VDN assumes the team value is a
-sum of rover utilities, and QMIX only that it rises with each one. Mapping
-is not additive, since a cell seen by two rovers counts once, so comparing
-them with difference rewards tests how much that assumption costs.
+We may also explore QMIX and VDN~\cite{marlbook} as alternative ways to
+assign credit across rovers.
 
 \subsection{Backup plans}
 
@@ -338,7 +330,7 @@ Rovers move as a pack & Raise $w$ and randomise start positions. \\
 Rovers get stuck turning or behind hazards & Macro-actions (go to frontier,
 head to lander, send) executed by a path planner. This is our strongest
 fallback. \\
-Unstable or slow training & QMIX or VDN with the same encoder (Section~5.2). \\
+Unstable or slow training & QMIX or VDN with the same encoder. \\
 $D_i$ noisy or misleading & Blend back toward the team reward, or use
 COMA's learned counterfactual baseline~\cite{marlbook}. \\
 \bottomrule
