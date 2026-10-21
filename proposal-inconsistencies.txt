@@ -1,8 +1,10 @@
-Proposal inconsistencies and open decisions
+Historical proposal inconsistencies and open decisions (superseded)
 20 October 2026
 
-This log records the current rules and experiment plan in proposal.tex.
-The proposed resolutions below have not been applied to the proposal.
+This log describes the earlier communication-focused proposal from
+20 October 2026. It is retained for history and does not describe the
+current difference-reward proposal in proposal.tex.
+The proposed resolutions below belong to that earlier design.
 
 Conflicting or incomplete rules
 
