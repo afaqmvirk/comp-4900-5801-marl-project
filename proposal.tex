@@ -1,0 +1,509 @@
+% Preliminary project design. Compile with pdfLaTeX twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\workperiod}{\tikz[baseline=-0.5ex]{%
+  \path[draw=black,line width=0.3pt,pattern=north east lines]
+  (0,0) rectangle (0.38,0.18);}}
+\newcommand{\mapkey}[2][black]{\tikz[baseline=-0.6ex]{%
+  \path[draw=black,line width=0.4pt,pattern=#2,pattern color=#1]
+  (0,0) rectangle (0.4,0.4);}}
+\newcommand{\viewkey}[1]{\tikz[baseline=-0.6ex]{%
+  \draw[black,line width=0.4pt] (0,0) rectangle (0.4,0.4);
+  \node[font=\scriptsize,inner sep=0pt] at (0.28,0.28) {#1};}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlist[itemize]{leftmargin=1.35em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{
+  pdftitle={Difference-Reward MAPPO for Credit Assignment in Cooperative Lunar Mapping},
+  pdfauthor={Afaq Virk; Ian Abcarius; Raiqah Islam},
+  pdfsubject={COMP 4900 / COMP 5801 Preliminary Project Design}
+}
+
+\begin{document}
+
+\begin{center}
+  {\large COMP 4900 / COMP 5801\par}
+  \vspace{3pt}
+  {\small Preliminary Project Design\par}
+  \vspace{10pt}
+  {\LARGE\bfseries Difference-Reward MAPPO for Credit Assignment\\[3pt]
+  in Cooperative Lunar Mapping\par}
+  \vspace{9pt}
+  Afaq Virk \quad Ian Abcarius \quad Raiqah Islam\par
+  \vspace{3pt}
+  {\small Carleton University \enspace $\cdot$ \enspace 21 October 2026}
+\end{center}
+\vspace{4pt}
+
+A team of lunar rovers must map an unknown grid and deliver that map to a
+stationary lander as fast as possible. A rover's discoveries count only once
+they reach the lander, often relayed by a teammate many steps later. Our
+main problem is therefore multi-agent credit assignment: working out which
+rover's actions earned a shared reward.
+
+\textbf{Research question.} Does giving each rover credit for its own
+contribution, through difference rewards and potential-based shaping trained
+with MAPPO, map the grid faster than giving every rover the same reward
+whenever anything is mapped?
+
+\section{Motivation and significance}
+
+NASA JPL's CADRE project sends a team of small rovers to the Moon to explore
+cooperatively around a lander, with the lander acting as the base
+station~\cite{cadre}. Any such team faces the same trade-off: a rover far
+from the lander can keep exploring, drive back to report, or pass its map to
+a closer teammate that relays it. A good team splits the terrain, forms
+relay chains, and spends its time sending only when someone useful can receive.
+
+The task is a clean testbed for two open problems in cooperative MARL.
+First, credit assignment: the reward fires when the lander receives a cell,
+which may be hundreds of steps after the rover that found it made its
+decision, and the action that triggers it is often another rover's
+send~\cite{marlbook}. Second, learned communication: a send costs a move
+and is only worth something if the recipient has a clear line to the sender
+and lacks the information~\cite{commsurvey}.
+
+\section{Environment and agent interaction model}
+
+\subsection{World}
+
+The bounded grid contains ordinary terrain, hazards, points of interest
+(POIs), the lander and the rovers. Hazards block movement, vision and radio
+but do not damage rovers. POIs come in clusters, are walkable, and earn
+extra reward once mapped. The lander occupies one cell, cannot be entered,
+and collects the rovers' maps into the mission map.
+
+Every episode uses a new map. Hazards form complex obstacles: connected
+clusters of varied shape and size, such as walls and crater rims, covering
+the share in Table~\ref{tab:settings}. The lander is placed on a random cell
+whose $3\times3$ neighbourhood is clear, and the $n$ rovers start on cells
+adjacent to it, facing outward. Each rover knows its start position relative
+to the lander and tracks its position exactly afterwards. We reject maps
+with unreachable walkable cells or cells no rover could ever see. The target
+set $U$ is therefore every cell except the lander and the rovers' start
+cells, which all maps know from the start.
+
+\subsection{Observations and internal map}
+
+A rover sees its own cell and a forward $90^\circ$ cone: cells at forward
+offset $1\le f\le R_s$ and lateral offset $|l|\le f$. A cell is hidden if the
+line between cell centres passes through or touches a hazard; the first
+hazard on the line is still seen. Rovers block neither vision nor radio.
+
+Each rover keeps an internal map of every cell it has seen or been sent.
+At each step, a rover observes:
+\begin{itemize}
+  \item its ID, and its position and heading relative to the lander;
+  \item its current view, including the IDs and positions of rovers in it;
+  \item its inbox: the maps received last step, with their senders' IDs;
+  \item its internal map (free, hazard, POI or unknown for each cell);
+  \item one bit per teammate and one for the lander, showing who it can currently reach;
+  \item a mask of the cells it has not yet sent to the lander.
+\end{itemize}
+The lander never sends anything back, so the mask is the rover's only
+estimate of what has already been delivered.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Initial settings, finalised after pilots.}\label{tab:settings}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Parameter & Meaning & Initial value \\
+\midrule
+$W\times H$ & Grid size & $64\times64$ \\
+$n$ & Number of rovers & $3$ \\
+$T$ & Episode step limit & $512$ \\
+$R_s$ & Sensing range (cells) & $4$ \\
+-- & Hazard / POI share of grid cells & $15\%$ / $5\%$ \\
+$\alpha,\ \beta$ & Reward per delivered cell / per delivered POI & $1,\ 5$ \\
+$\eta,\ B$ & Early-reporting bonus / completion bonus & $0.05,\ 500$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Actions and transitions}
+
+All rovers act simultaneously, each choosing one action per step from
+\[
+\mathcal A_i=\{\text{turn left }90^\circ,\ \text{turn right }90^\circ,\
+\text{forward}\}\ \cup\ \{\text{send}(j):j\in\{1,\ldots,n,L\}\setminus\{i\}\}.
+\]
+Forward moves one cell in the current heading. It fails, still using the
+step, if the target is outside the grid, a hazard, the lander, occupied by
+a rover at the start of the step, or targeted by another rover, so swaps
+also fail.
+
+$\text{send}(j)$ delivers the sender's entire internal map to one recipient
+$j$, either another rover or the lander. It needs a clear line: no hazard may
+block the line between the two, using the same rule as vision. There is no
+distance limit and links do not depend on heading. Sends to recipients the
+rover cannot reach are masked out. The sender does not move that step.
+Receiving takes no action: messages arrive reliably at the end of the step,
+without interference, and are merged into the recipient's map before the
+next observation. Message content is fixed, so learning controls when to
+send and to whom. Merged cells can be sent again, so a map can relay over
+several hops (Figure~\ref{fig:relay}).
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[t]{0.53\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[
+  x=0.65cm,y=0.65cm,>=Latex,font=\small,
+  rover/.style={circle,draw=black,fill=white,line width=0.6pt,
+    minimum size=18pt,inner sep=1pt},
+  link/.style={->,line width=0.7pt}]
+  \foreach \x/\y in {4/0,4/1,4/2,3/0,3/1,3/2,3/3,
+    2/0,2/1,2/2,2/3,2/4,1/0,1/2,1/3,1/4,1/5}
+    {\node[font=\scriptsize,inner sep=0pt]
+      at ({\x+0.72},{\y+0.72}) {1};}
+  \foreach \x/\y in {9/5,10/5,9/6,10/6,11/6,9/7,10/7,11/7}
+    {\node[font=\scriptsize,inner sep=0pt]
+      at ({\x+0.72},{\y+0.72}) {2};}
+  \foreach \x/\y in {1/6,2/6,3/6,0/7,1/7,2/7,3/7,4/7}
+    {\node[font=\scriptsize,inner sep=0pt]
+      at ({\x+0.72},{\y+0.72}) {3};}
+  \foreach \x/\y in {7/6,8/6,8/5,6/3,6/4}
+    {\path[pattern=north east lines] (\x,\y) rectangle +(1,1);}
+  \foreach \x/\y in {10/1,10/2,11/1}
+    {\path[pattern=dots] (\x,\y) rectangle +(1,1);}
+  \draw[step=1,black!25,line width=0.25pt] (0,0) grid (12,8);
+  \draw[black,line width=0.5pt] (0,0) rectangle (12,8);
+  \foreach \x/\y in {7/6,8/6,8/5,6/3,6/4,10/1,10/2,11/1}
+    {\draw[black,line width=0.35pt] (\x,\y) rectangle +(1,1);}
+  \node[draw=black,fill=white,minimum size=18pt,inner sep=1pt,
+    line width=0.6pt] (lander) at (1.5,1.5) {$L$};
+  \node[rover] (r1) at (5.5,1.5) {$R_1$};
+  \node[rover] (r2) at (9.5,4.5) {$R_2$};
+  \node[rover] (r3) at (2.5,5.5) {$R_3$};
+  \draw[link] (r2)--node[midway,above left,fill=white,inner sep=1pt] {$t$} (r1);
+  \draw[link] (r1)--node[midway,below,fill=white,font=\footnotesize,
+    inner sep=0.6pt] {$t+1$} (lander);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}
+\vspace{0pt}
+\small
+\textbf{Two-hop relay}\par
+At step $t$, $R_2$ sends to $R_1$; hazards block its lines to $L$ and $R_3$.\\
+At $t+1$, $R_1$ sends its merged map to $L$.
+
+\medskip
+\begin{tabular}{@{}l@{\hspace{7pt}}l@{}}
+\mapkey{north east lines} & Hazard \\[4pt]
+\mapkey{dots} & Point of interest \\[4pt]
+\viewkey{1} & Free cells seen by $R_1$ \\[4pt]
+\viewkey{2} & Free cells seen by $R_2$ \\[4pt]
+\viewkey{3} & Free cells seen by $R_3$ \\
+\end{tabular}
+\end{minipage}
+\caption{Forward views and a relay on a $12\times8$ example grid
+($R_s=4$). $R_1$ faces west; $R_2$ and $R_3$ face north.}
+\label{fig:relay}
+\end{figure}
+
+\section{Agent goal and reward}
+
+The team's goal is a complete and accurate lander map, built as quickly as
+possible, with POIs delivered early. Sensing is exact, so every delivered
+cell is correct and accuracy reduces to completeness. An episode ends when
+the lander's map covers $U$ or at step $T$. All rovers share the reward
+\[
+r_t=\alpha\Bigl[1+\eta\Bigl(1-\frac{t}{T}\Bigr)\Bigr]\Delta L_t+\beta\,\Delta P_t
++B\,\mathbf{1}[\text{lander map covers }U],
+\]
+where $\Delta L_t$ is the number of cells newly added to the lander's map at
+step $t$ and $\Delta P_t$ the number of new POIs among them. The small
+early-reporting bonus $\eta$ pays more for cells delivered sooner, and the
+completion bonus $B$ gives the last few cells the weight that completion
+time depends on. Sending has no explicit cost beyond the lost move. As an
+alternative score, we also report the fraction of $U$ mapped at the time limit.
+
+Because rovers act on local histories and share one reward, the task is a
+decentralised partially observable Markov decision process
+(Dec-POMDP)~\cite{marlbook}. Each internal map is an explicit belief state,
+so the policy does not have to rebuild the map from raw observations.
+
+\section{Baseline environment, goal, and algorithm}
+
+The closest existing environment is the multi-rover domain of Agogino and
+Tumer, in which rovers observe POIs but have no lander and no
+communication~\cite{agogino}. The baseline therefore uses our environment
+and goal. Its algorithm is MAPPO with the same network and observations as
+our method, but credit goes to everyone: every rover receives the same flat
+reward
+\[
+r^{\text{flat}}_t=\Delta L_t,
+\]
+one point for each cell added to the lander's map, whoever found or
+delivered it. It has no POI, early-reporting or completion bonus, so any gap
+to our method comes from the reward design.
+
+We also test two further comparisons:
+\begin{itemize}
+  \item \textbf{Lander-only communication:} our method, but rovers may send
+  only to the lander. This shows how much relaying between rovers adds.
+  \item \textbf{Handwritten relay strategy:} each rover drives to the nearest
+  unexplored frontier. When it holds undelivered cells, it sends to the
+  lander if it can reach it, or otherwise to a reachable teammate it last
+  saw closer to the lander. If it holds more than $Q$ undelivered cells and
+  can reach neither, it drives back toward the lander. $Q$ is tuned on
+  validation maps.
+\end{itemize}
+
+\section{Proposed solution and contingency plan}
+
+\subsection{Method}
+
+We will train MAPPO~\cite{mappo} with per-rover rewards that fix two kinds
+of credit assignment: \emph{who} earned a reward and \emph{when} it was earned.
+\begin{enumerate}
+  \item \textbf{Actor.} Shared weights across rovers. A small convolutional
+  network reads an egocentric crop of the internal map plus a coarse view of
+  the whole map, combined with the agent ID and link bits. It outputs the
+  turn and forward actions and one send action per recipient. We add recurrent memory only if the map
+  input proves insufficient.
+  \item \textbf{Centralised critic.} During training only, it reads the true
+  map, all positions, every internal map and the lander's map, plus the
+  agent ID, and estimates rover $i$'s own return.
+  \item \textbf{Difference rewards (who).} Rover $i$ is paid for the part of
+  the team reward that would vanish without it, $D_i=G(z)-G(z_{-i})$, as
+  in the multi-rover domain~\cite{agogino}. The simulator computes this
+  exactly by tagging each cell with the rovers whose observation or relay
+  carried it. An idle rover, a rover that re-maps known ground, and a send
+  that delivers nothing new all earn zero. Each rover's reward is the blend
+  $r_i=(1-w)\,r+w\,D_i$, with $w\in\{0.5,0.75,1\}$ tuned on validation maps.
+  \item \textbf{Potential-based shaping (when).} Discovery is rewarded when
+  it happens, not at delivery, through $F=\gamma\Phi(s')-\Phi(s)$ with
+  $\Phi$ proportional to the number of cells and POIs known to the rover
+  and not to any teammate. We set $\Phi=0$ at termination. Shaping of this
+  form leaves the game's Nash equilibria unchanged~\cite{devlin2011}, and it
+  has been combined with difference rewards before~\cite{devlin2014}.
+\end{enumerate}
+
+We may also explore QMIX and VDN~\cite{marlbook} as alternative ways to
+assign credit across rovers.
+
+\subsection{Backup plans}
+
+We log three diagnostics on every run so failures can be identified: cells
+known to any rover, cells known to the lander, and the overlap ratio (cells
+seen by two or more rovers divided by cells seen). We choose the fallback
+from the symptom.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}Y@{}}
+\toprule
+Symptom & Fallback \\
+\midrule
+No learning progress & Curriculum: small grid, two rovers, no hazards;
+grow the grid, hazard density and team size as completion improves. \\
+Rovers explore but rarely deliver & Make sending automatic whenever someone
+can be reached, then reintroduce the learned send from that warm start. \\
+Rovers move as a pack & Raise $w$ and randomise start positions. \\
+Rovers get stuck turning or behind hazards & Macro-actions (go to frontier,
+head to lander, send) executed by a path planner. This is our strongest
+fallback. \\
+Unstable or slow training & QMIX or VDN with the same encoder. \\
+$D_i$ noisy or misleading & Blend back toward the team reward, or use
+COMA's learned counterfactual baseline~\cite{marlbook}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Testing and comparison}
+
+\subsection{Metrics and protocol}
+
+Our primary claim is a shorter completion time on unseen maps than the flat-reward baseline. The remaining metrics explain why.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Metric & Definition \\
+\midrule
+Completion time (primary) & Steps until the lander's map covers $U$; $T$ if never \\
+Completion rate & Share of episodes completed within $T$ \\
+Coverage at $T$ & Fraction of $U$ in the lander's map at the time limit \\
+Delivered-coverage area & Area under the lander's coverage-over-time curve, scaled to $[0,1]$ \\
+POI delivery time & Mean step at which each POI reaches the lander \\
+Overlap ratio & Cells seen by two or more rovers divided by cells seen \\
+Useful-send fraction & Sends that delivered at least one new cell, divided by all sends \\
+Listening effect & Rise in completion time when incoming messages are blanked at test time \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every learner gets the same environment-step budget and at least five
+training seeds. All methods are evaluated on the same 100 held-out maps. We
+report means with 95\% bootstrap confidence intervals over seeds. We then
+test generalisation by varying grid size, hazard density and team size (train with 3 rovers, test with 2, 4 and 5).
+
+\subsection{Showing that the method works}
+
+We will argue the method works in its own right on four grounds:
+\begin{enumerate}
+  \item It completes held-out maps faster than the baseline and the handwritten relay strategy.
+  \item Learning curves rise steadily and agree across seeds.
+  \item Behaviour matches the intended mechanism: heatmaps show rovers
+  splitting the terrain, logs show relay events, and sends cluster where
+  undelivered cells meet a link.
+  \item Blanking incoming messages slows completion, so messages are used.
+  
+\end{enumerate}
+
+We expect the baseline to still learn, but more conservatively,
+exploring near the lander. We predict it will be worse in specific ways:
+\begin{itemize}
+  \item longer completion time and a lower completion rate, with the gap
+  growing on larger maps;
+  \item a higher overlap ratio, since nothing discourages re-mapping a
+  teammate's ground;
+  \item a lower useful-send fraction;
+  \item a wider spread across seeds;
+  \item faster degradation as rovers are added.
+\end{itemize}
+If the baseline matches our method, credit assignment is not the bottleneck at this
+scale, and we will repeat the comparison on larger maps or teams.
+
+\subsection{Are all components necessary?}
+
+We remove one component at a time and check that completion time gets
+significantly worse, along with the predicted diagnostic.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}Y@{}}
+\toprule
+Variant & Expected effect if the component matters \\
+\midrule
+No centralised critic (IPPO, same rewards) & Worse send timing; lower useful-send fraction \\
+No difference reward ($w=0$) & Higher overlap; worse scaling with team size \\
+No potential shaping & Slower learning; lower early completion rate \\
+Local view and recurrent memory instead of the internal map & Re-visits known cells; longer completion time \\
+No agent ID & Rovers herd; higher overlap \\
+Automatic sending to every reachable agent at no cost & Upper bound on what perfect send timing could give \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We also run all four on/off combinations of difference rewards and shaping:
+if either term alone matches both together, the other is dropped. Comparing
+learned sending with lander-only communication and free automatic sending
+shows whether rovers learned to relay and to time their sends. To fit the
+budget, component comparisons use a smaller grid; the full-size comparison
+covers our method, the baseline and the two further comparisons.
+
+\section{Team responsibilities and timeline}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Team responsibilities.}\label{tab:team}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Member & Primary responsibility & Concrete deliverables \\
+\midrule
+Ian Abcarius & Environment and communication & Map generator, vision and
+radio rules, internal maps, cell provenance tracking, renderer and tests \\
+Afaq Virk & Learning system & MAPPO and IPPO, map encoders, critic state,
+reward components, experiment automation \\
+Raiqah Islam & Baselines and analysis & Flat-reward baseline, handwritten relay strategy, test maps, metrics, component comparisons, behaviour analysis \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Schedule (course weeks).}
+\begin{tabularx}{\linewidth}{@{}Y*{6}{>{\centering\arraybackslash}p{0.7cm}}@{}}
+\toprule
+Work package & W7 & W8 & W9 & W10 & W11 & W12 \\
+\midrule
+Finalise rules and small-map tests & \workperiod & & & & & \\
+Environment, communication and renderer & \workperiod & \workperiod & & & & \\
+Flat-reward baseline and learning pilots & & \workperiod & \workperiod & & & \\
+MAPPO with difference rewards and shaping; main comparison & & & \workperiod & \workperiod & & \\
+Component comparisons, sweeps, behaviour analysis & & & & \workperiod & \workperiod & \\
+Report, slides, recording & & & & & \workperiod & \workperiod \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+By Week~8 the environment passes its tests. By Week~9 the flat-reward baseline learns on small maps, and we choose a fallback if it does not. We will begin implementation after a
+\emph{Complete} mark and seek instructor approval for substantive design changes.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{cadre}
+NASA Jet Propulsion Laboratory.
+\emph{CADRE: Cooperative Autonomous Distributed Robotic Exploration}.
+\href{https://www.jpl.nasa.gov/missions/cadre}{JPL mission overview}.
+Accessed 21 October 2026.
+
+\bibitem{marlbook}
+S.~V.~Albrecht, F.~Christianos, and L.~Sch\"afer.
+\emph{Multi-Agent Reinforcement Learning: Foundations and Modern Approaches}.
+MIT Press, 2024.
+
+\bibitem{commsurvey}
+C.~Zhu, M.~Dastani, and S.~Wang.
+``A survey of multi-agent deep reinforcement learning with communication.''
+\emph{Autonomous Agents and Multi-Agent Systems}, 38:4, 2024.
+
+\bibitem{agogino}
+A.~Agogino and K.~Tumer.
+``Multi-Agent Reward Analysis for Learning in Noisy Domains.'' AAMAS, 2005.
+\href{https://web.engr.oregonstate.edu/~ktumer/publications/b2hd-tumer-agogino_aamas05.html}{Publication page}.
+
+\bibitem{devlin2011}
+S.~Devlin and D.~Kudenko.
+``Theoretical Considerations of Potential-Based Reward Shaping for
+Multi-Agent Systems.'' AAMAS, 2011.
+\href{https://eprints.whiterose.ac.uk/id/eprint/75111/}{White Rose eprint}.
+
+\bibitem{devlin2014}
+S.~Devlin, L.~Yliniemi, D.~Kudenko, and K.~Tumer.
+``Potential-Based Difference Rewards for Multiagent Reinforcement Learning.''
+AAMAS, 2014.
+\href{https://ifaamas.csc.liv.ac.uk/Proceedings/aamas2014/aamas/p165.pdf}{PDF}.
+
+\bibitem{mappo}
+C.~Yu, A.~Velu, E.~Vinitsky, J.~Gao, Y.~Wang, A.~Bayen, and Y.~Wu.
+``The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games.''
+\emph{NeurIPS Datasets and Benchmarks}, 2022.
+\href{https://arxiv.org/abs/2103.01955}{arXiv:2103.01955}.
+\end{thebibliography}
+
+\end{document}
