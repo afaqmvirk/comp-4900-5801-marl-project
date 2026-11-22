@@ -38,6 +38,11 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Verify simulator, learning and statistics
         run: python -m pytest -q
+      - name: Verify published checkpoints and held-out replay evidence
+        if: ${{ hashFiles('research/results/checkpoints.csv') != '' }}
+        run: |
+          python -m lunar.release
+          python -m lunar.replay_check results/traces/*.json
       - name: Train and replay an isolated checkpoint
         run: |
           python -m lunar.learn --train-pool data/train.npz --val-pool data/val.npz \

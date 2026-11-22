@@ -36,6 +36,24 @@ def records(path):
         return list(csv.DictReader(f))
 
 
+def sensitivity(scale, paired):
+    """Resample shared map IDs and training seeds separately; keep pairings intact."""
+    rng = np.random.default_rng(580149)
+    boot = []
+    for _ in range(100):
+        seeds = rng.integers(paired.shape[0], size=(100, paired.shape[0], 1))
+        maps = rng.integers(paired.shape[1], size=(100, 1, paired.shape[1]))
+        boot.extend(paired[seeds, maps].mean(axis=(1,2)))
+    lo, hi = np.percentile(boot, [2.5,97.5])
+    delta = paired.mean(axis=1)
+    signs = np.array(list(itertools.product((-1,1), repeat=len(delta))))
+    flip_p = np.mean(np.abs((signs*delta).mean(axis=1)) >= abs(delta.mean())-1.e-12)
+    loo = (delta.sum()-delta)/(len(delta)-1)
+    return dict(scale=scale,contrast="full_minus_shared",metric="coverage_auc",mean=float(delta.mean()),
+                two_way_low=lo,two_way_high=hi,leave_one_seed_low=loo.min(),leave_one_seed_high=loo.max(),
+                seed_wins=int((delta>0).sum()),two_sided_sign_flip_p=flip_p)
+
+
 def check_rows(path, ids, horizon):
     rows = sorted(records(path), key=lambda r:int(r["map"]))
     if len(rows) != 100 or [r["map_hash"] for r in rows] != ids or [int(r["map"]) for r in rows] != list(range(100)):
@@ -115,6 +133,10 @@ def main():
     write_csv(ROOT/"seed_means.csv",seeds)
     write_csv(ROOT/"summary.csv",summary)
     write_csv(ROOT/"contrasts.csv",contrasts)
+    write_csv(ROOT/"sensitivity.csv",[
+        sensitivity(scale,groups[scale,"nominal","full"]["coverage_auc"]
+                    -groups[scale,"nominal","shared"]["coverage_auc"])
+        for scale in SCALES])
     audit = dict(training_runs=total_runs,joint_training_steps=total_steps,
                  rover_training_decisions=3*total_steps,heldout_episodes=total_episodes,
                  evaluation_files=len(seeds),unique_heldout_maps=sum(map(len,digests.values())))
