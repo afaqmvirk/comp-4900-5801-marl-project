@@ -1,0 +1,39 @@
+{
+  "train_pool": "data/train64.npz",
+  "train_digest": "da51b60f8bd43672dd14a035f6e088a250e102d1b7e2860baa749a42bd7b359c",
+  "val_pool": "data/val64.npz",
+  "val_digest": "c498e04c08bc4c464368a058e0059e043a1f99859e44c87dc0332d6f789a195f",
+  "base": "h252",
+  "hand_seal": "9b76df045f627fd677d469ba1451890104ef963816496f9b5733fc2dee743204",
+  "fits": [
+    17,
+    41,
+    73
+  ],
+  "fit_navigators": [
+    101,
+    303,
+    505
+  ],
+  "validation_navigators": [
+    101,
+    303,
+    505,
+    707,
+    909
+  ],
+  "train_maps_per_update": 12,
+  "paired_directions": 8,
+  "updates": 6,
+  "validation_checkpoints": [
+    2,
+    4,
+    6
+  ],
+  "validation_draw": 331711,
+  "validation_ranking": "Mean joint endpoint descending, L2 residual norm ascending, candidate name",
+  "maximum_threshold_factor": 1.8,
+  "private_features": 8,
+  "full_episode_horizon": 512,
+  "period": 8
+}

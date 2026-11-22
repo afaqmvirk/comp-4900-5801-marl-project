@@ -1,0 +1,50 @@
+{
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606
+  ],
+  "validation_mean": {
+    "hybrid": {
+      "objective": 0.7409191849199418,
+      "coverage": 0.7389691286474718,
+      "poi_coverage": 0.742869241192412,
+      "unique_cells": 2567.704861111111,
+      "unique_pois": 152.28819444444443
+    },
+    "fixed_mix": {
+      "objective": 0.756142986710579,
+      "coverage": 0.75500277558918,
+      "poi_coverage": 0.7572831978319785,
+      "unique_cells": 2623.3819444444443,
+      "unique_pois": 155.24305555555554
+    },
+    "hand_nav": {
+      "objective": 0.7318267697266023,
+      "coverage": 0.728389311810928,
+      "poi_coverage": 0.7352642276422766,
+      "unique_cells": 2530.875,
+      "unique_pois": 150.72916666666666
+    },
+    "original": {
+      "objective": 0.6339170666076094,
+      "coverage": 0.63524605733446,
+      "poi_coverage": 0.6325880758807589,
+      "unique_cells": 2207.288194444444,
+      "unique_pois": 129.68055555555554
+    }
+  },
+  "source_sha256": "5e7d15295a099ac37ecb300f41ace729bfb374f4d03ae4a285e5d9dc7eb96be2",
+  "protocol_sha256": "aa1a2c28bb5ee2132bf0e343f10ccf15fb9fc5d3b5293a763e68cb1d7f06d97a",
+  "selected_sha256": {
+    "101": "ae387cb8aac4caadb729fc8a99aa452162923e3fef472417b3c45bc72d50a2ed",
+    "202": "1c464121fe5f806b93b4265d68e17d1a94d153fd3aa18faf64cdf18998bffa01",
+    "303": "d9367ce89f8effb08f42e4a930b2ce50f15244fa0fab57deba759e812f220f7e",
+    "404": "10567a262d105929e34c9e6296a4877f9d88aa8c2aeda59f65167ac8319768c4",
+    "505": "e65f09cf9758cde73580a847fd4a28a1b9abcd95d0e8cd53cee4dc83d8114cd4",
+    "606": "80368871cfdeb9f56b24bcd6942b80e146f6bd763aea517e36d541600ad1c3d6"
+  }
+}

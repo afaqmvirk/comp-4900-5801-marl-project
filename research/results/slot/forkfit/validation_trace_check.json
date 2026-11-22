@@ -1,0 +1,31 @@
+{
+  "candidate": "coarse_16",
+  "trace": "fd3622149f479185ba22182c76037ed097fd1a2c37737dffeca7775384c74e1c",
+  "verified": true,
+  "native_unique_cells": 2265,
+  "native_unique_pois": 131,
+  "map": 0,
+  "data_map_hash": "5409a9d4ec7bbe3751a96bf817af08d80d9a910d674e1157a777529017096433",
+  "coverage_auc": 0.3830691354585944,
+  "coverage": 0.6512363427257044,
+  "complete": 0,
+  "steps": 512,
+  "poi_time": 324.9170731707317,
+  "overlap": 0.8714963346269944,
+  "useful_send_fraction": 0.6976744186046512,
+  "seen": 0.6667625071880391,
+  "relay_cells": 999,
+  "sends": 43,
+  "failed_forward": 2,
+  "attempted_forward": 1314,
+  "poi_coverage": 0.6390243902439025,
+  "slots": 64,
+  "contested": 17,
+  "single": 26,
+  "empty": 21,
+  "granted": [
+    17,
+    15,
+    11
+  ]
+}

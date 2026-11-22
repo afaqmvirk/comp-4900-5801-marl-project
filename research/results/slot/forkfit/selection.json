@@ -1,0 +1,16 @@
+{
+  "winners": {
+    "objective": "coarse_16",
+    "coverage": "coarse_16",
+    "poi_coverage": "coarse_16"
+  },
+  "policy_hashes": {
+    "coarse_0": "bcbe2cac3021787d9b8db902dbc22955f094280c183fb6eacb14928cd50a4baa",
+    "coarse_16": "f26f1ec79f3877a5d91bebd80653446090f84359821bf10ff0e4ba4f2409758a",
+    "rich_0": "9794a11173988d5d7ba06dac61f0c61846cf3f0469f5be2e4c5c0614bc0af141",
+    "rich_16": "2f413688a60a8ca6f74d9761bfaaea08be9a1f99dc1fca162660c88e75e3b146"
+  },
+  "fork_data": "b913c821b3716c038987a5b8ff3db8c67e0e0431ae59af571f2e4a2515deb638",
+  "validation": "90aa319530ccdac9e3e27727fdaf79881637791c79feb5aba7d4bd800c5189d8",
+  "protocol": "32acdea3edf4d38645c8d47311a0fcffec93b18da06ce97bbc6c792f7b27dff8"
+}
