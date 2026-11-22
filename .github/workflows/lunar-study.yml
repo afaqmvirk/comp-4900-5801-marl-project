@@ -64,3 +64,18 @@ jobs:
         run: |
           python -m lunar.relay_assignment verify
           python -m lunar.relay_offline verify
+      - name: Check shared-radio and navigation trials and physical receipts
+        if: ${{ hashFiles('research/results/slot/analysis/motion/verified.json') != '' }}
+        run: |
+          python -m lunar.slot_hand verify
+          python -m lunar.slot_residual verify
+          python -m lunar.slot_learn verify
+          python -m lunar.slot_hybrid verify
+          python -m lunar.slot_results
+          python -m lunar.slot_receipts verify
+          python -m lunar.slot_guard verify
+          python -m results.slot.guard.verify_replays
+          python -m lunar.slot_component verify
+      - name: Check held-out frontier learning
+        if: ${{ hashFiles('research/results/slot/survey/verified.json') != '' }}
+        run: python -m lunar.slot_survey verify
