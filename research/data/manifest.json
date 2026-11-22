@@ -1,0 +1,172 @@
+{
+  "train": {
+    "shape": [
+      1024,
+      16,
+      16
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.14958572387695312,
+    "rejected": 43,
+    "filled_unreachable": 301,
+    "generation_seconds": 0.2536,
+    "seed_entropy": [
+      58014900,
+      11
+    ],
+    "sha256_raw": "ebcc440eeb0da29fc1313fb2cee65c8ac8a4e0a880d5f52d11d1c79d255e33f7"
+  },
+  "val": {
+    "shape": [
+      48,
+      16,
+      16
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.148681640625,
+    "rejected": 0,
+    "filled_unreachable": 3,
+    "generation_seconds": 0.0105,
+    "seed_entropy": [
+      58014900,
+      12
+    ],
+    "sha256_raw": "3d199114b6e5011ab1db42efd43f8d999ea261ce5c43e5d09ef0d988e69decf6"
+  },
+  "test": {
+    "shape": [
+      100,
+      16,
+      16
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.1490625,
+    "rejected": 7,
+    "filled_unreachable": 16,
+    "generation_seconds": 0.0195,
+    "seed_entropy": [
+      58014900,
+      13
+    ],
+    "sha256_raw": "5eae891f787c13acd45c0c46b8ff3d14406198c5b854030ee49d4f18cb87a5ce"
+  },
+  "size24": {
+    "shape": [
+      100,
+      24,
+      24
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.15086805555555555,
+    "rejected": 1,
+    "filled_unreachable": 90,
+    "generation_seconds": 0.0296,
+    "seed_entropy": [
+      58014900,
+      14
+    ],
+    "sha256_raw": "b0b103180abef258df4c7b38117e766b637c2b3532be651f1debeeeb9a0ce713"
+  },
+  "dense": {
+    "shape": [
+      100,
+      16,
+      16
+    ],
+    "density_requested": 0.25,
+    "density_realized": 0.2523046875,
+    "rejected": 41,
+    "filled_unreachable": 59,
+    "generation_seconds": 0.0241,
+    "seed_entropy": [
+      58014900,
+      15
+    ],
+    "sha256_raw": "155dc317c842427a6a0f87e42169d2e9263b341cfbadb7d171d3e071afa3783c"
+  },
+  "sparse": {
+    "shape": [
+      100,
+      16,
+      16
+    ],
+    "density_requested": 0.08,
+    "density_realized": 0.078359375,
+    "rejected": 0,
+    "filled_unreachable": 6,
+    "generation_seconds": 0.0194,
+    "seed_entropy": [
+      58014900,
+      16
+    ],
+    "sha256_raw": "6b2917c5a958fa9834f6d36d8f7565ed16bdbcee5813e6275b92127f6f277e20"
+  },
+  "size64": {
+    "shape": [
+      100,
+      64,
+      64
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.1506640625,
+    "rejected": 0,
+    "filled_unreachable": 312,
+    "generation_seconds": 0.1509,
+    "seed_entropy": [
+      58014900,
+      17
+    ],
+    "sha256_raw": "9d4031ccfe348968e88cd801dc00878c39e6320a1f4835bf17d9d55aa508c107"
+  },
+  "small": {
+    "shape": [
+      100,
+      12,
+      12
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.15368055555555554,
+    "rejected": 7,
+    "filled_unreachable": 13,
+    "generation_seconds": 0.0154,
+    "seed_entropy": [
+      58014900,
+      18
+    ],
+    "sha256_raw": "dc7b71a447618b10d9eed075f39a38c6bf8bd9f3ca032e6b348fc7ebc9a9fe2e"
+  },
+  "train64": {
+    "shape": [
+      1024,
+      64,
+      64
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.1509079933166504,
+    "rejected": 3,
+    "filled_unreachable": 4218,
+    "generation_seconds": 1.4283,
+    "seed_entropy": [
+      58014900,
+      19
+    ],
+    "sha256_raw": "da51b60f8bd43672dd14a035f6e088a250e102d1b7e2860baa749a42bd7b359c"
+  },
+  "val64": {
+    "shape": [
+      48,
+      64,
+      64
+    ],
+    "density_requested": 0.15,
+    "density_realized": 0.15070088704427084,
+    "rejected": 0,
+    "filled_unreachable": 157,
+    "generation_seconds": 0.0663,
+    "seed_entropy": [
+      58014900,
+      20
+    ],
+    "sha256_raw": "c498e04c08bc4c464368a058e0059e043a1f99859e44c87dc0332d6f789a195f"
+  }
+}
