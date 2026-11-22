@@ -1,0 +1,7631 @@
+{
+  "selected": {
+    "0": {
+      "gate": [
+        768,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 81.58333333333333,
+      "nominal_maps": 0,
+      "dense_rovers": 160,
+      "dense_maps": 90
+    },
+    "2": {
+      "gate": [
+        256,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 134.55555555555554,
+      "nominal_maps": 2,
+      "dense_rovers": 189,
+      "dense_maps": 95
+    },
+    "8": {
+      "gate": [
+        320,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 187.77777777777777,
+      "nominal_maps": 8,
+      "dense_rovers": 202,
+      "dense_maps": 95
+    },
+    "24": {
+      "gate": [
+        320,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 243.36111111111111,
+      "nominal_maps": 23,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    "64": {
+      "gate": [
+        128,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 300.94444444444446,
+      "nominal_maps": 54,
+      "dense_rovers": 273,
+      "dense_maps": 96
+    }
+  },
+  "candidates": [
+    {
+      "gate": [
+        128,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 354.1666666666667,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 309.02777777777777,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 373.97222222222223,
+      "nominal_maps": 255,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 339.1388888888889,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 293.4166666666667,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 358.80555555555554,
+      "nominal_maps": 239,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 322.47222222222223,
+      "nominal_maps": 238,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 278.8888888888889,
+      "nominal_maps": 238,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 367.25,
+      "nominal_maps": 200,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 341.02777777777777,
+      "nominal_maps": 198,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 304.30555555555554,
+      "nominal_maps": 194,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 263.5,
+      "nominal_maps": 194,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 347.97222222222223,
+      "nominal_maps": 149,
+      "dense_rovers": 287,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 321.9166666666667,
+      "nominal_maps": 143,
+      "dense_rovers": 287,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 282.69444444444446,
+      "nominal_maps": 136,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 245.0,
+      "nominal_maps": 136,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 325.69444444444446,
+      "nominal_maps": 110,
+      "dense_rovers": 285,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 297.9166666666667,
+      "nominal_maps": 95,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 260.55555555555554,
+      "nominal_maps": 93,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 225.66666666666666,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 332.0833333333333,
+      "nominal_maps": 81,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 302.02777777777777,
+      "nominal_maps": 66,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 273.5,
+      "nominal_maps": 58,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 239.88888888888889,
+      "nominal_maps": 53,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 207.72222222222223,
+      "nominal_maps": 51,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 300.94444444444446,
+      "nominal_maps": 54,
+      "dense_rovers": 273,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 273.47222222222223,
+      "nominal_maps": 39,
+      "dense_rovers": 272,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 246.25,
+      "nominal_maps": 33,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 210.77777777777777,
+      "nominal_maps": 32,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 184.19444444444446,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 273.8611111111111,
+      "nominal_maps": 38,
+      "dense_rovers": 260,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 243.61111111111111,
+      "nominal_maps": 28,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 218.11111111111111,
+      "nominal_maps": 25,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 186.77777777777777,
+      "nominal_maps": 20,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 163.0,
+      "nominal_maps": 16,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 293.8333333333333,
+      "nominal_maps": 49,
+      "dense_rovers": 247,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 243.22222222222223,
+      "nominal_maps": 23,
+      "dense_rovers": 243,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 212.80555555555554,
+      "nominal_maps": 19,
+      "dense_rovers": 239,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 187.11111111111111,
+      "nominal_maps": 15,
+      "dense_rovers": 239,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 161.27777777777777,
+      "nominal_maps": 11,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 138.33333333333334,
+      "nominal_maps": 7,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 264.19444444444446,
+      "nominal_maps": 33,
+      "dense_rovers": 233,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 209.52777777777777,
+      "nominal_maps": 15,
+      "dense_rovers": 223,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 181.52777777777777,
+      "nominal_maps": 13,
+      "dense_rovers": 219,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 158.16666666666666,
+      "nominal_maps": 9,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 134.5,
+      "nominal_maps": 6,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 114.05555555555556,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        128,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 228.88888888888889,
+      "nominal_maps": 29,
+      "dense_rovers": 210,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        128,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 178.08333333333334,
+      "nominal_maps": 14,
+      "dense_rovers": 197,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        128,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 150.05555555555554,
+      "nominal_maps": 9,
+      "dense_rovers": 191,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        128,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 130.44444444444446,
+      "nominal_maps": 8,
+      "dense_rovers": 188,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        128,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 108.08333333333333,
+      "nominal_maps": 3,
+      "dense_rovers": 186,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        128,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 85.41666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        128,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 200.58333333333334,
+      "nominal_maps": 20,
+      "dense_rovers": 184,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        128,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 148.05555555555554,
+      "nominal_maps": 11,
+      "dense_rovers": 167,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        128,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 120.86111111111111,
+      "nominal_maps": 8,
+      "dense_rovers": 160,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        128,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 102.86111111111111,
+      "nominal_maps": 8,
+      "dense_rovers": 156,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        128,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 83.91666666666667,
+      "nominal_maps": 2,
+      "dense_rovers": 150,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        128,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 62.72222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        128,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 166.33333333333334,
+      "nominal_maps": 15,
+      "dense_rovers": 158,
+      "dense_maps": 86
+    },
+    {
+      "gate": [
+        128,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 121.44444444444444,
+      "nominal_maps": 10,
+      "dense_rovers": 140,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        128,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 97.88888888888889,
+      "nominal_maps": 8,
+      "dense_rovers": 131,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        128,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 78.88888888888889,
+      "nominal_maps": 4,
+      "dense_rovers": 125,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        128,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 62.47222222222222,
+      "nominal_maps": 2,
+      "dense_rovers": 117,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        128,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 47.55555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        128,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 138.55555555555554,
+      "nominal_maps": 12,
+      "dense_rovers": 131,
+      "dense_maps": 78
+    },
+    {
+      "gate": [
+        128,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 94.86111111111111,
+      "nominal_maps": 8,
+      "dense_rovers": 112,
+      "dense_maps": 75
+    },
+    {
+      "gate": [
+        128,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 77.83333333333333,
+      "nominal_maps": 7,
+      "dense_rovers": 102,
+      "dense_maps": 73
+    },
+    {
+      "gate": [
+        128,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 60.361111111111114,
+      "nominal_maps": 2,
+      "dense_rovers": 95,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        128,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 48.0,
+      "nominal_maps": 0,
+      "dense_rovers": 92,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        128,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 32.05555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    },
+    {
+      "gate": [
+        192,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 346.77777777777777,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 305.69444444444446,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 365.97222222222223,
+      "nominal_maps": 255,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 331.47222222222223,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 290.72222222222223,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 350.1388888888889,
+      "nominal_maps": 239,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 314.55555555555554,
+      "nominal_maps": 238,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 276.22222222222223,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 358.6111111111111,
+      "nominal_maps": 199,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 332.1388888888889,
+      "nominal_maps": 198,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 297.25,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 261.3333333333333,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 339.72222222222223,
+      "nominal_maps": 146,
+      "dense_rovers": 287,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 313.4166666666667,
+      "nominal_maps": 143,
+      "dense_rovers": 287,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 276.22222222222223,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 242.63888888888889,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 315.9166666666667,
+      "nominal_maps": 105,
+      "dense_rovers": 285,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 287.8333333333333,
+      "nominal_maps": 94,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 256.22222222222223,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 224.0,
+      "nominal_maps": 90,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 322.30555555555554,
+      "nominal_maps": 76,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 291.3888888888889,
+      "nominal_maps": 65,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 264.1111111111111,
+      "nominal_maps": 57,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 235.5,
+      "nominal_maps": 51,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 205.83333333333334,
+      "nominal_maps": 51,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 289.55555555555554,
+      "nominal_maps": 46,
+      "dense_rovers": 272,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 262.3888888888889,
+      "nominal_maps": 35,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 237.41666666666666,
+      "nominal_maps": 31,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 207.0,
+      "nominal_maps": 29,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 182.02777777777777,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 261.3333333333333,
+      "nominal_maps": 33,
+      "dense_rovers": 259,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 231.27777777777777,
+      "nominal_maps": 25,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 209.69444444444446,
+      "nominal_maps": 22,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 184.27777777777777,
+      "nominal_maps": 16,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 160.66666666666666,
+      "nominal_maps": 15,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 281.22222222222223,
+      "nominal_maps": 42,
+      "dense_rovers": 247,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 231.30555555555554,
+      "nominal_maps": 19,
+      "dense_rovers": 242,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 201.86111111111111,
+      "nominal_maps": 16,
+      "dense_rovers": 239,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 181.55555555555554,
+      "nominal_maps": 13,
+      "dense_rovers": 239,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 158.47222222222223,
+      "nominal_maps": 9,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 135.88888888888889,
+      "nominal_maps": 7,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 248.72222222222223,
+      "nominal_maps": 25,
+      "dense_rovers": 231,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 192.47222222222223,
+      "nominal_maps": 12,
+      "dense_rovers": 219,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 169.36111111111111,
+      "nominal_maps": 10,
+      "dense_rovers": 218,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 151.77777777777777,
+      "nominal_maps": 6,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 132.16666666666666,
+      "nominal_maps": 4,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 111.66666666666667,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        192,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 212.25,
+      "nominal_maps": 20,
+      "dense_rovers": 206,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        192,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 162.25,
+      "nominal_maps": 10,
+      "dense_rovers": 194,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        192,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 139.33333333333334,
+      "nominal_maps": 6,
+      "dense_rovers": 189,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        192,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 124.91666666666667,
+      "nominal_maps": 5,
+      "dense_rovers": 188,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        192,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 104.66666666666667,
+      "nominal_maps": 2,
+      "dense_rovers": 185,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        192,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 84.0,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        192,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 185.05555555555554,
+      "nominal_maps": 14,
+      "dense_rovers": 181,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        192,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 131.05555555555554,
+      "nominal_maps": 7,
+      "dense_rovers": 162,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        192,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 112.86111111111111,
+      "nominal_maps": 6,
+      "dense_rovers": 158,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        192,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 97.63888888888889,
+      "nominal_maps": 4,
+      "dense_rovers": 155,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        192,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 80.0,
+      "nominal_maps": 1,
+      "dense_rovers": 149,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        192,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 61.27777777777778,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        192,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 148.80555555555554,
+      "nominal_maps": 11,
+      "dense_rovers": 153,
+      "dense_maps": 86
+    },
+    {
+      "gate": [
+        192,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 105.72222222222223,
+      "nominal_maps": 7,
+      "dense_rovers": 133,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        192,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 89.86111111111111,
+      "nominal_maps": 5,
+      "dense_rovers": 127,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        192,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 73.5,
+      "nominal_maps": 2,
+      "dense_rovers": 122,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        192,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 58.583333333333336,
+      "nominal_maps": 1,
+      "dense_rovers": 115,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        192,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 45.80555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        192,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 115.44444444444444,
+      "nominal_maps": 9,
+      "dense_rovers": 120,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        192,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 86.47222222222223,
+      "nominal_maps": 6,
+      "dense_rovers": 108,
+      "dense_maps": 75
+    },
+    {
+      "gate": [
+        192,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 70.05555555555556,
+      "nominal_maps": 3,
+      "dense_rovers": 98,
+      "dense_maps": 72
+    },
+    {
+      "gate": [
+        192,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 56.22222222222222,
+      "nominal_maps": 1,
+      "dense_rovers": 93,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        192,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 43.416666666666664,
+      "nominal_maps": 0,
+      "dense_rovers": 90,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        192,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 32.05555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    },
+    {
+      "gate": [
+        256,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 339.1666666666667,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 303.0,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 356.27777777777777,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 325.52777777777777,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 287.1111111111111,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 341.52777777777777,
+      "nominal_maps": 238,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 310.1111111111111,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 273.55555555555554,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 347.9166666666667,
+      "nominal_maps": 197,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 323.6388888888889,
+      "nominal_maps": 196,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 293.02777777777777,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 258.6111111111111,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 327.8888888888889,
+      "nominal_maps": 144,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 304.05555555555554,
+      "nominal_maps": 142,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 273.1111111111111,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 240.5,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 305.80555555555554,
+      "nominal_maps": 102,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 282.25,
+      "nominal_maps": 92,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 253.02777777777777,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 222.0,
+      "nominal_maps": 90,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 307.8888888888889,
+      "nominal_maps": 71,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 280.3888888888889,
+      "nominal_maps": 61,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 259.0833333333333,
+      "nominal_maps": 54,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 230.86111111111111,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 204.02777777777777,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 278.22222222222223,
+      "nominal_maps": 41,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 254.61111111111111,
+      "nominal_maps": 31,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 231.97222222222223,
+      "nominal_maps": 28,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 204.11111111111111,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 180.25,
+      "nominal_maps": 27,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 249.25,
+      "nominal_maps": 27,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 225.94444444444446,
+      "nominal_maps": 20,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 206.0,
+      "nominal_maps": 17,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 181.19444444444446,
+      "nominal_maps": 14,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 159.38888888888889,
+      "nominal_maps": 14,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 264.1111111111111,
+      "nominal_maps": 33,
+      "dense_rovers": 244,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 220.58333333333334,
+      "nominal_maps": 13,
+      "dense_rovers": 242,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 195.30555555555554,
+      "nominal_maps": 11,
+      "dense_rovers": 239,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 177.33333333333334,
+      "nominal_maps": 9,
+      "dense_rovers": 239,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 155.55555555555554,
+      "nominal_maps": 8,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 134.61111111111111,
+      "nominal_maps": 7,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 230.33333333333334,
+      "nominal_maps": 17,
+      "dense_rovers": 226,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 186.72222222222223,
+      "nominal_maps": 6,
+      "dense_rovers": 219,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 164.33333333333334,
+      "nominal_maps": 5,
+      "dense_rovers": 218,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 145.5,
+      "nominal_maps": 3,
+      "dense_rovers": 216,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 129.0,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 111.13888888888889,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        256,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 196.11111111111111,
+      "nominal_maps": 14,
+      "dense_rovers": 202,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        256,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 154.58333333333334,
+      "nominal_maps": 5,
+      "dense_rovers": 194,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        256,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 134.55555555555554,
+      "nominal_maps": 2,
+      "dense_rovers": 189,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        256,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 120.44444444444444,
+      "nominal_maps": 2,
+      "dense_rovers": 187,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        256,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 102.5,
+      "nominal_maps": 1,
+      "dense_rovers": 185,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        256,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 83.47222222222223,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        256,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 167.97222222222223,
+      "nominal_maps": 8,
+      "dense_rovers": 176,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        256,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 123.91666666666667,
+      "nominal_maps": 2,
+      "dense_rovers": 162,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        256,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 105.19444444444444,
+      "nominal_maps": 2,
+      "dense_rovers": 156,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        256,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 92.88888888888889,
+      "nominal_maps": 2,
+      "dense_rovers": 154,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        256,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 77.66666666666667,
+      "nominal_maps": 0,
+      "dense_rovers": 149,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        256,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 60.77777777777778,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        256,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 136.63888888888889,
+      "nominal_maps": 4,
+      "dense_rovers": 148,
+      "dense_maps": 86
+    },
+    {
+      "gate": [
+        256,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 98.58333333333333,
+      "nominal_maps": 2,
+      "dense_rovers": 130,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        256,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 83.36111111111111,
+      "nominal_maps": 2,
+      "dense_rovers": 124,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        256,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 69.75,
+      "nominal_maps": 1,
+      "dense_rovers": 121,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        256,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 57.25,
+      "nominal_maps": 0,
+      "dense_rovers": 115,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        256,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 45.416666666666664,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        256,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 105.69444444444444,
+      "nominal_maps": 3,
+      "dense_rovers": 116,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        256,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 78.11111111111111,
+      "nominal_maps": 2,
+      "dense_rovers": 104,
+      "dense_maps": 75
+    },
+    {
+      "gate": [
+        256,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 64.97222222222223,
+      "nominal_maps": 1,
+      "dense_rovers": 96,
+      "dense_maps": 72
+    },
+    {
+      "gate": [
+        256,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 53.94444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 93,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        256,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 41.52777777777778,
+      "nominal_maps": 0,
+      "dense_rovers": 90,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        256,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 31.666666666666668,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    },
+    {
+      "gate": [
+        320,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 333.97222222222223,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 299.5833333333333,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 348.55555555555554,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 321.27777777777777,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 285.1388888888889,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 335.1111111111111,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 306.0,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 271.8333333333333,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 339.6111111111111,
+      "nominal_maps": 197,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 318.19444444444446,
+      "nominal_maps": 195,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 289.0833333333333,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 257.02777777777777,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 321.27777777777777,
+      "nominal_maps": 142,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 298.77777777777777,
+      "nominal_maps": 139,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 269.1111111111111,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 238.80555555555554,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 299.80555555555554,
+      "nominal_maps": 100,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 277.3611111111111,
+      "nominal_maps": 92,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 249.33333333333334,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 220.72222222222223,
+      "nominal_maps": 90,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 300.8611111111111,
+      "nominal_maps": 69,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 274.75,
+      "nominal_maps": 58,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 254.61111111111111,
+      "nominal_maps": 54,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 228.94444444444446,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 202.88888888888889,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 271.30555555555554,
+      "nominal_maps": 39,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 249.22222222222223,
+      "nominal_maps": 31,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 226.47222222222223,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 202.38888888888889,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 179.22222222222223,
+      "nominal_maps": 27,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 243.36111111111111,
+      "nominal_maps": 23,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 219.86111111111111,
+      "nominal_maps": 20,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 201.16666666666666,
+      "nominal_maps": 17,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 179.0,
+      "nominal_maps": 14,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 158.05555555555554,
+      "nominal_maps": 14,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 253.80555555555554,
+      "nominal_maps": 26,
+      "dense_rovers": 244,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 213.69444444444446,
+      "nominal_maps": 12,
+      "dense_rovers": 242,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 189.69444444444446,
+      "nominal_maps": 10,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 173.88888888888889,
+      "nominal_maps": 9,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 153.75,
+      "nominal_maps": 8,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 133.69444444444446,
+      "nominal_maps": 7,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 219.33333333333334,
+      "nominal_maps": 13,
+      "dense_rovers": 226,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 179.55555555555554,
+      "nominal_maps": 5,
+      "dense_rovers": 218,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 158.80555555555554,
+      "nominal_maps": 5,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 143.80555555555554,
+      "nominal_maps": 3,
+      "dense_rovers": 216,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 127.55555555555556,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 110.19444444444444,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        320,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 187.77777777777777,
+      "nominal_maps": 8,
+      "dense_rovers": 202,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        320,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 146.97222222222223,
+      "nominal_maps": 4,
+      "dense_rovers": 192,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        320,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 130.27777777777777,
+      "nominal_maps": 2,
+      "dense_rovers": 188,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        320,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 118.08333333333333,
+      "nominal_maps": 2,
+      "dense_rovers": 187,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        320,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 101.27777777777777,
+      "nominal_maps": 1,
+      "dense_rovers": 185,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        320,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 83.11111111111111,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        320,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 157.91666666666666,
+      "nominal_maps": 4,
+      "dense_rovers": 175,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        320,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 118.19444444444444,
+      "nominal_maps": 2,
+      "dense_rovers": 161,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        320,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 102.91666666666667,
+      "nominal_maps": 2,
+      "dense_rovers": 156,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        320,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 90.75,
+      "nominal_maps": 2,
+      "dense_rovers": 154,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        320,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 76.30555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 149,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        320,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 60.44444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        320,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 122.22222222222223,
+      "nominal_maps": 3,
+      "dense_rovers": 142,
+      "dense_maps": 85
+    },
+    {
+      "gate": [
+        320,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 93.55555555555556,
+      "nominal_maps": 2,
+      "dense_rovers": 128,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        320,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 80.80555555555556,
+      "nominal_maps": 2,
+      "dense_rovers": 124,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        320,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 68.22222222222223,
+      "nominal_maps": 0,
+      "dense_rovers": 121,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        320,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 55.833333333333336,
+      "nominal_maps": 0,
+      "dense_rovers": 115,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        320,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 45.0,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        320,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 96.36111111111111,
+      "nominal_maps": 2,
+      "dense_rovers": 112,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        320,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 75.63888888888889,
+      "nominal_maps": 2,
+      "dense_rovers": 104,
+      "dense_maps": 75
+    },
+    {
+      "gate": [
+        320,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 62.361111111111114,
+      "nominal_maps": 1,
+      "dense_rovers": 96,
+      "dense_maps": 72
+    },
+    {
+      "gate": [
+        320,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 52.55555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 93,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        320,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 40.44444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 90,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        320,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 30.86111111111111,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    },
+    {
+      "gate": [
+        400,
+        85,
+        3,
+        25
+      ],
+      "active_ticks": 361.77777777777777,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        85,
+        3,
+        35
+      ],
+      "active_ticks": 349.6666666666667,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 326.80555555555554,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 295.72222222222223,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        90,
+        3,
+        25
+      ],
+      "active_ticks": 352.8888888888889,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 338.47222222222223,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 314.52777777777777,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 281.80555555555554,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        95,
+        3,
+        15
+      ],
+      "active_ticks": 356.52777777777777,
+      "nominal_maps": 239,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        95,
+        3,
+        25
+      ],
+      "active_ticks": 341.3333333333333,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 326.0,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 299.8888888888889,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 268.80555555555554,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        100,
+        3,
+        15
+      ],
+      "active_ticks": 344.97222222222223,
+      "nominal_maps": 197,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 329.30555555555554,
+      "nominal_maps": 196,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 310.47222222222223,
+      "nominal_maps": 195,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 283.6111111111111,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 253.75,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        105,
+        3,
+        0
+      ],
+      "active_ticks": 354.30555555555554,
+      "nominal_maps": 164,
+      "dense_rovers": 287,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        105,
+        3,
+        15
+      ],
+      "active_ticks": 329.5,
+      "nominal_maps": 144,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 311.6111111111111,
+      "nominal_maps": 142,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 291.44444444444446,
+      "nominal_maps": 139,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 265.0,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 236.19444444444446,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        110,
+        3,
+        0
+      ],
+      "active_ticks": 339.1666666666667,
+      "nominal_maps": 121,
+      "dense_rovers": 285,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        110,
+        3,
+        15
+      ],
+      "active_ticks": 312.55555555555554,
+      "nominal_maps": 102,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 291.1111111111111,
+      "nominal_maps": 99,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 270.8888888888889,
+      "nominal_maps": 92,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 245.97222222222223,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 218.36111111111111,
+      "nominal_maps": 90,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        115,
+        3,
+        0
+      ],
+      "active_ticks": 322.22222222222223,
+      "nominal_maps": 84,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 290.44444444444446,
+      "nominal_maps": 67,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 267.25,
+      "nominal_maps": 58,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 249.25,
+      "nominal_maps": 54,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 225.58333333333334,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 200.58333333333334,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        120,
+        3,
+        0
+      ],
+      "active_ticks": 300.3888888888889,
+      "nominal_maps": 54,
+      "dense_rovers": 272,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 262.77777777777777,
+      "nominal_maps": 38,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 242.13888888888889,
+      "nominal_maps": 31,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 222.02777777777777,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 198.63888888888889,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 176.63888888888889,
+      "nominal_maps": 27,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        125,
+        3,
+        0
+      ],
+      "active_ticks": 274.77777777777777,
+      "nominal_maps": 37,
+      "dense_rovers": 262,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 235.47222222222223,
+      "nominal_maps": 23,
+      "dense_rovers": 258,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 214.27777777777777,
+      "nominal_maps": 20,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 197.02777777777777,
+      "nominal_maps": 17,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 175.47222222222223,
+      "nominal_maps": 14,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 156.08333333333334,
+      "nominal_maps": 14,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 241.86111111111111,
+      "nominal_maps": 23,
+      "dense_rovers": 243,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 205.83333333333334,
+      "nominal_maps": 12,
+      "dense_rovers": 242,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 184.30555555555554,
+      "nominal_maps": 10,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 169.77777777777777,
+      "nominal_maps": 9,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 150.41666666666666,
+      "nominal_maps": 8,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 132.0,
+      "nominal_maps": 7,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 209.16666666666666,
+      "nominal_maps": 11,
+      "dense_rovers": 226,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 173.05555555555554,
+      "nominal_maps": 5,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 154.38888888888889,
+      "nominal_maps": 5,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 139.38888888888889,
+      "nominal_maps": 3,
+      "dense_rovers": 216,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 125.16666666666667,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 108.02777777777777,
+      "nominal_maps": 2,
+      "dense_rovers": 214,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        400,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 177.36111111111111,
+      "nominal_maps": 8,
+      "dense_rovers": 201,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        400,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 140.5,
+      "nominal_maps": 4,
+      "dense_rovers": 191,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        400,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 125.52777777777777,
+      "nominal_maps": 2,
+      "dense_rovers": 188,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        400,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 114.08333333333333,
+      "nominal_maps": 1,
+      "dense_rovers": 187,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        400,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 98.25,
+      "nominal_maps": 1,
+      "dense_rovers": 185,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        400,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 82.25,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        400,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 148.22222222222223,
+      "nominal_maps": 4,
+      "dense_rovers": 174,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        400,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 112.88888888888889,
+      "nominal_maps": 1,
+      "dense_rovers": 161,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        400,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 98.16666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 156,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        400,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 87.16666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 154,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        400,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 73.33333333333333,
+      "nominal_maps": 0,
+      "dense_rovers": 149,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        400,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 59.5,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        400,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 114.97222222222223,
+      "nominal_maps": 3,
+      "dense_rovers": 141,
+      "dense_maps": 85
+    },
+    {
+      "gate": [
+        400,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 88.41666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 128,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        400,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 76.36111111111111,
+      "nominal_maps": 1,
+      "dense_rovers": 124,
+      "dense_maps": 81
+    },
+    {
+      "gate": [
+        400,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 65.25,
+      "nominal_maps": 0,
+      "dense_rovers": 121,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        400,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 53.30555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 114,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        400,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 43.75,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        400,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 89.16666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 110,
+      "dense_maps": 76
+    },
+    {
+      "gate": [
+        400,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 70.33333333333333,
+      "nominal_maps": 1,
+      "dense_rovers": 104,
+      "dense_maps": 75
+    },
+    {
+      "gate": [
+        400,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 57.72222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 96,
+      "dense_maps": 72
+    },
+    {
+      "gate": [
+        400,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 48.22222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 92,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        400,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 38.19444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 89,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        400,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 29.416666666666668,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    },
+    {
+      "gate": [
+        512,
+        85,
+        3,
+        25
+      ],
+      "active_ticks": 334.72222222222223,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        85,
+        3,
+        35
+      ],
+      "active_ticks": 327.47222222222223,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 311.8611111111111,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 287.8611111111111,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        90,
+        3,
+        15
+      ],
+      "active_ticks": 335.6388888888889,
+      "nominal_maps": 255,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        90,
+        3,
+        25
+      ],
+      "active_ticks": 328.52777777777777,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 319.0,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 301.47222222222223,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 275.69444444444446,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        95,
+        3,
+        15
+      ],
+      "active_ticks": 329.9166666666667,
+      "nominal_maps": 238,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        95,
+        3,
+        25
+      ],
+      "active_ticks": 320.1388888888889,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 308.94444444444446,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 289.5,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 263.47222222222223,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        100,
+        3,
+        0
+      ],
+      "active_ticks": 334.6388888888889,
+      "nominal_maps": 208,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        100,
+        3,
+        15
+      ],
+      "active_ticks": 320.1666666666667,
+      "nominal_maps": 196,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 309.8611111111111,
+      "nominal_maps": 195,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 295.19444444444446,
+      "nominal_maps": 195,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 274.9166666666667,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 249.63888888888889,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        105,
+        3,
+        0
+      ],
+      "active_ticks": 325.47222222222223,
+      "nominal_maps": 158,
+      "dense_rovers": 287,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        105,
+        3,
+        15
+      ],
+      "active_ticks": 308.22222222222223,
+      "nominal_maps": 143,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 294.25,
+      "nominal_maps": 142,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 279.27777777777777,
+      "nominal_maps": 138,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 257.3333333333333,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 232.58333333333334,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        110,
+        3,
+        0
+      ],
+      "active_ticks": 312.5833333333333,
+      "nominal_maps": 113,
+      "dense_rovers": 285,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        110,
+        3,
+        15
+      ],
+      "active_ticks": 293.1111111111111,
+      "nominal_maps": 102,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 275.8888888888889,
+      "nominal_maps": 98,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 260.55555555555554,
+      "nominal_maps": 92,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 240.08333333333334,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 215.58333333333334,
+      "nominal_maps": 90,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        115,
+        3,
+        0
+      ],
+      "active_ticks": 298.52777777777777,
+      "nominal_maps": 80,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 272.8333333333333,
+      "nominal_maps": 67,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 254.58333333333334,
+      "nominal_maps": 56,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 239.47222222222223,
+      "nominal_maps": 54,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 220.13888888888889,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 197.97222222222223,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        120,
+        3,
+        0
+      ],
+      "active_ticks": 277.44444444444446,
+      "nominal_maps": 53,
+      "dense_rovers": 272,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 247.05555555555554,
+      "nominal_maps": 36,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 230.63888888888889,
+      "nominal_maps": 30,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 214.83333333333334,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 194.47222222222223,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 174.63888888888889,
+      "nominal_maps": 27,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        125,
+        3,
+        0
+      ],
+      "active_ticks": 253.05555555555554,
+      "nominal_maps": 35,
+      "dense_rovers": 262,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 221.19444444444446,
+      "nominal_maps": 21,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 204.66666666666666,
+      "nominal_maps": 20,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 190.72222222222223,
+      "nominal_maps": 17,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 172.11111111111111,
+      "nominal_maps": 14,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 154.36111111111111,
+      "nominal_maps": 14,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 222.77777777777777,
+      "nominal_maps": 20,
+      "dense_rovers": 243,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 192.41666666666666,
+      "nominal_maps": 12,
+      "dense_rovers": 241,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 176.97222222222223,
+      "nominal_maps": 10,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 164.61111111111111,
+      "nominal_maps": 9,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 147.41666666666666,
+      "nominal_maps": 8,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 129.91666666666666,
+      "nominal_maps": 7,
+      "dense_rovers": 235,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 192.22222222222223,
+      "nominal_maps": 9,
+      "dense_rovers": 225,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 163.72222222222223,
+      "nominal_maps": 5,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 148.02777777777777,
+      "nominal_maps": 5,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 135.38888888888889,
+      "nominal_maps": 3,
+      "dense_rovers": 216,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 121.69444444444444,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 107.05555555555556,
+      "nominal_maps": 2,
+      "dense_rovers": 214,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        512,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 159.97222222222223,
+      "nominal_maps": 6,
+      "dense_rovers": 198,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        512,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 133.11111111111111,
+      "nominal_maps": 4,
+      "dense_rovers": 191,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        512,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 119.77777777777777,
+      "nominal_maps": 2,
+      "dense_rovers": 188,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        512,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 110.16666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 187,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        512,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 95.66666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 184,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        512,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 81.69444444444444,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        512,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 133.52777777777777,
+      "nominal_maps": 4,
+      "dense_rovers": 171,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        512,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 105.77777777777777,
+      "nominal_maps": 1,
+      "dense_rovers": 161,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        512,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 93.08333333333333,
+      "nominal_maps": 1,
+      "dense_rovers": 155,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        512,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 82.08333333333333,
+      "nominal_maps": 1,
+      "dense_rovers": 152,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        512,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 70.5,
+      "nominal_maps": 0,
+      "dense_rovers": 148,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        512,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 58.861111111111114,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        512,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 104.75,
+      "nominal_maps": 3,
+      "dense_rovers": 140,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        512,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 82.38888888888889,
+      "nominal_maps": 1,
+      "dense_rovers": 127,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        512,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 71.33333333333333,
+      "nominal_maps": 1,
+      "dense_rovers": 122,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        512,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 60.861111111111114,
+      "nominal_maps": 0,
+      "dense_rovers": 119,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        512,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 50.80555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 113,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        512,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 43.083333333333336,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        512,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 80.11111111111111,
+      "nominal_maps": 1,
+      "dense_rovers": 109,
+      "dense_maps": 76
+    },
+    {
+      "gate": [
+        512,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 63.666666666666664,
+      "nominal_maps": 1,
+      "dense_rovers": 101,
+      "dense_maps": 73
+    },
+    {
+      "gate": [
+        512,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 52.083333333333336,
+      "nominal_maps": 0,
+      "dense_rovers": 93,
+      "dense_maps": 71
+    },
+    {
+      "gate": [
+        512,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 44.94444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 91,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        512,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 37.44444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 89,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        512,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 29.305555555555557,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    },
+    {
+      "gate": [
+        640,
+        85,
+        3,
+        25
+      ],
+      "active_ticks": 293.47222222222223,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        85,
+        3,
+        35
+      ],
+      "active_ticks": 290.3611111111111,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 283.0,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 269.8333333333333,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        90,
+        3,
+        0
+      ],
+      "active_ticks": 295.5833333333333,
+      "nominal_maps": 255,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        90,
+        3,
+        15
+      ],
+      "active_ticks": 293.1666666666667,
+      "nominal_maps": 255,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        90,
+        3,
+        25
+      ],
+      "active_ticks": 290.05555555555554,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 285.25,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 276.80555555555554,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 260.80555555555554,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        95,
+        3,
+        0
+      ],
+      "active_ticks": 293.8888888888889,
+      "nominal_maps": 241,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        95,
+        3,
+        15
+      ],
+      "active_ticks": 289.94444444444446,
+      "nominal_maps": 238,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        95,
+        3,
+        25
+      ],
+      "active_ticks": 284.47222222222223,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 278.8333333333333,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 268.02777777777777,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 250.94444444444446,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        100,
+        3,
+        0
+      ],
+      "active_ticks": 291.47222222222223,
+      "nominal_maps": 205,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        100,
+        3,
+        15
+      ],
+      "active_ticks": 283.25,
+      "nominal_maps": 195,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 277.8888888888889,
+      "nominal_maps": 194,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 269.6666666666667,
+      "nominal_maps": 194,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 256.8611111111111,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 239.72222222222223,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        105,
+        3,
+        0
+      ],
+      "active_ticks": 284.1111111111111,
+      "nominal_maps": 153,
+      "dense_rovers": 287,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        105,
+        3,
+        15
+      ],
+      "active_ticks": 274.3611111111111,
+      "nominal_maps": 141,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 266.3888888888889,
+      "nominal_maps": 140,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 256.94444444444446,
+      "nominal_maps": 138,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 242.41666666666666,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 224.77777777777777,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        110,
+        3,
+        0
+      ],
+      "active_ticks": 274.19444444444446,
+      "nominal_maps": 107,
+      "dense_rovers": 285,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        110,
+        3,
+        15
+      ],
+      "active_ticks": 262.55555555555554,
+      "nominal_maps": 99,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 252.33333333333334,
+      "nominal_maps": 96,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 241.19444444444446,
+      "nominal_maps": 92,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 227.33333333333334,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 209.25,
+      "nominal_maps": 90,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        115,
+        3,
+        0
+      ],
+      "active_ticks": 263.6666666666667,
+      "nominal_maps": 77,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 245.91666666666666,
+      "nominal_maps": 62,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 233.77777777777777,
+      "nominal_maps": 56,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 223.91666666666666,
+      "nominal_maps": 54,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 209.91666666666666,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 192.69444444444446,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        120,
+        3,
+        0
+      ],
+      "active_ticks": 242.66666666666666,
+      "nominal_maps": 46,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 223.63888888888889,
+      "nominal_maps": 35,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 212.13888888888889,
+      "nominal_maps": 30,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 201.36111111111111,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 186.75,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 170.80555555555554,
+      "nominal_maps": 27,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        125,
+        3,
+        0
+      ],
+      "active_ticks": 222.36111111111111,
+      "nominal_maps": 28,
+      "dense_rovers": 261,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 200.63888888888889,
+      "nominal_maps": 21,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 190.11111111111111,
+      "nominal_maps": 20,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 179.94444444444446,
+      "nominal_maps": 17,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 165.86111111111111,
+      "nominal_maps": 14,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 151.11111111111111,
+      "nominal_maps": 14,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 196.86111111111111,
+      "nominal_maps": 19,
+      "dense_rovers": 242,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 176.27777777777777,
+      "nominal_maps": 12,
+      "dense_rovers": 241,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 164.97222222222223,
+      "nominal_maps": 10,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 156.05555555555554,
+      "nominal_maps": 9,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 142.0,
+      "nominal_maps": 8,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 127.36111111111111,
+      "nominal_maps": 7,
+      "dense_rovers": 235,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 169.94444444444446,
+      "nominal_maps": 9,
+      "dense_rovers": 224,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 148.97222222222223,
+      "nominal_maps": 5,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 138.38888888888889,
+      "nominal_maps": 5,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 128.69444444444446,
+      "nominal_maps": 3,
+      "dense_rovers": 216,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 117.61111111111111,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 104.97222222222223,
+      "nominal_maps": 2,
+      "dense_rovers": 214,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        640,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 142.83333333333334,
+      "nominal_maps": 6,
+      "dense_rovers": 198,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        640,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 122.08333333333333,
+      "nominal_maps": 4,
+      "dense_rovers": 191,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        640,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 112.38888888888889,
+      "nominal_maps": 2,
+      "dense_rovers": 188,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        640,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 104.05555555555556,
+      "nominal_maps": 1,
+      "dense_rovers": 187,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        640,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 92.05555555555556,
+      "nominal_maps": 1,
+      "dense_rovers": 184,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        640,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 80.80555555555556,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        640,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 116.55555555555556,
+      "nominal_maps": 4,
+      "dense_rovers": 171,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        640,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 97.41666666666667,
+      "nominal_maps": 1,
+      "dense_rovers": 161,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        640,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 86.55555555555556,
+      "nominal_maps": 1,
+      "dense_rovers": 155,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        640,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 77.55555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 152,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        640,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 68.16666666666667,
+      "nominal_maps": 0,
+      "dense_rovers": 148,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        640,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 58.111111111111114,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        640,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 89.91666666666667,
+      "nominal_maps": 3,
+      "dense_rovers": 137,
+      "dense_maps": 83
+    },
+    {
+      "gate": [
+        640,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 72.80555555555556,
+      "nominal_maps": 1,
+      "dense_rovers": 124,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        640,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 63.77777777777778,
+      "nominal_maps": 0,
+      "dense_rovers": 120,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        640,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 56.97222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 119,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        640,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 48.638888888888886,
+      "nominal_maps": 0,
+      "dense_rovers": 113,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        640,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 42.69444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        640,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 68.38888888888889,
+      "nominal_maps": 1,
+      "dense_rovers": 107,
+      "dense_maps": 76
+    },
+    {
+      "gate": [
+        640,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 55.22222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 98,
+      "dense_maps": 72
+    },
+    {
+      "gate": [
+        640,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 47.861111111111114,
+      "nominal_maps": 0,
+      "dense_rovers": 93,
+      "dense_maps": 71
+    },
+    {
+      "gate": [
+        640,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 42.166666666666664,
+      "nominal_maps": 0,
+      "dense_rovers": 91,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        640,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 36.22222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 89,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        640,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 28.97222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    },
+    {
+      "gate": [
+        768,
+        85,
+        3,
+        25
+      ],
+      "active_ticks": 241.5,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        85,
+        3,
+        35
+      ],
+      "active_ticks": 240.69444444444446,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        85,
+        3,
+        50
+      ],
+      "active_ticks": 238.91666666666666,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        85,
+        3,
+        70
+      ],
+      "active_ticks": 235.36111111111111,
+      "nominal_maps": 256,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        90,
+        3,
+        0
+      ],
+      "active_ticks": 241.36111111111111,
+      "nominal_maps": 255,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        90,
+        3,
+        15
+      ],
+      "active_ticks": 240.86111111111111,
+      "nominal_maps": 255,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        90,
+        3,
+        25
+      ],
+      "active_ticks": 239.88888888888889,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        90,
+        3,
+        35
+      ],
+      "active_ticks": 238.83333333333334,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        90,
+        3,
+        50
+      ],
+      "active_ticks": 236.38888888888889,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        90,
+        3,
+        70
+      ],
+      "active_ticks": 231.13888888888889,
+      "nominal_maps": 254,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        95,
+        3,
+        0
+      ],
+      "active_ticks": 240.61111111111111,
+      "nominal_maps": 239,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        95,
+        3,
+        15
+      ],
+      "active_ticks": 239.30555555555554,
+      "nominal_maps": 238,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        95,
+        3,
+        25
+      ],
+      "active_ticks": 237.5,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        95,
+        3,
+        35
+      ],
+      "active_ticks": 235.88888888888889,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        95,
+        3,
+        50
+      ],
+      "active_ticks": 232.27777777777777,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        95,
+        3,
+        70
+      ],
+      "active_ticks": 225.47222222222223,
+      "nominal_maps": 237,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        100,
+        3,
+        0
+      ],
+      "active_ticks": 238.80555555555554,
+      "nominal_maps": 198,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        100,
+        3,
+        15
+      ],
+      "active_ticks": 235.88888888888889,
+      "nominal_maps": 194,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        100,
+        3,
+        25
+      ],
+      "active_ticks": 233.91666666666666,
+      "nominal_maps": 194,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        100,
+        3,
+        35
+      ],
+      "active_ticks": 230.77777777777777,
+      "nominal_maps": 194,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        100,
+        3,
+        50
+      ],
+      "active_ticks": 226.0,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        100,
+        3,
+        70
+      ],
+      "active_ticks": 217.61111111111111,
+      "nominal_maps": 193,
+      "dense_rovers": 288,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        105,
+        3,
+        0
+      ],
+      "active_ticks": 232.83333333333334,
+      "nominal_maps": 145,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        105,
+        3,
+        15
+      ],
+      "active_ticks": 229.58333333333334,
+      "nominal_maps": 140,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        105,
+        3,
+        25
+      ],
+      "active_ticks": 226.38888888888889,
+      "nominal_maps": 140,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        105,
+        3,
+        35
+      ],
+      "active_ticks": 222.33333333333334,
+      "nominal_maps": 138,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        105,
+        3,
+        50
+      ],
+      "active_ticks": 216.16666666666666,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        105,
+        3,
+        70
+      ],
+      "active_ticks": 206.11111111111111,
+      "nominal_maps": 135,
+      "dense_rovers": 286,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        110,
+        3,
+        0
+      ],
+      "active_ticks": 227.22222222222223,
+      "nominal_maps": 104,
+      "dense_rovers": 285,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        110,
+        3,
+        15
+      ],
+      "active_ticks": 221.69444444444446,
+      "nominal_maps": 99,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        110,
+        3,
+        25
+      ],
+      "active_ticks": 216.94444444444446,
+      "nominal_maps": 96,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        110,
+        3,
+        35
+      ],
+      "active_ticks": 212.02777777777777,
+      "nominal_maps": 92,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        110,
+        3,
+        50
+      ],
+      "active_ticks": 204.58333333333334,
+      "nominal_maps": 91,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        110,
+        3,
+        70
+      ],
+      "active_ticks": 193.5,
+      "nominal_maps": 90,
+      "dense_rovers": 284,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        115,
+        3,
+        0
+      ],
+      "active_ticks": 218.38888888888889,
+      "nominal_maps": 75,
+      "dense_rovers": 280,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        115,
+        3,
+        15
+      ],
+      "active_ticks": 209.91666666666666,
+      "nominal_maps": 61,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        115,
+        3,
+        25
+      ],
+      "active_ticks": 203.72222222222223,
+      "nominal_maps": 56,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        115,
+        3,
+        35
+      ],
+      "active_ticks": 198.94444444444446,
+      "nominal_maps": 54,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        115,
+        3,
+        50
+      ],
+      "active_ticks": 190.66666666666666,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        115,
+        3,
+        70
+      ],
+      "active_ticks": 179.19444444444446,
+      "nominal_maps": 50,
+      "dense_rovers": 279,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        120,
+        3,
+        0
+      ],
+      "active_ticks": 202.0,
+      "nominal_maps": 40,
+      "dense_rovers": 271,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        120,
+        3,
+        15
+      ],
+      "active_ticks": 192.44444444444446,
+      "nominal_maps": 34,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        120,
+        3,
+        25
+      ],
+      "active_ticks": 186.77777777777777,
+      "nominal_maps": 30,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        120,
+        3,
+        35
+      ],
+      "active_ticks": 179.63888888888889,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        120,
+        3,
+        50
+      ],
+      "active_ticks": 170.47222222222223,
+      "nominal_maps": 28,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        120,
+        3,
+        70
+      ],
+      "active_ticks": 159.80555555555554,
+      "nominal_maps": 27,
+      "dense_rovers": 270,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        125,
+        3,
+        0
+      ],
+      "active_ticks": 185.33333333333334,
+      "nominal_maps": 27,
+      "dense_rovers": 260,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        125,
+        3,
+        15
+      ],
+      "active_ticks": 174.30555555555554,
+      "nominal_maps": 21,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        125,
+        3,
+        25
+      ],
+      "active_ticks": 168.08333333333334,
+      "nominal_maps": 20,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        125,
+        3,
+        35
+      ],
+      "active_ticks": 161.05555555555554,
+      "nominal_maps": 17,
+      "dense_rovers": 257,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        125,
+        3,
+        50
+      ],
+      "active_ticks": 151.86111111111111,
+      "nominal_maps": 14,
+      "dense_rovers": 256,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        125,
+        3,
+        70
+      ],
+      "active_ticks": 142.38888888888889,
+      "nominal_maps": 14,
+      "dense_rovers": 255,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        130,
+        3,
+        0
+      ],
+      "active_ticks": 165.83333333333334,
+      "nominal_maps": 18,
+      "dense_rovers": 242,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        130,
+        3,
+        15
+      ],
+      "active_ticks": 153.5,
+      "nominal_maps": 12,
+      "dense_rovers": 241,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        130,
+        3,
+        25
+      ],
+      "active_ticks": 145.36111111111111,
+      "nominal_maps": 9,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        130,
+        3,
+        35
+      ],
+      "active_ticks": 139.97222222222223,
+      "nominal_maps": 8,
+      "dense_rovers": 238,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        130,
+        3,
+        50
+      ],
+      "active_ticks": 130.36111111111111,
+      "nominal_maps": 8,
+      "dense_rovers": 236,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        130,
+        3,
+        70
+      ],
+      "active_ticks": 120.72222222222223,
+      "nominal_maps": 7,
+      "dense_rovers": 235,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        135,
+        3,
+        0
+      ],
+      "active_ticks": 142.41666666666666,
+      "nominal_maps": 8,
+      "dense_rovers": 224,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        135,
+        3,
+        15
+      ],
+      "active_ticks": 127.69444444444444,
+      "nominal_maps": 4,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        135,
+        3,
+        25
+      ],
+      "active_ticks": 120.83333333333333,
+      "nominal_maps": 4,
+      "dense_rovers": 217,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        135,
+        3,
+        35
+      ],
+      "active_ticks": 115.30555555555556,
+      "nominal_maps": 3,
+      "dense_rovers": 216,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        135,
+        3,
+        50
+      ],
+      "active_ticks": 108.5,
+      "nominal_maps": 2,
+      "dense_rovers": 215,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        135,
+        3,
+        70
+      ],
+      "active_ticks": 99.83333333333333,
+      "nominal_maps": 2,
+      "dense_rovers": 214,
+      "dense_maps": 96
+    },
+    {
+      "gate": [
+        768,
+        140,
+        3,
+        0
+      ],
+      "active_ticks": 115.80555555555556,
+      "nominal_maps": 4,
+      "dense_rovers": 194,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        768,
+        140,
+        3,
+        15
+      ],
+      "active_ticks": 103.16666666666667,
+      "nominal_maps": 3,
+      "dense_rovers": 189,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        768,
+        140,
+        3,
+        25
+      ],
+      "active_ticks": 97.61111111111111,
+      "nominal_maps": 2,
+      "dense_rovers": 187,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        768,
+        140,
+        3,
+        35
+      ],
+      "active_ticks": 93.0,
+      "nominal_maps": 1,
+      "dense_rovers": 187,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        768,
+        140,
+        3,
+        50
+      ],
+      "active_ticks": 85.0,
+      "nominal_maps": 1,
+      "dense_rovers": 184,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        768,
+        140,
+        3,
+        70
+      ],
+      "active_ticks": 77.02777777777777,
+      "nominal_maps": 1,
+      "dense_rovers": 182,
+      "dense_maps": 95
+    },
+    {
+      "gate": [
+        768,
+        145,
+        3,
+        0
+      ],
+      "active_ticks": 91.83333333333333,
+      "nominal_maps": 3,
+      "dense_rovers": 166,
+      "dense_maps": 92
+    },
+    {
+      "gate": [
+        768,
+        145,
+        3,
+        15
+      ],
+      "active_ticks": 81.58333333333333,
+      "nominal_maps": 0,
+      "dense_rovers": 160,
+      "dense_maps": 90
+    },
+    {
+      "gate": [
+        768,
+        145,
+        3,
+        25
+      ],
+      "active_ticks": 74.75,
+      "nominal_maps": 0,
+      "dense_rovers": 155,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        768,
+        145,
+        3,
+        35
+      ],
+      "active_ticks": 68.80555555555556,
+      "nominal_maps": 0,
+      "dense_rovers": 152,
+      "dense_maps": 88
+    },
+    {
+      "gate": [
+        768,
+        145,
+        3,
+        50
+      ],
+      "active_ticks": 62.666666666666664,
+      "nominal_maps": 0,
+      "dense_rovers": 148,
+      "dense_maps": 87
+    },
+    {
+      "gate": [
+        768,
+        145,
+        3,
+        70
+      ],
+      "active_ticks": 55.166666666666664,
+      "nominal_maps": 0,
+      "dense_rovers": 142,
+      "dense_maps": 84
+    },
+    {
+      "gate": [
+        768,
+        150,
+        3,
+        0
+      ],
+      "active_ticks": 72.02777777777777,
+      "nominal_maps": 1,
+      "dense_rovers": 135,
+      "dense_maps": 83
+    },
+    {
+      "gate": [
+        768,
+        150,
+        3,
+        15
+      ],
+      "active_ticks": 59.94444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 123,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        768,
+        150,
+        3,
+        25
+      ],
+      "active_ticks": 54.638888888888886,
+      "nominal_maps": 0,
+      "dense_rovers": 120,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        768,
+        150,
+        3,
+        35
+      ],
+      "active_ticks": 50.25,
+      "nominal_maps": 0,
+      "dense_rovers": 119,
+      "dense_maps": 80
+    },
+    {
+      "gate": [
+        768,
+        150,
+        3,
+        50
+      ],
+      "active_ticks": 44.583333333333336,
+      "nominal_maps": 0,
+      "dense_rovers": 113,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        768,
+        150,
+        3,
+        70
+      ],
+      "active_ticks": 40.5,
+      "nominal_maps": 0,
+      "dense_rovers": 111,
+      "dense_maps": 77
+    },
+    {
+      "gate": [
+        768,
+        155,
+        3,
+        0
+      ],
+      "active_ticks": 52.44444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 104,
+      "dense_maps": 75
+    },
+    {
+      "gate": [
+        768,
+        155,
+        3,
+        15
+      ],
+      "active_ticks": 44.02777777777778,
+      "nominal_maps": 0,
+      "dense_rovers": 97,
+      "dense_maps": 72
+    },
+    {
+      "gate": [
+        768,
+        155,
+        3,
+        25
+      ],
+      "active_ticks": 40.388888888888886,
+      "nominal_maps": 0,
+      "dense_rovers": 92,
+      "dense_maps": 71
+    },
+    {
+      "gate": [
+        768,
+        155,
+        3,
+        35
+      ],
+      "active_ticks": 37.19444444444444,
+      "nominal_maps": 0,
+      "dense_rovers": 91,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        768,
+        155,
+        3,
+        50
+      ],
+      "active_ticks": 32.97222222222222,
+      "nominal_maps": 0,
+      "dense_rovers": 89,
+      "dense_maps": 70
+    },
+    {
+      "gate": [
+        768,
+        155,
+        3,
+        70
+      ],
+      "active_ticks": 27.88888888888889,
+      "nominal_maps": 0,
+      "dense_rovers": 85,
+      "dense_maps": 67
+    }
+  ],
+  "calibration": {
+    "nominal15": 256,
+    "sparse08": 96,
+    "dense25": 96
+  }
+}

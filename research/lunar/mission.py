@@ -20,9 +20,10 @@ DEMO=ROOT/"demo"
 TEMPLATE=Path(__file__).resolve().parents[1]/"replay"/"mission.html"
 
 
-def capture(grid,arm,draw,map_id=0):
+def capture(grid,arm,draw,map_id=0,*,motor_policy=None,radio_policy=None):
     motor,radio_name=split_arm(arm)
-    policy,model=load_radio(radio_name),load_motor(motor)
+    policy=load_radio(radio_name) if radio_policy is None else radio_policy
+    model=load_motor(motor) if motor_policy is None else motor_policy
     trace=dict(horizon=512,period=8,terrain=grid.tolist(),map=map_id,draw=draw,
                team=arm,map_hash=digest(grid),frames=[])
     contact=np.zeros((16,1,3),np.int16)
@@ -159,17 +160,17 @@ def verify_demo():
     print("Both full mission replays verified")
 
 
-def generated_grid(seed):
+def generated_grid(seed,density=.15):
     if not 0<=seed<2**32:
         raise ValueError("Use a seed between 0 and 4294967295")
     rng=np.random.default_rng(seed)
     grid=None
     while grid is None:
-        grid,_=make_map(rng,64,.15)
+        grid,_=make_map(rng,64,density)
     return grid
 
 
-def serve(port):
+def serve(port,*,simulation=simulate,render_page=render,draw_seed=None,terrain_request=None):
     from http.server import BaseHTTPRequestHandler,HTTPServer
     from urllib.parse import parse_qs,urlsplit
     from .ship_confirm import DRAWS
@@ -183,13 +184,14 @@ def serve(port):
             query=parse_qs(url.query)
             try:
                 seed=int(query.get("seed",["42"])[0])
-                grid=generated_grid(seed)
-            except ValueError:
-                self.send_error(400,"Enter a whole-number terrain seed from 0 to 4294967295")
+                grid,metadata=(generated_grid(seed),{}) if terrain_request is None else terrain_request(seed,query)
+            except ValueError as exc:
+                self.send_error(400,str(exc) if terrain_request is not None else "Enter a whole-number terrain seed from 0 to 4294967295")
                 return
-            payload=simulate(grid,0,DRAWS[0])
+            payload=simulation(grid,0,DRAWS[0] if draw_seed is None else draw_seed)
             payload["liveSeed"]=seed
-            body=render(payload).encode("utf-8")
+            payload.update(metadata)
+            body=render_page(payload).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type","text/html; charset=utf-8")
             self.send_header("Content-Length",str(len(body)))

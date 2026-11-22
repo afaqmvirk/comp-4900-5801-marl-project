@@ -1,0 +1,222 @@
+{
+  "t16_p8": {
+    "screen": [
+      "over_35_percent_nominal_activation"
+    ],
+    "development": [
+      "over_35_percent_nominal_activation"
+    ]
+  },
+  "t16_p10": {
+    "screen": [],
+    "development": []
+  },
+  "t16_p12": {
+    "screen": [],
+    "development": []
+  },
+  "t16_p14": {
+    "screen": [],
+    "development": []
+  },
+  "t16_p15": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": []
+  },
+  "t16_p16": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t16_p17": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t32_p8": {
+    "screen": [
+      "over_35_percent_nominal_activation"
+    ],
+    "development": [
+      "over_35_percent_nominal_activation"
+    ]
+  },
+  "t32_p10": {
+    "screen": [],
+    "development": []
+  },
+  "t32_p12": {
+    "screen": [],
+    "development": []
+  },
+  "t32_p14": {
+    "screen": [],
+    "development": []
+  },
+  "t32_p15": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t32_p16": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t32_p17": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t64_p8": {
+    "screen": [
+      "over_35_percent_nominal_activation"
+    ],
+    "development": [
+      "over_35_percent_nominal_activation"
+    ]
+  },
+  "t64_p10": {
+    "screen": [],
+    "development": []
+  },
+  "t64_p12": {
+    "screen": [],
+    "development": []
+  },
+  "t64_p14": {
+    "screen": [],
+    "development": []
+  },
+  "t64_p15": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t64_p16": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t64_p17": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t96_p8": {
+    "screen": [
+      "over_35_percent_nominal_activation"
+    ],
+    "development": [
+      "over_35_percent_nominal_activation"
+    ]
+  },
+  "t96_p10": {
+    "screen": [],
+    "development": []
+  },
+  "t96_p12": {
+    "screen": [],
+    "development": []
+  },
+  "t96_p14": {
+    "screen": [],
+    "development": []
+  },
+  "t96_p15": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t96_p16": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t96_p17": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t128_p8": {
+    "screen": [
+      "over_35_percent_nominal_activation"
+    ],
+    "development": [
+      "over_35_percent_nominal_activation"
+    ]
+  },
+  "t128_p10": {
+    "screen": [],
+    "development": []
+  },
+  "t128_p12": {
+    "screen": [],
+    "development": []
+  },
+  "t128_p14": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": []
+  },
+  "t128_p15": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t128_p16": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  },
+  "t128_p17": {
+    "screen": [
+      "under_25_percent_dense_activation"
+    ],
+    "development": [
+      "under_25_percent_dense_activation"
+    ]
+  }
+}

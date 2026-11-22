@@ -98,3 +98,15 @@ jobs:
           python -m lunar.ship_confirm verify
           python -m lunar.mission --verify-demo
           python -m results.ship.independent.check
+      - name: Verify independent terrain adaptation trial
+        if: ${{ hashFiles('research/results/ship/field/decision.json') != '' }}
+        run: |
+          python -m lunar.ship_adaptive verify
+          python -m lunar.ship_dense_hand verify
+          python -m lunar.field_hybrid verify
+          python -m lunar.field_hybrid_wide verify
+          python -m lunar.field_trial verify
+          python -m results.ship.field.independent.check
+      - name: Replay the promoted field team
+        if: ${{ hashFiles('research/results/ship/field/demo/mission.html') != '' }}
+        run: python -m lunar.adaptive_mission --verify-demo
