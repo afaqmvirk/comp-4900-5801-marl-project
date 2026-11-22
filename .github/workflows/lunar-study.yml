@@ -76,6 +76,9 @@ jobs:
           python -m lunar.slot_guard verify
           python -m results.slot.guard.verify_replays
           python -m lunar.slot_component verify
+          python -m lunar.slot_pool
       - name: Check held-out frontier learning
         if: ${{ hashFiles('research/results/slot/survey/verified.json') != '' }}
-        run: python -m lunar.slot_survey verify
+        run: |
+          python -m lunar.slot_survey verify
+          python -m lunar.slot_survey_check

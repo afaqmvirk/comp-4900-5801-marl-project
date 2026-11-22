@@ -1,5 +1,7 @@
 # Running the lunar mapping study
 
+The [shared-radio mapping experiment](SHARED_RADIO.md) tests the learned one-bit protocol in the full three-rover mission and measures which learned radio and navigation decisions increase terrain and POI delivery by the deadline.
+
 For the trained-vs-untrained comparisons, movement and radio interventions, and one-bit communication experiment, read [What the rovers learned](LEARNED_DECISIONS.md).
 
 Read the [research report](report/lunar-mapping.pdf) for the findings, the [methods](METHODS.md) for the world and credit rules, and the [frozen protocol](PROTOCOL.md) for the comparisons. The [calibration record](CALIBRATION.md) explains the training budget and choice of endpoint. All commands below run from this `research/` directory with Python 3.12, a C++17 compiler (GCC or Clang), and the dependencies in `requirements.txt`. Training and inference use the CPU. The first environment creation builds and caches the simulator.

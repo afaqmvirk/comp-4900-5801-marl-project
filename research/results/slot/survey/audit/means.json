@@ -1,0 +1,302 @@
+[
+  {
+    "radio": "hand",
+    "method": "learned",
+    "metric": "unique_cells",
+    "mean": 2488.605902777778
+  },
+  {
+    "radio": "hand",
+    "method": "learned",
+    "metric": "unique_pois",
+    "mean": 147.00520833333334
+  },
+  {
+    "radio": "hand",
+    "method": "learned",
+    "metric": "coverage",
+    "mean": 0.7162410037153109
+  },
+  {
+    "radio": "hand",
+    "method": "learned",
+    "metric": "poi_coverage",
+    "mean": 0.7170985772357723
+  },
+  {
+    "radio": "hand",
+    "method": "learned",
+    "metric": "objective",
+    "mean": 0.7166697904755416
+  },
+  {
+    "radio": "hand",
+    "method": "sham",
+    "metric": "unique_cells",
+    "mean": 2213.9205729166665
+  },
+  {
+    "radio": "hand",
+    "method": "sham",
+    "metric": "unique_pois",
+    "mean": 130.91927083333334
+  },
+  {
+    "radio": "hand",
+    "method": "sham",
+    "metric": "coverage",
+    "mean": 0.6371846408598727
+  },
+  {
+    "radio": "hand",
+    "method": "sham",
+    "metric": "poi_coverage",
+    "mean": 0.6386305894308943
+  },
+  {
+    "radio": "hand",
+    "method": "sham",
+    "metric": "objective",
+    "mean": 0.6379076151453835
+  },
+  {
+    "radio": "hand",
+    "method": "initial",
+    "metric": "unique_cells",
+    "mean": 2043.2725694444443
+  },
+  {
+    "radio": "hand",
+    "method": "initial",
+    "metric": "unique_pois",
+    "mean": 120.94574652777777
+  },
+  {
+    "radio": "hand",
+    "method": "initial",
+    "metric": "coverage",
+    "mean": 0.588075504278861
+  },
+  {
+    "radio": "hand",
+    "method": "initial",
+    "metric": "poi_coverage",
+    "mean": 0.5899792513550136
+  },
+  {
+    "radio": "hand",
+    "method": "initial",
+    "metric": "objective",
+    "mean": 0.5890273778169371
+  },
+  {
+    "radio": "hand",
+    "method": "hand_scorer",
+    "metric": "unique_cells",
+    "mean": 2493.9401041666665
+  },
+  {
+    "radio": "hand",
+    "method": "hand_scorer",
+    "metric": "unique_pois",
+    "mean": 146.7578125
+  },
+  {
+    "radio": "hand",
+    "method": "hand_scorer",
+    "metric": "coverage",
+    "mean": 0.7177913275702105
+  },
+  {
+    "radio": "hand",
+    "method": "hand_scorer",
+    "metric": "poi_coverage",
+    "mean": 0.7158917682926829
+  },
+  {
+    "radio": "hand",
+    "method": "hand_scorer",
+    "metric": "objective",
+    "mean": 0.7168415479314468
+  },
+  {
+    "radio": "hand",
+    "method": "old_frontier",
+    "metric": "unique_cells",
+    "mean": 2552.2447916666665
+  },
+  {
+    "radio": "hand",
+    "method": "old_frontier",
+    "metric": "unique_pois",
+    "mean": 150.859375
+  },
+  {
+    "radio": "hand",
+    "method": "old_frontier",
+    "metric": "coverage",
+    "mean": 0.7345656391103396
+  },
+  {
+    "radio": "hand",
+    "method": "old_frontier",
+    "metric": "poi_coverage",
+    "mean": 0.7358993902439024
+  },
+  {
+    "radio": "hand",
+    "method": "old_frontier",
+    "metric": "objective",
+    "mean": 0.7352325146771209
+  },
+  {
+    "radio": "transfer",
+    "method": "learned",
+    "metric": "unique_cells",
+    "mean": 2460.8580729166665
+  },
+  {
+    "radio": "transfer",
+    "method": "learned",
+    "metric": "unique_pois",
+    "mean": 145.62282986111111
+  },
+  {
+    "radio": "transfer",
+    "method": "learned",
+    "metric": "coverage",
+    "mean": 0.7082544321872848
+  },
+  {
+    "radio": "transfer",
+    "method": "learned",
+    "metric": "poi_coverage",
+    "mean": 0.7103552676151761
+  },
+  {
+    "radio": "transfer",
+    "method": "learned",
+    "metric": "objective",
+    "mean": 0.7093048499012304
+  },
+  {
+    "radio": "transfer",
+    "method": "sham",
+    "metric": "unique_cells",
+    "mean": 2194.4318576388887
+  },
+  {
+    "radio": "transfer",
+    "method": "sham",
+    "metric": "unique_pois",
+    "mean": 129.73611111111111
+  },
+  {
+    "radio": "transfer",
+    "method": "sham",
+    "metric": "coverage",
+    "mean": 0.6315832123141638
+  },
+  {
+    "radio": "transfer",
+    "method": "sham",
+    "metric": "poi_coverage",
+    "mean": 0.6328590785907858
+  },
+  {
+    "radio": "transfer",
+    "method": "sham",
+    "metric": "objective",
+    "mean": 0.6322211454524749
+  },
+  {
+    "radio": "transfer",
+    "method": "initial",
+    "metric": "unique_cells",
+    "mean": 2012.5629340277778
+  },
+  {
+    "radio": "transfer",
+    "method": "initial",
+    "metric": "unique_pois",
+    "mean": 118.96657986111111
+  },
+  {
+    "radio": "transfer",
+    "method": "initial",
+    "metric": "coverage",
+    "mean": 0.5792395128488974
+  },
+  {
+    "radio": "transfer",
+    "method": "initial",
+    "metric": "poi_coverage",
+    "mean": 0.5803247798102981
+  },
+  {
+    "radio": "transfer",
+    "method": "initial",
+    "metric": "objective",
+    "mean": 0.5797821463295977
+  },
+  {
+    "radio": "transfer",
+    "method": "hand_scorer",
+    "metric": "unique_cells",
+    "mean": 2469.7369791666665
+  },
+  {
+    "radio": "transfer",
+    "method": "hand_scorer",
+    "metric": "unique_pois",
+    "mean": 145.55989583333334
+  },
+  {
+    "radio": "transfer",
+    "method": "hand_scorer",
+    "metric": "coverage",
+    "mean": 0.7108205484072626
+  },
+  {
+    "radio": "transfer",
+    "method": "hand_scorer",
+    "metric": "poi_coverage",
+    "mean": 0.7100482723577235
+  },
+  {
+    "radio": "transfer",
+    "method": "hand_scorer",
+    "metric": "objective",
+    "mean": 0.7104344103824931
+  },
+  {
+    "radio": "transfer",
+    "method": "old_frontier",
+    "metric": "unique_cells",
+    "mean": 2540.2473958333335
+  },
+  {
+    "radio": "transfer",
+    "method": "old_frontier",
+    "metric": "unique_pois",
+    "mean": 150.13802083333334
+  },
+  {
+    "radio": "transfer",
+    "method": "old_frontier",
+    "metric": "coverage",
+    "mean": 0.7311041004489116
+  },
+  {
+    "radio": "transfer",
+    "method": "old_frontier",
+    "metric": "poi_coverage",
+    "mean": 0.7323805894308943
+  },
+  {
+    "radio": "transfer",
+    "method": "old_frontier",
+    "metric": "objective",
+    "mean": 0.731742344939903
+  }
+]
