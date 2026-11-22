@@ -1,0 +1,288 @@
+{
+  "files": {
+    "lunar/slot_banking.py": "de3d1480cd61211b1b5616b4603d65d85a08da0b5d0dcfdb0c189259f20d15f1",
+    "lunar/slot_banking_learn.py": "d76e675a95358a2f3e2292f6f43aa42fbec176942fd22f8f976b745a3bf92f06",
+    "lunar/slot_banking_study.py": "5390c6e289a4ecabc95a1493d685b1fb7a337f07f402aee15374f557e60197c5",
+    "lunar/slot_env.py": "b54d17f6b469a3a789d6d772701bcf23f3ccb8f6cb4632077ec696fa000afb36",
+    "lunar/slot_hand.py": "cf62890e6ccd4058b08eba562bf4920d1686adab13d1f03f75307dfde69c0cd9",
+    "lunar/slot_hybrid.py": "5e7d15295a099ac37ecb300f41ace729bfb374f4d03ae4a285e5d9dc7eb96be2",
+    "lunar/slot_mission.py": "a16d2a2bbe4cb8c27dfb030298a4220cba0201162f628eaa686fe0f565f97032",
+    "native/features.cpp": "83f6bfbca0c6efe402f20019ab84e18c488d3d4438f57b6b90790853fbaf2e54",
+    "native/sim.cpp": "9cac62c567853655dbc81981cd7ed1536b67b7215e52717e2cac6ba49b7fa68a",
+    "native/slot_banking_bridge.cpp": "3f5b54f511137a8c116606fa74527915517cf0a83c1ea01c9d8ec95b72454fa7",
+    "native/slot_bridge.cpp": "9fe3854002ae67600a2171c308bd58e2c0483d65761752e6a0cfaec553b14b1a",
+    "results/decision/relay_offline/runs/121.npz": "6e33ffee8bd38c1910959e779b0bdd8f9a72b65d8457c5ba3bbf636b7ae335a9",
+    "results/slot/banking/confirm/extra_hand_control.json": "ac54164b54f233e3369a830b18b06a8a7a6d55a2e1bdec1d34ddebb0f1c1b6fe",
+    "results/slot/banking/confirm/maps.npz": "570744129b272dedb7747410697461422a4b71eaaa097de1c4871a4ed8cb4a10",
+    "results/slot/banking/confirm/protocol.json": "8b624836583637e13da7a7cb8b91c8c299404d5352c60633be90c50b92a42f05",
+    "results/slot/banking/confirm/terrain.json": "3a6f22f8a10970c291e5aa14f8ae009d515d6827dd674982b69287d339995113",
+    "results/slot/banking/hand/protocol.json": "a458d1ab63ccf26e801e588c8f3285487bd51c1df5bf9e7760d405a81be87964",
+    "results/slot/banking/hand/selected.json": "88e67f1d23e8897c39267774a8ea401820faae327c9cb027a87ba5449817747b",
+    "results/slot/banking/hand/selected.sha256": "61ba5fb0b90764aadeb00d8a948ca6d7f04306ca8026f0e46e195db813681d23",
+    "results/slot/banking/hand/validation_episodes.csv": "93120508c98eb8c34b182f8be2a88fd9f266a3adf0c814c4e611d5e574b9d778",
+    "results/slot/banking/hand/validation_scores.csv": "3062ab7564c6b3033385aac22b7addec0e175ec8ddd69dc61b26055fd147e2d8",
+    "results/slot/banking/learn/113/complete.json": "9b233760ef04bd8298bd1818ed4aa9caf6b5a05f787f1937548bb039c756e3cc",
+    "results/slot/banking/learn/113/learned_0.npz": "765dbc9f25c471087a7181f9024d00369704667544c591bae5bafc918c5dc507",
+    "results/slot/banking/learn/113/learned_1.npz": "55b650b6d7aefb9b6803fd7066455d395c50128bc3cc449e89133025abc6c529",
+    "results/slot/banking/learn/113/learned_2.npz": "ae26ac3c6046e3e3c0f8859858f56155aed9c3a99de238a5e90079f17a5bbf6c",
+    "results/slot/banking/learn/113/learned_3.npz": "def36685139dd4cfc75813bfcccecff648975e0d6391da4da10e9a2426acab23",
+    "results/slot/banking/learn/113/learned_4.npz": "b6453fa019c976084e06e4a520a374133f5cd0ced2a44b467d03537da836220b",
+    "results/slot/banking/learn/113/learned_5.npz": "33bb72816bd3d743adb71cf6039f42d825cc693afe3debea7587d23e40451c9b",
+    "results/slot/banking/learn/113/learned_6.npz": "19208cbe0225ce063e7caa230233ba159d3c7290ea6915c2be8f0167e9f8ece6",
+    "results/slot/banking/learn/113/learned_check.npz": "8ea98484cefbb02045a136e2ffb3d291d0a6c7ff4f26cf23a09a0933b133a5ba",
+    "results/slot/banking/learn/113/selected.json": "d0fcfdd76be5f4cd17f53178dfefb71a73aa4e938e5faa6cb3747518cdf57885",
+    "results/slot/banking/learn/113/sham_0.npz": "dce462e20a902a5a58dba2c77e717b3fde7c9507a1c5e4f0899186e087b69f2b",
+    "results/slot/banking/learn/113/sham_1.npz": "c7af4db52ac227b15f35235eeee55a83400abf52b53017de1ead50b279eb94ac",
+    "results/slot/banking/learn/113/sham_2.npz": "d6e5f7950fd979af2b0b60c1db3656ce07b325aff13ca03a8d17c41915c1cd26",
+    "results/slot/banking/learn/113/sham_3.npz": "cc4c09428e2acfbb6347499bc4bec68f82eb64a39c63a8bb6aec0e4e20925cdf",
+    "results/slot/banking/learn/113/sham_4.npz": "6140e950800ba461a7f50bbeb5a8434739661b7f2d4acb91630571b720c37e3a",
+    "results/slot/banking/learn/113/sham_5.npz": "94595d631a4684ea4d4c668f9a1e4bb450ac538c047c301732c5dcc21929300d",
+    "results/slot/banking/learn/113/sham_6.npz": "2d6c17818f6a147c201a9f1b86abbf0c938f1775926a42ec80593f70956df9ab",
+    "results/slot/banking/learn/113/sham_check.npz": "e675c6244fe30205adfb3f5243327b80ba7e6c2e545875940dcd5ea592b2ed88",
+    "results/slot/banking/learn/227/complete.json": "1b25f00b95e4cfbaa5219d2b18633778c2d8b1b72502357076e02b2f96ddb38f",
+    "results/slot/banking/learn/227/learned_0.npz": "9770b91ec830eda901ae8193d9ac782b099af4f77586726695d898c88d46f30b",
+    "results/slot/banking/learn/227/learned_1.npz": "767fb366bf1b00623800561fe49e760bb86d77f5195681915df27d20c28b9f27",
+    "results/slot/banking/learn/227/learned_2.npz": "2c87b748f393bba9dedfabbf93a7c9d5d1dbea4ed80c73b4e5dbdb0ce3dbe6ce",
+    "results/slot/banking/learn/227/learned_3.npz": "6861a1a0c549264c48e9db094a5683510f8a2f03a6652217b25715a2f065b016",
+    "results/slot/banking/learn/227/learned_4.npz": "3a45ecff9370a8c3a7feeaeb744e37c8025712e7df8ea3ee6a10196a1b356557",
+    "results/slot/banking/learn/227/learned_5.npz": "136b865213a70ed7d6e11387272d56c09393af2307a687377073c21c65efffbc",
+    "results/slot/banking/learn/227/learned_6.npz": "8bb9f9b24f320462e9fa018327fee9aade154933f7061101ac11c6b27c49c630",
+    "results/slot/banking/learn/227/learned_check.npz": "f7dab65d3cc8b1ae25cb9b3890916f82ab9884e140674d3b0110f9b848dfdc41",
+    "results/slot/banking/learn/227/selected.json": "1b53d0b82d5129b1e0546ed30e18e0dda14320467e9c7d42e89d213d06feeec3",
+    "results/slot/banking/learn/227/sham_0.npz": "2dab477b5e279955de156a7f13e293a1995bd23102e70abb3284744e02956b9e",
+    "results/slot/banking/learn/227/sham_1.npz": "74015c829ddc7ee98be51a3b5f5f563a358624897c0e772f499e3d6c2e657160",
+    "results/slot/banking/learn/227/sham_2.npz": "1d0d5c3f9ca771393b681aa6fb738dc0961aea15538f7d52d62730786cf4a97d",
+    "results/slot/banking/learn/227/sham_3.npz": "25645d3e842fae20ed6078599985fb74e71f291e33c794ee2cd4c0aba7aeea0d",
+    "results/slot/banking/learn/227/sham_4.npz": "42c846419fbefcdcc13936c67c128e36f5ca55af1a518b4c8a5fd0f3a8b89334",
+    "results/slot/banking/learn/227/sham_5.npz": "709d5ed66c1beab5711afbff37961f54fe781280a49388e41e3a88299a52c2a4",
+    "results/slot/banking/learn/227/sham_6.npz": "a1bcf49615205b9fb9199e2989e6f54eb1aadc3a43e6d70ae36bff0a765dec56",
+    "results/slot/banking/learn/227/sham_check.npz": "e64a62f83e99467062b0a75927e34e9c2854daaf6a1daa84e9151d8158d35438",
+    "results/slot/banking/learn/353/complete.json": "6ddb797b4a1d03dd74d514fb8fdc1347db39b2874d21b09d3fdd9260cd8c5f7f",
+    "results/slot/banking/learn/353/learned_0.npz": "6f34ff609174a5f17d51beda98a07f7fedf366cfacaf59579be56c0abe678611",
+    "results/slot/banking/learn/353/learned_1.npz": "bca5750416e42c5d5e565bbaf1c2e76af309f1941df9e19831af08ec6a1417ac",
+    "results/slot/banking/learn/353/learned_2.npz": "8af288447b8b70422cf7273dbbfc9c7b5035b4cab1d3392d9f994c399c7fab19",
+    "results/slot/banking/learn/353/learned_3.npz": "4f5b40e3830f910c5e37b04fdcb654e2a58d95eeb0e5cbe822b4d59cfcae68d3",
+    "results/slot/banking/learn/353/learned_4.npz": "e11c1a80cd921d8448c03c169d0d0321e8d4ad56a714246671cbd321c3343d65",
+    "results/slot/banking/learn/353/learned_5.npz": "33df39912f16f2e24c202762cc93bf77c51d0f6ccfd8236b1129ad4264405b06",
+    "results/slot/banking/learn/353/learned_6.npz": "0749fd31b7f6c1cb2cd809d92a689dbf73f5d03c05f3549f970fdac6131d3cd2",
+    "results/slot/banking/learn/353/learned_check.npz": "cc2d4ec0ef180a5ce554a2672b36286d08d878576d476254830159634180fc69",
+    "results/slot/banking/learn/353/selected.json": "8547b4c5a1ecd6c025a342c81861e79373aa62bcea5e24dbd97c18e9481fedd3",
+    "results/slot/banking/learn/353/sham_0.npz": "2ca0612115bedf3fb857864084b3ae680d807475e926821cfc16279aeacbd1b7",
+    "results/slot/banking/learn/353/sham_1.npz": "4df3cac8d2de50f8e3baf49de4b476187c3c5bba93ebd646d381e38cf4acbbbe",
+    "results/slot/banking/learn/353/sham_2.npz": "33265d5b6570b808e42f09477470ceccbcf6b1c8e0f3e27ef0a3733e8b7f7c87",
+    "results/slot/banking/learn/353/sham_3.npz": "26055e443203441e11fc67f2834a06d5ec2e8aead5b0ac394bf9872d28994893",
+    "results/slot/banking/learn/353/sham_4.npz": "4dc3328310a4373f9610095fb8eb1a36315e0953f3078656cbca8ec94757c40e",
+    "results/slot/banking/learn/353/sham_5.npz": "e8a55ccc9b455a19fc8607fb6a8dc8442b418976fd72845873816eb8aa591503",
+    "results/slot/banking/learn/353/sham_6.npz": "2806aed457bfaeec8214278d6fa89367629b2cc7214de771b86a9be4ae7e8c4f",
+    "results/slot/banking/learn/353/sham_check.npz": "a892113e910c649aa5596d052b04423e2daf8438051299c27a44eac30379c839",
+    "results/slot/banking/learn/479/complete.json": "ddedecd237c64a257cc3633fd1454f5a567a62d1ca3bbc30fd6ed6e468e71a7a",
+    "results/slot/banking/learn/479/learned_0.npz": "8f2be49112807e79b9b1f160584157b6597658f215ccb9d7d667b061d39a3da0",
+    "results/slot/banking/learn/479/learned_1.npz": "3d84048fa03eb592cf6e7fd68d60ec60653a6135f4d5bc99b7b4ae390266d3f1",
+    "results/slot/banking/learn/479/learned_2.npz": "12d9fc3a4e7808089dd5c1ebde32d096d19e8fbcf1f981a26664cc671d9f9f44",
+    "results/slot/banking/learn/479/learned_3.npz": "9e1756358378c47b052d8643da57ec5276d0dd017b91e1dc1dc0e90b5cb7fe6e",
+    "results/slot/banking/learn/479/learned_4.npz": "532b792d25344f07b7cefa78495c018738d5299ded3cc8febbe2b0ecc76b7056",
+    "results/slot/banking/learn/479/learned_5.npz": "9710d0ef07c1ad5a5bd37415a58590febf38b75601ad4791072b808bb7689e73",
+    "results/slot/banking/learn/479/learned_6.npz": "fda8047f0799f0c9c6dc5228029e0aac9c409f3cd354438a880c5346f0a19647",
+    "results/slot/banking/learn/479/learned_check.npz": "7ccb0a28783ca81025dd76058dd316ee5a258d028161ee8bf112729a30541c0e",
+    "results/slot/banking/learn/479/selected.json": "80d4f2b94123d4bd5b39d9f4722c7f31d5a6952dcebc8ea73801069099e53a3e",
+    "results/slot/banking/learn/479/sham_0.npz": "7edf008c77d4d7e70a4a4c695915f52cc90cf4c9d31474d51b57dc4db50b06b3",
+    "results/slot/banking/learn/479/sham_1.npz": "4e92b296624ac2d5cb58d9f5d190d1aefaa045b958b0b2b42b91a940e0e4db3c",
+    "results/slot/banking/learn/479/sham_2.npz": "7e54a3c471bba9d8b2c024012674edf62902dba4ebe5024ffe6ebe756fc26515",
+    "results/slot/banking/learn/479/sham_3.npz": "8c8b95ed73e1caff4888497ede16ee5c9f7d40b47311d29e7a0bd076479a6ad9",
+    "results/slot/banking/learn/479/sham_4.npz": "11e097860c18f022e6d5572bed25173ec29d6503f0bcbd696ed0ce08aa02758a",
+    "results/slot/banking/learn/479/sham_5.npz": "e5885f39a028203b8600c37ffdd5fb9512ed622a5dbfffdcd4d17dfbcdb2f7e4",
+    "results/slot/banking/learn/479/sham_6.npz": "0037361b038c2a468558451d506c7023bac582ea8b0e8ff6201bc42448ef86a1",
+    "results/slot/banking/learn/479/sham_check.npz": "7f4eaad441dcd7420f5655bb99af71a2b62e824bb110a5808c63d189d042dac2",
+    "results/slot/banking/learn/601/complete.json": "c56323dc409236445dfc2ccd7055d4d2bf8223bf55c12e7ea7fb5acaa3224dc0",
+    "results/slot/banking/learn/601/learned_0.npz": "88e819cd0d7174c51b45f1a4af8204db742e289868706c211e13df91b9777841",
+    "results/slot/banking/learn/601/learned_1.npz": "5009dae5f90d193d964696c9bbaa8ad90c64c923b2c8f05c10efb45eae14dc82",
+    "results/slot/banking/learn/601/learned_2.npz": "44dba52eedf1e77c5b9f26e1af02082abe988309729134ed017427ec8d5e86c8",
+    "results/slot/banking/learn/601/learned_3.npz": "71070df561d2e33d6c7d8b0dfca359ae5073af87812ae3b00533696b9649251c",
+    "results/slot/banking/learn/601/learned_4.npz": "12c37a154563be97634ee798a664cdc0702079dffee8c1f60c5beba1c1dcf513",
+    "results/slot/banking/learn/601/learned_5.npz": "deb9058d6feea61b1c6cd9ba1388cddd8012c5d3877efaf4da3aaf783acbe024",
+    "results/slot/banking/learn/601/learned_6.npz": "7c6c41500cd7c76f6938e520d0e82757133640ed2029d2fa2a9fc4e2e2d6246d",
+    "results/slot/banking/learn/601/learned_check.npz": "0177ec5e87bfed4e59ee18884ae573a7febe52a41e38c3ab5912034a2536070a",
+    "results/slot/banking/learn/601/selected.json": "fcef182383540b864b48dc41f4b8039d152aba44e4fef0e2212020a3986f34bb",
+    "results/slot/banking/learn/601/sham_0.npz": "364fe77b48d5ade8814fb1a357d59572fb6cf456cdc26248f152ad434b3d7cd2",
+    "results/slot/banking/learn/601/sham_1.npz": "660eb64bdeaef529b0fe322519bf546e2aa8e1e78832d77411935b6ee9c51ad1",
+    "results/slot/banking/learn/601/sham_2.npz": "7f12b3ffcbb3c9f0afec909535fa3551efabdc48c8b72bf170d611669c7d03fb",
+    "results/slot/banking/learn/601/sham_3.npz": "d12110542be00ca99903d9aa60aef46e33cee6db466d823320e23d437fe199e7",
+    "results/slot/banking/learn/601/sham_4.npz": "cc046f5976162b4e706eb218f4ef99d959c834627f24c45304f06909fcb98faf",
+    "results/slot/banking/learn/601/sham_5.npz": "b197db7a0cb3980d5fa361b8cd2a7f6bb23d6c9e8b7ec17f8a4b7d5264535b20",
+    "results/slot/banking/learn/601/sham_6.npz": "6644d3602f7375c0a23239e568ad183256ceaa9abe39ffc414a67825af10faf9",
+    "results/slot/banking/learn/601/sham_check.npz": "c0289a62875a8e863347b0def25040a2cabba650f1fc6f85b59e2f24985f3b07",
+    "results/slot/banking/learn/743/complete.json": "4b1fab2bf08c653d0104187f85b53313c70be00423fa191dfdbd6ca4f02280f3",
+    "results/slot/banking/learn/743/learned_0.npz": "3b36d5d1b3ec9ea9e462a7ba7615444ae1f8c644d90889bf0c3bd1f90514a461",
+    "results/slot/banking/learn/743/learned_1.npz": "ccee81085c615ebfe58432d4b207e1fa0c1d1b31d6d6fce922d0cbdad6a092bb",
+    "results/slot/banking/learn/743/learned_2.npz": "74c9299fa768297f0eeb65c6a8f2b4a54a20be2e1bd4a2e1b3ca0a84397a773b",
+    "results/slot/banking/learn/743/learned_3.npz": "7349fe47b8a3d13b69f621efed563703c5fde150deb50f9dd57e4f4cc79a4f6a",
+    "results/slot/banking/learn/743/learned_4.npz": "c7e37866c7f9ac1f9dd848b506bc2cffe66111e8a6e60fc8904ee228d1d633e2",
+    "results/slot/banking/learn/743/learned_5.npz": "b96cb6e847f8a5f97757df23dd4887bdf78b1085b02cb6c08a4fab7f215d3554",
+    "results/slot/banking/learn/743/learned_6.npz": "2972b71b305de937bad69506b198c38a4744f22eb337a11746c965f3b89a933d",
+    "results/slot/banking/learn/743/learned_check.npz": "8d308036eca94994fc58787defadd563d88bbef20be823d1800324fd9802c425",
+    "results/slot/banking/learn/743/selected.json": "46e3aa33ea0d6fe1a8e5c622b72822907fe7a4571e8a37e043acab23f5c5ef8b",
+    "results/slot/banking/learn/743/sham_0.npz": "5dad2d1966773c8e9e47125b2374ac63db78b3f7259c921a9f21415f1f214013",
+    "results/slot/banking/learn/743/sham_1.npz": "f240b8e8d050b3f07ee181c465822950223709fce2238d281e915a02e8a13235",
+    "results/slot/banking/learn/743/sham_2.npz": "736303fc4aa97c27ed6c80f8ddf2fad9cca0ef6aa52f633978792f7615df9f96",
+    "results/slot/banking/learn/743/sham_3.npz": "0dec11b03c77d794fc70bafa6fe1e801fd0ea0d12cf8af8c57bc22ca8b1a401a",
+    "results/slot/banking/learn/743/sham_4.npz": "6aa1896e89c5a7a4e6be9e7ece69b15e7107f058538eca298b54315091a0aa93",
+    "results/slot/banking/learn/743/sham_5.npz": "d1728b803cc7bb354c7e911d9e2913c0c882bafa9b13e180fd17cc37fbaff8a6",
+    "results/slot/banking/learn/743/sham_6.npz": "ae8ae1d467cdcf0d79590fef084996d663487b12625e7c7f09ba36a553b05411",
+    "results/slot/banking/learn/743/sham_check.npz": "efb4b60300949e767133c253f2990bfbe79a8c93e18ab75f0541ac17a6f9350c",
+    "results/slot/banking/learn/protocol.json": "4abd5b9806f1dd4c0b756eb0f80d9465a1a8b0b549f5e8876441d9df44b3832c",
+    "results/slot/hand/selected.json": "9b76df045f627fd677d469ba1451890104ef963816496f9b5733fc2dee743204",
+    "results/slot/hybrid/101/selected.json": "ae387cb8aac4caadb729fc8a99aa452162923e3fef472417b3c45bc72d50a2ed"
+  },
+  "roster": [
+    [
+      "hand",
+      "learned",
+      113
+    ],
+    [
+      "hand",
+      "learned",
+      227
+    ],
+    [
+      "hand",
+      "learned",
+      353
+    ],
+    [
+      "hand",
+      "learned",
+      479
+    ],
+    [
+      "hand",
+      "learned",
+      601
+    ],
+    [
+      "hand",
+      "learned",
+      743
+    ],
+    [
+      "hand",
+      "sham",
+      113
+    ],
+    [
+      "hand",
+      "sham",
+      227
+    ],
+    [
+      "hand",
+      "sham",
+      353
+    ],
+    [
+      "hand",
+      "sham",
+      479
+    ],
+    [
+      "hand",
+      "sham",
+      601
+    ],
+    [
+      "hand",
+      "sham",
+      743
+    ],
+    [
+      "hand",
+      "hand_bank",
+      0
+    ],
+    [
+      "hand",
+      "frontier",
+      0
+    ],
+    [
+      "transfer",
+      "learned",
+      113
+    ],
+    [
+      "transfer",
+      "learned",
+      227
+    ],
+    [
+      "transfer",
+      "learned",
+      353
+    ],
+    [
+      "transfer",
+      "learned",
+      479
+    ],
+    [
+      "transfer",
+      "learned",
+      601
+    ],
+    [
+      "transfer",
+      "learned",
+      743
+    ],
+    [
+      "transfer",
+      "sham",
+      113
+    ],
+    [
+      "transfer",
+      "sham",
+      227
+    ],
+    [
+      "transfer",
+      "sham",
+      353
+    ],
+    [
+      "transfer",
+      "sham",
+      479
+    ],
+    [
+      "transfer",
+      "sham",
+      601
+    ],
+    [
+      "transfer",
+      "sham",
+      743
+    ],
+    [
+      "transfer",
+      "hand_bank",
+      0
+    ],
+    [
+      "transfer",
+      "frontier",
+      0
+    ],
+    [
+      "hand",
+      "hand_poi",
+      0
+    ],
+    [
+      "transfer",
+      "hand_poi",
+      0
+    ]
+  ]
+}
