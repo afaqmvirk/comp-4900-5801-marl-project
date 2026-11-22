@@ -27,4 +27,4 @@ python -m lunar.slot_banking_study verify
 python -m lunar.slot_banking_diagnostic verify
 ```
 
-Verification checks policy and terrain fingerprints, validation selection, reconstructed counts and fractions, radio quotas for primary trajectories, paired estimates and reruns two maps per deployed policy under an alternate random draw. This yields 60 primary and 48 diagnostic single-lane replays.
+Verification checks policy and terrain fingerprints, validation selection, reconstructed counts and fractions, radio quotas for primary trajectories, paired estimates and reruns two maps per deployed policy under an alternate random draw. This yields 60 primary and 48 diagnostic single-lane replays. The diagnostic's original seal included the checkout path of its source file. Verification resolves that label to the archived bytes of the [pre-test source](diagnostic/pretest_source.py) on every operating system.

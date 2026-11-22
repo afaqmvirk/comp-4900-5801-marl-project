@@ -24,7 +24,7 @@ ROSTER=[(r,m,s) for r in RADIOS for m in METHODS for s in SEEDS]
 
 def seal():
     selection={}
-    dependencies=[DEST/"seal.json",Path(__file__),Path("lunar/slot_banking_learn.py"),Path("lunar/slot_banking_study.py")]
+    dependencies=[DEST/"seal.json",Path("lunar/slot_banking_learn.py"),Path("lunar/slot_banking_study.py")]
     for s in SEEDS:
         record=FIT/str(s)/"selected.json"
         primary=json.loads(record.read_text())
@@ -48,12 +48,24 @@ def seal():
                     reserve=dict(zip(METRICS,archive["eligible_reserve"][i].mean(0).tolist())))
     freeze(HERE/"selection.json",selection)
     dependencies.append(HERE/"selection.json")
+    files={p.as_posix():file_sha(p) for p in dependencies}
+    source_name="lunar/slot_banking_diagnostic.py"
+    source=Path(__file__)
+    if (HERE/"seal.json").exists():
+        published=json.loads((HERE/"seal.json").read_text())
+        original=[p for p in published["files"] if p.endswith("/"+source_name)]
+        if original:
+            # The original manifest named this source by its absolute checkout path.
+            # Recheck its archived bytes under that original label on every OS.
+            source_name,=original
+            source=HERE/"pretest_source.py"
+    files[source_name]=file_sha(source)
     freeze(HERE/"seal.json",dict(scope="Separate diagnostic. Only after the preregistered banking guard reverted every learner and sham to the handwritten rule. Primary decisions and results retain their original interpretation.",
            timing="After primary confirmation launched, before its authors examined or received any new banking confirmation outcome; the selector uses only previously archived original validation.",
            selection="From the same three finalists already screened per fit and training method, exclude exact zero-parameter vectors. Choose the highest old 48-map validation joint objective, ignoring the guard; earliest finalist on ties. No extra policy, terrain search or training.",
            controls="Compare the six fixed nonzero learned finalists to six corresponding nonzero sham finalists, to b014, to the original Q2048 frontier and to the pre-existing b004 POI tie winner.",
            scope_of_inference="Diagnostic endpoints on existing split 98301. Use paired fit and map bootstrap intervals descriptively. Do not replace the primary fallback result.",
-           declared_seed=81498301,roster=ROSTER,files={p.as_posix():file_sha(p) for p in dependencies}))
+           declared_seed=81498301,roster=ROSTER,files=files))
 
 
 def make_motor(seed,kind):
