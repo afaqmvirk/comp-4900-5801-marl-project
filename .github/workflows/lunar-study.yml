@@ -53,3 +53,14 @@ jobs:
       - name: Verify all follow-up experiments and selected checkpoints
         if: ${{ hashFiles('research/results/extension/verified.json') != '' }}
         run: python -m lunar.extension_verify
+      - name: Verify paired navigation decisions and terrain transfers
+        if: ${{ hashFiles('research/results/decision/verified.json') != '' }}
+        run: |
+          python -m lunar.decision_results
+          python -m lunar.decision_terrain verify
+          python -m lunar.decision_replay
+      - name: Verify learned relay protocols
+        if: ${{ hashFiles('research/results/decision/relay/audit.json') != '' }}
+        run: |
+          python -m lunar.relay_assignment verify
+          python -m lunar.relay_offline verify

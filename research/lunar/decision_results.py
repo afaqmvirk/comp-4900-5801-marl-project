@@ -5,11 +5,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .decision_experiment import GUIDED, HORIZONS, PRIMITIVE, ROOT, file_sha, read_csv, table_path
+from .decision_experiment import GUIDED, HORIZONS, PRIMITIVE, ROOT, file_sha, read_csv
 from .decision_maps import DRAWS, MAPS, audit
 from .evaluate import write_csv
 from .extension_analysis import estimate
-from .maps import load_pool
+from .maps import digest, load_pool
 
 METRICS = ("complete", "steps", "coverage_auc", "coverage", "seen", "relay_cells", "sends",
            "useful_send_fraction", "failed_forward", "attempted_forward", "poi_time")
@@ -43,10 +43,21 @@ def outcomes(task, method, seeds, ids, hashes):
 def derive():
     maps = load_pool(MAPS)
     ids = audit(maps)
+    manifest = json.loads((MAPS.parent / "manifest.json").read_text())
+    if ids != manifest["map_ids"] or digest(maps) != manifest["sha256"]:
+        raise ValueError("Confirmation terrain differs from the precommitted split")
     seal = json.loads((ROOT / "navigation_seal.json").read_text())
     for filename, expected in seal["sources"].items():
         if file_sha(filename) != expected:
             raise ValueError(f"Changed sealed input {filename}")
+    training = json.loads((ROOT / "training_seal.json").read_text())
+    if [record["seed"] for record in training["runs"]] != list(GUIDED):
+        raise ValueError("Unexpected guided training roster")
+    for record in training["runs"]:
+        folder = ROOT / "runs" / str(record["seed"])
+        for name in ("initial", "best", "last"):
+            if file_sha(folder / f"{name}.pt") != record["file_sha256"][name]:
+                raise ValueError(f"Changed {name} checkpoint at {folder}")
     summary, comparisons, seeds, draws, digests = [], [], [], [], {}
     for task, training in (("primitive", PRIMITIVE), ("guided", GUIDED)):
         methods = LEARNED + HAND + (SHORT if task == "primitive" else ())
