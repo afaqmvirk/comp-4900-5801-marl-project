@@ -6,4 +6,6 @@ Across 65 trained policies and 17,900 held-out episodes, the full reward improve
 
 **[Read the research report](research/report/lunar-mapping.pdf)** or [run a trained policy](research/README.md). The [experiment protocol](research/PROTOCOL.md), [methods](research/METHODS.md) and [machine-readable results](research/results/) accompany the report.
 
+Eight follow-up experiments revisit the reward, radio links, planners and time budgets on 700 fresh maps. The [follow-up guide](research/FOLLOWUP.md) summarizes the findings and reproduction commands. The [follow-up report (PDF)](research/report/followup/rover-followup.pdf) includes the full comparisons.
+
 The original [project proposal](proposal.tex) and [presentation](presentation/) are also available.

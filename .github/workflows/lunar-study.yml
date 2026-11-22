@@ -50,3 +50,6 @@ jobs:
             --horizon 8 --epochs 1 --minibatch 64 --eval-every 128 --seed 901
           python -m lunar.demo --checkpoint "$RUNNER_TEMP/lunar-smoke/best.pt" \
             --map 0 --replay "$RUNNER_TEMP/lunar-smoke/replay.json"
+      - name: Verify all follow-up experiments and selected checkpoints
+        if: ${{ hashFiles('research/results/extension/verified.json') != '' }}
+        run: python -m lunar.extension_verify

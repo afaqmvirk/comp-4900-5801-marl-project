@@ -2,6 +2,8 @@
 
 Read the [research report](report/lunar-mapping.pdf) for the findings, the [methods](METHODS.md) for the world and credit rules, and the [frozen protocol](PROTOCOL.md) for the comparisons. The [calibration record](CALIBRATION.md) explains the training budget and choice of endpoint. All commands below run from this `research/` directory with Python 3.12, a C++17 compiler (GCC or Clang), and the dependencies in `requirements.txt`. Training and inference use the CPU. The first environment creation builds and caches the simulator.
 
+The eight follow-up experiments have a [results and reproduction guide](FOLLOWUP.md) and a [typeset follow-up report](report/followup/rover-followup.pdf).
+
 ### Setup on Windows PowerShell
 
 ```powershell

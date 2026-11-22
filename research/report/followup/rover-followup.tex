@@ -1,0 +1,87 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,xcolor,microtype,geometry,fancyhdr,hyperref}
+\geometry{left=.87in,right=.87in,top=.79in,bottom=.8in}
+\definecolor{ink}{HTML}{193242}
+\definecolor{accent}{HTML}{126A64}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Finishing the lunar map}}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\lhead{\small\textsf{CARLETON UNIVERSITY \quad / \quad COMP 4900 \& 5801}}
+\rhead{\small\textsf{Cooperative lunar mapping}}
+\cfoot{\small\textsf{\thepage}}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par}
+\newcommand{\captionline}[1]{\par{\small\color{ink}#1}\par}
+\makeatletter\newcommand{\tablerows}[1]{\@@input #1.tex }\makeatother
+\begin{document}
+{\small\textsf{FOLLOW-UP EXPERIMENTS \hfill 21 NOVEMBER 2026}}\par
+{\huge\bfseries\color{ink} Finishing the lunar map}\par
+Three simulated rovers explore unknown terrain and radio observations back to a lander. A mission finishes when the lander has a map of every target cell. In the original study the rovers learned to deliver information quickly, yet often missed the last few cells. We tested the deadline, navigation, communication and rewards to understand why.
+\input{lead}
+\sect{What happens when the deadline moves?}
+\begin{center}
+\includegraphics[width=.92\linewidth,height=2.48in,keepaspectratio]{../../results/extension/figures/endurance_completion.pdf}
+\end{center}
+\begin{center}\small\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrrrr}\toprule
+Controller & Finished & Median finish step & Final map \% & Mean map \%\\\midrule
+\tablerows{endurance}
+\bottomrule\end{tabular}\end{center}
+\captionline{One hundred new $64\times64$ maps. Each trained controller has five independently fitted policies, giving 500 rollouts across those same terrains. All know the 8,192-step deadline at launch. Median finish is the first tick by which at least half of all missions finish. Mean map is average delivered coverage over the assigned horizon, including full coverage after completion.}
+The trained and untrained guided controllers could choose the same moves toward unexplored terrain or broadcast their map. The trained one finished 851 steps sooner on average [748, 956]. None of the controllers finished a mission when launched with the original 512-step deadline.
+\newpage
+\titleline{Which controller should open the mission?}
+A validation search selected primitive MAPPO for the first 16 of 128 steps, followed by the fixed frontier planner. On 200 fresh $16\times16$ maps this raised completion from 41.8\% to 80.6\% over primitive-only control (+38.8 points, crossed 95\% interval [32.1, 45.4]). Time-averaged delivered coverage changed by $-0.37$ points [$-0.82$, 0.13]. Reversing the controller at tick 16 also changed how long each controller ran.
+\sect{A separate test of the opening and the finish}
+We froze seven schedules and evaluated them on 200 further maps with new action draws. The planner-guided controller has access to the same private map plus three local frontier proposals. It learns to choose among the suggested moves and broadcasting. The composite switches between two previously trained actors. The environment and each rover's memory persist across the switch.
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrrrr}\toprule
+Controller schedule & Map at tick 16 \% & Mean map \% & Final map \% & Finished \%\\\midrule
+\tablerows{dispatch}
+\bottomrule\end{tabular}\end{center}
+\input{dispatch-note}
+\sect{What did the planner contribute at the original deadlines?}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{$16\times16$, 128 ticks}&\multicolumn{2}{c}{$64\times64$, 512 ticks}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Controller & Mean map \% & Finished \% & Mean map \% & Final map \%\\\midrule
+\tablerows{guided}
+\bottomrule\end{tabular}\end{center}
+\captionline{These rows use the first 200-map confirmation suite at each scale. MAPPO stands for multi-agent proximal policy optimization. Q sets the threshold for reporting pending map information. The nominal threshold was 12 on the small grid and 32 on the large grid. The prior favors the nominal planner suggestion and uses no trained weights.}
+On the short large-grid mission, the primitive actor led the guided one by 5.52 points in mean coverage. The guided actor beat the strongest validation-selected fixed planner by 2.04 points [1.14, 3.00]. The preferred controller depends on how early the lander needs the map.
+\newpage
+\titleline{Rovers, time and radio links}
+\sect{Would five rovers beat two?}
+\begin{center}
+\includegraphics[width=.90\linewidth,height=2.15in,keepaspectratio]{../../results/extension/figures/team_action_budget.pdf}
+\end{center}
+At a fixed 480-step deadline, five rovers beat two by 17.86 points in average delivered coverage [16.46, 19.32]. That gives the larger team 2.5 times as many available actions. At a fixed budget of 1,440 rover actions, two rovers could operate for 720 steps and five for 288. Five now trailed two by 4.80 points [3.44, 6.06]. These are zero-shot transfers of the same three-rover policies. The active launch cells, sensor count and opportunities to exchange maps change with team size. Shading gives crossed 95\% seed-and-map intervals.
+\sect{Did relays change decisions, or carry the discoveries home?}
+We crossed two independent switches. One hid peer-supplied information from the actor while allowing packets to flow. The other allowed full peer exchange, but made the lander accept only cells personally sensed by the final uploader. The rover still believed it had transmitted its normal packet. For a given observation condition, both lander ledgers received the same actions until each mission's own stopping time.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{llrr}\toprule
+Grid & Reward & Accept relayed cells & Show peer information to actor\\\midrule
+\tablerows{radio}
+\bottomrule\end{tabular}\end{center}
+\captionline{Entries are gains in mean delivered-coverage points [95\% crossed interval]. The transport gain holds actor access on. The information gain holds full packet acceptance on.}
+\input{radio-note}
+\newpage
+\titleline{What reward credit added}
+The full reward gives each rover a 25\% share of the team signal, a 75\% weight on its own deletion marginal, and a discovery-shaping term. The marginal counts what would have failed to arrive by that step if the rover's sensing and relaying had been removed, holding the other rovers' realized paths and sends fixed.
+\sect{Large-grid ablations and an independent training replication}
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrr}\toprule
+Comparison & Mean coverage gain, points [95\% interval] & Positive seed pairs\\\midrule
+\tablerows{credit}
+\bottomrule\end{tabular}\end{center}
+\input{credit-note}
+\sect{How the evidence was collected}
+The follow-up used 45 new training runs of 1,048,576 joint steps each (47,185,920 total). Fifteen filled in or varied the large-grid reward factorial, ten trained the guided actors, and twenty replicated the original comparison at ten new paired training seeds. All selected checkpoints came from the original validation maps. The original primitive policies are frozen. Planners operate on local information. Their search adds computation at each decision; comparisons match environment interactions.
+ 
+The first confirmation used 200 new terrains per scale. Two questions from those results went to separate sets of 100 large and 200 small terrains. All 700 maps are disjoint from every original training, validation and test map. The uniform, untrained-prior and Q128 endurance controls were added after early guided outcomes; those mechanism checks use the same endurance suite. Each policy--map pair uses one stochastic rollout. Paired intervals resample both maps and training seeds where indicated. Five training seeds limit precision, and exploratory intervals are unadjusted for multiple comparisons.
+\sect{Reproduction}
+\raggedright The research branch contains all new checkpoints and map arrays, raw mission outcomes, the frozen plans, and a replay checked by an independent simulator. The accompanying \texttt{research/FOLLOWUP.md} gives commands for each experiment and the release audit.
+\end{document}
