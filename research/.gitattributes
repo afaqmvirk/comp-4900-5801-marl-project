@@ -1,0 +1,10 @@
+*.py text eol=lf
+*.hpp text eol=lf
+*.cpp text eol=lf
+*.tex text eol=lf
+*.npz binary
+*.pt binary
+*.pdf binary
+*.png binary
+results/traces/*.json -text
+results/**/*.csv -text
