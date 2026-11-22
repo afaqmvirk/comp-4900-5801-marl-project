@@ -1,0 +1,8 @@
+large 137 step 131072  area 0.29206  completion 0.000
+large 137 step 262144  area 0.29310  completion 0.000
+large 137 step 393216  area 0.31121  completion 0.000
+large 137 step 524288  area 0.32147  completion 0.000
+large 137 step 655360  area 0.33650  completion 0.000
+large 137 step 786432  area 0.34341  completion 0.000
+large 137 step 917504  area 0.35942  completion 0.000
+large 137 step 1048576  area 0.37028  completion 0.000
