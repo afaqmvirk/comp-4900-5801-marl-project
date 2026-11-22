@@ -26,6 +26,20 @@ Deploy the original full actors and the nominal frontier planner with 2, 3, 4 an
 
 Independently retrain both original large-grid algorithms from scratch at seeds 101, 202, 303, 404, 505, 606, 707, 808, 909, 1010. Use identical optimizer settings, training/validation pools, 1,048,576 joint steps, and validation-only checkpoint choice. Evaluate on the 200 new 64×64 confirmation maps. The primary contrast is full minus shared on coverage area for these ten new pairs only; report a crossed map-and-seed bootstrap, a paired sign-flip test, the number of seed wins, final coverage and completion. Keep the original five seed pairs out of this replication estimate.
 
+Team-size comparisons draw a five-rover vector at each map tick, then take the active rover slots. This preserves the common random sequence for a rover that appears in both team sizes. The first pass with team-width random arrays was archived locally before analysis and excluded from the reported estimates.
+
+## Further exploration on a separate 100-map suite
+
+The 512-step large-grid experiments prompted a separate question: how much terrain can each policy finish if allowed to keep working? Before inspecting endurance results we fixed a new 100-map 64×64 suite (split 7333), a separate action draw seed (102227), and a deployment deadline of 8,192. Evaluate the original full actors, Q32 frontier, and the new planner-guided actors across their preselected checkpoints. Record completion probability and coverage at ticks 512, 1,024, 2,048, 4,096 and 8,192, with first passage for 90%, 95%, 99% and 100%. These are prefixes of long-deadline deployments. Compare separately against short-deadline deployments if run. A rover sees its own deadline; extrapolation can change behaviour. The held-out endurance set is distinct from training, validation, earlier tests, and both 200-map confirmation sets.
+
+## Following up the selected 16-tick handoff on 200 further unseen maps
+
+The original validation search selected 16 ticks under the full actor before turning the base mission over to the planner. Confirmation showed strong completion gains over learned-only. Before deploying on the next suite, freeze seven 128-tick controllers: full, fixed Q12 frontier, planner-guided, full for 16 ticks then frontier, frontier for 112 ticks then full for 16, random eligible actions for 16 then frontier, and full for 16 then guided. The final combination uses two pretrained policies. Freeze the 200 new 16×16 maps (split 7349) and new action stream (284119). The primary contrast is full-then-guided vs. full on completion. Compare with guided alone and area, and compare early learned ticks with late learned ticks and random opening ticks. A mission ending before the late switch uses fewer learned ticks. All arms and losses are included. This follow-up is reported separately from the suite that prompted it.
+
+## Additional endurance controls
+
+High completion in the first guided endurance checkpoints prompted three control arms on that same 100-map suite. Use the already-defined untrained uniform and nominal-prior distributions over eligible planner suggestions and broadcasts, plus the fixed Q128 frontier planner, at both announced deadlines. Keep their results labeled as exploratory and compare speed as well as eventual completion. These controls distinguish the contribution of constrained action support from learned action selection.
+
 ## Reporting
 
 Report all study families and controls, including losses. Summaries average paired map outcomes within each training seed. Seed-bootstrap intervals condition on the map suite. For the main comparisons also resample shared map IDs and seed IDs independently while preserving pairings. A no-learning fixed controller gets a map-based interval when reported alone. Effects are percentage-point differences unless a metric is in cells or steps. The one-rollout-per-map design and five training seeds limit precision. Multiple follow-ups motivated by the first study are presented as such.

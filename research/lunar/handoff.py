@@ -38,7 +38,8 @@ def switch_flags(rule, t, horizon, observed, already):
     return already | (observed[...,KNOWN_SHARE]>=KNOWLEDGE[rule])
 
 
-def evaluate_runs(scale, seed, rule, *, validation=False, reverse=False, n=3, horizon=None):
+def evaluate_runs(scale, seed, rule, *, validation=False, reverse=False, n=3, horizon=None,
+                  nested_team_draws=False):
     side, standard_horizon, q = SCALES[scale]
     horizon = horizon or standard_horizon
     pool = load_pool(pool_path(scale,validation))
@@ -47,7 +48,9 @@ def evaluate_runs(scale, seed, rule, *, validation=False, reverse=False, n=3, ho
     for start in range(0,len(pool),50):
         maps = pool[start:start+50]
         b = len(maps)
-        draws = uniforms_for(1729 if validation else DRAW_SEED, np.arange(start,start+b),horizon,n)
+        draw_width = 5 if nested_team_draws else n
+        draws = uniforms_for(1729 if validation else DRAW_SEED, np.arange(start,start+b),
+                             horizon,draw_width)[:,:,:n]
         with BatchEnv(b,team_size=n,horizon=horizon) as env:
             env.reset(maps)
             switched = np.zeros((b,n),bool)
@@ -148,7 +151,7 @@ def team_budgets():
                 for kind in ("full","frontier"):
                     for seed in SEEDS if kind=="full" else (0,):
                         path = ROOT/"teams"/scale/f"n{n}_t{horizon}"/kind/f"{seed}.csv"
-                        run_file(path,scale,seed,kind,n=n,horizon=horizon)
+                        run_file(path,scale,seed,kind,n=n,horizon=horizon,nested_team_draws=True)
             print("confirmed team budgets",scale,n,flush=True)
 
 

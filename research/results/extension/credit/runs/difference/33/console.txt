@@ -1,0 +1,8 @@
+difference seed=33 steps=131072 validation_auc=0.2807 best=0.2807 seconds=5.4
+difference seed=33 steps=262144 validation_auc=0.3498 best=0.3498 seconds=11.9
+difference seed=33 steps=393216 validation_auc=0.3761 best=0.3761 seconds=17.8
+difference seed=33 steps=524288 validation_auc=0.3876 best=0.3876 seconds=23.5
+difference seed=33 steps=655360 validation_auc=0.4124 best=0.4124 seconds=29.1
+difference seed=33 steps=786432 validation_auc=0.4159 best=0.4159 seconds=34.7
+difference seed=33 steps=917504 validation_auc=0.3935 best=0.4159 seconds=41.5
+difference seed=33 steps=1048576 validation_auc=0.4314 best=0.4314 seconds=48.4

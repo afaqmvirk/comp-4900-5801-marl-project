@@ -1,4 +1,4 @@
-"""Produce two fresh confirmatory suites, excluding every previously used terrain."""
+"""Produce the follow-up suites, excluding every previously used terrain."""
 
 import json
 from pathlib import Path
@@ -9,7 +9,8 @@ from .maps import digest, load_pool, make_map
 
 
 DATA = Path("data/extension")
-SPLITS = {"confirm16": (16, 7319), "confirm64": (64, 7321)}
+SPLITS = {"confirm16": (16, 7319, 200), "confirm64": (64, 7321, 200),
+          "endurance64": (64, 7333, 100), "dispatch16": (16, 7349, 200)}
 DRAW_SEED = 993017
 
 
@@ -18,10 +19,10 @@ def main():
     used = {digest(m) for suite in original for m in load_pool(Path("data")/f"{suite}.npz")}
     metadata = {}
     DATA.mkdir(parents=True, exist_ok=True)
-    for name, (side, split) in SPLITS.items():
+    for name, (side, split, count) in SPLITS.items():
         rng = np.random.default_rng(np.random.SeedSequence([58014900, split]))
         maps, rejected = [], 0
-        while len(maps) < 200:
+        while len(maps) < count:
             grid, _ = make_map(rng, side, .15)
             if grid is None:
                 rejected += 1

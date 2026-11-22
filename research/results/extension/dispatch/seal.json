@@ -1,0 +1,75 @@
+{
+  "actors": [
+    {
+      "kind": "full",
+      "path": "results/runs/base/full/11/best.pt",
+      "seed": 11,
+      "sha256": "989111d89a9e8501ca0e5657860e46918315c203ac238b9fef6aee450a419982",
+      "steps": 1048576
+    },
+    {
+      "kind": "full",
+      "path": "results/runs/base/full/22/best.pt",
+      "seed": 22,
+      "sha256": "abbba6dd394d38c131cd6fa96de59e548d37367404557d806a324756b8ae7386",
+      "steps": 1048576
+    },
+    {
+      "kind": "full",
+      "path": "results/runs/base/full/33/best.pt",
+      "seed": 33,
+      "sha256": "2e096c8116c383e89efa3dbc6ca8c729c696a0492bb274048034d0779881bbfc",
+      "steps": 1048576
+    },
+    {
+      "kind": "full",
+      "path": "results/runs/base/full/44/best.pt",
+      "seed": 44,
+      "sha256": "824513695fbb970d1e71f4c9d52b6c149a06ede92808e711efc588195ecc3af2",
+      "steps": 786432
+    },
+    {
+      "kind": "full",
+      "path": "results/runs/base/full/55/best.pt",
+      "seed": 55,
+      "sha256": "b2dd74a74541997101c27a9437f89a132498283e245ddaa09157f4621bfb29ad",
+      "steps": 917504
+    },
+    {
+      "kind": "guided",
+      "path": "results/extension/hybrid/runs/base/11/best.pt",
+      "seed": 11,
+      "sha256": "3a169f9bcf89a7f30406bdd63bb49a0686bc26d82f6a1e05e3792d04aeaba4e2",
+      "steps": 786432
+    },
+    {
+      "kind": "guided",
+      "path": "results/extension/hybrid/runs/base/22/best.pt",
+      "seed": 22,
+      "sha256": "14e6e6fa8809574cbb351fecc9e0a5d2bed8fbeaee18f7411157d39d17309924",
+      "steps": 917504
+    },
+    {
+      "kind": "guided",
+      "path": "results/extension/hybrid/runs/base/33/best.pt",
+      "seed": 33,
+      "sha256": "9baaba18d3b4b4dc94a7b3f5835fbd83b41196c5fb41d5f898f141b8ea3cd4ee",
+      "steps": 917504
+    },
+    {
+      "kind": "guided",
+      "path": "results/extension/hybrid/runs/base/44/best.pt",
+      "seed": 44,
+      "sha256": "158f5cfc7f4317576e0f6b17f9320a715f2d89e938fc612fbe0a6cfb6dba88eb",
+      "steps": 786432
+    },
+    {
+      "kind": "guided",
+      "path": "results/extension/hybrid/runs/base/55/best.pt",
+      "seed": 55,
+      "sha256": "5624d97b6f719bd6b5f0f2c3cef9a42438e2837f81ad248599a4c4f9f22c0581",
+      "steps": 1048576
+    }
+  ],
+  "plan_sha256": "722d7daa7d4f0e78d55fee999ae28df5dab9154af319110fe48116c6ad597996"
+}

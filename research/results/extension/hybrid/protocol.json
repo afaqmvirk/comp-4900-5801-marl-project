@@ -1,0 +1,25 @@
+{
+  "question": "Can a shared-reward MAPPO policy improve on a fixed frontier planner by choosing when to explore, return or broadcast?",
+  "primary_comparison": "learned minus fixed nominal frontier, delivered-coverage area on fresh 64x64 maps",
+  "secondary_comparisons": [
+    "base grid completion versus fixed nominal frontier and original full MAPPO",
+    "area and completion versus fixed nominal frontier, original full MAPPO, uniform eligible action, and untrained prior at each scale"
+  ],
+  "training_seeds": [11, 22, 33, 44, 55],
+  "steps_per_training_run": 1048576,
+  "selection": "earliest trained checkpoint attaining maximum mean coverage area on the original 48 validation maps, evaluated every 131072 steps",
+  "train_pool_counts": {"base": 1024, "large": 1024},
+  "planner_thresholds": {"base": [4, 12, 128], "large": [4, 32, 128]},
+  "eligibility": "Union of distinct frontier-proposed primitives and physically reachable broadcast. Repeated proposals do not receive extra probability.",
+  "actor": "Original 96 private features plus three four-way one-hot proposals; tanh 64x64 residual MLP and constant +1.5 nominal frontier logit. Central critic adds the original 46 privileged features.",
+  "reward": "Original full shared mission reward. No per-rover deletion reward, potential shaping or inherited checkpoint.",
+  "controls": {
+    "fixed_frontier": "Always executes the nominal threshold proposal.",
+    "uniform": "Samples uniformly from the same eligible primitive actions as the trained hybrid.",
+    "prior": "Samples from normalized exp(1.5 times nominal-action indicator) on the identical action support, with the learned residual set to zero.",
+    "single_proposal": "Before confirmation, add static Q=4 and Q=128 to the nominal frontier comparison. Compute mean coverage area for each of the three single proposers on the original validation maps, resolving ties toward smaller Q. Report all three fresh-map results and the paired learned-minus-validation-best static effect. This secondary comparison controls for the expanded proposer threshold range. The original nominal frontier remains the primary comparator."
+  },
+  "confirmation_draw_seed": 993017,
+  "confirmation_pools": ["data/extension/confirm16.npz", "data/extension/confirm64.npz"],
+  "uncertainty": "Compute learned-control differences within matched map and training seed, then enumerate the 5^5 percentile bootstrap over paired seed means. Deterministic and untrained controls use one run per map, conditional on the fixed action draws."
+}

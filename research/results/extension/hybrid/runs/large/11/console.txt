@@ -1,0 +1,8 @@
+large 11 step 131072  area 0.28559  completion 0.000
+large 11 step 262144  area 0.30534  completion 0.000
+large 11 step 393216  area 0.32252  completion 0.000
+large 11 step 524288  area 0.33211  completion 0.000
+large 11 step 655360  area 0.34137  completion 0.000
+large 11 step 786432  area 0.35427  completion 0.000
+large 11 step 917504  area 0.36048  completion 0.000
+large 11 step 1048576  area 0.37639  completion 0.000

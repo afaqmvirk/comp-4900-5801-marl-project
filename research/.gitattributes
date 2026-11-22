@@ -8,3 +8,4 @@
 *.png binary
 results/traces/*.json -text
 results/**/*.csv -text
+results/extension/**/*.json -text
