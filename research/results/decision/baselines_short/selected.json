@@ -1,0 +1,113 @@
+{
+  "candidate_spec_sha256": "c8748cef296c7cf841b0bae203ecb0554d391783058694011a748cbc2b041617",
+  "controller_source_sha256": "e477de622aa6e500159bc9d02f8619efa8452fb7686b2e0550454453dca6b694",
+  "controllers": {
+    "adaptive": {
+      "early_q": 128,
+      "family": "adaptive",
+      "id": "adaptive-019",
+      "late_q": 32,
+      "peer_gain_cells": 32,
+      "switch_known": 0.93,
+      "switch_time": 0.75,
+      "unstick": true
+    },
+    "mixer": {
+      "family": "mixer",
+      "forward_bias": 1.5,
+      "id": "mixer-080",
+      "send_bias": 1.5,
+      "votes": [
+        -1,
+        1,
+        4
+      ]
+    },
+    "static": {
+      "family": "static",
+      "id": "static-004",
+      "q": 64
+    }
+  },
+  "cross_family_winner": "adaptive",
+  "draw_seed": 61513,
+  "horizon": 512,
+  "screens": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44
+  ],
+  "selection": "maximize summed area, maximize summed final coverage, minimize total capped steps; earlier candidate breaks ties",
+  "team": 3,
+  "validation_metrics": {
+    "adaptive": {
+      "attempted_forward": 960.1458333333334,
+      "candidate": "adaptive-019",
+      "complete": 0.0,
+      "completions": 0,
+      "coverage": 0.6788311214482278,
+      "coverage_auc": 0.3907879142541648,
+      "failed_forward": 13.541666666666666,
+      "maps": 48,
+      "overlap": 0.4510272948201919,
+      "poi_coverage": 0.6772357723577236,
+      "poi_time": 311.7133130081301,
+      "relay_cells": 937.4583333333334,
+      "seen": 0.6796163651859303,
+      "sends": 96.0625,
+      "stage": "full",
+      "steps": 512.0,
+      "useful_send_fraction": 0.8513353885589892
+    },
+    "mixer": {
+      "attempted_forward": 963.0208333333334,
+      "candidate": "mixer-080",
+      "complete": 0.0,
+      "completions": 0,
+      "coverage": 0.6669653879522395,
+      "coverage_auc": 0.3817946156182581,
+      "failed_forward": 13.729166666666666,
+      "maps": 48,
+      "overlap": 0.5233038862704509,
+      "poi_coverage": 0.6548780487804878,
+      "poi_time": 321.4702235772358,
+      "relay_cells": 784.875,
+      "seen": 0.6677033834368533,
+      "sends": 61.166666666666664,
+      "stage": "full",
+      "steps": 512.0,
+      "useful_send_fraction": 0.7622427859436982
+    },
+    "static": {
+      "attempted_forward": 951.5833333333334,
+      "candidate": "static-004",
+      "complete": 0.0,
+      "completions": 0,
+      "coverage": 0.5882828738953201,
+      "coverage_auc": 0.3495875192392022,
+      "failed_forward": 61.791666666666664,
+      "maps": 48,
+      "overlap": 0.4796843890505604,
+      "poi_coverage": 0.5882113821138212,
+      "poi_time": 332.382418699187,
+      "relay_cells": 588.5208333333334,
+      "seen": 0.589290730854369,
+      "sends": 58.520833333333336,
+      "stage": "full",
+      "steps": 512.0,
+      "useful_send_fraction": 0.8535023065158267
+    }
+  },
+  "validation_pool": "data/val64.npz",
+  "validation_raw_sha256": "c498e04c08bc4c464368a058e0059e043a1f99859e44c87dc0332d6f789a195f",
+  "validation_scores_sha256": "e608c6b70a6d7f449fead744a0ddea7e6a6cb66fd3efd1731b3db56fa7fbc248"
+}
