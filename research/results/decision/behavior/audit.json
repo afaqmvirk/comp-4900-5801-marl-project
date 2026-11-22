@@ -1,0 +1,69 @@
+{
+  "pool": "data/val64.npz",
+  "terrain_sha256": "c498e04c08bc4c464368a058e0059e043a1f99859e44c87dc0332d6f789a195f",
+  "maps": 48,
+  "horizon": 512,
+  "draw_seed": 61529,
+  "driving_policy": "trained",
+  "queried": [
+    "trained",
+    "compressed",
+    "reset"
+  ],
+  "models": [
+    {
+      "seed": 101,
+      "trained_sha256": "82dbe87cacc5096458ab481dbf067cd516fb0a219865afcfb1ed729d65de901f",
+      "compressed_sha256": "ce18482f8ff9798b9fc3c897ef72e6788b28c974c90d8ac3c9d516baf940df83"
+    },
+    {
+      "seed": 202,
+      "trained_sha256": "a40751d042fa526c0c6b93babc971981817180d5b1f1ac24a8fa8fc9d0654207",
+      "compressed_sha256": "91210e7e8082c209a5933d3404f4f13630b366d036f560e59f6cb859712f9fbd"
+    },
+    {
+      "seed": 303,
+      "trained_sha256": "1304082a489c65d61287bf4aaa1ee166d0babe3cbd84b6dffc51c267b7e75c10",
+      "compressed_sha256": "18ee634cc57c680fc1ab691e1c7d171d53e2131ac76569836fc841a63ed2e648"
+    },
+    {
+      "seed": 404,
+      "trained_sha256": "963411e883f0ad532a0816b552d84919079380a28e22a334eb35eacd207b3508",
+      "compressed_sha256": "67e983961053deae80a80d42a040bba9b14a0a1a8e6652d8c6251f6e632af75c"
+    },
+    {
+      "seed": 505,
+      "trained_sha256": "d19ac59ff551d0d4544429b179c8a204d2aff67b00d1ca58ddcc4d7ff06ff573",
+      "compressed_sha256": "2eb597d71c375259aae3f4ae18ce8c3d7f28da5001ac5b6b3e3138a6c7be1c0f"
+    },
+    {
+      "seed": 606,
+      "trained_sha256": "49b0f3ae8060cc1428b4c3b5a67b732701da9506ebaf4f24b7f86275cb2a3b66",
+      "compressed_sha256": "91a201f09198b6f927e4530c98ab5b9cb91b6a82329da5f65343331911114fb0"
+    },
+    {
+      "seed": 707,
+      "trained_sha256": "12bb11dd81d1afc9daac67f667f9f28eafefe510e56a9bb09b2951ffd1778c0e",
+      "compressed_sha256": "7d40ddf17a8816b278d04c22c38ff69c431c72ee10d4679589dd1296f6a05049"
+    },
+    {
+      "seed": 808,
+      "trained_sha256": "9671cd06c9c41c57a64552bc677be1dec016596671bf984065005d91d41cba2b",
+      "compressed_sha256": "f174a844a643a636a3acde85c9886a80a06a179df4093dce647129185935a60f"
+    },
+    {
+      "seed": 909,
+      "trained_sha256": "ff7cf65f3e9a232c227b0484bce73c10af93ca62a0228b867d89a518e479655c",
+      "compressed_sha256": "9ac64d00cb9f40f9eb1c54a9efe545c633df533ec94add50c0dc9b6125968179"
+    },
+    {
+      "seed": 1010,
+      "trained_sha256": "1893f918c982481ed91e723aed05c65bec61eeab8ed51b3a6667a6e11bf495e7",
+      "compressed_sha256": "71d5ea1c398017c19a4ad8e0a8c0cf44f93a0b4de5a707ff3fab46fe915aabe9"
+    }
+  ],
+  "episodes": 480,
+  "decisions": 737280,
+  "aggregation": "For each seed, pool observations from the 48 trained-policy trajectories. Motor probabilities divide summed forward or turn mass by summed three-action motor mass. Summary means and paired min/max weight the ten seeds equally.",
+  "bins": "Front blocked is private static terrain/boundary flag 86 (rovers excluded); far means Manhattan distance >=16 on an unblocked front. Send bins require eligible broadcast; peer_only means there is no direct lander link. Empty=0, low=1-11 and high=12+ unacknowledged cells."
+}
