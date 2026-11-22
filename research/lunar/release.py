@@ -71,6 +71,10 @@ def run():
                 check(state["steps"]==int(best["steps"]) and abs(float(best["coverage_auc"])
                       -state["validation_auc"])<1.e-12, f"Released actor differs from selection {path}")
                 check(state["seed"]==seed and state["variant"]==variant, f"Checkpoint metadata {path}")
+                final = torch.load(path/"last.pt",map_location="cpu",weights_only=True)
+                check(final["steps"]==steps and final["seed"]==seed and final["variant"]==variant
+                      and all(k in final for k in ("critic","optimizer","rng","collector")),
+                      f"Incomplete resumable checkpoint {path}")
                 rows.append({"scale":scale,"method":method,"seed":seed,"budget":steps,
                              "checkpoint_step":state["steps"],"validation_area":state["validation_auc"],
                              "actor_sha256":sha(path/"best.pt"),"resume_sha256":sha(path/"last.pt")})
@@ -81,6 +85,12 @@ def run():
         check(sha(trace)==entry["trace_sha256"], f"Changed trace {trace}")
         checkpoint = ROOT/"runs"/entry["scale"]/"full"/"11"/"best.pt"
         check(sha(checkpoint)==entry["checkpoint_sha256"], f"Changed trace checkpoint {checkpoint}")
+    repeat = json.loads((ROOT/"reproduction.json").read_text())
+    original = ROOT/"runs"/repeat["scale"]/repeat["method"]/str(repeat["seed"])
+    for f in ("best.pt","training.csv","validation.csv"):
+        pair = repeat["comparisons"][f]
+        check(sha(original/f)==pair["original_sha256"]==pair["independent_run_sha256"],
+              f"Independent training reproduction hash differs for {f}")
     return rows
 
 
