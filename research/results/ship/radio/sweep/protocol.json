@@ -1,0 +1,41 @@
+{
+  "seeds": [
+    521,
+    719,
+    941
+  ],
+  "train": "6aa6767d9c9e1640cfa819ccac1cae166bda89970d86d3d52f735461c31522cc",
+  "valid": "2f636354eb820cd615fd29883de526f4db76b2b5ac16f19fe026aaaa0d8191b0",
+  "navigator": {
+    "method": 2,
+    "partition": 4,
+    "radius": 4,
+    "sector": 4.0,
+    "travel": 1.5,
+    "spacing": 7,
+    "sweep_fraction": 0.65,
+    "scan": 8,
+    "return_factor": 1.6,
+    "return_reserve": 18,
+    "lifetime": 40,
+    "grid": 3
+  },
+  "clock": 512,
+  "period": 8,
+  "params": [
+    "science",
+    "relay",
+    "fresh",
+    "contact_scarcity",
+    "log2_early",
+    "log2_late",
+    "low",
+    "high",
+    "deadline_fade",
+    "not_heard_boost"
+  ],
+  "search": "7 generations x 14 mission-scored candidates x 16 original training maps/seed; 14 incumbents/centers per seed advance",
+  "objective": "mean final delivered science cell and point of interest fractions",
+  "validation": "All 48 original validation maps; select highest mean joint, retain independent learned and same-information hand winners",
+  "original_receipt_selection": "027195b66fbbf81e5d5e82575405a3242b1dcc7da8bfc75506c307ca0ecef598"
+}

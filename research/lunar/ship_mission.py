@@ -30,6 +30,9 @@ def load_radio(name):
     if name.startswith("overlap-"):
         from .ship_radio import load_radio as load_overlap
         return load_overlap(name.removeprefix("overlap-"))
+    if name in ("sweep-radio","sweep-radio-hand"):
+        from .ship_radio_sweep import load_radio as load_sweep
+        return load_sweep("hand" if name.endswith("-hand") else "selected")
     raise ValueError(f"Unknown radio {name}")
 
 
@@ -51,11 +54,17 @@ def load_motor(name):
         from .slot_banking_study import motor
         return motor("hand_bank" if name=="bank" else "hand_poi",0)
     if name.startswith("planner-"):
+        if name=="planner-sham":
+            from .ship_sham import load_motor as shuffled
+            return shuffled()
         from .team_planner import load_motor as motor
         return motor(name.removeprefix("planner-"))
     if name.startswith("view-"):
         from .ship_learning import load_motor as motor
         return motor(name.removeprefix("view-"))
+    if name.startswith("roles-"):
+        from .ship_roles import load_motor as motor
+        return motor(name.removeprefix("roles-"))
     if name.startswith("strip-"):
         from .ship_strip import load_motor as motor
         return motor(name.removeprefix("strip-"))

@@ -1,0 +1,122 @@
+{
+  "release": {
+    "kind": "fixed",
+    "arms": [
+      "roles-learned+residual"
+    ]
+  },
+  "historical": {
+    "kind": "fixed",
+    "arms": [
+      "fixed_mix-202+h063"
+    ]
+  },
+  "historical_terrain": {
+    "kind": "fixed",
+    "arms": [
+      "fixed_mix-202+h063"
+    ]
+  },
+  "historical_science": {
+    "kind": "fixed",
+    "arms": [
+      "fixed_mix-404+h063"
+    ]
+  },
+  "historical_cells": {
+    "kind": "fixed",
+    "arms": [
+      "fixed_mix-202+h063"
+    ]
+  },
+  "historical_points": {
+    "kind": "fixed",
+    "arms": [
+      "fixed_mix-404+h063"
+    ]
+  },
+  "geographic_hand": {
+    "kind": "fixed",
+    "arms": [
+      "planner-structured+hand"
+    ]
+  },
+  "matched_hand_radio": {
+    "kind": "fixed",
+    "arms": [
+      "roles-learned+hand"
+    ]
+  },
+  "matched_learned_radio": {
+    "kind": "fixed",
+    "arms": [
+      "roles-learned+residual"
+    ]
+  },
+  "transferred_one_bit": {
+    "kind": "fixed",
+    "arms": [
+      "roles-learned+transfer"
+    ]
+  },
+  "fixed_sweep": {
+    "kind": "fixed",
+    "arms": [
+      "planner-fixed_sweep+residual"
+    ]
+  },
+  "structured": {
+    "kind": "fixed",
+    "arms": [
+      "planner-structured+residual"
+    ]
+  },
+  "common_tuned": {
+    "kind": "fixed",
+    "arms": [
+      "planner-outcome_tuned+residual"
+    ]
+  },
+  "shuffled_training": {
+    "kind": "fixed",
+    "arms": [
+      "planner-sham+residual"
+    ]
+  },
+  "no_roles": {
+    "kind": "fixed",
+    "arms": [
+      "planner-no_roles+residual"
+    ]
+  },
+  "next_view": {
+    "kind": "fixed",
+    "arms": [
+      "view-learned+residual"
+    ]
+  },
+  "tuned_roles": {
+    "kind": "fixed",
+    "arms": [
+      "roles-learned+residual"
+    ]
+  },
+  "shuffled_roles": {
+    "kind": "fixed",
+    "arms": [
+      "roles-sham+residual"
+    ]
+  },
+  "hand_roles": {
+    "kind": "fixed",
+    "arms": [
+      "roles-hand+residual"
+    ]
+  },
+  "previous_motor": {
+    "kind": "fixed",
+    "arms": [
+      "fixed_mix-202+residual"
+    ]
+  }
+}

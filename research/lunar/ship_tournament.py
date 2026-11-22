@@ -60,9 +60,9 @@ def draws(arm,dataset):
 
 
 def generate(job):
-    arm,dataset,draw=job
+    arm,dataset,draw,refresh=job
     dest=raw_path(arm,dataset,draw)
-    if dest.exists():
+    if dest.exists() and not refresh:
         return
     maps=grids(dataset)
     kwargs={"map_ids":TRAIN_IDS} if dataset=="train" else {}
@@ -70,9 +70,9 @@ def generate(job):
     write_csv(dest,rows)
 
 
-def race(arms,workers):
-    jobs=[(a,s,d) for s in ("train","development") for a in arms for d in draws(a,s)
-          if not raw_path(a,s,d).exists()]
+def race(arms,workers,refresh=False):
+    jobs=[(a,s,d,refresh) for s in ("train","development") for a in arms for d in draws(a,s)
+          if refresh or not raw_path(a,s,d).exists()]
     with ProcessPoolExecutor(workers) as pool:
         for i,_ in enumerate(pool.map(generate,jobs),1):
             if i%40==0 or i==len(jobs):
@@ -118,6 +118,9 @@ def fit(label,arms):
     best=top(arms,np.array([dev[a][:,0].mean() for a in arms]),1)[0]
     best_spec=dict(kind="fixed",arms=[best])
     best_score=dev[best][:,0].mean()
+    winners={key:(dev[name][:,j].mean(),dict(kind="fixed",arms=[name]))
+             for j,key in ((1,"terrain"),(2,"science"),(3,"cells"),(4,"points"))
+             for name in [max(arms,key=lambda arm:dev[arm][:,j].mean())]}
     coords=sites(grids("train"))
     test_coords=sites(grids("development"))
     for n in (4,12):
@@ -139,9 +142,14 @@ def fit(label,arms):
             val=data[:,0].mean()
             if val>best_score:
                 best_spec,best_score=spec,val
+            for j,key in ((1,"terrain"),(2,"science"),(3,"cells"),(4,"points")):
+                if data[:,j].mean()>winners[key][0]:
+                    winners[key]=(data[:,j].mean(),spec)
     out=ROOT/"selection"
     write_csv(out/f"{label}_ranking.csv",sorted(records,key=lambda r:-r["objective"]))
     save(out/f"{label}.json",best_spec)
+    for key,(_,spec) in winners.items():
+        save(out/f"{label}_{key}.json",spec)
     print(label,"best single",best,"chosen",best_spec["kind"],best_score,flush=True)
     return best_spec
 
@@ -164,12 +172,13 @@ def main():
     ap.add_argument("--radios",nargs="+",default=BASE_RADIOS)
     ap.add_argument("--workers",type=int,default=5)
     ap.add_argument("--label",default="historical")
+    ap.add_argument("--refresh",action="store_true")
     args=ap.parse_args()
     for var in ("MKL_NUM_THREADS","OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"):
         os.environ[var]="1"
     arms=[m+"+"+r for m in args.motors for r in args.radios]
     if args.action=="race":
-        race(arms,args.workers)
+        race(arms,args.workers,args.refresh)
     else:
         fit(args.label,arms)
 

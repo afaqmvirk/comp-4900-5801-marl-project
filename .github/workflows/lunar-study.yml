@@ -89,3 +89,8 @@ jobs:
           python -m lunar.slot_banking_learn verify
           python -m lunar.slot_banking_study verify
           python -m lunar.slot_banking_diagnostic verify
+      - name: Verify the shipped team, held-out missions and executable replay
+        if: ${{ hashFiles('research/results/ship/confirmation/verified.json') != '' }}
+        run: |
+          python -m lunar.ship_confirm verify
+          python -m lunar.mission --verify-demo

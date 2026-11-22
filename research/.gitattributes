@@ -12,3 +12,9 @@ results/extension/**/*.json -text
 results/decision/**/*.json -text
 results/slot/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 results/slot/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+results/ship/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+results/ship/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+*.sha256 -text
+*.gif binary
+*.gz binary
+*.html text eol=lf
