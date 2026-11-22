@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -79,11 +80,17 @@ def tune():
     write_csv(ROOT / "frontier_validation.csv", rows)
 
 
+def selected_frontier_q(scale, path):
+    with Path(path).open(newline="") as f:
+        candidates = [r for r in csv.DictReader(f) if r["scale"] == scale]
+    if not candidates:
+        raise ValueError(f"No frontier validation results for {scale} in {path}")
+    return int(max(candidates, key=lambda r: (float(r["coverage_auc"]), -int(r["q"])))["q"])
+
+
 def baseline(scale):
     _, _, test, horizon, _, _ = SCALES[scale]
-    with (ROOT / "frontier_validation.csv").open(newline="") as f:
-        candidates = [r for r in csv.DictReader(f) if r["scale"] == scale]
-    q = int(max(candidates, key=lambda r: (float(r["coverage_auc"]), -int(r["q"])))["q"])
+    q = selected_frontier_q(scale, ROOT / "frontier_validation.csv")
     for method in ("frontier","random"):
         rows = evaluate(data(test), controller=method, horizon=horizon, q=q, audit=True)
         write_csv(ROOT / "episodes" / scale / "nominal" / method / "0.csv", rows)
@@ -118,12 +125,17 @@ def worker(job, action):
 
 
 def traces():
+    from .maps import digest, load_pool
+    from .replay_check import verify
+
+    accepted = []
     for scale in SCALES:
         method, seed = "full", 11
         _, _, test, limit, _, _ = SCALES[scale]
         path = ROOT / "episodes" / scale / "nominal" / method / f"{seed}.csv"
         with path.open(newline="") as f:
             ordered = sorted(csv.DictReader(f), key=lambda row:(float(row["coverage_auc"]),int(row["map"])))
+        frozen_maps = load_pool(data(test))
         for tag,r in (("lowest",ordered[0]),("median",ordered[(len(ordered)-1)//2])):
             checkpoint = ROOT / "runs" / scale / method / str(seed) / "best.pt"
             trace = ROOT / "traces" / f"{scale}_{tag}.json"
@@ -131,6 +143,22 @@ def traces():
                               trace_path=trace, audit=True)[0]
             if any(abs(values[k]-float(r[k]))>1e-6 for k in values if k not in ("map","map_hash")):
                 raise AssertionError(f"trace and saved episode disagree: {trace}")
+            recorded = json.loads(trace.read_text(encoding="utf-8"))
+            map_id = recorded["map"]
+            raw_terrain = bytes(cell for row in recorded["terrain"] for cell in row)
+            terrain_hash = hashlib.sha256(raw_terrain).hexdigest()
+            if (map_id != int(r["map"]) or recorded["pool"] != data(test).name
+                    or terrain_hash != digest(frozen_maps[map_id]) or terrain_hash != r["map_hash"]):
+                raise AssertionError(f"trace terrain disagrees with archived evaluation map: {trace}")
+            independent = verify(recorded)
+            for name, value in independent.items():
+                if abs(value - float(r[name])) > 1e-6:
+                    raise AssertionError(f"independent replay disagrees with held-out {name}: {trace}")
+            accepted.append({"scale": scale, "selection": tag, "file": trace.name, "map": map_id,
+                             "map_sha256": terrain_hash, "trace_sha256": hashlib.sha256(trace.read_bytes()).hexdigest(),
+                             "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+                             "verified_frames": len(recorded["frames"]), **independent})
+    write_csv(ROOT / "traces" / "verification.csv", accepted)
 
 
 def main():

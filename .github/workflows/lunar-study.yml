@@ -1,0 +1,47 @@
+name: Lunar mapping research
+
+on:
+  push:
+    paths:
+      - 'research/**'
+      - '.github/workflows/lunar-study.yml'
+  pull_request:
+    paths:
+      - 'research/**'
+      - '.github/workflows/lunar-study.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: research/requirements.txt
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Verify simulator, learning and statistics
+        run: python -m pytest -q
+      - name: Train and replay an isolated checkpoint
+        run: |
+          python -m lunar.learn --train-pool data/train.npz --val-pool data/val.npz \
+            --output "$RUNNER_TEMP/lunar-smoke" --steps 128 --batch 4 --rollout 8 \
+            --horizon 8 --epochs 1 --minibatch 64 --eval-every 128 --seed 901
+          python -m lunar.demo --checkpoint "$RUNNER_TEMP/lunar-smoke/best.pt" \
+            --map 0 --replay "$RUNNER_TEMP/lunar-smoke/replay.json"
