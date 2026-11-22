@@ -58,9 +58,11 @@ def calculate():
             strata=[d@w for d,w in zip(diffs,maps)]
             boot=(nav*.5*(strata[0]+strata[1])).sum(0)
             lows=np.percentile(boot,[100*.05/12,1.25,98.75,100*(1-.05/12)])
+            navigator_means=np.mean(diffs,axis=(0,2))
             out.append(dict(contrast="fork_minus_"+ARMS[arm],metric=metric,mean=np.mean(diffs),
                             low99167=lows[0],high99167=lows[3],low975=lows[1],high975=lows[2],
-                            maps=384,navigators=len(PRIMITIVE)))
+                            maps=384,navigators=len(PRIMITIVE),
+                            positive_navigator_means=int(np.count_nonzero(navigator_means>0))))
     return out
 
 

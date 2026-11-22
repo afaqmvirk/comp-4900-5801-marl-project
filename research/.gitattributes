@@ -11,3 +11,4 @@ results/**/*.csv -text
 results/extension/**/*.json -text
 results/decision/**/*.json -text
 results/slot/**/*.json -text
+results/slot/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

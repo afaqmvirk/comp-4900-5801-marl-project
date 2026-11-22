@@ -52,6 +52,16 @@ Six independently initialized frontier scorers learned to rank routes using thei
 
 With the hand scheduler, the trained frontier scorers averaged 5.3 fewer cells and 0.25 more POIs than the best of 80 hand priors using exactly the same routing code. They also trailed the original frontier planner by 63.6 cells and 3.85 POIs on average. This experiment demonstrates a causal contribution from training feedback within the search procedure. It did not deliver a better operational navigator than the original frontier. [Survey means](results/slot/survey/means.csv) · [Independent episode and uncertainty audit](results/slot/survey/audit/README.md)
 
+### Could the rovers learn when to return to radio contact?
+
+We also gave each rover a persistent option to stop exploring, follow a path through its own known terrain to a previously confirmed lander contact, and wait for its own upload acknowledgement. This adds commitment to the original frontier planner, which already turns home near the deadline. The same route and acknowledgement rules were available to 193 hand triggers, six trained variants, and six versions given shuffled training feedback. All 12 fitted variants fell back to the same hand trigger under the rule fixed before evaluation. Their trajectories were identical across 384 new terrains. With the hand radio they averaged **2,600.39 cells and 154.06 POIs**, compared with **2,600.71 cells and 154.05 POIs** for the original frontier. Small changes in this comparison belong to the hand return rule. [Deadline-return evidence and sensitivity](results/slot/banking/README.md)
+
+Deploying the best nonzero correction from each fit as a separate sensitivity check also failed to move either endpoint above the hand rule. Under the primary radio the mean change was −0.99 cells and −0.07 POIs. An earlier cutoff for returning could spend exploration time without gaining an additional useful slot. The primary measurements show the original frontier and the final hand return trigger were already close on this terrain family. [Frozen nonzero alternatives](results/slot/banking/diagnostic/contrasts.csv)
+
+## Next experiment
+
+Retain the hand radio and the wholly scripted frontier as deployment benchmarks. Give both the learned and hand radios the same extra private feature: how much of the rover's pending map falls outside the regions covered by the last maps it received from its peers. Two rovers can each have a large backlog that largely duplicates the other's. A test of spatial overlap would let the one-bit protocol learn whether an invitation is worth using for *new* science. Freeze both designs on existing training terrain, then compare terminal lander counts on a new terrain cohort, with both reliable and intermittent control-bit delivery.
+
 ## Reproduction
 
 From the research directory, use Python 3.12, a C++17 compiler and the dependencies in requirements.txt. The native wrappers compile into a temporary cache. The commands below operate on the released evidence. The protocol, fixed source policy, selected checkpoints and all raw per-map receipts are included.
@@ -65,6 +75,8 @@ python -m lunar.slot_component verify
 python -m lunar.slot_pool
 python -m lunar.slot_survey verify
 python -m lunar.slot_survey_check
+python -m lunar.slot_banking_study verify
+python -m lunar.slot_banking_diagnostic verify
 python -m lunar.slot_plot
 ```
 
@@ -77,4 +89,4 @@ python -m lunar.slot_study run bandwidth --workers 3
 python -m lunar.slot_results --write
 ```
 
-The three primary cohorts contain 116,160 mission rows on 480 different terrains. Confidence intervals treat map, navigator and (where applicable) fitted radio as separate crossed sources of variation. Repeated action draws are averaged within the same map and policies. The reported training interventions use original training and validation terrain only, followed by locked runs on independently generated terrain. All conclusions concern these simulated three-rover missions, sensor and channel assumptions.
+The three primary cohorts contain 116,160 mission rows on 480 different terrains. Across all seven independently generated terrain suites, the archive contains **183,936 held-out evaluation rows on 1,632 different maps**. That row count includes repeated deployments of policies with identical behavior. Confidence intervals treat map, navigator and (where applicable) fitted policy as separate crossed sources of variation. Repeated action draws are averaged within the same map and policies. The training interventions use original training and validation terrain only, followed by locked runs on independently generated terrain. All conclusions concern these simulated three-rover missions, sensors and channel assumptions.

@@ -82,3 +82,10 @@ jobs:
         run: |
           python -m lunar.slot_survey verify
           python -m lunar.slot_survey_check
+      - name: Check deadline return decisions
+        if: ${{ hashFiles('research/results/slot/banking/confirm/verified.json') != '' }}
+        run: |
+          python -m lunar.slot_banking verify
+          python -m lunar.slot_banking_learn verify
+          python -m lunar.slot_banking_study verify
+          python -m lunar.slot_banking_diagnostic verify
