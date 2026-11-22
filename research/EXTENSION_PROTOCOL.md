@@ -1,6 +1,6 @@
 # Follow-up study protocol
 
-The first study found higher delivered-coverage area for the full policy on the large grid, but poor completion relative to a frontier planner on the small grid. These findings motivated five further experiments. Use the original 1,024 training maps and 48 validation maps at each scale for development. Confirmation uses 200 fresh maps per scale, checked for duplicates against all previous splits. All controllers use the same per-map action streams within a comparison (entropy 993017 and map index). The paired training seeds are 11, 22, 33, 44, 55. Previously published checkpoints are frozen.
+The first study found higher delivered-coverage area for the full policy on the large grid, but poor completion relative to a frontier planner on the small grid. These findings motivated six further experiments. Use the original 1,024 training maps and 48 validation maps at each scale for development. Confirmation uses 200 fresh maps per scale, checked for duplicates against all previous splits. All controllers use the same per-map action streams within a comparison (entropy 993017 and map index). The paired training seeds are 11, 22, 33, 44, 55. Previously published checkpoints are frozen.
 
 ## 1. Can two controllers finish what one started?
 
@@ -21,6 +21,10 @@ Fill the missing 64×64 reward-factorial cells by training difference-only and s
 ## 5. Is an extra rover worth more than extra time?
 
 Deploy the original full actors and the nominal frontier planner with 2, 3, 4 and 5 rovers. Compare a fixed clock (120 base ticks, 480 large ticks) with a fixed maximum team action budget (360 and 1,440 total rover actions). The latter gives 2/3/4/5 rovers 180/120/90/72 ticks on base and 720/480/360/288 ticks on large. Both regimes coincide at three rovers. The primary comparison is five minus two rovers at fixed total budget on large-grid area. Compare with the fixed-clock change, during which adding rovers also increases total action capacity. Keep the original decentralized weights, map allocation and scale-specific Q. Team size changes the launch cells, sensor count, initial information and deployment distribution. Early completion can save actions.
+
+## 6. Does the original large-grid result survive new training seeds?
+
+Independently retrain both original large-grid algorithms from scratch at seeds 101, 202, 303, 404, 505, 606, 707, 808, 909, 1010. Use identical optimizer settings, training/validation pools, 1,048,576 joint steps, and validation-only checkpoint choice. Evaluate on the 200 new 64×64 confirmation maps. The primary contrast is full minus shared on coverage area for these ten new pairs only; report a crossed map-and-seed bootstrap, a paired sign-flip test, the number of seed wins, final coverage and completion. Keep the original five seed pairs out of this replication estimate.
 
 ## Reporting
 
