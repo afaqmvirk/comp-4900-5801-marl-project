@@ -1,6 +1,16 @@
-# Cooperative lunar mapping with MAPPO
+# Lunar Survey
 
-Three rovers explore an occluded grid and transmit what they learn to a lander. This repository contains the simulator, learning code, independent replay checker, trained policies and held-out experiments for the COMP 4900 / COMP 5801 project.
+Three rovers share one radio slot every eight steps. They have 512 steps to explore a 64 × 64 lunar terrain and get each discovery back to their lander. Only the first receipt of each terrain cell or high-value discovery counts.
+
+On **768 unseen standard missions**, the released team delivered **96.4% of the terrain and 96.5% of high-value discoveries** to the lander. It beat the strongest historical frontier team on every map, averaging **694 extra cells and 40 extra discoveries** by the deadline. The rovers divide the terrain at launch and use their own observations to switch routes when obstacles accumulate.
+
+![The historical and released teams exploring the first held-out field terrain](research/results/ship/field/demo/mission.gif)
+
+[Download the standalone mission replay](research/results/ship/field/demo/mission.html?raw=1) · [Try a new terrain](research/README.md#run-the-shipping-mission) · [Read the release results](research/FIELD_RESULT.md)
+
+## Earlier experiments
+
+This repository contains the simulator, learning code, independent replay checker, trained policies and held-out experiments for the COMP 4900 / COMP 5801 project.
 
 **[One shared radio slot in the full mapping mission](research/SHARED_RADIO.md)** tests the learned protocol against tuned hand radios on fresh terrains. It also isolates which learned motor decisions bring additional terrain and high-value discoveries home by the deadline.
 

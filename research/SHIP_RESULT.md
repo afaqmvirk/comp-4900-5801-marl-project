@@ -1,5 +1,7 @@
 # Three rovers, one shared radio
 
+This is the first territorial release. The [shipped field team](FIELD_RESULT.md) adds obstacle-adaptive navigation and a second independent confirmation.
+
 On **768 unseen nominal lunar maps**, three rovers delivered **96.32% of surveyable terrain and 96.35% of high-value discoveries** by tick 512. The strongest previous team averaged 76.22% and 76.00%. The release delivered more of both on every map, comparing its outcome with the previous team’s two action draws averaged within each map.
 
 | Before deadline | Release | Previous best | Additional receipts per mission, paired 97.5% interval |

@@ -23,7 +23,7 @@ def main():
     palette=("#428071","#b98845","#52657d")
     fig,axes=plt.subplots(1,2,figsize=(10.2,4.7),sharey=True)
     for ax,metric,title in zip(axes,("coverage","poi_coverage"),("Unique terrain delivered","High-value discoveries delivered")):
-        for i,(choice,legend) in enumerate(zip(("historical","hand","release"),("Previous best","Best hand team for density","Released team"))):
+        for i,(choice,legend) in enumerate(zip(("historical","hand","release"),("Historical frontier team","Best hand team for density","Released team"))):
             scores=[100*float(records[s,f"best_hand_{s}" if choice=="hand" else choice][metric]) for s in order]
             ax.plot(range(3),scores,"o-",linewidth=2.1,markersize=5.5,color=palette[i],label=legend)
             if choice=="release":

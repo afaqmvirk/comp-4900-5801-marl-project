@@ -2,23 +2,23 @@
 
 ### Run the shipping mission
 
-Open the [self-contained mission replay](results/ship/demo/mission.html) in a browser. Play or scrub the first held-out mission to see the release and the previous best team explore the same terrain. Each counter changes when the lander receives a previously unreported cell or discovery.
+Open the [self-contained mission replay](results/ship/field/demo/mission.html?raw=1) in a browser. Play or scrub the first held-out mission to see the released team and its historical comparator explore the same terrain. Each counter changes when the lander receives a previously unreported cell or discovery.
 
 To generate and play different maps, complete the setup below, then run the following from this directory.
 
 ```console
-python -m lunar.mission --serve
+python -m lunar.adaptive_mission --serve
 ```
 
-Open the local address printed by the command and select **New terrain**. A numeric seed reproduces the same terrain. To share an offline mission or verify the archived results, use:
+Open the local address printed by the command, pick a hazard level and select **New terrain**. Reusing the seed and hazard level reproduces the terrain. The following commands create a dense-terrain offline mission and verify the archive.
 
 ```console
-python -m lunar.mission --seed 42 --html mission-42.html
-python -m lunar.ship_confirm verify
-python -m lunar.mission --verify-demo
+python -m lunar.adaptive_mission --seed 42 --hazards 25 --html mission-42.html
+python -m lunar.field_trial verify
+python -m lunar.adaptive_mission --verify-demo
 ```
 
-The [release results](SHIP_RESULT.md) include the team comparison, control experiments and reproduction commands.
+The [field results](FIELD_RESULT.md) include the current team comparison, control experiments and reproduction commands. The [first territorial release](SHIP_RESULT.md) establishes the contribution of training on ordinary terrains.
 
 ### Earlier experiments
 
