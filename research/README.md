@@ -1,5 +1,27 @@
 # Running the lunar mapping study
 
+### Run the shipping mission
+
+Open the [self-contained mission replay](results/ship/demo/mission.html) in a browser. Play or scrub the first held-out mission to see the release and the previous best team explore the same terrain. Each counter changes when the lander receives a previously unreported cell or discovery.
+
+To generate and play different maps, complete the setup below, then run the following from this directory.
+
+```console
+python -m lunar.mission --serve
+```
+
+Open the local address printed by the command and select **New terrain**. A numeric seed reproduces the same terrain. To share an offline mission or verify the archived results, use:
+
+```console
+python -m lunar.mission --seed 42 --html mission-42.html
+python -m lunar.ship_confirm verify
+python -m lunar.mission --verify-demo
+```
+
+The [release results](SHIP_RESULT.md) include the team comparison, control experiments and reproduction commands.
+
+### Earlier experiments
+
 The [shared-radio mapping experiment](SHARED_RADIO.md) tests the learned one-bit protocol in the full three-rover mission and measures which learned radio and navigation decisions increase terrain and POI delivery by the deadline.
 
 For the trained-vs-untrained comparisons, movement and radio interventions, and one-bit communication experiment, read [What the rovers learned](LEARNED_DECISIONS.md).

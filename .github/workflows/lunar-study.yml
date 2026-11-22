@@ -92,5 +92,9 @@ jobs:
       - name: Verify the shipped team, held-out missions and executable replay
         if: ${{ hashFiles('research/results/ship/confirmation/verified.json') != '' }}
         run: |
+          python -m lunar.team_planner verify
+          python -m lunar.ship_learning verify
+          python -m lunar.ship_roles verify
           python -m lunar.ship_confirm verify
           python -m lunar.mission --verify-demo
+          python -m results.ship.independent.check
