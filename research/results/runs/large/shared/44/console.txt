@@ -1,0 +1,8 @@
+shared seed=44 steps=131072 validation_auc=0.2445 best=0.2445 seconds=5.4
+shared seed=44 steps=262144 validation_auc=0.2910 best=0.2910 seconds=10.7
+shared seed=44 steps=393216 validation_auc=0.3532 best=0.3532 seconds=16.1
+shared seed=44 steps=524288 validation_auc=0.3482 best=0.3532 seconds=21.4
+shared seed=44 steps=655360 validation_auc=0.3248 best=0.3532 seconds=26.8
+shared seed=44 steps=786432 validation_auc=0.4003 best=0.4003 seconds=32.1
+shared seed=44 steps=917504 validation_auc=0.3963 best=0.4003 seconds=37.4
+shared seed=44 steps=1048576 validation_auc=0.3995 best=0.4003 seconds=42.9

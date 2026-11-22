@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,microtype,geometry,fancyhdr,hyperref}
+\geometry{left=.9in,right=.9in,top=.83in,bottom=.82in}
+\definecolor{ink}{HTML}{193242}
+\definecolor{accent}{HTML}{126A64}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Credit assignment in cooperative lunar mapping}}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\lhead{\small\textsf{CARLETON UNIVERSITY\quad / \quad COMP 4900 \& 5801}}
+\rhead{\small\textsf{Cooperative lunar mapping}}
+\cfoot{\small\textsf{\thepage}}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\vspace{5pt}\noindent{\large\bfseries\color{ink} #1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink} #1}\par}
+\newcommand{\captext}[1]{{\small\color{ink} #1}\par}
+\newcommand{\sourcefile}[1]{\texttt{\small #1}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1.tex }
+\makeatother
+\begin{document}
+{\small\textsf{EXPERIMENT REPORT \hfill 21 NOVEMBER 2026}}\par
+\vspace{4pt}
+{\huge\bfseries\color{ink} Credit assignment in cooperative\\[2pt] lunar mapping}\par
+\vspace{3pt}
+Can rover-specific rewards help a team map an unknown grid and deliver its discoveries to a lander before time runs out? A rover can discover a cell, lose line of sight to the lander, and pass its map to a teammate. A later transmission earns the mission reward. We test whether identifying the rovers necessary for each delivery, and rewarding new knowledge earlier, improves mapping.
+\sect{Findings}
+\input{headline}
+The study covers 65 training runs, 68,157,440 joint training steps and 17,900 held-out episodes across 600 distinct test maps.
+\sect{Held-out mission performance}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{$16\times16$, 128 steps}&\multicolumn{3}{c}{$64\times64$, 512 steps}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & Area & Final \% & Finish \% & Area & Final \% & Finish \%\\\midrule
+\tablerows{main-table}
+\bottomrule\end{tabular}
+\end{center}
+\captext{Each scale has separately trained models. Area is the mean fraction of the terrain already delivered after each step. Final is coverage at the time limit. Finish is the share of complete missions. Each learned entry averages five policies on the same 100 held-out maps. Each fixed controller runs once per map.}
+\sect{Why measure area?}
+On the 48 validation maps, a frontier planner using its selected reporting threshold finished 42 smaller missions and zero original-scale missions. Assigning the time limit to every unfinished episode produces ties despite large differences in the information reaching the lander. Coverage area distinguishes those outcomes and rewards earlier delivery.
+\newpage
+\titleline{What earned the reward}
+\sect{A decentralized mapping mission}
+Hazards block motion, sensing and radio. Each rover senses its cell and a forward 90-degree cone extending four cells. An exact supercover line test blocks vision or radio when the line touches an intervening hazard. The first hazard on a sight line is visible. A turn, a one-cell advance, or a broadcast consumes one step. Moves into occupied cells and conflicting destinations fail simultaneously. Receivers merge packets after the send, so each hop takes a separate tick. Each rover keeps its own observations, received maps and acknowledgments of its own direct uploads.
+ 
+The target $U$ contains reachable walkable terrain and points of interest (POIs), excluding the lander and launch cells. The generator reserves a clear $3\times3$ launch area, forms spatially correlated hazard and POI clusters, and repairs small isolated pockets. Bigger disconnected regions cause rejection. Each training scale has 1,024 training maps, 48 validation maps and 100 held-out maps with disjoint content hashes.
+\sect{The shared mission objective}
+Let $C_t$ denote target cells first delivered at step $t$, and $P_t$ the POIs among them. If delivery completes $U$ at $t$, event $E_t$ is true. Each rover in the shared-reward control receives
+\[
+r_t=\left[1+0.05(1-t/T)\right]|C_t|+5|P_t|+0.1|U|\mathbf{1}_{E_t}.
+\]
+The flat control instead receives $|C_t|$. Comparing full and shared holds the mission objective fixed while changing credit assignment and shaping together. The factorial experiment separates the contributions of the two changes.
+\sect{Which rover was necessary?}
+For each rover $i$, replay the observed packet history with its sensing and all its transmissions removed. Teammates retain their actual poses and send times. Rebuild their packet contents using the surviving paths. The credit $D_{i,t}$ is the value of cells in $C_t$ that the lander would still lack at $t$, plus the completion bonus if removing $i$ would have prevented completion at that step.
+ 
+If the scout and the forwarding rover are both essential, both get credit. If two independent routes each suffice, both marginals for that cell are zero. The 25\% shared component still pays for it. The counterfactual measures necessity on the recorded trajectory. Physical removal could also change other rovers' movements and decisions.
+\sect{When is discovery rewarded?}
+The potential $\Phi_i$ is one quarter of the weighted number of target cells known to $i$ and still missing at the lander, with a POI counting six. Set the terminal potential to zero, including at timeout. The full training reward is
+\[
+0.25r_t+0.75D_{i,t}+\gamma\Phi_i(s_t)-\Phi_i(s_{t-1}),\qquad \gamma=0.99.
+\]
+A peer receiving a copy preserves the sender's knowledge. Potential falls when the lander receives the cells. The discounted shaping sum telescopes to a fixed initial-state offset on a complete episode.
+\newpage
+\titleline{What changed the outcome}
+\sect{Reward and policy ablations}
+\begin{center}
+\footnotesize\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{lrrrrrr}\toprule
+Base-grid method & Area [95\% interval] & Finish \% & Steps & POI time & Useful \% & Relay cells\\\midrule
+\tablerows{ablation-table}
+\bottomrule\end{tabular}
+\end{center}
+\captext{Steps assign 128 to an unfinished mission. POI time assigns 128 to each missing POI. A useful send added target information for at least one receiver. Relay cells required peer-provided information at the final upload, counted once at first delivery.}
+\sect{Paired effects}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{lrr}\toprule
+Contrast & Area points [95\% interval] & Finish points [95\% interval]\\\midrule
+\tablerows{effects-table}
+\bottomrule\end{tabular}
+\end{center}
+\captext{Each difference is computed on the same seed and map. One point is 0.01 on the zero-to-one scale. Main effects average over the other reward factor. The interaction is full $-$ difference only $-$ shaping only $+$ shared.}
+\input{ablation-note}
+\sect{Comparability}
+The standard actor chooses among four primitive actions, masking unavailable sends. Automatic broadcast runs a separate three-motor-action task with free communication each step. Lander-only training prevents peer transmissions throughout training and evaluation. IPPO trains the same decentralized actor with a local critic. The current-view GRU replaces the actor's explicit map with learned recurrent state. The hand-coded planner uses breadth-first search on its own map and a validation-selected payload threshold of 12 or 32 cells at the respective scales.
+\newpage
+\titleline{Transfer and communication}
+Every learned entry below uses a checkpoint trained with three rovers on a $16\times16$ grid. The larger grids, changed team sizes, hazard mixes, and radio interventions use frozen weights. Both policies receive identical deployment rules within each row.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrr}\toprule
+Deployment & Full area & Shared area & Gap, points [95\% interval] & Full finish \% & Relay cells\\\midrule
+\tablerows{transfer-table}
+\bottomrule\end{tabular}
+\end{center}
+\captext{The gap is full minus shared. Relay cells refer to the full policy. The six-cell radio uses Euclidean distance in addition to line of sight. A changed team size also changes which launch cells are excluded from the target.}
+\sect{What did peer messages contribute?}
+Hiding received information restricts the actor to its own sightings and visually tracked peer positions. Actual packets still merge and can be forwarded. Disabling peer links also removes physical transport and changes action availability. These interventions address different mechanism questions.
+\par\input{transfer-note}
+\sect{How to read the intervals}
+We averaged the 100 paired maps within each seed and enumerated all $5^5$ bootstrap resamples of those seed means. Fixed-controller intervals resample maps 10,000 times. Resampling both seeds and maps gives a large-grid area gain interval of [0.94, 5.33] points. With five positive seed differences, the exact two-sided sign-flip test yields $p=0.0625$, its smallest possible value here. Transfer, diagnostics and factorial contrasts are exploratory. The fixed terrain suites and action draws limit generalization.
+\newpage
+\titleline{Training evidence and reproducibility}
+\input{learning-figure}
+\sect{Architecture and budget}
+One shared two-layer tanh actor (64 units per layer) processes a pooled $9\times9$ egocentric crop, a $3\times3$ summary of the rover's map, pose, reachability and local status. All rover counts use the same 96 inputs and action outputs. The per-rover critic also receives 46 centralized training features. PPO uses 64 parallel worlds, 32-step rollouts, GAE $\lambda=0.95$, clipping at 0.2, three passes with minibatches of 1,024, an entropy coefficient of 0.01, and Adam at $5\times10^{-4}$. Every reward is scaled by 0.1. The recurrent ablation uses a 64-unit GRU with truncated backpropagation.
+ 
+Each of the 65 fits used 1,048,576 joint steps. Eight trained checkpoints per fit were evaluated on validation maps. The highest validation area selected the released actor. Common seeds and random action streams pair tests across methods. CPU inference runs without the centralized critic.
+\sect{Evidence and limits}
+The release includes all checkpoints, raw per-map outputs, learning curves and four complete, selection-rule-based action traces. An independent Python simulator reconstructs movement, visibility, messages and delivered coverage from the raw actions. The traces include a low-performing and a median mission from each scale. The environment assumes perfect localization and reliable, bandwidth-free transfers when a link is open. Findings apply to this simulated task and budget.
+\sect{Sources and reproduction}
+\small
+Yu et al., \href{https://arxiv.org/abs/2103.01955}{The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games} (2022).
+Agogino and Tumer, \href{https://ntrs.nasa.gov/citations/20050185234}{Multi-Agent Reward Analysis for Learning in Noisy Domains} (2005).
+Devlin et al., \href{https://aamas.csc.liv.ac.uk/AAMAS/aamas2014/proceedings/aamas/p165.pdf}{Potential-Based Difference Rewards for Multiagent Reinforcement Learning} (2014).
+ 
+\raggedright Run instructions are in \sourcefile{research/README.md}. The results directory contains all endpoint estimates in \sourcefile{summary.csv} and paired differences in \sourcefile{contrasts.csv}.
+\end{document}
