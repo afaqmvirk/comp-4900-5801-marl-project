@@ -494,7 +494,10 @@ def verify():
                         ("initial_sender", "initial_grant", "sender", "grant"),
                         (*initial, *selected),
                     ):
-                        np.testing.assert_array_equal(model[name], weights)
+                        # Floating-point optimizers can differ in their last bits across CPUs.
+                        # The deployed decisions and the archived checkpoint digest are exact.
+                        np.testing.assert_allclose(model[name], weights, rtol=0, atol=1e-12)
+                        np.testing.assert_array_equal(model[name] > 0, weights > 0)
             optimum_count += int(abs(exact_value(learned) - optimal) < 1e-10)
             policies = {
                 "learned": learned,
