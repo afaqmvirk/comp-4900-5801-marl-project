@@ -6,6 +6,8 @@ The experiments use two mission scales. The base setting is 16×16 with 128 join
 
 ## Eight experiments
 
+Watch one verified large-grid mission with both controllers side by side. At tick 1,234 the guided rovers had delivered all 3,476 target cells and the original rovers had delivered 1,877. The map was selected by the median successful finish for guided training seed 11. The other controller used the same terrain and random action draws. [Animated mission replay](results/extension/figures/endurance_map17_lander_coverage.gif) · [Replay verification](results/extension/figures/endurance_map17_lander_coverage.json)
+
 | Experiment | What happened |
 |---|---|
 | 1. Switch from learned exploration to a frontier planner | On the base grid, validation selected a handoff after 16 ticks. It raised completion from 41.8% to 80.6%, a **38.8-point gain** with a 95% interval of 32.1 to 45.4. The planner alone completed 82.0%, while the handoff delivered more information early. On the large grid, the selected switch after 384 ticks changed area from 42.83% to 43.13%. [Handoff comparisons](results/extension/handoff/contrasts.csv) |
@@ -52,6 +54,7 @@ python -m lunar.extension_analysis replication
 python -m lunar.endurance
 python -m lunar.endurance --summarize
 python -m lunar.endurance --trace
+python -m lunar.endurance_animation
 python -m lunar.dispatch plan
 python -m lunar.dispatch run
 python -m lunar.dispatch summarize

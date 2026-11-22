@@ -51,7 +51,7 @@ Controller & Mean map \% & Finished \% & Mean map \% & Final map \%\\\midrule
 \tablerows{guided}
 \bottomrule\end{tabular}\end{center}
 \captionline{These rows use the first 200-map confirmation suite at each scale. MAPPO stands for multi-agent proximal policy optimization. Q sets the threshold for reporting pending map information. The nominal threshold was 12 on the small grid and 32 on the large grid. The prior favors the nominal planner suggestion and uses no trained weights.}
-On the short large-grid mission, the primitive actor led the guided one by 5.52 points in mean coverage. The guided actor beat the strongest validation-selected fixed planner by 2.04 points [1.14, 3.00]. The preferred controller depends on how early the lander needs the map.
+On the short large-grid mission, the primitive actor led the guided one by 5.52 points in mean coverage. The guided actor beat the strongest validation-selected fixed planner by 2.04 points [1.14, 3.00]. Comparing the two trained controllers includes both the reward change and the planner suggestions.
 \newpage
 \titleline{Rovers, time and radio links}
 \sect{Would five rovers beat two?}
