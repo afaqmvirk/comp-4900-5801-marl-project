@@ -1,0 +1,243 @@
+{
+  "timing": "Supplemental study registered before its author examined previous or current confirmation outcomes.",
+  "terrain_split": 98131,
+  "terrain_count": 192,
+  "requested_hazards": 0.15,
+  "side": 64,
+  "radio": "h252",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606
+  ],
+  "draws": [
+    743291,
+    743321
+  ],
+  "horizon": 512,
+  "period": 8,
+  "roster": [
+    [
+      "learned_component",
+      101,
+      743291
+    ],
+    [
+      "learned_component",
+      101,
+      743321
+    ],
+    [
+      "learned_component",
+      202,
+      743291
+    ],
+    [
+      "learned_component",
+      202,
+      743321
+    ],
+    [
+      "learned_component",
+      303,
+      743291
+    ],
+    [
+      "learned_component",
+      303,
+      743321
+    ],
+    [
+      "learned_component",
+      404,
+      743291
+    ],
+    [
+      "learned_component",
+      404,
+      743321
+    ],
+    [
+      "learned_component",
+      505,
+      743291
+    ],
+    [
+      "learned_component",
+      505,
+      743321
+    ],
+    [
+      "learned_component",
+      606,
+      743291
+    ],
+    [
+      "learned_component",
+      606,
+      743321
+    ],
+    [
+      "frequency_component",
+      101,
+      743291
+    ],
+    [
+      "frequency_component",
+      101,
+      743321
+    ],
+    [
+      "frequency_component",
+      202,
+      743291
+    ],
+    [
+      "frequency_component",
+      202,
+      743321
+    ],
+    [
+      "frequency_component",
+      303,
+      743291
+    ],
+    [
+      "frequency_component",
+      303,
+      743321
+    ],
+    [
+      "frequency_component",
+      404,
+      743291
+    ],
+    [
+      "frequency_component",
+      404,
+      743321
+    ],
+    [
+      "frequency_component",
+      505,
+      743291
+    ],
+    [
+      "frequency_component",
+      505,
+      743321
+    ],
+    [
+      "frequency_component",
+      606,
+      743291
+    ],
+    [
+      "frequency_component",
+      606,
+      743321
+    ],
+    [
+      "pure_frontier",
+      101,
+      743291
+    ]
+  ],
+  "question": "How much do fine-grained learned motor choices contribute within the already selected fixed navigator gate?",
+  "primary": "Learned motor component minus its historical matched-frequency motor component; all other policy components and paired randomness fixed.",
+  "support": "Frequency table keyed by historical parent, current direct link, physical SEND eligibility, last forward failure and clock eighth. Condition its row on the three motor commands before mixing with the identical frontier proposal.",
+  "selection": "All slot policies and hand gate choices frozen on preceding original validation. No tuning or selection on this terrain.",
+  "gates": {
+    "101": {
+      "q": 2048,
+      "mode": "late",
+      "value": 0.125
+    },
+    "202": {
+      "q": 2048,
+      "mode": "late",
+      "value": 0.125
+    },
+    "303": {
+      "q": 2048,
+      "mode": "late",
+      "value": 0.125
+    },
+    "404": {
+      "q": 2048,
+      "mode": "late",
+      "value": 0.125
+    },
+    "505": {
+      "q": 2048,
+      "mode": "constant",
+      "value": 0.6
+    },
+    "606": {
+      "q": 2048,
+      "mode": "constant",
+      "value": 0.85
+    }
+  },
+  "fixed_frontier": {
+    "q": 2048,
+    "mode": "pure",
+    "value": 0.0
+  },
+  "primary_endpoints": [
+    "coverage",
+    "poi_coverage"
+  ],
+  "publish": [
+    "unique_cells",
+    "unique_pois",
+    "coverage",
+    "poi_coverage",
+    "objective"
+  ],
+  "uncertainty": "Pair and average the two action streams within (parent,terrain), then resample both axes independently, shared across arms. 20,000 draws, percentile 97.5% two-sided intervals for two primary fractions, 95% descriptive intervals also shown.",
+  "bootstrap_seed": 41098131,
+  "sha256": {
+    "lunar/slot_component.py": "5c59ab56317202479b2c0eb4460b5721b9b7e586aac6f973925927bc1e37bee8",
+    "lunar/maps.py": "b2eaaeb1b3d1e6d60d0e19eb513eb56b0c888fe26d2aa2bcf3c339e38d42de91",
+    "lunar/slot_env.py": "b54d17f6b469a3a789d6d772701bcf23f3ccb8f6cb4632077ec696fa000afb36",
+    "lunar/slot_hand.py": "cf62890e6ccd4058b08eba562bf4920d1686adab13d1f03f75307dfde69c0cd9",
+    "lunar/slot_hybrid.py": "5e7d15295a099ac37ecb300f41ace729bfb374f4d03ae4a285e5d9dc7eb96be2",
+    "lunar/slot_mission.py": "a16d2a2bbe4cb8c27dfb030298a4220cba0201162f628eaa686fe0f565f97032",
+    "lunar/decision_experiment.py": "b25478d313956ca29c4f0c4229a60a8edb4cb6ecbde977f54cb0e3d581ae56bb",
+    "native/slot_bridge.cpp": "9fe3854002ae67600a2171c308bd58e2c0483d65761752e6a0cfaec553b14b1a",
+    "native/sim.cpp": "9cac62c567853655dbc81981cd7ed1536b67b7215e52717e2cac6ba49b7fa68a",
+    "native/features.cpp": "83f6bfbca0c6efe402f20019ab84e18c488d3d4438f57b6b90790853fbaf2e54",
+    "results/slot/hand/selected.json": "9b76df045f627fd677d469ba1451890104ef963816496f9b5733fc2dee743204",
+    "results/slot/hybrid/summary.json": "2ac4c8dbb116411198d9079d5faf7e6d3ad5505b56a7aceadd00b7cac742b5f6",
+    "results/slot/component/terrain.json": "fc930031d99c565893d69c07d424dfb3a753b5a93f93a71a4786dcce58d3637b",
+    "results/slot/component/maps.npz": "bbf85e516a16fb8e33ec9abcc16735ed78a25699de315b05f12cc80d426b47cf",
+    "results/decision/distilled/primitive/101.npz": "ce18482f8ff9798b9fc3c897ef72e6788b28c974c90d8ac3c9d516baf940df83",
+    "results/decision/distilled/primitive/101.json": "6e7a6e92202d17ef86096949f445484d988da65b637ac2e8086d1710d3287157",
+    "results/extension/replication/runs/full/101/best.pt": "82dbe87cacc5096458ab481dbf067cd516fb0a219865afcfb1ed729d65de901f",
+    "results/slot/hybrid/101/selected.json": "ae387cb8aac4caadb729fc8a99aa452162923e3fef472417b3c45bc72d50a2ed",
+    "results/decision/distilled/primitive/202.npz": "91210e7e8082c209a5933d3404f4f13630b366d036f560e59f6cb859712f9fbd",
+    "results/decision/distilled/primitive/202.json": "5cbddc7483748eab494f6d04e002bd8ba1ccbee306d921d6027e9e068ceb829c",
+    "results/extension/replication/runs/full/202/best.pt": "a40751d042fa526c0c6b93babc971981817180d5b1f1ac24a8fa8fc9d0654207",
+    "results/slot/hybrid/202/selected.json": "1c464121fe5f806b93b4265d68e17d1a94d153fd3aa18faf64cdf18998bffa01",
+    "results/decision/distilled/primitive/303.npz": "18ee634cc57c680fc1ab691e1c7d171d53e2131ac76569836fc841a63ed2e648",
+    "results/decision/distilled/primitive/303.json": "ba6f4e287bc79457c62085c943a5186a06d93b513b67d042589efc453dac365d",
+    "results/extension/replication/runs/full/303/best.pt": "1304082a489c65d61287bf4aaa1ee166d0babe3cbd84b6dffc51c267b7e75c10",
+    "results/slot/hybrid/303/selected.json": "d9367ce89f8effb08f42e4a930b2ce50f15244fa0fab57deba759e812f220f7e",
+    "results/decision/distilled/primitive/404.npz": "67e983961053deae80a80d42a040bba9b14a0a1a8e6652d8c6251f6e632af75c",
+    "results/decision/distilled/primitive/404.json": "ae231d100c0440de2d8bb2aeaca6d0c27f1444538578246acbc04e4e555b1652",
+    "results/extension/replication/runs/full/404/best.pt": "963411e883f0ad532a0816b552d84919079380a28e22a334eb35eacd207b3508",
+    "results/slot/hybrid/404/selected.json": "10567a262d105929e34c9e6296a4877f9d88aa8c2aeda59f65167ac8319768c4",
+    "results/decision/distilled/primitive/505.npz": "2eb597d71c375259aae3f4ae18ce8c3d7f28da5001ac5b6b3e3138a6c7be1c0f",
+    "results/decision/distilled/primitive/505.json": "2b474010f87fe59371328c6bff4bbd24cc5de1d62243998fa84a86c7c2423d49",
+    "results/extension/replication/runs/full/505/best.pt": "d19ac59ff551d0d4544429b179c8a204d2aff67b00d1ca58ddcc4d7ff06ff573",
+    "results/slot/hybrid/505/selected.json": "e65f09cf9758cde73580a847fd4a28a1b9abcd95d0e8cd53cee4dc83d8114cd4",
+    "results/decision/distilled/primitive/606.npz": "91a201f09198b6f927e4530c98ab5b9cb91b6a82329da5f65343331911114fb0",
+    "results/decision/distilled/primitive/606.json": "e1a66b3c789ecd59c0a02ab7a897ac6b2d05367265dc9c9fa3fb0d4dc17797d3",
+    "results/extension/replication/runs/full/606/best.pt": "49b0f3ae8060cc1428b4c3b5a67b732701da9506ebaf4f24b7f86275cb2a3b66",
+    "results/slot/hybrid/606/selected.json": "80368871cfdeb9f56b24bcd6942b80e146f6bd763aea517e36d541600ad1c3d6"
+  }
+}
