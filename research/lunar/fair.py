@@ -171,7 +171,7 @@ def run_dir(variant, seed):
 
 
 def train(variant, seed, steps):
-    from .hybrid import train as guided_train
+    from .guided_variant import train as guided_train
     guided_train("large", seed, run_dir(variant, seed), steps, variant)
 
 
