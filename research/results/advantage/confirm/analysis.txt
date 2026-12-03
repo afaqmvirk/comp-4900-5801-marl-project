@@ -1,0 +1,86 @@
+P1-main        standard learned:main       - hand-best=std            +3.97 [+3.41, +4.51] low@1.25=+3.34 seeds 12/12 maps 319/384 PASS
+P2-main        dense    learned:main       - hand-best=dense          +1.10 [+0.16, +1.87] low@1.25=+0.04 seeds 10/12 maps 158/256 FAIL
+S1-main        sparse   learned:main       - hand-best=sparse         +0.74 [+0.26, +1.12] low@2.5=+0.26 seeds 12/12 maps 140/256 PASS
+P1-input_only  standard learned:input_only - hand-best=std            +3.30 [+2.79, +3.82] low@1.25=+2.70 seeds 10/10 maps 302/384 PASS
+P2-input_only  dense    learned:input_only - hand-best=dense          +3.02 [+2.38, +3.49] low@1.25=+2.30 seeds 10/10 maps 198/256 PASS
+S1-input_only  sparse   learned:input_only - hand-best=sparse         +0.40 [-0.13, +0.85] low@2.5=-0.13 seeds 7/10 maps 125/256 PASS
+P1-plain       standard learned:plain      - hand-best=std            +1.79 [+1.11, +2.45] low@1.25=+1.02 seeds 10/10 maps 253/384 FAIL
+P2-plain       dense    learned:plain      - hand-best=dense          -0.48 [-1.39, +0.24] low@1.25=-1.50 seeds 3/10 maps 125/256 FAIL
+S1-plain       sparse   learned:plain      - hand-best=sparse         -0.65 [-1.26, -0.15] low@2.5=-1.26 seeds 1/10 maps 91/256 FAIL
+A1             standard learned:main       - hand-advice              +5.46 [+4.78, +6.14] low@2.5=+4.78 seeds 12/12 maps 323/384 PASS
+A2             dense    learned:main       - hand-advice              +8.58 [+7.51, +9.65] low@2.5=+7.51 seeds 12/12 maps 227/256 PASS
+A3             sparse   learned:main       - hand-advice              +1.76 [+1.31, +2.23] low@2.5=+1.31 seeds 12/12 maps 179/256 
+C1             standard learned:main       - untrained:main           +7.42 [+6.79, +8.04] low@2.5=+6.79 seeds 12/12 maps 373/384 
+C2             standard learned:main       - freq:main               +36.53 [+36.00, +37.06] low@2.5=+36.00 seeds 12/12 maps 384/384 
+R1             standard learned:main       - learned:per_rover        +2.94 [+2.27, +3.53] low@2.5=+2.27 seeds 12/12 maps 361/384 
+R2             dense    learned:main       - learned:per_rover        -0.58 [-1.38, +0.17] low@2.5=-1.38 seeds 3/12 maps 110/256 
+R3             standard learned:per_rover  - hand-best=std            +1.03 [+0.41, +1.71] low@2.5=+0.41 seeds 6/6 maps 221/384 
+T-main-standard standard learned:main       - hand-std                 +3.97 [+3.42, +4.51] low@2.5=+3.42 seeds 12/12 maps 319/384 
+T-main-dense   dense    learned:main       - hand-std                 +6.18 [+5.23, +7.13] low@2.5=+5.23 seeds 12/12 maps 219/256 
+T-main-sparse  sparse   learned:main       - hand-std                 +0.94 [+0.52, +1.35] low@2.5=+0.52 seeds 12/12 maps 152/256 
+T-input_only-standard standard learned:input_only - hand-std                 +3.30 [+2.79, +3.82] low@2.5=+2.79 seeds 10/10 maps 302/384 
+T-input_only-dense dense    learned:input_only - hand-std                 +8.10 [+7.29, +8.92] low@2.5=+7.29 seeds 10/10 maps 235/256 
+T-input_only-sparse sparse   learned:input_only - hand-std                 +0.60 [+0.14, +1.07] low@2.5=+0.14 seeds 9/10 maps 142/256 
+T-plain-standard standard learned:plain      - hand-std                 +1.79 [+1.11, +2.44] low@2.5=+1.11 seeds 10/10 maps 253/384 
+T-plain-dense  dense    learned:plain      - hand-std                 +4.60 [+3.62, +5.55] low@2.5=+3.62 seeds 10/10 maps 193/256 
+T-plain-sparse sparse   learned:plain      - hand-std                 -0.45 [-0.99, +0.08] low@2.5=-0.99 seeds 3/10 maps 102/256 
+H-full         standard learned:main       - hand-full               +10.83 [+10.29, +11.37] low@2.5=+10.29 seeds 12/12 maps 384/384 
+H-adaptive019  standard learned:main       - hand-adaptive019        +17.69 [+17.14, +18.22] low@2.5=+17.14 seeds 12/12 maps 384/384 
+B-coverage     standard learned:main       - hand-std                 -1.97 [-2.54, -1.38] low@2.5=-2.54 seeds 0/12 maps 112/384 
+B-seen         standard learned:main       - hand-std                 -1.77 [-2.34, -1.18] low@2.5=-2.34 seeds 0/12 maps 119/384 
+B-overlap      standard learned:main       - hand-std                 +9.45 [+7.95, +10.90] low@2.5=+7.95 seeds 12/12 maps 316/384 
+B-relay_cells  standard learned:main       - hand-std                +33.92 [-1.50, +69.11] low@2.5=-1.50 seeds 10/12 maps 207/384 
+B-sends        standard learned:main       - hand-std                +24.71 [+20.24, +29.57] low@2.5=+20.24 seeds 12/12 maps 375/384 
+B-poi_coverage standard learned:main       - hand-std                 -2.01 [-2.74, -1.26] low@2.5=-2.74 seeds 0/12 maps 137/384 
+VERDICT: {
+  "headline_arm": "input_only",
+  "tested_in_sequence": [
+    "main",
+    "input_only",
+    "plain"
+  ],
+  "arms": {
+    "main": {
+      "label": "substantial",
+      "endpoint_classes": {
+        "P1-main": "learning ahead",
+        "P2-main": "learning ahead",
+        "S1-main": "learning ahead"
+      },
+      "substantial_endpoints": [
+        "P1-main"
+      ],
+      "co_primary_lows_ok": true,
+      "non_inferiority_ok": true,
+      "required_controls_ok": true
+    },
+    "input_only": {
+      "label": "substantial",
+      "endpoint_classes": {
+        "P1-input_only": "learning ahead",
+        "P2-input_only": "learning ahead",
+        "S1-input_only": "practical tie"
+      },
+      "substantial_endpoints": [
+        "P1-input_only",
+        "P2-input_only"
+      ],
+      "co_primary_lows_ok": true,
+      "non_inferiority_ok": true,
+      "required_controls_ok": true
+    },
+    "plain": {
+      "label": "mixed",
+      "endpoint_classes": {
+        "P1-plain": "learning ahead",
+        "P2-plain": "no detectable difference",
+        "S1-plain": "hand ahead"
+      },
+      "substantial_endpoints": [],
+      "co_primary_lows_ok": false,
+      "non_inferiority_ok": false,
+      "required_controls_ok": true
+    }
+  },
+  "rule": "Arms are tested in the fixed order main, input_only, plain; testing stops at the first arm that is not substantial, and the headline is the least-assisted substantial arm. An arm is substantial if P1 (standard) or P2 (dense) has point >= +3.0 points, Bonferroni lower bound (1.25th percentile) >= +1.0 and >= 75% of seeds above the hand mean, against the best declared hand rule on that suite chosen on the confirmation maps themselves; both co-primary lower bounds > -1.0; S1 (sparse) lower bound > -1.0; and for main, A1 and A2 (main minus its own advice rule) lower bounds > 0."
+}
