@@ -29,6 +29,14 @@ HAND = {HORIZON: Path("results/decision/baselines_short"), LONG: Path("results/d
 BASE = ("hand", "frontier", "prior")
 METRICS = ("coverage_auc", "coverage", "complete", "steps", "poi_time", "sends", "relay_cells")
 BOOT = 10000
+STUDY = os.environ.get("FAIR_STUDY", "1m")
+STEPS = 1048576
+EARLY = None
+if STUDY == "long":
+    OUT = Path(os.environ.get("FAIR_OUT", "results/fair-long"))
+    STEPS, DRAW = 4194304, 774412
+    SUITES = {"standard": (.15, 97003, 256), "dense": (.25, 97004, 256)}
+    EARLY = Path("results/fair/runs")
 if os.environ.get("FAIR_SMOKE"):
     SEEDS, BOOT = (301,), 200
     SUITES = {k: (d, s, 16) for k, (d, s, _) in SUITES.items()}
@@ -66,6 +74,27 @@ PLAN = {
     "deviations_from_plan": "No 16x16 suite: no hand rule was tuned at that scale, and doing so would double "
                             "training. The hand rule was selected before this study rather than re-selected.",
 }
+if STUDY == "long":
+    PLAN = {**PLAN,
+        "follows": "results/fair, commit 3b1ff71. There, validation coverage was still rising at 1,048,576 steps "
+                   "and the hand rule led both learned arms.",
+        "question": "With four times the training, under the same fair mission, does learned control catch the "
+                    "best tuned hand rule, and does the shared reward still beat the per-rover reward?",
+        "training": "lunar.hybrid guided actor, 4,194,304 joint steps, data/train64.npz, checkpoint chosen by "
+                    "mean validation coverage_auc on data/val64.npz (48 maps), evaluated every 131,072 steps. "
+                    "Same seeds and constant learning rate, so each run repeats its 1M-step run and continues.",
+        "early_arms": {"early-full": "1M-step full checkpoints from results/fair/runs",
+                       "early-shared": "1M-step shared checkpoints from results/fair/runs"},
+        "suites": {k: {"hazard_share": v[0], "split": v[1], "maps": v[2]} for k, v in SUITES.items()},
+        "map_rng": "SeedSequence([58014900, split]) in lunar.maps.make_map; any map seen in data/ or results/, "
+                   "including the first fair re-test suites, is skipped",
+        "draw_seed": DRAW,
+        "secondary": ["coverage_auc on the dense suite", "completion and steps at 2,048 ticks, standard suite",
+                      "4M versus 1M checkpoints of each arm on the same fresh maps",
+                      "controls and decomposition at 512 ticks"],
+        "deviations_from_plan": "Training length is the only change to the mission, arms and hand rule. "
+                                "Fresh test maps replace the first suites because those results are known.",
+    }
 
 
 def sha(path):
@@ -227,7 +256,7 @@ def episode(env, method, u_stream, horizon, learned=None, freq=None):
                 actions = sample(mask * np.exp(nominal * PRIOR), u)
             elif method == "freq":
                 actions = sample(mask * freq, u)
-            elif method == "learned":
+            elif method in ("learned", "early"):
                 actions = sample(learned.probabilities(local, mask), u)
             else:
                 shared, report = hand.last_shared.copy(), hand.last_report.copy()
@@ -266,7 +295,10 @@ def evaluate(suite, horizon, method, variant=None, seed=None):
     if out.exists():
         return out
     maps = np.load(OUT / "maps" / f"{suite}.npz")["maps"]
-    learned = Learned(run_dir(variant, seed) / "best.pt") if variant else None
+    if method == "early":
+        learned = Learned(EARLY / variant / str(seed) / "best.pt")
+    else:
+        learned = Learned(run_dir(variant, seed) / "best.pt") if variant else None
     freq = frequencies(variant, seed) if method == "freq" else None
     rows = []
     for start in range(0, len(maps), 64):
@@ -288,6 +320,9 @@ def jobs():
     work += [(suite, HORIZON, m, v, s) for suite in SUITES for m in ("learned", "freq", "move", "send")
              for v, s in learned]
     work += [("standard", LONG, "learned", v, s) for v, s in learned]
+    if EARLY:
+        work += [(suite, HORIZON, "early", v, s) for suite in SUITES for v, s in learned]
+        work += [("standard", LONG, "early", v, s) for v, s in learned]
     return work
 
 
@@ -379,12 +414,16 @@ def analyze():
               ("standard", LONG, "complete"), ("standard", LONG, "steps")]
     for suite, horizon, metric in blocks:
         names = ["full", "shared", *BASE]
+        if EARLY:
+            names += [f"early-{v}" for v in VARIANTS]
         if horizon == HORIZON:
             names += [f"{m}-{v}" for m in ("freq", "move", "send") for v in VARIANTS]
         key = f"{suite}-{horizon}-{metric}"
         result["means"][key] = {n: float(np.mean(arm(suite, horizon, n, metric))) for n in names}
         pairs = [("full", "hand"), ("shared", "hand"), ("full", "shared"),
                  ("full", "frontier"), ("full", "prior"), ("shared", "prior")]
+        if EARLY:
+            pairs += [(v, f"early-{v}") for v in VARIANTS] + [(f"early-{v}", "hand") for v in VARIANTS]
         if horizon == HORIZON:
             pairs += [(v, f"freq-{v}") for v in VARIANTS]
             pairs += [(f"move-{v}", "hand") for v in VARIANTS] + [(f"send-{v}", "hand") for v in VARIANTS]
@@ -411,10 +450,10 @@ def main():
     tr = sub.add_parser("train")
     tr.add_argument("--variant", choices=VARIANTS, required=True)
     tr.add_argument("--seed", type=int, required=True)
-    tr.add_argument("--steps", type=int, default=1048576)
+    tr.add_argument("--steps", type=int, default=STEPS)
     ta = sub.add_parser("train-all")
     ta.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
-    ta.add_argument("--steps", type=int, default=1048576)
+    ta.add_argument("--steps", type=int, default=STEPS)
     ea = sub.add_parser("evaluate-all")
     ea.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     sub.add_parser("analyze")
