@@ -185,3 +185,108 @@ if __name__ == "__main__":
         result_markdown()
     else:
         development_markdown()
+
+
+def final_coverage_rows(base="results/advantage/confirm", boot=10000, seed=4900):
+    """Final delivered coverage at tick 512 for each learned arm, against (a) the hand rule with the best area and
+    (b) the hand rule with the best final coverage, each re-chosen inside every crossed bootstrap draw."""
+    import os
+    os.environ["CONFIRM_OUT"] = base
+    from importlib import reload
+    from . import confirm2
+    reload(confirm2)
+    plan = confirm2.plan()
+    der = confirm2.derived()
+    rng = np.random.default_rng(seed)
+    out = []
+    for arm in ("main", "input_only", "plain", "per_rover"):
+        for suite in plan["suites"]:
+            a = confirm2.table(suite, f"learned:{arm}", "coverage")
+            hands, cov = confirm2.hand_matrix(suite, "coverage")
+            _, area = confirm2.hand_matrix(suite, "coverage_auc")
+            n = a.shape[1]
+            by_area, by_cov = np.empty(boot), np.empty(boot)
+            for i in range(boot):
+                maps = rng.integers(0, n, n)
+                sa = rng.integers(0, len(a), len(a))
+                learned = a[sa][:, maps].mean()
+                by_area[i] = learned - cov[int(area[:, maps].mean(1).argmax()), maps].mean()
+                by_cov[i] = learned - cov[:, maps].mean(1).max()
+            ia, ic = int(area.mean(1).argmax()), int(cov.mean(1).argmax())
+            out.append({"arm": arm, "suite": suite, "learned": 100 * a.mean(), "best_area_rule": hands[ia],
+                        "its_final": 100 * cov[ia].mean(), "vs_area_rule": 100 * (a.mean() - cov[ia].mean()),
+                        "ci_area": (100 * np.percentile(by_area, 2.5), 100 * np.percentile(by_area, 97.5)),
+                        "best_final_rule": hands[ic], "best_final": 100 * cov[ic].mean(),
+                        "vs_final_rule": 100 * (a.mean() - cov[ic].mean()),
+                        "ci_final": (100 * np.percentile(by_cov, 2.5), 100 * np.percentile(by_cov, 97.5))})
+    return out
+
+
+INTERPRETATION = """## What the result means (independently verified)
+
+Three independent checks reproduced every number. One recomputed it from the raw episode files with its own
+code and matched bit for bit using the frozen random stream. One audited the freeze, the beacon, the
+derivation, the map disjointness, the sidecars and the training arguments. One checked the wording against the
+frozen rule. The verdict stands.
+
+**Claim, in the protocol's pre-written wording and the declared score.** In the proposal's 512-tick mission
+(64×64 maps, three rovers, the original physics, sensing and radio, the same information and action set as the
+hand rules, and no territories, roles or routes), "MAPPO given the best hand rule's suggestion as one more input
+(not as a starting policy)" achieves substantially higher delivered-coverage area than the best tuned hand rule
+on standard and dense terrain, and ties on sparse terrain. Delivered-coverage area is the delivered share of the
+map averaged over the 512 ticks; the gain is that the map reaches the lander sooner.
+
+**Caveats, ranked**
+
+1. **The gain is speed, not more map by the deadline.** By tick 512 the learned arms have delivered less of the
+   map than the hand rule with the best area on standard and sparse terrain, and less than the hand rule that
+   delivers the most on every terrain (table below). The learned teams send more often and explore somewhat
+   less. The proposal states its goal as delivering the map "as fast as possible", which area measures. Its
+   alternative score, the fraction mapped at the time limit, favours the hand rules.
+2. **The confirmed advantage uses hand-rule input.**
+   - `input_only` sees the `std` rule's suggestion (coord-10734, also the standard-map comparator) and takes it
+     on about two-thirds of rover-ticks. Its learned weight on that suggestion is small, 0.24–0.46 against
+     about 2 for the Q32 planner.
+   - On dense maps it was given the standard winner's suggestion, not the dense winner's.
+   - MAPPO without any hand-rule input (`plain`) was **not** substantial: +1.8 on standard terrain, a tie on
+     dense, and behind on sparse.
+3. **The magnitudes the data support are smaller than the point estimates suggest.**
+   - The arm's label rests on the standard endpoint. The dense point estimate clears +3.0 by only 0.02 points.
+   - The Bonferroni lower bounds, about +2.7 (standard) and +2.3 (dense), are the supported magnitudes.
+   - `main`'s label also rests on the standard endpoint alone.
+4. **This is the third frozen test, and the design was set after development.**
+   - `FAIR_RESULT.md`: −0.79 [−1.42, −0.14], hand rule ahead.
+   - `FAIR_LONG_RESULT.md`: +0.85 [+0.33, +1.38].
+   - The co-primary role of dense maps and the exact `input_only` configuration were fixed after development.
+     Its development predecessor `c2` scored +2.1, +2.8 and −0.7.
+5. **The comparators are the best declared rules, not the best possible hand design.** They all come from one
+   tuned family. The comparison favours the hand side in two ways: the best rule is re-chosen on the test maps
+   in every draw, and the hand rules were tuned per terrain while learners trained on standard maps only.
+6. **The proposal's per-rover reward was not what worked.**
+   - Shared minus per-rover: +2.9 [+2.3, +3.5] on standard maps, −0.6 [−1.4, +0.2] on dense.
+   - The per-rover arm has a declared discount mismatch: shaping at 0.99, training at 0.997.
+   - It had only 6 seeds.
+7. **The freeze is recorded only in this machine's git history**, since the branch was never pushed. The
+   record is consistent: freeze at 09:12:39Z, beacon round at 09:22:30Z, derivation at 09:22:49Z, and a
+   linear reflog.
+8. **Scope.** 64×64 maps, three rovers, 512 ticks. In development at 2,048 ticks, learners finished 48–76% of
+   standard maps against 100% for the hand rule.
+"""
+
+
+def append_interpretation(base="results/advantage/confirm", out="ADVANTAGE_RESULT.md"):
+    rows = json.loads((Path(base) / "final_coverage.json").read_text())
+    lines = [INTERPRETATION, "## Final delivered coverage at tick 512 (the proposal's alternative score)", "",
+             "Learned minus (a) the hand rule with the best area and (b) the hand rule with the best final coverage, "
+             "each re-chosen inside every crossed bootstrap draw (95% intervals).", "",
+             "| Arm | Suite | Learned final % | Best-area rule | Its final % | Learned − it | Best-final rule | Its final % | Learned − it |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['arm']} | {r['suite']} | {r['learned']:.2f} | {r['best_area_rule']} | {r['its_final']:.2f} | "
+                     f"{r['vs_area_rule']:+.2f} [{r['ci_area'][0]:+.2f}, {r['ci_area'][1]:+.2f}] | {r['best_final_rule']} | "
+                     f"{r['best_final']:.2f} | {r['vs_final_rule']:+.2f} [{r['ci_final'][0]:+.2f}, {r['ci_final'][1]:+.2f}] |")
+    text = Path(out).read_text(encoding="utf-8")
+    text = text.replace("## Behaviour on standard maps (main − std rule)",
+                        "## Behaviour on standard maps (main − std rule; `coverage` = final delivered coverage, `seen` = explored)")
+    Path(out).write_text(text.rstrip() + "\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    print(f"appended interpretation to {out}")
