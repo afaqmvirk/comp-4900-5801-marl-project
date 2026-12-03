@@ -1,0 +1,7 @@
+{
+  "seed": 913,
+  "joint_steps": 8388608,
+  "warmup_steps": 131072,
+  "training_seconds": 1829.5552660000103,
+  "validation_best": 0.8291844341908083
+}

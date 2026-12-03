@@ -1,0 +1,25 @@
+{
+  "previously_seen_maps": 11500,
+  "tune_dense": {
+    "split": 98101,
+    "hazard_requested": 0.25,
+    "shape": [
+      1024,
+      64,
+      64
+    ],
+    "hazard_realized": 0.2542695999145508,
+    "sha256": "30984e476080facbcfc74d16fe79e3096d971022385f3f519a1cb1a1e908e0d1"
+  },
+  "tune_sparse": {
+    "split": 98102,
+    "hazard_requested": 0.08,
+    "shape": [
+      1024,
+      64,
+      64
+    ],
+    "hazard_realized": 0.08025002479553223,
+    "sha256": "87bf808b89f6dfdac1409a842882ced2027fb984d67fde99be29a88d4a873d75"
+  }
+}

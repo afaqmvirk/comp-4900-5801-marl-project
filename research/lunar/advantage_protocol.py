@@ -40,7 +40,11 @@ HANDS = {
 def build(out, smoke=False):
     out = Path(out)
     (out / "advice").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ADVICE_SRC, out / "advice" / "selected.json")
+    advice = json.loads(ADVICE_SRC.read_text())
+    advice["note"] = ("coord-04617: a full-stage candidate (rank 35 of 1,024) of the first teammate-aware search "
+                      "(results/advantage/hand/coord512), used as the main arm's advice rule because development "
+                      "learners advised by it scored highest; it is also one of the declared hand comparators")
+    (out / "advice" / "selected.json").write_text(json.dumps(advice, indent=2) + "\n", encoding="utf-8")
     hands = dict(HANDS, advice=str(out / "advice").replace("\\", "/"))
     if smoke:
         # Smoke tests may run before the widened searches finish: fall back to the first-round winners.

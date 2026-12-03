@@ -1,0 +1,55 @@
+{
+  "pool": "results/advantage/maps/tune_sparse.npz",
+  "horizon": 512,
+  "draw_seed": 61513,
+  "metric": "coverage_auc",
+  "screen_maps": 32,
+  "full_maps": 256,
+  "joint_steps_upper_bound": 225034240,
+  "evaluated_candidates": 6567,
+  "unique_specs": 5543,
+  "winner": {
+    "family": "coord",
+    "beta": 0.4069707995392121,
+    "radius": 35.15080769159755,
+    "extra": 2.997184001640475,
+    "q_send": 99,
+    "q_peer": 12,
+    "q_home": 0,
+    "sweep_k": 6,
+    "commit": 6,
+    "send_gap": 10,
+    "id": "coord-05293"
+  },
+  "winner_score": {
+    "id": "coord-05293",
+    "value": 0.650546905686577,
+    "coverage_auc": 0.650546905686577,
+    "complete": 0.0,
+    "steps": 512.0
+  },
+  "family_winners": {
+    "coord": {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4069707995392121,
+        "radius": 35.15080769159755,
+        "extra": 2.997184001640475,
+        "q_send": 99,
+        "q_peer": 12,
+        "q_home": 0,
+        "sweep_k": 6,
+        "commit": 6,
+        "send_gap": 10,
+        "id": "coord-05293"
+      },
+      "score": {
+        "id": "coord-05293",
+        "value": 0.650546905686577,
+        "coverage_auc": 0.650546905686577,
+        "complete": 0.0,
+        "steps": 512.0
+      }
+    }
+  }
+}

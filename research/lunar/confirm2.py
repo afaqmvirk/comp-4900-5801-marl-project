@@ -320,6 +320,33 @@ def contrast(a, b, rng, boot, low_pct=2.5):
             "seeds": int(len(a)), "maps": int(n_maps), "maps_ahead": int((a.mean(0) > b.mean(0)).sum())}
 
 
+def hand_matrix(suite, metric, horizon=512):
+    hands = plan()["suites"][suite]["hands"]
+    return hands, np.stack([read_csv(OUT / "episodes" / f"{suite}-{horizon}" / f"hand-{h}.csv", metric) for h in hands])
+
+
+def contrast_best(a, hands, matrix, rng, boot, low_pct):
+    """Learned arm against the best declared hand rule, re-chosen inside every bootstrap draw (hand-favouring)."""
+    a = np.atleast_2d(a)
+    n_maps = a.shape[1]
+    draws = np.empty(boot)
+    for i in range(boot):
+        maps = rng.integers(0, n_maps, n_maps)
+        sa = rng.integers(0, len(a), len(a))
+        draws[i] = a[sa][:, maps].mean() - matrix[:, maps].mean(1).max()
+    means = matrix.mean(1)
+    best = int(means.argmax())
+    diff = float(a.mean(0).mean() - means[best])
+    return {"difference": diff, "first_mean": float(a.mean()), "second_mean": float(means[best]),
+            "best_hand": hands[best], "hand_means": dict(zip(hands, means.tolist())),
+            "low95": float(np.percentile(draws, 2.5)), "high95": float(np.percentile(draws, 97.5)),
+            "low_pct": low_pct, "low": float(np.percentile(draws, low_pct)),
+            "high": float(np.percentile(draws, 100 - low_pct)),
+            "seeds_ahead": int((a.mean(1) > means[best]).sum()) if len(a) > 1 else None,
+            "seed_differences": (a.mean(1) - means[best]).tolist() if len(a) > 1 else None,
+            "seeds": int(len(a)), "maps": int(n_maps), "maps_ahead": int((a.mean(0) > matrix[best]).sum())}
+
+
 def classify(r, tie):
     if r["low"] > 0:
         return "learning ahead"
@@ -370,15 +397,20 @@ def analyze():
     rng = np.random.default_rng(derived()["draw_seed"])
     rows = []
     for test in p["endpoints"]:
-        r = contrast(table(test["suite"], test["first"], test["metric"]),
-                     table(test["suite"], test["second"], test["metric"]), rng, p["bootstrap"], test.get("low_pct", 2.5))
+        first = table(test["suite"], test["first"], test["metric"])
+        if test["second"] == "hand-best":
+            hands, matrix = hand_matrix(test["suite"], test["metric"])
+            r = contrast_best(first, hands, matrix, rng, p["bootstrap"], test.get("low_pct", 2.5))
+        else:
+            r = contrast(first, table(test["suite"], test["second"], test["metric"]), rng, p["bootstrap"],
+                         test.get("low_pct", 2.5))
         passed = None
         if any(k in test for k in ("min_difference", "min_low", "min_seeds_fraction")):
             passed = (r["difference"] >= test.get("min_difference", -np.inf) and r["low"] >= test.get("min_low", -np.inf)
                       and (r["seeds_ahead"] is None or r["seeds_ahead"] >= test.get("min_seeds_fraction", 0) * r["seeds"]))
         second = test["second"]
         if second == "hand-best":
-            second = f"hand-best={best_hand(test['suite'])[0]}"
+            second = f"hand-best={r['best_hand']}"
         rows.append({**test, "second_resolved": second, **r, "passed": passed})
     by_id = {r["id"]: r for r in rows}
     verdict = decide(p["decision"], by_id)

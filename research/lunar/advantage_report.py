@@ -65,22 +65,39 @@ def development_markdown():
                 rows_v = list(csv.DictReader(f))
             steps = int(rows_v[-1]["steps"]) if rows_v else 0
         complete = folder / "complete.json"
+        configured = json.loads(run.read_text()).get("config", {}).get("steps")
         if complete.exists():
             c = json.loads(complete.read_text())
             status, minutes = "completed", c.get("training_seconds", 0) / 60
             total_seconds += c.get("training_seconds", 0)
+        elif configured and steps >= configured:
+            status, minutes = "completed (trainer writes no timing file)", float("nan")
         else:
-            status, minutes = "stopped", float("nan")
+            status, minutes = f"stopped at {steps:,} of {configured:,}" if configured else "stopped", float("nan")
         total_steps += steps
         lines.append(f"| {folder.relative_to(DEV).as_posix()} | {steps:,} | {status} | {minutes:.0f} |")
     lines += ["", f"Learned development total: {total_steps:,} training steps; {total_seconds / 3600:.1f} hours of "
               "single-core training time over completed runs (stopped GPU runs are not counted).", "",
-              "## Hand-rule searches", "", "| Search | Evaluations | Simulated rover-team ticks (upper bound) | Pool |",
-              "|---|---|---|---|"]
+              "## Hand-rule searches", "",
+              "Estimated CPU time uses measured single-core costs of about 25 microseconds per team tick for the "
+              "native teammate-aware rule and about 60 for the Python full-action and planner-restricted families. "
+              "Searches over both families use the higher figure.", "",
+              "| Search | Families | Evaluations | Simulated team ticks (upper bound) | Estimated CPU hours | Pool |",
+              "|---|---|---|---|---|---|"]
+    hand_ticks = hand_hours = 0.0
     for sel in sorted(HAND.glob("*/selected.json")):
         s = json.loads(sel.read_text())
         if "evaluated_candidates" in s:
-            lines.append(f"| {sel.parent.name} | {s['evaluated_candidates']:,} | {s.get('joint_steps_upper_bound', 0):,} | {s['pool']} |")
+            fams = sorted(s.get("family_winners", {}))
+            ticks = s.get("joint_steps_upper_bound", 0)
+            hours = ticks * (25e-6 if fams == ["coord"] else 60e-6) / 3600
+            hand_ticks += ticks
+            hand_hours += hours
+            lines.append(f"| {sel.parent.name} | {', '.join(fams)} | {s['evaluated_candidates']:,} | {ticks:,} | "
+                         f"{hours:.1f} | {s['pool']} |")
+    lines += ["", f"Hand-search totals with recorded tick counts: {hand_ticks:,.0f} team ticks, about "
+              f"{hand_hours:.1f} CPU hours. Earlier searches (search512-v1, search2048-v1 and the 164-candidate "
+              "selections) predate tick accounting and are not included."]
     Path("ADVANTAGE_DEVELOPMENT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:40]))
 
