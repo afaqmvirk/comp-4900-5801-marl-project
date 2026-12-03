@@ -1,0 +1,50 @@
+{
+  "previously_seen_maps": 10476,
+  "standard": {
+    "shape": [
+      256,
+      64,
+      64
+    ],
+    "hazard_realized": 0.1508159637451172,
+    "sha256": "f9686fdcaca72a81d0759c790c08f03adf2830a97fc7fb77d0b0821a42fec507"
+  },
+  "dense": {
+    "shape": [
+      256,
+      64,
+      64
+    ],
+    "hazard_realized": 0.25406455993652344,
+    "sha256": "40382fe69f55147652ea445c756d45309fd9f4616224dddee5a378d9aced93ef"
+  },
+  "hand": {
+    "512": {
+      "winner": {
+        "early_q": 128,
+        "family": "adaptive",
+        "id": "adaptive-019",
+        "late_q": 32,
+        "peer_gain_cells": 32,
+        "switch_known": 0.93,
+        "switch_time": 0.75,
+        "unstick": true
+      },
+      "selected_sha256": "6f15fb3d9a561e94f475056262d5ebfe82a5093179b0b58d671d7b4b747726bc"
+    },
+    "2048": {
+      "winner": {
+        "family": "mixer",
+        "forward_bias": 1.5,
+        "id": "mixer-080",
+        "send_bias": 1.5,
+        "votes": [
+          -1,
+          1,
+          4
+        ]
+      },
+      "selected_sha256": "3d7feb583b605280eb3d52d3dbf974e8e4105c144632784eea053a418b0436a3"
+    }
+  }
+}

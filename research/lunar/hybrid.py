@@ -115,16 +115,16 @@ def validation(policy, maps, cfg, q):
             for key in METRICS}
 
 
-def config(scale, seed, output, steps=1048576):
+def config(scale, seed, output, steps=1048576, variant="shared"):
     train_name, val_name, horizon, _ = SCALES[scale]
     return Config(train_pool=f"data/{train_name}.npz", val_pool=f"data/{val_name}.npz",
-                  output=str(output), variant="shared", seed=seed, horizon=horizon, steps=steps,
+                  output=str(output), variant=variant, seed=seed, horizon=horizon, steps=steps,
                   batch=64, rollout=32, eval_every=min(131072, steps), minibatch=1024)
 
 
-def train(scale, seed, output=None, steps=1048576):
+def train(scale, seed, output=None, steps=1048576, variant="shared"):
     out = Path(output) if output else ROOT / "runs" / scale / str(seed)
-    cfg = config(scale, seed, out, steps)
+    cfg = config(scale, seed, out, steps, variant)
     cfg.check()
     q = SCALES[scale][3]
     out.mkdir(parents=True, exist_ok=True)
@@ -164,7 +164,7 @@ def train(scale, seed, output=None, steps=1048576):
             if not np.isfinite(score):
                 raise FloatingPointError("Non-finite validation area")
             model = dict(actor=actor.state_dict(), hidden=cfg.hidden, steps=tick, scale=scale,
-                         seed=seed, validation_auc=score, q=q)
+                         seed=seed, validation_auc=score, q=q, variant=cfg.variant)
             if score > best:
                 best = score
                 save_atomic(model, out / "best.pt")
