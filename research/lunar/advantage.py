@@ -87,6 +87,20 @@ def eval_advised(checkpoint, pool, horizon=512, draw=DEV_DRAW):
     return evaluate(load_pool(pool), policy, horizon=horizon, seed=draw)
 
 
+def eval_coordadv(checkpoint, pool, horizon=512, draw=DEV_DRAW):
+    from .coord_advised import evaluate, load
+    from .maps import load_pool
+    policy, model = load(checkpoint)
+    return evaluate(load_pool(pool), policy, model["coord"], horizon=horizon, seed=draw)
+
+
+def eval_mapnet(checkpoint, pool, horizon=512, draw=DEV_DRAW, device="cpu"):
+    from .mapnet import evaluate, load
+    from .maps import load_pool
+    policy, model = load(checkpoint, device)
+    return evaluate(load_pool(pool), policy, model["coord"], horizon=horizon, seed=draw)
+
+
 def eval_hand(spec, pool, horizon=512, draw=DEV_DRAW):
     from .hand_search import evaluate_spec
     from .maps import load_pool
@@ -116,7 +130,8 @@ def main():
     sub = p.add_subparsers(dest="action", required=True)
     sub.add_parser("dev-maps")
     ev = sub.add_parser("dev-eval")
-    ev.add_argument("--kind", choices=["primitive", "advised", "hand"], required=True)
+    ev.add_argument("--kind", choices=["primitive", "advised", "coordadv", "mapnet", "hand"], required=True)
+    ev.add_argument("--device", default="cpu")
     ev.add_argument("--hand", type=Path, default=HAND_512, help="folder holding selected.json")
     ev.add_argument("--checkpoint", type=Path)
     ev.add_argument("--name", required=True)
@@ -137,6 +152,10 @@ def main():
             rows = eval_primitive(a.checkpoint, pool, a.horizon)
         elif a.kind == "advised":
             rows = eval_advised(a.checkpoint, pool, a.horizon)
+        elif a.kind == "coordadv":
+            rows = eval_coordadv(a.checkpoint, pool, a.horizon)
+        elif a.kind == "mapnet":
+            rows = eval_mapnet(a.checkpoint, pool, a.horizon, device=a.device)
         else:
             rows = eval_hand(hand_spec(a.hand), pool, a.horizon)
         s = summarize(rows)

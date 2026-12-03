@@ -40,11 +40,12 @@ def sample(rng, center=None, scale=1.0):
             return int(rng.integers(lo, hi + 1))
         return int(np.clip(round(center[key] + rng.normal(0, scale * (hi - lo) / 6)), lo, hi))
 
-    return {"family": "coord", "beta": real(0, 3, "beta"), "radius": real(2, 40, "radius"),
-            "extra": real(.5, 3, "extra"), "q_send": logint(4, 256, "q_send"),
-            "q_peer": logint(4, 256, "q_peer", off_prob=.1), "q_home": logint(32, 1024, "q_home", off_prob=.5),
-            "sweep_k": integer(0, 9, "sweep_k"), "commit": integer(1, 16, "commit"),
-            "send_gap": integer(1, 32, "send_gap")}
+    # Ranges widened after review: the first std winner sat on the old q_home cap (1024) and q_peer floor (4).
+    return {"family": "coord", "beta": real(0, 4, "beta"), "radius": real(2, 64, "radius"),
+            "extra": real(.25, 4, "extra"), "q_send": logint(2, 512, "q_send"),
+            "q_peer": logint(1, 256, "q_peer", off_prob=.1), "q_home": logint(32, 4096, "q_home", off_prob=.5),
+            "sweep_k": integer(0, 9, "sweep_k"), "commit": integer(1, 24, "commit"),
+            "send_gap": integer(1, 48, "send_gap")}
 
 
 def evaluate_maps(maps, spec, map_ids, horizon, draw=None, batch=64):

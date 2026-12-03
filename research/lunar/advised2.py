@@ -56,9 +56,9 @@ class ValueNorm:
 
 
 class Collector(Rollouts):
-    def __init__(self, env, pool, cfg, norm):
+    def __init__(self, env, pool, cfg, norm, gamma=0.99, objective="proposal"):
         super().__init__(env, pool, cfg)
-        self.norm = norm
+        self.norm, self.gamma, self.objective = norm, gamma, objective
 
     def _reset_lanes(self, lanes):
         if len(lanes):
@@ -96,7 +96,12 @@ class Collector(Rollouts):
             logp = logprob.gather(-1, acts.unsqueeze(-1)).squeeze(-1).numpy()
             values = self.norm.denormalize(critic(torch.from_numpy(state)).squeeze(-1).numpy())
             parts, done = self.env.step(acts.numpy().astype(np.int32))
-            rewards = mix_rewards(parts, cfg.variant, cfg.weight) * cfg.reward_scale
+            if self.objective == "area":
+                # Each newly delivered target cell earns the fraction of the mission still to run, so the
+                # undiscounted return equals the delivered-coverage area endpoint (times |U|).
+                rewards = parts[..., 3] * (1.0 - local[..., 72]) * cfg.reward_scale
+            else:
+                rewards = mix_rewards(parts, cfg.variant, cfg.weight) * cfg.reward_scale
             for dest, x in zip(lists.values(), (local, state, mask, acts.numpy(), logp, values, done, rewards)):
                 dest.append(x)
             component_sum += parts.mean(axis=(0, 1), dtype=np.float64)
@@ -106,7 +111,8 @@ class Collector(Rollouts):
         local, privileged, _ = self.env.observe()
         bootstrap = self.norm.denormalize(critic(torch.from_numpy(critic_input(local, privileged, cfg.variant)))
                                           .squeeze(-1).numpy())
-        adv, returns = gae(data.pop("reward"), data.pop("value"), data.pop("done"), bootstrap, lam=cfg.lam)
+        adv, returns = gae(data.pop("reward"), data.pop("value"), data.pop("done"), bootstrap,
+                           gamma=self.gamma, lam=cfg.lam)
         self.norm.update(returns)
         data["advantage"] = ((adv - adv.mean()) / (adv.std() + 1e-8)).astype(np.float32)
         data["returns"] = self.norm.normalize(returns).astype(np.float32)
@@ -154,14 +160,15 @@ def optimize(actor, critic, opt_actor, opt_critic, data, cfg, entropy_coef, epoc
 def train(output, *, variant="full", seed=11, steps=8388608, hidden=64, critic_hidden=128, horizon=512,
           batch=64, rollout=32, minibatch=1024, epochs=4, lr=5e-4, entropy=(.01, .001), target_kl=0.0,
           train_pool="data/train64.npz", val_pool="data/val64.npz", eval_every=524288, prior=2.0,
-          desync=True, advice="planner", coord=None, coord_prior=3.0):
+          desync=True, advice="planner", coord=None, coord_prior=3.0, gamma=0.99, lam=0.95, objective="proposal",
+          prior_vec=None):
     out = Path(output)
     if (out / "run.json").exists():
         raise FileExistsError(f"Existing run at {out}")
     out.mkdir(parents=True, exist_ok=True)
     cfg = Config(train_pool=train_pool, val_pool=val_pool, output=str(out), variant=variant, seed=seed,
                  steps=steps, batch=batch, rollout=rollout, horizon=horizon, hidden=hidden, lr=lr,
-                 entropy=entropy[0], minibatch=minibatch, eval_every=eval_every, epochs=epochs)
+                 entropy=entropy[0], minibatch=minibatch, eval_every=eval_every, epochs=epochs, lam=lam)
     cfg.check()
     pool, val = load_pool(train_pool), load_pool(val_pool)
     if not {m.tobytes() for m in pool}.isdisjoint(m.tobytes() for m in val):
@@ -170,8 +177,8 @@ def train(output, *, variant="full", seed=11, steps=8388608, hidden=64, critic_h
     torch.manual_seed(seed)
     np.random.seed(seed)
     meta = {**provenance(cfg), "trainer": "lunar.advised2", "actor": "AdvisedActor", "critic_hidden": critic_hidden,
-            "advice": advice, "coord_rule": coord,
-            "prior_init": [0., prior, 0.] if advice == "planner" else [0., 0., 0., coord_prior],
+            "advice": advice, "coord_rule": coord, "gamma": gamma, "lam": lam, "objective": objective,
+            "prior_init": [0., prior, 0.] if advice == "planner" else list(prior_vec or (0., 0., 0., coord_prior)),
             "lr_schedule": "linear to 0", "entropy_schedule": list(entropy),
             "actor_clip": 0.5, "critic_clip": 10.0, "value_norm": True, "desync": desync, "target_kl": target_kl,
             "action_space": "all physically valid actions",
@@ -183,8 +190,9 @@ def train(output, *, variant="full", seed=11, steps=8388608, hidden=64, critic_h
     else:
         env_ctx, dim = AdvisedEnv(batch, horizon=horizon), DIM
     with env_ctx as env:
-        collector = Collector(env, pool, cfg, norm)
-        actor = AdvisedActor(hidden, (0., prior, 0.)) if advice == "planner" else CoordActor(hidden, (0., 0., 0., coord_prior))
+        collector = Collector(env, pool, cfg, norm, gamma, objective)
+        actor = (AdvisedActor(hidden, (0., prior, 0.)) if advice == "planner"
+                 else CoordActor(hidden, tuple(prior_vec or (0., 0., 0., coord_prior))))
         critic = network(dim + CRITIC_DIM, critic_hidden, 1, 1.0)
         opt_actor = torch.optim.Adam(actor.parameters(), lr=lr, eps=1e-5)
         opt_critic = torch.optim.Adam(critic.parameters(), lr=lr, eps=1e-5)
@@ -254,6 +262,10 @@ def main():
     p.add_argument("--advice", choices=["planner", "coord"], default="planner")
     p.add_argument("--coord-spec", help="selected.json whose winner is the hand rule used as advice")
     p.add_argument("--coord-prior", type=float, default=3.0)
+    p.add_argument("--gamma", type=float, default=0.99)
+    p.add_argument("--lam", type=float, default=0.95)
+    p.add_argument("--objective", choices=["proposal", "area"], default="proposal")
+    p.add_argument("--prior-vec", help="initial vote weights Q4,Q32,Q128,coord (coord advice only)")
     a = p.parse_args()
     coord = None
     if a.advice == "coord":
@@ -261,7 +273,9 @@ def main():
     train(a.output, variant=a.variant, seed=a.seed, steps=a.steps, hidden=a.hidden, critic_hidden=a.critic_hidden,
           horizon=a.horizon, batch=a.batch, rollout=a.rollout, minibatch=a.minibatch, epochs=a.epochs, lr=a.lr,
           entropy=(a.entropy_start, a.entropy_end), target_kl=a.target_kl, eval_every=a.eval_every,
-          prior=a.prior, desync=not a.no_desync, advice=a.advice, coord=coord, coord_prior=a.coord_prior)
+          prior=a.prior, desync=not a.no_desync, advice=a.advice, coord=coord, coord_prior=a.coord_prior,
+          gamma=a.gamma, lam=a.lam, objective=a.objective,
+          prior_vec=[float(x) for x in a.prior_vec.split(",")] if a.prior_vec else None)
 
 
 if __name__ == "__main__":

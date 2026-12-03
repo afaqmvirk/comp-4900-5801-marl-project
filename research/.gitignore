@@ -8,3 +8,4 @@ build/
 *.partial
 results/_scratch/
 .venv/
+.venv-cuda/

@@ -79,7 +79,7 @@ def sample(rng, family, center=None, scale=1.0):
 
 
 def run(out, pool, families, n_random, top, rounds, per_round, horizon, draw, metric, workers, seed,
-        screen_maps=None, full_maps=None, seed_restricted=True):
+        screen_maps=None, full_maps=None, seed_restricted=True, seed_specs=()):
     """Screen on screen_maps maps of pool, evaluate finalists on full_maps maps (defaults: every 4th / all)."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -120,6 +120,11 @@ def run(out, pool, families, n_random, top, rounds, per_round, horizon, draw, me
     if "coord" in families:
         from .hand_coord import PROTOTYPE
         seeds += [add(dict(PROTOTYPE)), add({**PROTOTYPE, "q_home": 128}), add({**PROTOTYPE, "beta": 0.0})]
+    for path in seed_specs:
+        # Earlier champions and finalists enter as seeds, so a wider search can only improve on them.
+        chosen = json.loads((Path(path) / "selected.json").read_text())
+        found = [r["spec"] for r in chosen.get("rescored", [])[:8]] or [chosen["winner"]]
+        seeds += [add({k: v for k, v in s.items() if k != "id"}) for s in found]
     randoms = [add(sample(rng, families[i % len(families)])) for i in range(n_random)]
     evaluate("screen", seeds + randoms, screen_ids)
     ranked = sorted((c for c in seeds + randoms), key=lambda c: -sign * results[("screen", c["id"])]["value"])
@@ -227,9 +232,10 @@ def main():
     p.add_argument("--screen-maps", type=int, default=0)
     p.add_argument("--full-maps", type=int, default=0)
     p.add_argument("--no-restricted-seeds", action="store_true")
+    p.add_argument("--seed-specs", nargs="*", default=[], help="folders whose selected.json finalists seed the search")
     a = p.parse_args()
     run(a.out, a.pool, a.families, a.random, a.top, a.rounds, a.per_round, a.horizon, a.draw, a.metric,
-        a.workers, a.seed, a.screen_maps or None, a.full_maps or None, not a.no_restricted_seeds)
+        a.workers, a.seed, a.screen_maps or None, a.full_maps or None, not a.no_restricted_seeds, a.seed_specs)
 
 
 if __name__ == "__main__":
