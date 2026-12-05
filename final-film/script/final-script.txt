@@ -1,0 +1,317 @@
+# Final presentation: narration script and edit.
+#
+# "== id | Section" starts a segment; the section name is shown once per section.
+# "voice:" suggests who reads it (as in the proposal video); "> " lines are visual directions, never spoken;
+# "> at "phrase" ..." switches the visual when the narrator reaches that phrase. Every other line is narration.
+# Numbers marked [A:...] are filled from the addendum results before the final render.
+
+== open-1 | Opening
+voice: Ian
+> proposal question 0-22
+Picture a small lander sitting on the surface of the Moon. A few rovers roll down off it and head out in different directions. Their job is to map the ground around the lander: where the rocks are, where it's safe to drive, and where the interesting spots are that a scientist would want to look at later.
+
+== open-2
+voice: Ian
+> photo cadre
+That isn't science fiction. NASA's Jet Propulsion Laboratory has been building a team of small rovers like this, called CADRE, designed to explore together around a lander. That project was where ours started.
+
+== open-3
+voice: Ian
+> photo apollo
+> at "So a rover can know" proposal question 22-44
+The tricky part isn't the driving. It's getting what you've found back home. A rover can only send its map to someone it has a clear line of sight to, and rocks and crater rims get in the way. So a rover can know a lot, and still not be able to tell anyone.
+
+== open-4
+voice: Ian
+> card Can a team of rovers learn to explore, and report, on its own? | And does one particular way of rewarding them help them learn better?
+Our project asked whether a team of rovers could learn, on their own, to explore and report well, and whether one particular way of rewarding them would help them learn better. This is our final report. We'll recap the world we built and the idea we wanted to test, show you how we tested it, and then go through what we found. Some of it is what we hoped for. The most important part isn't, and we think that part is worth just as much.
+
+== world-1 | The world
+voice: Ian
+> proposal setup 0-102
+Here's the world. It's a square patch of the Moon, cut into a grid of tiles. In the real experiments the grid is sixty-four tiles on each side; here we've zoomed in on a small corner so you can see what's going on. Some tiles are hazards, like big rocks, that a rover can't drive through. A few are points of interest: the spots scientists care about most. In the middle sits the lander, and the three rovers start right next to it. The lander is the team's mailbox. A tile only counts as mapped once the lander knows about it.
+
+== world-2
+voice: Ian
+> proposal forward 0-33
+Every tick, each rover does exactly one thing. It can turn left, turn right, drive forward one tile, or stop and send what it knows. Driving into a rock, or into a teammate, just wastes the move.
+
+== world-3
+voice: Ian
+> proposal occlusion 0-50
+As a rover drives, it sees a widening wedge of ground ahead of it. But it can't see through rocks. Anything hiding behind one stays dark until a rover drives around it.
+
+== world-4
+voice: Ian
+> proposal private-map 0-60
+Each rover keeps its own map: everything it has seen, plus everything its teammates have sent it. Nobody shares a brain. What one rover knows, the others only find out by being told.
+
+== world-5
+voice: Ian
+> proposal relay 0-35
+To tell someone, a rover has to stop and send, which costs it that turn. The message goes to everyone it has a clear line to: the lander, and any teammates in sight. And this is the part that makes the problem interesting. If a rover is behind a ridge and can't see the lander, it can still send to a teammate who can, and that teammate passes it on. That's a relay.
+
+== world-6
+voice: Ian
+> card 512 ticks | Not enough time to map everything | So: how much gets home, and how soon?
+Every mission lasts five hundred and twelve ticks. On the full-size map, that isn't enough time for three rovers to map everything; even a perfect sweep would run out of time. So the real question is how much of the map makes it home, and how soon.
+
+== score-1 | Keeping score
+voice: Raiqah
+> chart area-explainer
+That's how we keep score. We don't just look at what reaches the lander at the very end. We track, tick by tick, how much of the map the lander has, and we measure the area under that curve. A team that brings things home early fills the curve sooner, and scores higher than a team that sits on everything until the last minute. If the whole map were somehow at the lander from the very first tick, the score would be a hundred percent. In practice, good teams in our tests land at around fifty.
+
+== score-2
+voice: Raiqah
+> chart area-explainer
+This way of scoring came from the feedback on our proposal, and it was a good call. At full size, a team almost never maps everything, so "how long until it's finished" doesn't tell you much. We still measure finishing time as well, but on a smaller map, thirty-two tiles across, where most teams do finish.
+
+== learn-1 | How the rovers learn
+voice: Afaq
+> proposal learning 0-45
+So how does a rover learn to do any of this? Each rover runs a small neural network, a kind of brain, that looks at its map and picks the next move. All three rovers share the same brain, but each one uses it from wherever it's standing. At the start, the brain knows nothing, so the rovers just wander.
+
+== learn-2
+voice: Afaq
+> proposal learning 0-45
+Then we let them practise. Thousands of missions, on a pool of a thousand practice maps. After each batch, we nudge the brain toward the choices that led to higher scores, and away from the ones that didn't. That's reinforcement learning: learning by trial and error, guided by a score.
+
+== learn-3
+voice: Afaq
+> card The coach | Sees everything during practice | Gone on a real mission
+During practice there's also a coach. The coach sees everything: the true map, where every rover is, and what each one knows. Its job is to judge how good a situation is, so the rovers can tell a smart move from a lucky one. But the coach only exists in practice. On a real mission, each rover has nothing but its own map to go on.
+
+== learn-4
+voice: Afaq
+> card Hints, not orders | Simple path planners point toward the nearest unexplored ground | The rover can follow them or ignore them
+We also give each rover a few hints: suggestions from simple path planners about where the nearest unexplored ground is. A rover can follow a hint or ignore it. It's never told what to do.
+
+== idea-1 | The idea we tested
+voice: Afaq
+> card One shared score | Every rover gets the same reward | No matter who did the work
+Now, the idea we set out to test. It's about credit. When the whole team shares one score, every rover gets the same reward for every tile that reaches the lander, no matter who found it. The rover that discovered a whole new valley and the rover that spent the mission turning in circles get the same pat on the back. In principle, that makes it hard for each rover to work out which of its own choices actually helped.
+
+== idea-2
+voice: Afaq
+> card Personal credit | Paid for the part of the score that would vanish without you
+So we proposed two changes. The first is personal credit. Each rover is paid for the part of the team's score that would disappear if it weren't there. If you delivered something nobody else would have, you get the credit. If a teammate would have brought it home anyway, you don't.
+
+== idea-3
+voice: Afaq
+> card A discovery bonus | Paid when you find new ground | Paid back when it reaches the lander
+The second change is about timing. Normally a rover is only rewarded when its map actually reaches the lander, which can be long after the moment it found something. So we added a small bonus at the moment of discovery. It's paid back later, when that ground is delivered, so the total never changes. The reward just arrives sooner.
+
+== idea-4
+voice: Afaq
+> card What we predicted | Rovers spread out instead of mapping the same ground | Better-timed sends | More of the map home, sooner | A bigger edge as the team grows
+We expected these two changes to help the team learn faster and do better: rovers spreading out instead of mapping the same ground twice, sends at better moments, more of the map home sooner, and an edge that grows as the team gets bigger.
+
+== feedback-1 | What the feedback changed
+voice: Raiqah
+> card What the feedback changed | 1. The baseline
+Before we started, the feedback on our proposal changed the experiment in a few important ways. The first was the baseline. We'd planned to compare against a flat reward: one point per tile delivered. But that changes two things at once. So our main comparison is now against the very same learning setup with one shared team score, and the flat reward stays as an extra comparison.
+
+== feedback-2
+voice: Raiqah
+> card What the feedback changed | 1. The baseline | 2. Every send is a broadcast
+The second was sending. We'd planned for a rover to pick who to send to. But receiving costs nothing, so sending to everyone in reach is never worse. Now every send is a broadcast.
+
+== feedback-3
+voice: Raiqah
+> card What the feedback changed | 1. The baseline | 2. Every send is a broadcast | 3. No penalty for relaying | 4. Any team size
+The third was the discovery bonus. The way we first wrote it, a rover would actually lose points when it relayed its map to a teammate, which is exactly the behaviour we wanted to encourage. We switched to the fix the feedback suggested: the bonus only shrinks when ground actually reaches the lander. And we removed everything that tied the brain to exactly three rovers, so we could test the same brain with two, four or five.
+
+== test-1 | How we tested it
+voice: Raiqah
+> card Five training runs each | About eight million steps of practice per run | Best version picked on separate check maps
+Then we tested it, and we tried hard to make the test fair, including against ourselves. Every learning setup was trained five separate times, from scratch, for about eight million steps of practice each. From each run we kept the version that did best on a separate set of check maps it never practised on.
+
+== test-2
+voice: Raiqah
+> maps std64
+The final scores come from fresh maps, generated only after we had locked our plan. Before any of them existed, we wrote down every comparison we'd make, and which way we expected each one to go, and committed it to our repository. The maps were then generated from a public random number that was published after that commit. So there was no way for us to choose maps, or training runs, that happened to suit our idea.
+
+== test-3
+voice: Raiqah
+> chart range-explainer
+Every result comes with a range: how far it might move if we'd drawn different maps or trained different runs. When that range doesn't include zero, we treat the difference as real.
+
+== test-4
+voice: Raiqah
+> replay relay64 ticks 0-160
+We also compared against strategies written by hand. The first is the relay strategy from our proposal. Head for the nearest unexplored ground. Send home when you can see the lander, or pass to a teammate who's closer to it when you can't. And when you're carrying too much, drive back.
+
+== test-5
+voice: Raiqah
+> replay best64 ticks 0-160
+The second is the strongest hand-written rule we could find, tuned by a computer search through tens of thousands of variations. That one is a much tougher opponent. Everything you'll see from here on comes from the locked-in tests, and the missions we replay are real test missions, on a map picked by a fixed rule.
+
+== result1-1 | Result one: learning works
+voice: Raiqah
+> replay relay64 F-full ticks 0-512
+So, the first question: can rovers learn this at all? Here's a real test mission. On the left, our hand-written relay strategy. On the right, a team that learned. Same map, same starting positions.
+
+== result1-2
+voice: Raiqah
+> replay relay64 F-full ticks 0-512
+Watch how quickly the learned rovers split up, each heading off in its own direction, and watch the flashes: those are sends. The lit-up ground is the lander's map. The learned team reports home often, so its map keeps growing the whole way through.
+
+== result1-3
+voice: Raiqah
+> chart vs-relay
+Across all two hundred and fifty-six test maps, the relay strategy scores about thirty-five. Our method scores fifty-one. That's a gap of sixteen points, and every one of the five training runs beats it. On the small map, where we can measure finishing, the learned team finishes ninety-one percent of maps, against eighty-two for the relay strategy.
+
+== result1-4
+voice: Raiqah
+> chart generalization-relay
+And it holds everywhere we looked: maps crowded with rocks, nearly empty maps, smaller maps, bigger maps, two rovers, five rovers. In every one, the learned team beats the relay strategy, usually by ten to seventeen points.
+
+== behave-1 | What the learned rovers actually do
+voice: Ian
+> replay F-shared ticks 0-512
+So what are the learned rovers actually doing differently? Three things stand out when you watch them, and the numbers back them up.
+
+== behave-2
+voice: Ian
+> chart behaviour-sends
+First, they talk a lot. A learned team sends about a hundred and thirty times per mission, roughly twice as often as our relay strategy. Not every send carries something new, about three out of four do, but the lander's map keeps growing the whole time, instead of in big, late jumps.
+
+== behave-3
+voice: Ian
+> chart behaviour-relay
+Second, they lean on each other. Nearly half of everything that reaches the lander gets there through a teammate relay. For the relay strategy, which was designed around relaying, it's under a third. And when we took relaying away, that half didn't just find another way home. The score dropped.
+
+== behave-4
+voice: Ian
+> chart behaviour-overlap
+Third, and this one surprised us, they don't avoid each other's ground much better than the relay strategy does. About half of the ground they see is seen by more than one rover. The best hand-written rule keeps that down to about a third. So the learned teams win mostly by reporting early and often, not by dividing up the map more cleverly. That's also a hint about where there's still room to improve.
+
+== result2-1 | Result two: the idea we proposed
+voice: Afaq
+> chart main-bars
+Now the question we actually set out to answer. Does personal credit, together with the discovery bonus, help a team learn better than one shared score? It doesn't.
+
+== result2-2
+voice: Afaq
+> chart main-bars
+With one shared team score, the learned team scores fifty-three point four. With a flat point per tile, fifty-three point seven. With our method, fifty-one point three. That's about two points worse than either, and the ranges are nowhere near zero. All five of our method's training runs came in below both of the other averages.
+
+== result2-3
+voice: Afaq
+> chart small-map
+On the small map it's the same story. With one shared score, the team finished ninety-five percent of maps. With our method, ninety-one percent, and on average its missions ran about thirty ticks longer.
+
+== result2-4
+voice: Afaq
+> chart factorial
+To find out which part was responsible, we trained all four combinations: with and without personal credit, and with and without the discovery bonus.
+
+== result2-5
+voice: Afaq
+> chart factorial
+The discovery bonus made no measurable difference to anything. Personal credit was the part that mattered, and it hurt. Teams trained with it finished fewer maps, took longer, and, the opposite of what we predicted, mapped more of the same ground twice.
+
+== result2-6
+voice: Afaq
+> chart team-size
+We also expected personal credit to matter more as the team grew. That went the other way too. Tested with two rovers, the gap is too small to call. With five, our method is more than three points behind.
+
+== result2-7
+voice: Afaq
+> card A clear answer | The opposite of what we predicted
+So that's a clear answer, and it's the opposite of our prediction. We don't know for certain why. Our best guess is that the coach already does most of the work. Because it sees the whole situation during practice, one shared score isn't nearly as confusing as we thought it would be, and the personal score mostly adds noise.
+
+== result2-8
+voice: Afaq
+> chart pilot
+There's a lesson about testing here, too. In our earlier, shorter experiments, about a million steps of practice with a simpler setup, personal credit actually looked like it helped. With eight times more practice and a stronger learning setup, that advantage disappeared, and then reversed. A short pilot can point you the wrong way.
+
+== result3-1 | Result three: what did matter
+voice: Ian
+> chart lander-only
+So if personal credit isn't what makes a team good, what is? The first thing is communication. When we only let rovers send straight to the lander, with no relaying through teammates, scores dropped by more than two points, and the rovers mapped the same ground twice far more often.
+
+== result3-2
+voice: Ian
+> chart listening
+We also checked whether the learned rovers actually use what they hear. We took trained teams and, at test time only, hid incoming maps from their brains. The maps still got passed along; the rovers just couldn't read them. Scores dropped by about two points. When we switched relaying off entirely, they dropped by about six. These rovers really do listen to each other, and they depend on each other to carry messages home.
+
+== result3-3
+voice: Afaq
+> chart components
+The second thing is memory. Our rovers carry a map of everything they and their teammates have seen. We tried replacing it with only what a rover can see right now, plus a learned short-term memory. On the small map, that version scored five points lower.
+
+== result3-4
+voice: Afaq
+> chart components
+The coach helps in a quieter way. Without it, teams scored about the same, but far more of their sends were wasted, carrying nothing new. With the coach, three out of four sends were useful. Without it, barely more than half.
+
+== result3-5
+voice: Afaq
+> chart components
+And how much is perfect timing worth? We tried giving rovers free, automatic sending to everyone in reach, every single tick, so nobody ever has to stop to send. Those teams finished about fifty ticks sooner on average. So deciding when to send still costs the learned rovers real time.
+
+== result3-6
+voice: Afaq
+> card The image-reading brain | A close-up of the ground around the rover | Plus a zoomed-out view of the whole map
+The biggest single improvement came from how a rover reads its map. Our proposal described a small image-reading network: the rover looks at a close-up of the ground around it, plus a zoomed-out view of the whole map, a bit like a driver glancing between the road and a mini-map.
+
+== result3-7
+voice: Afaq
+> chart cnn
+With that, the same method scored fifty-five point six, four points higher than the simpler brain, and better on every kind of map we tried. It was the best team in our main round of tests.
+
+== add-1 | A second round of tests
+voice: Raiqah
+> card Three fair questions | Did we mix in the right amount of personal credit? | Does the answer change with the image-reading brain? | Does it change with a bigger team?
+That left three fair questions, and our proposal had actually planned for all three, so we ran them as a second round of locked-in tests, in exactly the same way.
+
+== add-2
+voice: Raiqah
+> chart addendum-w
+First, we'd never tuned how much personal credit to mix in. Our proposal said we'd try mixing in half, three quarters, or all of it, and keep whichever did best on the check maps. [A:w-sentence]
+
+== add-3
+voice: Raiqah
+> chart addendum-cnn
+Second, the image-reading brain had only been trained with our method. A fair comparison needs the same brain on both sides, so we trained it with one shared score, and with the flat reward, too. [A:cnn-sentence]
+
+== add-4
+voice: Raiqah
+> chart addendum-team5
+Third, our proposal said that if credit assignment didn't help at this scale, we'd repeat the comparison with a bigger team. So we trained both versions with five rovers from the very start. [A:team5-sentence]
+
+== hand-1 | Against the best hand-written rule
+voice: Raiqah
+> replay best64 F-cnn ticks 0-512
+Last comparison: the image-reading teams against the strongest hand-written rule. Here's one of them on our replay map, where the hand-written rule actually comes out ahead. Single missions vary a lot, which is exactly why every result in this talk comes from hundreds of maps.
+
+== hand-2
+voice: Raiqah
+> chart hand-vs-learned
+Averaged over all two hundred and fifty-six test maps, it's close, and it depends on what you care about. On our score, how much gets home and how soon, the best learned team, the image-reading brain with a flat point per tile, averages fifty-seven point three, against fifty-two point four for the hand-written rule. But by the end of the mission, the hand-written rule has delivered more: about eighty-nine percent of the map, against eighty-seven. The learned rovers report early and often. The hand-written rule is slower to report but more thorough. Which one you'd want depends on the mission.
+
+== end-1 | What we learned
+voice: Afaq
+> card What we learned | 1. Learning works here
+So, what did we learn? First, learning works here, and it works well. A team that learned from scratch beat our hand-written relay strategy on every kind of map we tried, and it holds its own against a rule that took tens of thousands of tries to tune.
+
+== end-2
+voice: Afaq
+> card What we learned | 1. Learning works here | 2. Our idea didn't help
+Second, the idea we proposed didn't help. Personal credit made learning slightly worse, and the discovery bonus did nothing we could measure. [A:summary-sentence]
+
+== end-3
+voice: Afaq
+> card What we learned | 1. Learning works here | 2. Our idea didn't help | 3. Seeing and talking mattered
+Third, what did matter was what the rovers could see and say: being able to relay through teammates, keeping a shared map in memory, and reading that map with the right kind of network.
+
+== end-4
+voice: Afaq
+> card What we learned | 1. Learning works here | 2. Our idea didn't help | 3. Seeing and talking mattered | 4. How you test matters
+And fourth, how you test matters. Our early, short experiments pointed one way. Longer, careful, locked-in tests pointed the other.
+
+== end-5
+voice: Afaq
+> proposal conclusion 0-28
+If we kept going, we'd add a radio range limit, so distance matters and not just line of sight, and try relay beacons that rovers could drop to stretch their reach. We'd also try longer missions on bigger maps, to see whether credit assignment finally starts to matter when the team is really large. Thanks for watching.
