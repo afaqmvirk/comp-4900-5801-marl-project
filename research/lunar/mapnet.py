@@ -41,18 +41,28 @@ BITS = torch.tensor([1, 2, 4, 8, 16, 32, 64]).view(1, 7, 1, 1)
 
 
 class MapAdvisedEnv(MapBatchEnv):
+    """coord=None leaves the hand-rule suggestion channel at zero (the proposal-faithful CNN arm)."""
     def __init__(self, batch_size, *, coord, q=32, **kwargs):
         super().__init__(batch_size, **kwargs)
-        self.q, self.coord_values, self._tick, self._cache = q, coord_params(coord), 0, None
+        self.q, self._tick, self._cache = q, 0, None
+        self.coord_values = None if coord is None else coord_params(coord)
 
     def extras(self):
         if self._cache is None or self._cache[0] != self._tick:
-            proposals = np.stack([self.heuristic(q) for q in (4, self.q, 128)] + [self.coord(self.coord_values)], axis=-1)
-            votes = EYE[proposals].reshape(*proposals.shape[:-1], 16)
-            ego, coarse = self.map_planes(CROP, POOL)
+            planner = np.stack([self.heuristic(q) for q in (4, self.q, 128)], axis=-1)
+            votes = EYE[planner].reshape(*planner.shape[:-1], 12)
+            if self.coord_values is None:
+                rule = np.zeros((*planner.shape[:-1], 4), dtype=np.float32)
+            else:
+                rule = EYE[self.coord(self.coord_values)]
+            # The whole-map summary is always 16x16: blocks of side/16 cells, counts rescaled to 4x4-block units.
+            pool = self._side // GRID
+            ego, coarse = self.map_planes(CROP, pool)
+            coarse = coarse.astype(np.float32)
+            coarse[..., :5, :, :] *= 16.0 / (pool * pool)
             lead = votes.shape[:-1]
-            self._cache = (self._tick, np.concatenate((votes, ego.reshape(*lead, EGO).astype(np.float32),
-                                                       coarse.reshape(*lead, COARSE).astype(np.float32)), axis=-1))
+            self._cache = (self._tick, np.concatenate((votes, rule, ego.reshape(*lead, EGO).astype(np.float32),
+                                                       coarse.reshape(*lead, COARSE)), axis=-1))
         return self._cache[1]
 
     def reset(self, maps):
@@ -227,14 +237,16 @@ class MapPolicy:
         return (uniforms[..., None] >= cdf).sum(-1).astype(np.int32)
 
 
-def evaluate(maps, policy, coord, *, horizon=512, seed=993017, batch=64):
+def evaluate(maps, policy, coord, *, horizon=512, seed=993017, batch=64, kwargs=None):
+    kwargs = kwargs or {}
+    team = kwargs.get("team_size", 3)
     rows = []
     for start in range(0, len(maps), batch):
         chunk = maps[start:start + batch]
         ids = range(start, start + len(chunk))
-        with MapAdvisedEnv(len(chunk), coord=coord, horizon=horizon) as env:
+        with MapAdvisedEnv(len(chunk), coord=coord, horizon=horizon, **kwargs) as env:
             env.reset(chunk)
-            for u in uniforms_for(seed, ids, horizon, 3):
+            for u in uniforms_for(seed, ids, horizon, team):
                 local, mask = env.local()
                 _, done = env.step(policy.act(local, mask, u))
                 if done.all():
@@ -333,7 +345,7 @@ def load(path, device="cpu"):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", required=True)
-    p.add_argument("--coord-spec", required=True)
+    p.add_argument("--coord-spec", default=None)
     p.add_argument("--variant", default="shared")
     p.add_argument("--seed", type=int, default=11)
     p.add_argument("--steps", type=int, default=8388608)
@@ -346,8 +358,9 @@ def main():
     p.add_argument("--device", default="cpu")
     p.add_argument("--gamma", type=float, default=0.99)
     p.add_argument("--lam", type=float, default=0.95)
+    p.add_argument("--no-coord-vote", action="store_true", help="no hand-rule input (proposal-faithful CNN arm)")
     a = p.parse_args()
-    coord = json.loads(Path(a.coord_spec).read_text())["winner"]
+    coord = None if a.no_coord_vote else json.loads(Path(a.coord_spec).read_text())["winner"]
     train(a.output, coord=coord, variant=a.variant, seed=a.seed, steps=a.steps, width=a.width, epochs=a.epochs,
           batch=a.batch, lr=a.lr, prior=tuple(float(x) for x in a.prior_vec.split(",")), eval_every=a.eval_every,
           device=a.device, gamma=a.gamma, lam=a.lam)
