@@ -1,0 +1,12 @@
+hand-relay64 @ std64                                    rows identical on all metrics: 16/16; coverage_auc within 0.001: 16/16
+hand-relay64 @ team5                                    rows identical on all metrics: 16/16; coverage_auc within 0.001: 16/16
+F-full-1215109 @ std64                                  rows identical on all metrics: 16/16; coverage_auc within 0.001: 16/16
+F-full-1215109 @ listen_nopeer                          rows identical on all metrics: 16/16; coverage_auc within 0.001: 16/16
+F-lander-2854376 @ std64                                rows identical on all metrics: 16/16; coverage_auc within 0.001: 16/16
+S-auto-3181861 @ std32                                  rows identical on all metrics: 16/16; coverage_auc within 0.001: 16/16
+S-gru-1431621 @ std32                                   rows identical on all metrics: 16/16; coverage_auc within 0.001: 16/16
+F-cnn-3106819 RERUN best.pt (CPU) vs stored             rows identical on all metrics: 12/16; coverage_auc within 0.001: 14/16
+F-cnn-3106819 STALLED best.pt (CPU) vs stored           rows identical on all metrics: 0/16; coverage_auc within 0.001: 0/16
+F-cnn-2745135 F-cnn/2745135: identical rows 15/16, mean |d auc| 0.00027, max 0.00427
+F-cnn-3106819 F-cnn/3106819: identical rows 12/16, mean |d auc| 0.00026, max 0.00230
+F-cnn-3106819 F-cnn-3106819/run: identical rows 0/16, mean |d auc| 0.03649, max 0.07428

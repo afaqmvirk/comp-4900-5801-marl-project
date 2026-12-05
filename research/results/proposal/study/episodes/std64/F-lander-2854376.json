@@ -1,0 +1,15 @@
+{
+  "draw_seed": 326595916,
+  "maps_sha256": "c752a80700f37968de90d0a2c7df2691fc62cbd41901fdcf8cc4fdac39aa5bca",
+  "setting": {
+    "suite": "std64",
+    "team": 3
+  },
+  "env": {
+    "team_size": 3,
+    "peer": false,
+    "auto_send": false,
+    "blackout": false
+  },
+  "checkpoint_sha256": "b92dea8a859b12d17b531918de4907a0cba585a1b7a4f44c1d7138d58c473083"
+}

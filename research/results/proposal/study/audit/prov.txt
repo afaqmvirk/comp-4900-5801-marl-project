@@ -1,0 +1,54 @@
+expected episode files: 283; csv present: 283; json present: 283
+map file std64     keys=['maps'] shape=(256, 64, 64) dtype=uint8 sha matches derived: True
+map file dense64   keys=['maps'] shape=(128, 64, 64) dtype=uint8 sha matches derived: True
+map file sparse64  keys=['maps'] shape=(128, 64, 64) dtype=uint8 sha matches derived: True
+map file grid48    keys=['maps'] shape=(128, 48, 48) dtype=uint8 sha matches derived: True
+map file grid80    keys=['maps'] shape=(128, 80, 80) dtype=uint8 sha matches derived: True
+map file std32     keys=['maps'] shape=(256, 32, 32) dtype=uint8 sha matches derived: True
+stalled F-cnn 3106819 best.pt sha: 72186fb565f7df0e  rerun best.pt sha: 7bcdba119207bd4a
+sidecar key sets: {('learned', ('checkpoint_sha256', 'draw_seed', 'env', 'maps_sha256', 'setting')): 265, ('hand', ('draw_seed', 'env', 'hand', 'maps_sha256', 'setting')): 18}
+F-cnn-3106819 csv mtimes: 23:32:10 to 23:33:19 ; rerun best.pt written 23:30:28 ; stalled best.pt written 21:45:38
+  F-full: [(8388608, 8388608, True)]
+  F-shared: [(8388608, 8388608, True)]
+  F-flat: [(8388608, 8388608, True)]
+  F-lander: [(8388608, 8388608, True)]
+  F-cnn: [(8388608, 8388608, True)]
+  S-full: [(8388608, 8388608, True)]
+  S-shared: [(8388608, 8388608, True)]
+  S-difference: [(8388608, 8388608, True)]
+  S-shaping: [(8388608, 8388608, True)]
+  S-flat: [(8388608, 8388608, True)]
+  S-ippo: [(8388608, 8388608, True)]
+  S-auto: [(8388608, 8388608, True)]
+  S-prim: [(8388608, 8388608, False)]
+  S-gru: [(8388608, 8388608, False)]
+stalled attempt: last training step 8200192, last validation step 7864320, best val 54.43; rerun validation_best 55.73
+re-derived splits/seeds/draw match derived.json: True True True
+beacon in derived matches protocol (round/chain/time): True | round time 2026-12-05T01:54:30Z vs freeze commit 2026-12-04T20:44:31-05:00
+  test std64: dtype uint8 values [0, 1, 2, 3]
+  test dense64: dtype uint8 values [0, 1, 2, 3]
+  test sparse64: dtype uint8 values [0, 1, 2, 3]
+  test grid48: dtype uint8 values [0, 1, 2, 3]
+  test grid80: dtype uint8 values [0, 1, 2, 3]
+  test std32: dtype uint8 values [0, 1, 2, 3]
+  pool data/train64.npz: shape (1024, 64, 64) dtype uint8 values [0, 1, 2, 3]
+  pool data/val64.npz: shape (48, 64, 64) dtype uint8 values [0, 1, 2, 3]
+  pool results/proposal/pools/train32.npz: shape (1024, 32, 32) dtype uint8 values [0, 1, 2, 3]
+  pool results/proposal/pools/val32.npz: shape (48, 32, 32) dtype uint8 values [0, 1, 2, 3]
+  dense64   vs data/train64.npz                    : 0 shared maps
+  dense64   vs data/val64.npz                      : 0 shared maps
+  grid48    vs data/train64.npz                    : 0 shared maps
+  grid48    vs data/val64.npz                      : 0 shared maps
+  grid80    vs data/train64.npz                    : 0 shared maps
+  grid80    vs data/val64.npz                      : 0 shared maps
+  sparse64  vs data/train64.npz                    : 0 shared maps
+  sparse64  vs data/val64.npz                      : 0 shared maps
+  std32     vs results/proposal/pools/train32.npz  : 0 shared maps
+  std32     vs results/proposal/pools/val32.npz    : 0 shared maps
+  std64     vs data/train64.npz                    : 0 shared maps
+  std64     vs data/val64.npz                      : 0 shared maps
+  broader scan: 70 other npz map files; overlaps with test suites: []
+settings with one shared maps file across all controllers: 11 of 11
+byte-identical csvs or identical coverage_auc vectors across files: []
+
+TOTAL PROBLEMS: 0
