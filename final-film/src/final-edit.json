@@ -1,5 +1,5 @@
 {
- "totalDuration": 1361.329,
+ "totalDuration": 1534.71,
  "audio": "narration/final-master.m4a",
  "voice": "Microsoft David Desktop",
  "draft": false,
@@ -57,8 +57,12 @@
    "start": 1227.029
   },
   {
-   "title": "Conclusions and future work",
+   "title": "Longer training and longer episodes",
    "start": 1281.224
+  },
+  {
+   "title": "Conclusions and future work",
+   "start": 1450.015
   }
  ],
  "segments": [
@@ -15948,11 +15952,2246 @@
    ]
   },
   {
+   "id": "long-1",
+   "section": "Longer training and longer episodes",
+   "voice": "Ian",
+   "text": "One question was still open: did we stop too early? Some runs were still improving when training ended. And at five hundred and twelve steps, no team can finish a full-size map, so we could only measure completion on the small maps. So we ran a third pre-registered study. We retrained our method and the shared team reward, five seeds each, with three times as much training: once on the standard episodes, and once on episodes twice as long.",
+   "start": 1281.224,
+   "duration": 31.084958333333333,
+   "words": [
+    {
+     "w": "One",
+     "s": 0.099,
+     "e": 0.344
+    },
+    {
+     "w": "question",
+     "s": 0.344,
+     "e": 0.849
+    },
+    {
+     "w": "was",
+     "s": 0.849,
+     "e": 1.024
+    },
+    {
+     "w": "still",
+     "s": 1.024,
+     "e": 1.299
+    },
+    {
+     "w": "open:",
+     "s": 1.299,
+     "e": 2.089
+    },
+    {
+     "w": "did",
+     "s": 2.089,
+     "e": 2.299
+    },
+    {
+     "w": "we",
+     "s": 2.299,
+     "e": 2.439
+    },
+    {
+     "w": "stop",
+     "s": 2.439,
+     "e": 2.804
+    },
+    {
+     "w": "too",
+     "s": 2.804,
+     "e": 3.014
+    },
+    {
+     "w": "early?",
+     "s": 3.014,
+     "e": 4.284
+    },
+    {
+     "w": "Some",
+     "s": 4.284,
+     "e": 4.569
+    },
+    {
+     "w": "runs",
+     "s": 4.569,
+     "e": 4.849
+    },
+    {
+     "w": "were",
+     "s": 4.849,
+     "e": 5.004
+    },
+    {
+     "w": "still",
+     "s": 5.004,
+     "e": 5.314
+    },
+    {
+     "w": "improving",
+     "s": 5.314,
+     "e": 5.834
+    },
+    {
+     "w": "when",
+     "s": 5.834,
+     "e": 6.034
+    },
+    {
+     "w": "training",
+     "s": 6.034,
+     "e": 6.484
+    },
+    {
+     "w": "ended.",
+     "s": 6.484,
+     "e": 7.723
+    },
+    {
+     "w": "And",
+     "s": 7.723,
+     "e": 7.888
+    },
+    {
+     "w": "at",
+     "s": 7.888,
+     "e": 8.033
+    },
+    {
+     "w": "five",
+     "s": 8.033,
+     "e": 8.358
+    },
+    {
+     "w": "hundred",
+     "s": 8.358,
+     "e": 8.823
+    },
+    {
+     "w": "and",
+     "s": 8.823,
+     "e": 9.008
+    },
+    {
+     "w": "twelve",
+     "s": 9.008,
+     "e": 9.343
+    },
+    {
+     "w": "steps,",
+     "s": 9.343,
+     "e": 10.258
+    },
+    {
+     "w": "no",
+     "s": 10.258,
+     "e": 10.473
+    },
+    {
+     "w": "team",
+     "s": 10.473,
+     "e": 10.763
+    },
+    {
+     "w": "can",
+     "s": 10.763,
+     "e": 10.968
+    },
+    {
+     "w": "finish",
+     "s": 10.968,
+     "e": 11.313
+    },
+    {
+     "w": "a",
+     "s": 11.313,
+     "e": 11.373
+    },
+    {
+     "w": "full-size",
+     "s": 11.373,
+     "e": 12.008
+    },
+    {
+     "w": "map,",
+     "s": 12.008,
+     "e": 12.773
+    },
+    {
+     "w": "so",
+     "s": 12.773,
+     "e": 12.998
+    },
+    {
+     "w": "we",
+     "s": 12.998,
+     "e": 13.158
+    },
+    {
+     "w": "could",
+     "s": 13.158,
+     "e": 13.358
+    },
+    {
+     "w": "only",
+     "s": 13.358,
+     "e": 13.648
+    },
+    {
+     "w": "measure",
+     "s": 13.648,
+     "e": 13.998
+    },
+    {
+     "w": "completion",
+     "s": 13.998,
+     "e": 14.587
+    },
+    {
+     "w": "on",
+     "s": 14.587,
+     "e": 14.747
+    },
+    {
+     "w": "the",
+     "s": 14.747,
+     "e": 14.817
+    },
+    {
+     "w": "small",
+     "s": 14.817,
+     "e": 15.222
+    },
+    {
+     "w": "maps.",
+     "s": 15.222,
+     "e": 16.562
+    },
+    {
+     "w": "So",
+     "s": 16.562,
+     "e": 16.792
+    },
+    {
+     "w": "we",
+     "s": 16.792,
+     "e": 16.952
+    },
+    {
+     "w": "ran",
+     "s": 16.952,
+     "e": 17.197
+    },
+    {
+     "w": "a",
+     "s": 17.197,
+     "e": 17.257
+    },
+    {
+     "w": "third",
+     "s": 17.257,
+     "e": 17.487
+    },
+    {
+     "w": "pre-registered",
+     "s": 17.487,
+     "e": 18.252
+    },
+    {
+     "w": "study.",
+     "s": 18.252,
+     "e": 19.587
+    },
+    {
+     "w": "We",
+     "s": 19.587,
+     "e": 19.732
+    },
+    {
+     "w": "retrained",
+     "s": 19.732,
+     "e": 20.252
+    },
+    {
+     "w": "our",
+     "s": 20.252,
+     "e": 20.422
+    },
+    {
+     "w": "method",
+     "s": 20.422,
+     "e": 20.782
+    },
+    {
+     "w": "and",
+     "s": 20.782,
+     "e": 20.937
+    },
+    {
+     "w": "the",
+     "s": 20.937,
+     "e": 21.026
+    },
+    {
+     "w": "shared",
+     "s": 21.026,
+     "e": 21.391
+    },
+    {
+     "w": "team",
+     "s": 21.391,
+     "e": 21.671
+    },
+    {
+     "w": "reward,",
+     "s": 21.671,
+     "e": 22.521
+    },
+    {
+     "w": "five",
+     "s": 22.521,
+     "e": 22.811
+    },
+    {
+     "w": "seeds",
+     "s": 22.811,
+     "e": 23.191
+    },
+    {
+     "w": "each,",
+     "s": 23.191,
+     "e": 23.856
+    },
+    {
+     "w": "with",
+     "s": 23.856,
+     "e": 24.076
+    },
+    {
+     "w": "three",
+     "s": 24.076,
+     "e": 24.356
+    },
+    {
+     "w": "times",
+     "s": 24.356,
+     "e": 24.766
+    },
+    {
+     "w": "as",
+     "s": 24.766,
+     "e": 24.946
+    },
+    {
+     "w": "much",
+     "s": 24.946,
+     "e": 25.221
+    },
+    {
+     "w": "training:",
+     "s": 25.221,
+     "e": 26.111
+    },
+    {
+     "w": "once",
+     "s": 26.111,
+     "e": 26.361
+    },
+    {
+     "w": "on",
+     "s": 26.361,
+     "e": 26.506
+    },
+    {
+     "w": "the",
+     "s": 26.506,
+     "e": 26.581
+    },
+    {
+     "w": "standard",
+     "s": 26.581,
+     "e": 27.085
+    },
+    {
+     "w": "episodes,",
+     "s": 27.085,
+     "e": 28.175
+    },
+    {
+     "w": "and",
+     "s": 28.175,
+     "e": 28.34
+    },
+    {
+     "w": "once",
+     "s": 28.34,
+     "e": 28.6
+    },
+    {
+     "w": "on",
+     "s": 28.6,
+     "e": 28.785
+    },
+    {
+     "w": "episodes",
+     "s": 28.785,
+     "e": 29.385
+    },
+    {
+     "w": "twice",
+     "s": 29.385,
+     "e": 29.75
+    },
+    {
+     "w": "as",
+     "s": 29.75,
+     "e": 29.9
+    },
+    {
+     "w": "long.",
+     "s": 29.9,
+     "e": 31.085
+    }
+   ]
+  },
+  {
+   "id": "long-2",
+   "section": "Longer training and longer episodes",
+   "voice": "Ian",
+   "text": "With three times the training, both rewards improved. Our method gained about one and a half points of coverage AUC, and the shared reward gained two and a half. So the gap grew, from two points to just over three, and every seed of our method still scored below every seed of the shared reward. By the end, the training curves had levelled off. More training did not rescue difference rewards. It made the gap wider.",
+   "start": 1312.809,
+   "duration": 28.939625,
+   "words": [
+    {
+     "w": "With",
+     "s": 0.099,
+     "e": 0.319
+    },
+    {
+     "w": "three",
+     "s": 0.319,
+     "e": 0.599
+    },
+    {
+     "w": "times",
+     "s": 0.599,
+     "e": 1.019
+    },
+    {
+     "w": "the",
+     "s": 1.019,
+     "e": 1.114
+    },
+    {
+     "w": "training,",
+     "s": 1.114,
+     "e": 2.024
+    },
+    {
+     "w": "both",
+     "s": 2.024,
+     "e": 2.319
+    },
+    {
+     "w": "rewards",
+     "s": 2.319,
+     "e": 2.774
+    },
+    {
+     "w": "improved.",
+     "s": 2.774,
+     "e": 4.264
+    },
+    {
+     "w": "Our",
+     "s": 4.264,
+     "e": 4.414
+    },
+    {
+     "w": "method",
+     "s": 4.414,
+     "e": 4.794
+    },
+    {
+     "w": "gained",
+     "s": 4.794,
+     "e": 5.119
+    },
+    {
+     "w": "about",
+     "s": 5.119,
+     "e": 5.419
+    },
+    {
+     "w": "one",
+     "s": 5.419,
+     "e": 5.623
+    },
+    {
+     "w": "and",
+     "s": 5.623,
+     "e": 5.793
+    },
+    {
+     "w": "a",
+     "s": 5.793,
+     "e": 5.858
+    },
+    {
+     "w": "half",
+     "s": 5.858,
+     "e": 6.113
+    },
+    {
+     "w": "points",
+     "s": 6.113,
+     "e": 6.478
+    },
+    {
+     "w": "of",
+     "s": 6.478,
+     "e": 6.603
+    },
+    {
+     "w": "coverage",
+     "s": 6.603,
+     "e": 7.063
+    },
+    {
+     "w": "AUC,",
+     "s": 7.063,
+     "e": 8.133
+    },
+    {
+     "w": "and",
+     "s": 8.133,
+     "e": 8.283
+    },
+    {
+     "w": "the",
+     "s": 8.283,
+     "e": 8.373
+    },
+    {
+     "w": "shared",
+     "s": 8.373,
+     "e": 8.758
+    },
+    {
+     "w": "reward",
+     "s": 8.758,
+     "e": 9.153
+    },
+    {
+     "w": "gained",
+     "s": 9.153,
+     "e": 9.483
+    },
+    {
+     "w": "two",
+     "s": 9.483,
+     "e": 9.683
+    },
+    {
+     "w": "and",
+     "s": 9.683,
+     "e": 9.853
+    },
+    {
+     "w": "a",
+     "s": 9.853,
+     "e": 9.913
+    },
+    {
+     "w": "half.",
+     "s": 9.913,
+     "e": 11.238
+    },
+    {
+     "w": "So",
+     "s": 11.238,
+     "e": 11.468
+    },
+    {
+     "w": "the",
+     "s": 11.468,
+     "e": 11.573
+    },
+    {
+     "w": "gap",
+     "s": 11.573,
+     "e": 11.858
+    },
+    {
+     "w": "grew,",
+     "s": 11.858,
+     "e": 12.597
+    },
+    {
+     "w": "from",
+     "s": 12.597,
+     "e": 12.807
+    },
+    {
+     "w": "two",
+     "s": 12.807,
+     "e": 13.002
+    },
+    {
+     "w": "points",
+     "s": 13.002,
+     "e": 13.392
+    },
+    {
+     "w": "to",
+     "s": 13.392,
+     "e": 13.517
+    },
+    {
+     "w": "just",
+     "s": 13.517,
+     "e": 13.827
+    },
+    {
+     "w": "over",
+     "s": 13.827,
+     "e": 14.092
+    },
+    {
+     "w": "three,",
+     "s": 14.092,
+     "e": 14.872
+    },
+    {
+     "w": "and",
+     "s": 14.872,
+     "e": 15.067
+    },
+    {
+     "w": "every",
+     "s": 15.067,
+     "e": 15.372
+    },
+    {
+     "w": "seed",
+     "s": 15.372,
+     "e": 15.682
+    },
+    {
+     "w": "of",
+     "s": 15.682,
+     "e": 15.797
+    },
+    {
+     "w": "our",
+     "s": 15.797,
+     "e": 15.942
+    },
+    {
+     "w": "method",
+     "s": 15.942,
+     "e": 16.292
+    },
+    {
+     "w": "still",
+     "s": 16.292,
+     "e": 16.582
+    },
+    {
+     "w": "scored",
+     "s": 16.582,
+     "e": 16.966
+    },
+    {
+     "w": "below",
+     "s": 16.966,
+     "e": 17.301
+    },
+    {
+     "w": "every",
+     "s": 17.301,
+     "e": 17.606
+    },
+    {
+     "w": "seed",
+     "s": 17.606,
+     "e": 17.921
+    },
+    {
+     "w": "of",
+     "s": 17.921,
+     "e": 18.021
+    },
+    {
+     "w": "the",
+     "s": 18.021,
+     "e": 18.116
+    },
+    {
+     "w": "shared",
+     "s": 18.116,
+     "e": 18.501
+    },
+    {
+     "w": "reward.",
+     "s": 18.501,
+     "e": 19.826
+    },
+    {
+     "w": "By",
+     "s": 19.826,
+     "e": 20.021
+    },
+    {
+     "w": "the",
+     "s": 20.021,
+     "e": 20.161
+    },
+    {
+     "w": "end,",
+     "s": 20.161,
+     "e": 20.891
+    },
+    {
+     "w": "the",
+     "s": 20.891,
+     "e": 20.991
+    },
+    {
+     "w": "training",
+     "s": 20.991,
+     "e": 21.431
+    },
+    {
+     "w": "curves",
+     "s": 21.431,
+     "e": 21.761
+    },
+    {
+     "w": "had",
+     "s": 21.761,
+     "e": 21.976
+    },
+    {
+     "w": "levelled",
+     "s": 21.976,
+     "e": 22.37
+    },
+    {
+     "w": "off.",
+     "s": 22.37,
+     "e": 23.565
+    },
+    {
+     "w": "More",
+     "s": 23.565,
+     "e": 23.805
+    },
+    {
+     "w": "training",
+     "s": 23.805,
+     "e": 24.265
+    },
+    {
+     "w": "did",
+     "s": 24.265,
+     "e": 24.455
+    },
+    {
+     "w": "not",
+     "s": 24.455,
+     "e": 24.68
+    },
+    {
+     "w": "rescue",
+     "s": 24.68,
+     "e": 25.125
+    },
+    {
+     "w": "difference",
+     "s": 25.125,
+     "e": 25.555
+    },
+    {
+     "w": "rewards.",
+     "s": 25.555,
+     "e": 27.0
+    },
+    {
+     "w": "It",
+     "s": 27.0,
+     "e": 27.145
+    },
+    {
+     "w": "made",
+     "s": 27.145,
+     "e": 27.39
+    },
+    {
+     "w": "the",
+     "s": 27.39,
+     "e": 27.485
+    },
+    {
+     "w": "gap",
+     "s": 27.485,
+     "e": 27.775
+    },
+    {
+     "w": "wider.",
+     "s": 27.775,
+     "e": 28.94
+    }
+   ]
+  },
+  {
+   "id": "long-3",
+   "section": "Longer training and longer episodes",
+   "voice": "Ian",
+   "text": "Then we doubled the episode length, to one thousand and twenty-four steps. We chose that length on the validation maps, before testing: it is the shortest length at which the tuned heuristic finishes nine maps out of ten. On the test maps, it finished ninety-five percent. The learned teams finished none, with either reward: not one of more than two and a half thousand episodes. On coverage AUC, the shared reward scored about the same as the tuned heuristic, and our method was again about two and a half points behind the shared reward.",
+   "start": 1342.249,
+   "duration": 35.55875,
+   "words": [
+    {
+     "w": "Then",
+     "s": 0.099,
+     "e": 0.319
+    },
+    {
+     "w": "we",
+     "s": 0.319,
+     "e": 0.464
+    },
+    {
+     "w": "doubled",
+     "s": 0.464,
+     "e": 0.814
+    },
+    {
+     "w": "the",
+     "s": 0.814,
+     "e": 0.934
+    },
+    {
+     "w": "episode",
+     "s": 0.934,
+     "e": 1.449
+    },
+    {
+     "w": "length,",
+     "s": 1.449,
+     "e": 2.254
+    },
+    {
+     "w": "to",
+     "s": 2.254,
+     "e": 2.384
+    },
+    {
+     "w": "one",
+     "s": 2.384,
+     "e": 2.619
+    },
+    {
+     "w": "thousand",
+     "s": 2.619,
+     "e": 3.074
+    },
+    {
+     "w": "and",
+     "s": 3.074,
+     "e": 3.259
+    },
+    {
+     "w": "twenty-four",
+     "s": 3.259,
+     "e": 3.899
+    },
+    {
+     "w": "steps.",
+     "s": 3.899,
+     "e": 5.319
+    },
+    {
+     "w": "We",
+     "s": 5.319,
+     "e": 5.464
+    },
+    {
+     "w": "chose",
+     "s": 5.464,
+     "e": 5.814
+    },
+    {
+     "w": "that",
+     "s": 5.814,
+     "e": 5.999
+    },
+    {
+     "w": "length",
+     "s": 5.999,
+     "e": 6.293
+    },
+    {
+     "w": "on",
+     "s": 6.293,
+     "e": 6.438
+    },
+    {
+     "w": "the",
+     "s": 6.438,
+     "e": 6.523
+    },
+    {
+     "w": "validation",
+     "s": 6.523,
+     "e": 7.183
+    },
+    {
+     "w": "maps,",
+     "s": 7.183,
+     "e": 8.038
+    },
+    {
+     "w": "before",
+     "s": 8.038,
+     "e": 8.393
+    },
+    {
+     "w": "testing:",
+     "s": 8.393,
+     "e": 9.373
+    },
+    {
+     "w": "it",
+     "s": 9.373,
+     "e": 9.488
+    },
+    {
+     "w": "is",
+     "s": 9.488,
+     "e": 9.648
+    },
+    {
+     "w": "the",
+     "s": 9.648,
+     "e": 9.743
+    },
+    {
+     "w": "shortest",
+     "s": 9.743,
+     "e": 10.248
+    },
+    {
+     "w": "length",
+     "s": 10.248,
+     "e": 10.538
+    },
+    {
+     "w": "at",
+     "s": 10.538,
+     "e": 10.683
+    },
+    {
+     "w": "which",
+     "s": 10.683,
+     "e": 10.913
+    },
+    {
+     "w": "the",
+     "s": 10.913,
+     "e": 11.018
+    },
+    {
+     "w": "tuned",
+     "s": 11.018,
+     "e": 11.342
+    },
+    {
+     "w": "heuristic",
+     "s": 11.342,
+     "e": 11.862
+    },
+    {
+     "w": "finishes",
+     "s": 11.862,
+     "e": 12.362
+    },
+    {
+     "w": "nine",
+     "s": 12.362,
+     "e": 12.622
+    },
+    {
+     "w": "maps",
+     "s": 12.622,
+     "e": 12.957
+    },
+    {
+     "w": "out",
+     "s": 12.957,
+     "e": 13.152
+    },
+    {
+     "w": "of",
+     "s": 13.152,
+     "e": 13.272
+    },
+    {
+     "w": "ten.",
+     "s": 13.272,
+     "e": 14.517
+    },
+    {
+     "w": "On",
+     "s": 14.517,
+     "e": 14.677
+    },
+    {
+     "w": "the",
+     "s": 14.677,
+     "e": 14.757
+    },
+    {
+     "w": "test",
+     "s": 14.757,
+     "e": 15.102
+    },
+    {
+     "w": "maps,",
+     "s": 15.102,
+     "e": 15.957
+    },
+    {
+     "w": "it",
+     "s": 15.957,
+     "e": 16.087
+    },
+    {
+     "w": "finished",
+     "s": 16.087,
+     "e": 16.482
+    },
+    {
+     "w": "ninety-five",
+     "s": 16.482,
+     "e": 17.147
+    },
+    {
+     "w": "percent.",
+     "s": 17.147,
+     "e": 18.621
+    },
+    {
+     "w": "The",
+     "s": 18.621,
+     "e": 18.751
+    },
+    {
+     "w": "learned",
+     "s": 18.751,
+     "e": 19.036
+    },
+    {
+     "w": "teams",
+     "s": 19.036,
+     "e": 19.381
+    },
+    {
+     "w": "finished",
+     "s": 19.381,
+     "e": 19.771
+    },
+    {
+     "w": "none,",
+     "s": 19.771,
+     "e": 20.521
+    },
+    {
+     "w": "with",
+     "s": 20.521,
+     "e": 20.706
+    },
+    {
+     "w": "either",
+     "s": 20.706,
+     "e": 20.976
+    },
+    {
+     "w": "reward:",
+     "s": 20.976,
+     "e": 21.836
+    },
+    {
+     "w": "not",
+     "s": 21.836,
+     "e": 22.076
+    },
+    {
+     "w": "one",
+     "s": 22.076,
+     "e": 22.281
+    },
+    {
+     "w": "of",
+     "s": 22.281,
+     "e": 22.401
+    },
+    {
+     "w": "more",
+     "s": 22.401,
+     "e": 22.641
+    },
+    {
+     "w": "than",
+     "s": 22.641,
+     "e": 22.831
+    },
+    {
+     "w": "two",
+     "s": 22.831,
+     "e": 23.031
+    },
+    {
+     "w": "and",
+     "s": 23.031,
+     "e": 23.201
+    },
+    {
+     "w": "a",
+     "s": 23.201,
+     "e": 23.261
+    },
+    {
+     "w": "half",
+     "s": 23.261,
+     "e": 23.516
+    },
+    {
+     "w": "thousand",
+     "s": 23.516,
+     "e": 23.971
+    },
+    {
+     "w": "episodes.",
+     "s": 23.971,
+     "e": 25.56
+    },
+    {
+     "w": "On",
+     "s": 25.56,
+     "e": 25.745
+    },
+    {
+     "w": "coverage",
+     "s": 25.745,
+     "e": 26.2
+    },
+    {
+     "w": "AUC,",
+     "s": 26.2,
+     "e": 27.27
+    },
+    {
+     "w": "the",
+     "s": 27.27,
+     "e": 27.37
+    },
+    {
+     "w": "shared",
+     "s": 27.37,
+     "e": 27.755
+    },
+    {
+     "w": "reward",
+     "s": 27.755,
+     "e": 28.145
+    },
+    {
+     "w": "scored",
+     "s": 28.145,
+     "e": 28.525
+    },
+    {
+     "w": "about",
+     "s": 28.525,
+     "e": 28.82
+    },
+    {
+     "w": "the",
+     "s": 28.82,
+     "e": 28.9
+    },
+    {
+     "w": "same",
+     "s": 28.9,
+     "e": 29.25
+    },
+    {
+     "w": "as",
+     "s": 29.25,
+     "e": 29.43
+    },
+    {
+     "w": "the",
+     "s": 29.43,
+     "e": 29.525
+    },
+    {
+     "w": "tuned",
+     "s": 29.525,
+     "e": 29.85
+    },
+    {
+     "w": "heuristic,",
+     "s": 29.85,
+     "e": 30.875
+    },
+    {
+     "w": "and",
+     "s": 30.875,
+     "e": 31.035
+    },
+    {
+     "w": "our",
+     "s": 31.035,
+     "e": 31.184
+    },
+    {
+     "w": "method",
+     "s": 31.184,
+     "e": 31.554
+    },
+    {
+     "w": "was",
+     "s": 31.554,
+     "e": 31.754
+    },
+    {
+     "w": "again",
+     "s": 31.754,
+     "e": 32.074
+    },
+    {
+     "w": "about",
+     "s": 32.074,
+     "e": 32.379
+    },
+    {
+     "w": "two",
+     "s": 32.379,
+     "e": 32.579
+    },
+    {
+     "w": "and",
+     "s": 32.579,
+     "e": 32.749
+    },
+    {
+     "w": "a",
+     "s": 32.749,
+     "e": 32.814
+    },
+    {
+     "w": "half",
+     "s": 32.814,
+     "e": 33.069
+    },
+    {
+     "w": "points",
+     "s": 33.069,
+     "e": 33.434
+    },
+    {
+     "w": "behind",
+     "s": 33.434,
+     "e": 33.869
+    },
+    {
+     "w": "the",
+     "s": 33.869,
+     "e": 33.949
+    },
+    {
+     "w": "shared",
+     "s": 33.949,
+     "e": 34.334
+    },
+    {
+     "w": "reward.",
+     "s": 34.334,
+     "e": 35.559
+    }
+   ]
+  },
+  {
+   "id": "long-4",
+   "section": "Longer training and longer episodes",
+   "voice": "Ian",
+   "text": "Here is the same test map as before, now with the longer time limit. On the left, the tuned heuristic. On the right, MAPPO with the shared team reward. The learned team reports steadily, while the heuristic brings its map home in large batches. By the halfway point, the heuristic is ahead.",
+   "start": 1378.307,
+   "duration": 21.271333333333335,
+   "words": [
+    {
+     "w": "Here",
+     "s": 0.099,
+     "e": 0.349
+    },
+    {
+     "w": "is",
+     "s": 0.349,
+     "e": 0.489
+    },
+    {
+     "w": "the",
+     "s": 0.489,
+     "e": 0.574
+    },
+    {
+     "w": "same",
+     "s": 0.574,
+     "e": 0.899
+    },
+    {
+     "w": "test",
+     "s": 0.899,
+     "e": 1.219
+    },
+    {
+     "w": "map",
+     "s": 1.219,
+     "e": 1.509
+    },
+    {
+     "w": "as",
+     "s": 1.509,
+     "e": 1.694
+    },
+    {
+     "w": "before,",
+     "s": 1.694,
+     "e": 2.614
+    },
+    {
+     "w": "now",
+     "s": 2.614,
+     "e": 2.859
+    },
+    {
+     "w": "with",
+     "s": 2.859,
+     "e": 3.089
+    },
+    {
+     "w": "the",
+     "s": 3.089,
+     "e": 3.194
+    },
+    {
+     "w": "longer",
+     "s": 3.194,
+     "e": 3.574
+    },
+    {
+     "w": "time",
+     "s": 3.574,
+     "e": 3.924
+    },
+    {
+     "w": "limit.",
+     "s": 3.924,
+     "e": 5.164
+    },
+    {
+     "w": "On",
+     "s": 5.164,
+     "e": 5.324
+    },
+    {
+     "w": "the",
+     "s": 5.324,
+     "e": 5.414
+    },
+    {
+     "w": "left,",
+     "s": 5.414,
+     "e": 6.234
+    },
+    {
+     "w": "the",
+     "s": 6.234,
+     "e": 6.343
+    },
+    {
+     "w": "tuned",
+     "s": 6.343,
+     "e": 6.668
+    },
+    {
+     "w": "heuristic.",
+     "s": 6.668,
+     "e": 8.148
+    },
+    {
+     "w": "On",
+     "s": 8.148,
+     "e": 8.308
+    },
+    {
+     "w": "the",
+     "s": 8.308,
+     "e": 8.413
+    },
+    {
+     "w": "right,",
+     "s": 8.413,
+     "e": 9.153
+    },
+    {
+     "w": "MAPPO",
+     "s": 9.153,
+     "e": 9.563
+    },
+    {
+     "w": "with",
+     "s": 9.563,
+     "e": 9.783
+    },
+    {
+     "w": "the",
+     "s": 9.783,
+     "e": 9.878
+    },
+    {
+     "w": "shared",
+     "s": 9.878,
+     "e": 10.243
+    },
+    {
+     "w": "team",
+     "s": 10.243,
+     "e": 10.528
+    },
+    {
+     "w": "reward.",
+     "s": 10.528,
+     "e": 11.848
+    },
+    {
+     "w": "The",
+     "s": 11.848,
+     "e": 11.978
+    },
+    {
+     "w": "learned",
+     "s": 11.978,
+     "e": 12.263
+    },
+    {
+     "w": "team",
+     "s": 12.263,
+     "e": 12.548
+    },
+    {
+     "w": "reports",
+     "s": 12.548,
+     "e": 12.967
+    },
+    {
+     "w": "steadily,",
+     "s": 12.967,
+     "e": 13.882
+    },
+    {
+     "w": "while",
+     "s": 13.882,
+     "e": 14.107
+    },
+    {
+     "w": "the",
+     "s": 14.107,
+     "e": 14.217
+    },
+    {
+     "w": "heuristic",
+     "s": 14.217,
+     "e": 14.767
+    },
+    {
+     "w": "brings",
+     "s": 14.767,
+     "e": 15.097
+    },
+    {
+     "w": "its",
+     "s": 15.097,
+     "e": 15.242
+    },
+    {
+     "w": "map",
+     "s": 15.242,
+     "e": 15.512
+    },
+    {
+     "w": "home",
+     "s": 15.512,
+     "e": 15.777
+    },
+    {
+     "w": "in",
+     "s": 15.777,
+     "e": 15.927
+    },
+    {
+     "w": "large",
+     "s": 15.927,
+     "e": 16.247
+    },
+    {
+     "w": "batches.",
+     "s": 16.247,
+     "e": 17.682
+    },
+    {
+     "w": "By",
+     "s": 17.682,
+     "e": 17.872
+    },
+    {
+     "w": "the",
+     "s": 17.872,
+     "e": 17.977
+    },
+    {
+     "w": "halfway",
+     "s": 17.977,
+     "e": 18.462
+    },
+    {
+     "w": "point,",
+     "s": 18.462,
+     "e": 19.317
+    },
+    {
+     "w": "the",
+     "s": 19.317,
+     "e": 19.417
+    },
+    {
+     "w": "heuristic",
+     "s": 19.417,
+     "e": 19.966
+    },
+    {
+     "w": "is",
+     "s": 19.966,
+     "e": 20.131
+    },
+    {
+     "w": "ahead.",
+     "s": 20.131,
+     "e": 21.271
+    }
+   ]
+  },
+  {
+   "id": "long-5",
+   "section": "Longer training and longer episodes",
+   "voice": "Ian",
+   "text": "Then they diverge. The heuristic has seen every cell by step seven hundred and fifty, and from then on it only brings the map home. The learned team keeps exploring right up to its final steps, and ends with ninety-six percent of the map. The heuristic finished at step nine hundred and seventy.",
+   "start": 1400.079,
+   "duration": 19.531166666666667,
+   "words": [
+    {
+     "w": "Then",
+     "s": 0.099,
+     "e": 0.314
+    },
+    {
+     "w": "they",
+     "s": 0.314,
+     "e": 0.449
+    },
+    {
+     "w": "diverge.",
+     "s": 0.449,
+     "e": 1.849
+    },
+    {
+     "w": "The",
+     "s": 1.849,
+     "e": 1.969
+    },
+    {
+     "w": "heuristic",
+     "s": 1.969,
+     "e": 2.519
+    },
+    {
+     "w": "has",
+     "s": 2.519,
+     "e": 2.674
+    },
+    {
+     "w": "seen",
+     "s": 2.674,
+     "e": 2.939
+    },
+    {
+     "w": "every",
+     "s": 2.939,
+     "e": 3.244
+    },
+    {
+     "w": "cell",
+     "s": 3.244,
+     "e": 3.549
+    },
+    {
+     "w": "by",
+     "s": 3.549,
+     "e": 3.739
+    },
+    {
+     "w": "step",
+     "s": 3.739,
+     "e": 4.049
+    },
+    {
+     "w": "seven",
+     "s": 4.049,
+     "e": 4.384
+    },
+    {
+     "w": "hundred",
+     "s": 4.384,
+     "e": 4.854
+    },
+    {
+     "w": "and",
+     "s": 4.854,
+     "e": 5.028
+    },
+    {
+     "w": "fifty,",
+     "s": 5.028,
+     "e": 5.903
+    },
+    {
+     "w": "and",
+     "s": 5.903,
+     "e": 6.073
+    },
+    {
+     "w": "from",
+     "s": 6.073,
+     "e": 6.293
+    },
+    {
+     "w": "then",
+     "s": 6.293,
+     "e": 6.483
+    },
+    {
+     "w": "on",
+     "s": 6.483,
+     "e": 6.628
+    },
+    {
+     "w": "it",
+     "s": 6.628,
+     "e": 6.788
+    },
+    {
+     "w": "only",
+     "s": 6.788,
+     "e": 7.093
+    },
+    {
+     "w": "brings",
+     "s": 7.093,
+     "e": 7.443
+    },
+    {
+     "w": "the",
+     "s": 7.443,
+     "e": 7.538
+    },
+    {
+     "w": "map",
+     "s": 7.538,
+     "e": 7.798
+    },
+    {
+     "w": "home.",
+     "s": 7.798,
+     "e": 8.978
+    },
+    {
+     "w": "The",
+     "s": 8.978,
+     "e": 9.108
+    },
+    {
+     "w": "learned",
+     "s": 9.108,
+     "e": 9.398
+    },
+    {
+     "w": "team",
+     "s": 9.398,
+     "e": 9.673
+    },
+    {
+     "w": "keeps",
+     "s": 9.673,
+     "e": 9.978
+    },
+    {
+     "w": "exploring",
+     "s": 9.978,
+     "e": 10.578
+    },
+    {
+     "w": "right",
+     "s": 10.578,
+     "e": 10.798
+    },
+    {
+     "w": "up",
+     "s": 10.798,
+     "e": 10.963
+    },
+    {
+     "w": "to",
+     "s": 10.963,
+     "e": 11.118
+    },
+    {
+     "w": "its",
+     "s": 11.118,
+     "e": 11.268
+    },
+    {
+     "w": "final",
+     "s": 11.268,
+     "e": 11.632
+    },
+    {
+     "w": "steps,",
+     "s": 11.632,
+     "e": 12.572
+    },
+    {
+     "w": "and",
+     "s": 12.572,
+     "e": 12.762
+    },
+    {
+     "w": "ends",
+     "s": 12.762,
+     "e": 13.042
+    },
+    {
+     "w": "with",
+     "s": 13.042,
+     "e": 13.252
+    },
+    {
+     "w": "ninety-six",
+     "s": 13.252,
+     "e": 13.927
+    },
+    {
+     "w": "percent",
+     "s": 13.927,
+     "e": 14.362
+    },
+    {
+     "w": "of",
+     "s": 14.362,
+     "e": 14.472
+    },
+    {
+     "w": "the",
+     "s": 14.472,
+     "e": 14.562
+    },
+    {
+     "w": "map.",
+     "s": 14.562,
+     "e": 15.802
+    },
+    {
+     "w": "The",
+     "s": 15.802,
+     "e": 15.912
+    },
+    {
+     "w": "heuristic",
+     "s": 15.912,
+     "e": 16.462
+    },
+    {
+     "w": "finished",
+     "s": 16.462,
+     "e": 16.852
+    },
+    {
+     "w": "at",
+     "s": 16.852,
+     "e": 16.987
+    },
+    {
+     "w": "step",
+     "s": 16.987,
+     "e": 17.292
+    },
+    {
+     "w": "nine",
+     "s": 17.292,
+     "e": 17.531
+    },
+    {
+     "w": "hundred",
+     "s": 17.531,
+     "e": 18.001
+    },
+    {
+     "w": "and",
+     "s": 18.001,
+     "e": 18.171
+    },
+    {
+     "w": "seventy.",
+     "s": 18.171,
+     "e": 19.531
+    }
+   ]
+  },
+  {
+   "id": "long-6",
+   "section": "Longer training and longer episodes",
+   "voice": "Ian",
+   "text": "Across all the test maps, the pattern is the same. About ninety-five percent of the cells the learned teams miss were never seen by any rover. On this map, they are a corner the team never reached, and small pockets along the edges and behind hazards. The learned rovers report early and often, but they have not learned to sweep the last corners of the map. That is what the tuned heuristic does, and it is what finishing a map requires.",
+   "start": 1420.11,
+   "duration": 28.704875,
+   "words": [
+    {
+     "w": "Across",
+     "s": 0.099,
+     "e": 0.539
+    },
+    {
+     "w": "all",
+     "s": 0.539,
+     "e": 0.789
+    },
+    {
+     "w": "the",
+     "s": 0.789,
+     "e": 0.889
+    },
+    {
+     "w": "test",
+     "s": 0.889,
+     "e": 1.234
+    },
+    {
+     "w": "maps,",
+     "s": 1.234,
+     "e": 2.089
+    },
+    {
+     "w": "the",
+     "s": 2.089,
+     "e": 2.189
+    },
+    {
+     "w": "pattern",
+     "s": 2.189,
+     "e": 2.584
+    },
+    {
+     "w": "is",
+     "s": 2.584,
+     "e": 2.749
+    },
+    {
+     "w": "the",
+     "s": 2.749,
+     "e": 2.839
+    },
+    {
+     "w": "same.",
+     "s": 2.839,
+     "e": 4.144
+    },
+    {
+     "w": "About",
+     "s": 4.144,
+     "e": 4.469
+    },
+    {
+     "w": "ninety-five",
+     "s": 4.469,
+     "e": 5.134
+    },
+    {
+     "w": "percent",
+     "s": 5.134,
+     "e": 5.574
+    },
+    {
+     "w": "of",
+     "s": 5.574,
+     "e": 5.699
+    },
+    {
+     "w": "the",
+     "s": 5.699,
+     "e": 5.784
+    },
+    {
+     "w": "cells",
+     "s": 5.784,
+     "e": 6.169
+    },
+    {
+     "w": "the",
+     "s": 6.169,
+     "e": 6.268
+    },
+    {
+     "w": "learned",
+     "s": 6.268,
+     "e": 6.558
+    },
+    {
+     "w": "teams",
+     "s": 6.558,
+     "e": 6.893
+    },
+    {
+     "w": "miss",
+     "s": 6.893,
+     "e": 7.138
+    },
+    {
+     "w": "were",
+     "s": 7.138,
+     "e": 7.343
+    },
+    {
+     "w": "never",
+     "s": 7.343,
+     "e": 7.633
+    },
+    {
+     "w": "seen",
+     "s": 7.633,
+     "e": 7.938
+    },
+    {
+     "w": "by",
+     "s": 7.938,
+     "e": 8.123
+    },
+    {
+     "w": "any",
+     "s": 8.123,
+     "e": 8.373
+    },
+    {
+     "w": "rover.",
+     "s": 8.373,
+     "e": 9.618
+    },
+    {
+     "w": "On",
+     "s": 9.618,
+     "e": 9.778
+    },
+    {
+     "w": "this",
+     "s": 9.778,
+     "e": 9.988
+    },
+    {
+     "w": "map,",
+     "s": 9.988,
+     "e": 10.753
+    },
+    {
+     "w": "they",
+     "s": 10.753,
+     "e": 10.888
+    },
+    {
+     "w": "are",
+     "s": 10.888,
+     "e": 11.043
+    },
+    {
+     "w": "a",
+     "s": 11.043,
+     "e": 11.098
+    },
+    {
+     "w": "corner",
+     "s": 11.098,
+     "e": 11.498
+    },
+    {
+     "w": "the",
+     "s": 11.498,
+     "e": 11.598
+    },
+    {
+     "w": "team",
+     "s": 11.598,
+     "e": 11.912
+    },
+    {
+     "w": "never",
+     "s": 11.912,
+     "e": 12.217
+    },
+    {
+     "w": "reached,",
+     "s": 12.217,
+     "e": 13.152
+    },
+    {
+     "w": "and",
+     "s": 13.152,
+     "e": 13.317
+    },
+    {
+     "w": "small",
+     "s": 13.317,
+     "e": 13.717
+    },
+    {
+     "w": "pockets",
+     "s": 13.717,
+     "e": 14.192
+    },
+    {
+     "w": "along",
+     "s": 14.192,
+     "e": 14.522
+    },
+    {
+     "w": "the",
+     "s": 14.522,
+     "e": 14.652
+    },
+    {
+     "w": "edges",
+     "s": 14.652,
+     "e": 15.022
+    },
+    {
+     "w": "and",
+     "s": 15.022,
+     "e": 15.207
+    },
+    {
+     "w": "behind",
+     "s": 15.207,
+     "e": 15.642
+    },
+    {
+     "w": "hazards.",
+     "s": 15.642,
+     "e": 17.087
+    },
+    {
+     "w": "The",
+     "s": 17.087,
+     "e": 17.217
+    },
+    {
+     "w": "learned",
+     "s": 17.217,
+     "e": 17.562
+    },
+    {
+     "w": "rovers",
+     "s": 17.562,
+     "e": 17.972
+    },
+    {
+     "w": "report",
+     "s": 17.972,
+     "e": 18.381
+    },
+    {
+     "w": "early",
+     "s": 18.381,
+     "e": 18.716
+    },
+    {
+     "w": "and",
+     "s": 18.716,
+     "e": 18.891
+    },
+    {
+     "w": "often,",
+     "s": 18.891,
+     "e": 19.756
+    },
+    {
+     "w": "but",
+     "s": 19.756,
+     "e": 19.941
+    },
+    {
+     "w": "they",
+     "s": 19.941,
+     "e": 20.076
+    },
+    {
+     "w": "have",
+     "s": 20.076,
+     "e": 20.236
+    },
+    {
+     "w": "not",
+     "s": 20.236,
+     "e": 20.471
+    },
+    {
+     "w": "learned",
+     "s": 20.471,
+     "e": 20.756
+    },
+    {
+     "w": "to",
+     "s": 20.756,
+     "e": 20.856
+    },
+    {
+     "w": "sweep",
+     "s": 20.856,
+     "e": 21.211
+    },
+    {
+     "w": "the",
+     "s": 21.211,
+     "e": 21.321
+    },
+    {
+     "w": "last",
+     "s": 21.321,
+     "e": 21.656
+    },
+    {
+     "w": "corners",
+     "s": 21.656,
+     "e": 22.096
+    },
+    {
+     "w": "of",
+     "s": 22.096,
+     "e": 22.211
+    },
+    {
+     "w": "the",
+     "s": 22.211,
+     "e": 22.301
+    },
+    {
+     "w": "map.",
+     "s": 22.301,
+     "e": 23.536
+    },
+    {
+     "w": "That",
+     "s": 23.536,
+     "e": 23.741
+    },
+    {
+     "w": "is",
+     "s": 23.741,
+     "e": 23.885
+    },
+    {
+     "w": "what",
+     "s": 23.885,
+     "e": 24.085
+    },
+    {
+     "w": "the",
+     "s": 24.085,
+     "e": 24.175
+    },
+    {
+     "w": "tuned",
+     "s": 24.175,
+     "e": 24.5
+    },
+    {
+     "w": "heuristic",
+     "s": 24.5,
+     "e": 25.02
+    },
+    {
+     "w": "does,",
+     "s": 25.02,
+     "e": 25.835
+    },
+    {
+     "w": "and",
+     "s": 25.835,
+     "e": 25.98
+    },
+    {
+     "w": "it",
+     "s": 25.98,
+     "e": 26.095
+    },
+    {
+     "w": "is",
+     "s": 26.095,
+     "e": 26.25
+    },
+    {
+     "w": "what",
+     "s": 26.25,
+     "e": 26.455
+    },
+    {
+     "w": "finishing",
+     "s": 26.455,
+     "e": 26.915
+    },
+    {
+     "w": "a",
+     "s": 26.915,
+     "e": 26.98
+    },
+    {
+     "w": "map",
+     "s": 26.98,
+     "e": 27.27
+    },
+    {
+     "w": "requires.",
+     "s": 27.27,
+     "e": 28.705
+    }
+   ]
+  },
+  {
    "id": "end-1",
    "section": "Conclusions and future work",
    "voice": "Afaq",
    "text": "To conclude. First, multi-agent reinforcement learning works well here. MAPPO trained from scratch beat our relay heuristic in every test setting, and it is competitive with a heuristic tuned over tens of thousands of settings.",
-   "start": 1281.224,
+   "start": 1450.015,
    "duration": 15.271875,
    "words": [
     {
@@ -16136,9 +18375,9 @@
    "id": "end-2",
    "section": "Conclusions and future work",
    "voice": "Afaq",
-   "text": "Second, our proposed reward did not help. Difference rewards made learning slightly worse, and shaping had no measurable effect. With a tuned weight, the CNN actor on both sides, and a five-rover team, the shared reward still came out ahead every time.",
-   "start": 1296.996,
-   "duration": 18.211791666666667,
+   "text": "Second, our proposed reward did not help. Difference rewards made learning slightly worse, and shaping had no measurable effect. With a tuned weight, the CNN actor on both sides, a five-rover team, three times the training, and episodes twice as long, the shared reward still came out ahead every time.",
+   "start": 1465.787,
+   "duration": 21.926333333333332,
    "words": [
     {
      "w": "Second,",
@@ -16286,69 +18525,109 @@
      "e": 13.127
     },
     {
-     "w": "and",
-     "s": 13.127,
-     "e": 13.287
-    },
-    {
      "w": "a",
-     "s": 13.287,
-     "e": 13.352
+     "s": 13.127,
+     "e": 13.212
     },
     {
      "w": "five-rover",
-     "s": 13.352,
-     "e": 13.957
+     "s": 13.212,
+     "e": 13.817
     },
     {
      "w": "team,",
-     "s": 13.957,
-     "e": 14.762
+     "s": 13.817,
+     "e": 14.622
+    },
+    {
+     "w": "three",
+     "s": 14.622,
+     "e": 14.902
+    },
+    {
+     "w": "times",
+     "s": 14.902,
+     "e": 15.327
     },
     {
      "w": "the",
-     "s": 14.762,
-     "e": 14.862
+     "s": 15.327,
+     "e": 15.417
+    },
+    {
+     "w": "training,",
+     "s": 15.417,
+     "e": 16.327
+    },
+    {
+     "w": "and",
+     "s": 16.327,
+     "e": 16.517
+    },
+    {
+     "w": "episodes",
+     "s": 16.517,
+     "e": 17.117
+    },
+    {
+     "w": "twice",
+     "s": 17.117,
+     "e": 17.482
+    },
+    {
+     "w": "as",
+     "s": 17.482,
+     "e": 17.677
+    },
+    {
+     "w": "long,",
+     "s": 17.677,
+     "e": 18.477
+    },
+    {
+     "w": "the",
+     "s": 18.477,
+     "e": 18.582
     },
     {
      "w": "shared",
-     "s": 14.862,
-     "e": 15.247
+     "s": 18.582,
+     "e": 18.967
     },
     {
      "w": "reward",
-     "s": 15.247,
-     "e": 15.637
+     "s": 18.967,
+     "e": 19.357
     },
     {
      "w": "still",
-     "s": 15.637,
-     "e": 15.937
+     "s": 19.357,
+     "e": 19.657
     },
     {
      "w": "came",
-     "s": 15.937,
-     "e": 16.242
+     "s": 19.657,
+     "e": 19.957
     },
     {
      "w": "out",
-     "s": 16.242,
-     "e": 16.427
+     "s": 19.957,
+     "e": 20.147
     },
     {
      "w": "ahead",
-     "s": 16.427,
-     "e": 16.722
+     "s": 20.147,
+     "e": 20.436
     },
     {
      "w": "every",
-     "s": 16.722,
-     "e": 17.027
+     "s": 20.436,
+     "e": 20.746
     },
     {
      "w": "time.",
-     "s": 17.027,
-     "e": 18.212
+     "s": 20.746,
+     "e": 21.926
     }
    ]
   },
@@ -16357,7 +18636,7 @@
    "section": "Conclusions and future work",
    "voice": "Afaq",
    "text": "Third, what mattered was what the rovers could observe and communicate: relaying through teammates, an accumulated map as input, and a convolutional actor to read it.",
-   "start": 1315.708,
+   "start": 1488.213,
    "duration": 10.8025,
    "words": [
     {
@@ -16497,7 +18776,7 @@
    "section": "Conclusions and future work",
    "voice": "Afaq",
    "text": "Fourth, experimental design matters. Our short pilot pointed one way; the longer, pre-registered study pointed the other.",
-   "start": 1327.01,
+   "start": 1499.515,
    "duration": 9.558166666666667,
    "words": [
     {
@@ -16591,9 +18870,9 @@
    "id": "end-5",
    "section": "Conclusions and future work",
    "voice": "Afaq",
-   "text": "For future work, we would add a radio range limit, so that distance matters and not just line of sight, and test relay beacons that rovers can deploy to extend their reach. We would also try longer episodes on larger maps, to see whether credit assignment starts to matter with much larger teams. Thank you for watching.",
-   "start": 1337.068,
-   "duration": 21.260833333333334,
+   "text": "For future work, we would add a radio range limit, so that distance matters and not just line of sight, and test relay beacons that rovers can deploy to extend their reach. We would also want the learned teams to finish a full-size map, as the tuned heuristic does, which means learning to sweep its last corners. Thank you for watching.",
+   "start": 1509.574,
+   "duration": 22.136125,
    "words": [
     {
      "w": "For",
@@ -16771,114 +19050,134 @@
      "e": 12.042
     },
     {
-     "w": "try",
+     "w": "want",
      "s": 12.042,
      "e": 12.327
     },
     {
-     "w": "longer",
+     "w": "the",
      "s": 12.327,
-     "e": 12.732
+     "e": 12.417
     },
     {
-     "w": "episodes",
-     "s": 12.732,
-     "e": 13.297
+     "w": "learned",
+     "s": 12.417,
+     "e": 12.707
     },
     {
-     "w": "on",
-     "s": 13.297,
-     "e": 13.487
-    },
-    {
-     "w": "larger",
-     "s": 13.487,
-     "e": 13.877
-    },
-    {
-     "w": "maps,",
-     "s": 13.877,
-     "e": 14.742
+     "w": "teams",
+     "s": 12.707,
+     "e": 13.052
     },
     {
      "w": "to",
-     "s": 14.742,
-     "e": 14.852
+     "s": 13.052,
+     "e": 13.152
     },
     {
-     "w": "see",
-     "s": 14.852,
-     "e": 15.107
+     "w": "finish",
+     "s": 13.152,
+     "e": 13.512
     },
     {
-     "w": "whether",
-     "s": 15.107,
-     "e": 15.402
+     "w": "a",
+     "s": 13.512,
+     "e": 13.572
     },
     {
-     "w": "credit",
-     "s": 15.402,
-     "e": 15.752
+     "w": "full-size",
+     "s": 13.572,
+     "e": 14.207
     },
     {
-     "w": "assignment",
-     "s": 15.752,
-     "e": 16.267
+     "w": "map,",
+     "s": 14.207,
+     "e": 14.972
     },
     {
-     "w": "starts",
-     "s": 16.267,
-     "e": 16.691
+     "w": "as",
+     "s": 14.972,
+     "e": 15.167
+    },
+    {
+     "w": "the",
+     "s": 15.167,
+     "e": 15.262
+    },
+    {
+     "w": "tuned",
+     "s": 15.262,
+     "e": 15.587
+    },
+    {
+     "w": "heuristic",
+     "s": 15.587,
+     "e": 16.112
+    },
+    {
+     "w": "does,",
+     "s": 16.112,
+     "e": 16.917
+    },
+    {
+     "w": "which",
+     "s": 16.917,
+     "e": 17.127
+    },
+    {
+     "w": "means",
+     "s": 17.127,
+     "e": 17.462
+    },
+    {
+     "w": "learning",
+     "s": 17.462,
+     "e": 17.832
     },
     {
      "w": "to",
-     "s": 16.691,
-     "e": 16.781
+     "s": 17.832,
+     "e": 17.947
     },
     {
-     "w": "matter",
-     "s": 16.781,
-     "e": 17.106
+     "w": "sweep",
+     "s": 17.947,
+     "e": 18.302
     },
     {
-     "w": "with",
-     "s": 17.106,
-     "e": 17.291
+     "w": "its",
+     "s": 18.302,
+     "e": 18.472
     },
     {
-     "w": "much",
-     "s": 17.291,
-     "e": 17.566
+     "w": "last",
+     "s": 18.472,
+     "e": 18.801
     },
     {
-     "w": "larger",
-     "s": 17.566,
-     "e": 17.971
-    },
-    {
-     "w": "teams.",
-     "s": 17.971,
-     "e": 19.346
+     "w": "corners.",
+     "s": 18.801,
+     "e": 20.221
     },
     {
      "w": "Thank",
-     "s": 19.346,
-     "e": 19.616
+     "s": 20.221,
+     "e": 20.491
     },
     {
      "w": "you",
-     "s": 19.616,
-     "e": 19.761
+     "s": 20.491,
+     "e": 20.636
     },
     {
      "w": "for",
-     "s": 19.761,
-     "e": 19.976
+     "s": 20.636,
+     "e": 20.851
     },
     {
      "w": "watching.",
-     "s": 19.976,
-     "e": 21.261
+     "s": 20.851,
+     "e": 22.136
     }
    ]
   }
@@ -17599,7 +19898,87 @@
   },
   {
    "start": 1281.224,
-   "end": 1296.996,
+   "end": 1312.809,
+   "visual": {
+    "type": "card",
+    "title": "Did we stop too early?",
+    "lines": [
+     "Some runs were still improving at 8.4 million steps",
+     "At 512 steps, no team can finish a full-size map"
+    ]
+   },
+   "segments": [
+    "long-1"
+   ]
+  },
+  {
+   "start": 1312.809,
+   "end": 1342.249,
+   "visual": {
+    "type": "chart",
+    "name": "longer-training"
+   },
+   "segments": [
+    "long-2"
+   ]
+  },
+  {
+   "start": 1342.249,
+   "end": 1378.307,
+   "visual": {
+    "type": "chart",
+    "name": "longer-episodes"
+   },
+   "segments": [
+    "long-3"
+   ]
+  },
+  {
+   "start": 1378.307,
+   "end": 1400.079,
+   "visual": {
+    "type": "replay",
+    "traces": [
+     "std64long-m233-hand-best64",
+     "std64long-m233-H-shared-3648696"
+    ],
+    "from": 0,
+    "to": 640
+   },
+   "segments": [
+    "long-4"
+   ]
+  },
+  {
+   "start": 1400.079,
+   "end": 1420.11,
+   "visual": {
+    "type": "replay",
+    "traces": [
+     "std64long-m233-hand-best64",
+     "std64long-m233-H-shared-3648696"
+    ],
+    "from": 640,
+    "to": 1024
+   },
+   "segments": [
+    "long-5"
+   ]
+  },
+  {
+   "start": 1420.11,
+   "end": 1450.015,
+   "visual": {
+    "type": "chart",
+    "name": "missed-cells"
+   },
+   "segments": [
+    "long-6"
+   ]
+  },
+  {
+   "start": 1450.015,
+   "end": 1465.787,
    "visual": {
     "type": "card",
     "title": "Conclusions",
@@ -17612,8 +19991,8 @@
    ]
   },
   {
-   "start": 1296.996,
-   "end": 1315.708,
+   "start": 1465.787,
+   "end": 1488.213,
    "visual": {
     "type": "card",
     "title": "Conclusions",
@@ -17627,8 +20006,8 @@
    ]
   },
   {
-   "start": 1315.708,
-   "end": 1327.01,
+   "start": 1488.213,
+   "end": 1499.515,
    "visual": {
     "type": "card",
     "title": "Conclusions",
@@ -17643,8 +20022,8 @@
    ]
   },
   {
-   "start": 1327.01,
-   "end": 1337.068,
+   "start": 1499.515,
+   "end": 1509.574,
    "visual": {
     "type": "card",
     "title": "Conclusions",
@@ -17660,8 +20039,8 @@
    ]
   },
   {
-   "start": 1337.068,
-   "end": 1361.329,
+   "start": 1509.574,
+   "end": 1534.71,
    "visual": {
     "type": "proposal",
     "chapter": "conclusion",
@@ -19726,128 +22105,398 @@
   },
   {
    "start": 1281.323,
-   "end": 1285.278,
+   "end": 1285.508,
+   "text": "One question was still open: did we stop too early?"
+  },
+  {
+   "start": 1285.508,
+   "end": 1288.947,
+   "text": "Some runs were still improving when training ended."
+  },
+  {
+   "start": 1288.947,
+   "end": 1292.192,
+   "text": "And at five hundred and twelve steps, no team can"
+  },
+  {
+   "start": 1292.192,
+   "end": 1295.222,
+   "text": "finish a full-size map, so we could only measure"
+  },
+  {
+   "start": 1295.222,
+   "end": 1297.786,
+   "text": "completion on the small maps."
+  },
+  {
+   "start": 1297.786,
+   "end": 1300.811,
+   "text": "So we ran a third pre-registered study."
+  },
+  {
+   "start": 1300.811,
+   "end": 1303.745,
+   "text": "We retrained our method and the shared team reward,"
+  },
+  {
+   "start": 1303.745,
+   "end": 1307.335,
+   "text": "five seeds each, with three times as much training:"
+  },
+  {
+   "start": 1307.335,
+   "end": 1310.609,
+   "text": "once on the standard episodes, and once on episodes"
+  },
+  {
+   "start": 1310.609,
+   "end": 1312.559,
+   "text": "twice as long."
+  },
+  {
+   "start": 1312.908,
+   "end": 1315.583,
+   "text": "With three times the training, both rewards"
+  },
+  {
+   "start": 1315.583,
+   "end": 1318.922,
+   "text": "improved. Our method gained about one and a half"
+  },
+  {
+   "start": 1318.922,
+   "end": 1322.292,
+   "text": "points of coverage AUC, and the shared reward gained"
+  },
+  {
+   "start": 1322.292,
+   "end": 1326.326,
+   "text": "two and a half. So the gap grew, from two points to"
+  },
+  {
+   "start": 1326.326,
+   "end": 1329.391,
+   "text": "just over three, and every seed of our method still"
+  },
+  {
+   "start": 1329.391,
+   "end": 1332.635,
+   "text": "scored below every seed of the shared reward."
+  },
+  {
+   "start": 1332.635,
+   "end": 1336.374,
+   "text": "By the end, the training curves had levelled off."
+  },
+  {
+   "start": 1336.374,
+   "end": 1339.809,
+   "text": "More training did not rescue difference rewards."
+  },
+  {
+   "start": 1339.809,
+   "end": 1341.999,
+   "text": "It made the gap wider."
+  },
+  {
+   "start": 1342.348,
+   "end": 1345.323,
+   "text": "Then we doubled the episode length, to one thousand"
+  },
+  {
+   "start": 1345.323,
+   "end": 1348.772,
+   "text": "and twenty-four steps. We chose that length on the"
+  },
+  {
+   "start": 1348.772,
+   "end": 1352.497,
+   "text": "validation maps, before testing: it is the shortest"
+  },
+  {
+   "start": 1352.497,
+   "end": 1354.871,
+   "text": "length at which the tuned heuristic finishes nine"
+  },
+  {
+   "start": 1354.871,
+   "end": 1358.731,
+   "text": "maps out of ten. On the test maps, it finished"
+  },
+  {
+   "start": 1358.731,
+   "end": 1362.02,
+   "text": "ninety-five percent. The learned teams finished"
+  },
+  {
+   "start": 1362.02,
+   "end": 1365.28,
+   "text": "none, with either reward: not one of more than two"
+  },
+  {
+   "start": 1365.28,
+   "end": 1367.809,
+   "text": "and a half thousand episodes."
+  },
+  {
+   "start": 1367.809,
+   "end": 1371.149,
+   "text": "On coverage AUC, the shared reward scored about the"
+  },
+  {
+   "start": 1371.149,
+   "end": 1374.003,
+   "text": "same as the tuned heuristic, and our method was"
+  },
+  {
+   "start": 1374.003,
+   "end": 1376.583,
+   "text": "again about two and a half points behind the shared"
+  },
+  {
+   "start": 1376.583,
+   "end": 1378.058,
+   "text": "reward."
+  },
+  {
+   "start": 1378.406,
+   "end": 1381.501,
+   "text": "Here is the same test map as before, now with the"
+  },
+  {
+   "start": 1381.501,
+   "end": 1386.455,
+   "text": "longer time limit. On the left, the tuned heuristic."
+  },
+  {
+   "start": 1386.455,
+   "end": 1390.155,
+   "text": "On the right, MAPPO with the shared team reward."
+  },
+  {
+   "start": 1390.155,
+   "end": 1392.524,
+   "text": "The learned team reports steadily, while the"
+  },
+  {
+   "start": 1392.524,
+   "end": 1395.989,
+   "text": "heuristic brings its map home in large batches."
+  },
+  {
+   "start": 1395.989,
+   "end": 1399.828,
+   "text": "By the halfway point, the heuristic is ahead."
+  },
+  {
+   "start": 1400.178,
+   "end": 1403.628,
+   "text": "Then they diverge. The heuristic has seen every cell"
+  },
+  {
+   "start": 1403.628,
+   "end": 1406.867,
+   "text": "by step seven hundred and fifty, and from then on it"
+  },
+  {
+   "start": 1406.867,
+   "end": 1409.057,
+   "text": "only brings the map home."
+  },
+  {
+   "start": 1409.057,
+   "end": 1411.347,
+   "text": "The learned team keeps exploring right up to its"
+  },
+  {
+   "start": 1411.347,
+   "end": 1414.641,
+   "text": "final steps, and ends with ninety-six percent of the"
+  },
+  {
+   "start": 1414.641,
+   "end": 1418.25,
+   "text": "map. The heuristic finished at step nine hundred and"
+  },
+  {
+   "start": 1418.25,
+   "end": 1419.86,
+   "text": "seventy."
+  },
+  {
+   "start": 1420.209,
+   "end": 1424.254,
+   "text": "Across all the test maps, the pattern is the same."
+  },
+  {
+   "start": 1424.254,
+   "end": 1426.668,
+   "text": "About ninety-five percent of the cells the learned"
+  },
+  {
+   "start": 1426.668,
+   "end": 1429.728,
+   "text": "teams miss were never seen by any rover."
+  },
+  {
+   "start": 1429.728,
+   "end": 1432.327,
+   "text": "On this map, they are a corner the team never"
+  },
+  {
+   "start": 1432.327,
+   "end": 1435.317,
+   "text": "reached, and small pockets along the edges and"
+  },
+  {
+   "start": 1435.317,
+   "end": 1439.001,
+   "text": "behind hazards. The learned rovers report early and"
+  },
+  {
+   "start": 1439.001,
+   "end": 1441.766,
+   "text": "often, but they have not learned to sweep the last"
+  },
+  {
+   "start": 1441.766,
+   "end": 1445.13,
+   "text": "corners of the map. That is what the tuned heuristic"
+  },
+  {
+   "start": 1445.13,
+   "end": 1449.065,
+   "text": "does, and it is what finishing a map requires."
+  },
+  {
+   "start": 1450.114,
+   "end": 1454.069,
    "text": "To conclude. First, multi-agent reinforcement"
   },
   {
-   "start": 1285.278,
-   "end": 1287.393,
+   "start": 1454.069,
+   "end": 1456.184,
    "text": "learning works well here."
   },
   {
-   "start": 1287.393,
-   "end": 1290.067,
+   "start": 1456.184,
+   "end": 1458.858,
    "text": "MAPPO trained from scratch beat our relay heuristic"
   },
   {
-   "start": 1290.067,
-   "end": 1292.962,
+   "start": 1458.858,
+   "end": 1461.753,
    "text": "in every test setting, and it is competitive with a"
   },
   {
-   "start": 1292.962,
-   "end": 1296.746,
+   "start": 1461.753,
+   "end": 1465.537,
    "text": "heuristic tuned over tens of thousands of settings."
   },
   {
-   "start": 1297.095,
-   "end": 1300.79,
+   "start": 1465.886,
+   "end": 1469.581,
    "text": "Second, our proposed reward did not help."
   },
   {
-   "start": 1300.79,
-   "end": 1303.764,
+   "start": 1469.581,
+   "end": 1472.555,
    "text": "Difference rewards made learning slightly worse, and"
   },
   {
-   "start": 1303.764,
-   "end": 1306.539,
+   "start": 1472.555,
+   "end": 1475.33,
    "text": "shaping had no measurable effect."
   },
   {
-   "start": 1306.539,
-   "end": 1310.123,
-   "text": "With a tuned weight, the CNN actor on both sides,"
+   "start": 1475.33,
+   "end": 1478.999,
+   "text": "With a tuned weight, the CNN actor on both sides, a"
   },
   {
-   "start": 1310.123,
-   "end": 1313.238,
-   "text": "and a five-rover team, the shared reward still came"
+   "start": 1478.999,
+   "end": 1482.304,
+   "text": "five-rover team, three times the training, and"
   },
   {
-   "start": 1313.238,
-   "end": 1315.458,
+   "start": 1482.304,
+   "end": 1485.744,
+   "text": "episodes twice as long, the shared reward still came"
+  },
+  {
+   "start": 1485.744,
+   "end": 1487.963,
    "text": "out ahead every time."
   },
   {
-   "start": 1315.807,
-   "end": 1318.277,
+   "start": 1488.312,
+   "end": 1490.782,
    "text": "Third, what mattered was what the rovers could"
   },
   {
-   "start": 1318.277,
-   "end": 1321.636,
+   "start": 1490.782,
+   "end": 1494.141,
    "text": "observe and communicate: relaying through teammates,"
   },
   {
-   "start": 1321.636,
-   "end": 1324.856,
+   "start": 1494.141,
+   "end": 1497.361,
    "text": "an accumulated map as input, and a convolutional"
   },
   {
-   "start": 1324.856,
-   "end": 1326.761,
+   "start": 1497.361,
+   "end": 1499.266,
    "text": "actor to read it."
   },
   {
-   "start": 1327.109,
-   "end": 1330.574,
+   "start": 1499.614,
+   "end": 1503.079,
    "text": "Fourth, experimental design matters."
   },
   {
-   "start": 1330.574,
-   "end": 1333.799,
+   "start": 1503.079,
+   "end": 1506.304,
    "text": "Our short pilot pointed one way; the longer,"
   },
   {
-   "start": 1333.799,
-   "end": 1336.818,
+   "start": 1506.304,
+   "end": 1509.323,
    "text": "pre-registered study pointed the other."
   },
   {
-   "start": 1337.167,
-   "end": 1340.762,
+   "start": 1509.673,
+   "end": 1513.268,
    "text": "For future work, we would add a radio range limit,"
   },
   {
-   "start": 1340.762,
-   "end": 1343.881,
+   "start": 1513.268,
+   "end": 1516.387,
    "text": "so that distance matters and not just line of sight,"
   },
   {
-   "start": 1343.881,
-   "end": 1346.461,
+   "start": 1516.387,
+   "end": 1518.967,
    "text": "and test relay beacons that rovers can deploy to"
   },
   {
-   "start": 1346.461,
-   "end": 1349.8,
-   "text": "extend their reach. We would also try longer"
+   "start": 1518.967,
+   "end": 1522.281,
+   "text": "extend their reach. We would also want the learned"
   },
   {
-   "start": 1349.8,
-   "end": 1352.82,
-   "text": "episodes on larger maps, to see whether credit"
+   "start": 1522.281,
+   "end": 1525.161,
+   "text": "teams to finish a full-size map, as the tuned"
   },
   {
-   "start": 1352.82,
-   "end": 1356.414,
-   "text": "assignment starts to matter with much larger teams."
+   "start": 1525.161,
+   "end": 1528.046,
+   "text": "heuristic does, which means learning to sweep its"
   },
   {
-   "start": 1356.414,
-   "end": 1358.579,
-   "text": "Thank you for watching."
+   "start": 1528.046,
+   "end": 1531.96,
+   "text": "last corners. Thank you for watching."
   }
  ]
 }

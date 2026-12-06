@@ -1,6 +1,6 @@
 # Final presentation: narration script
 
-Runtime about 22 min 41 s with the draft voice. Each numbered block is one recording take; the suggested voice follows the proposal video's roles. Read it naturally: the timing follows whatever you record.
+Runtime about 25 min 34 s with the draft voice. Each numbered block is one recording take; the suggested voice follows the proposal video's roles. Read it naturally: the timing follows whatever you record.
 
 ## Opening
 
@@ -272,24 +272,50 @@ Finally, the CNN policies against the tuned heuristic. Here is one test episode,
 
 Averaged over all two hundred and fifty-six test maps, the comparison depends on the metric. On coverage AUC, the best learned policy, the CNN actor with the flat reward, reaches fifty-seven point three, against fifty-two point four for the tuned heuristic. But by the end of the episode, the heuristic has delivered more of the map: about eighty-nine percent, against eighty-seven. The learned policy reports early and often; the heuristic reports later but covers more. Which is better depends on the mission's priorities.
 
+## Longer training and longer episodes
+
+**62. `long-1`** — Ian · about 31 s
+
+One question was still open: did we stop too early? Some runs were still improving when training ended. And at five hundred and twelve steps, no team can finish a full-size map, so we could only measure completion on the small maps. So we ran a third pre-registered study. We retrained our method and the shared team reward, five seeds each, with three times as much training: once on the standard episodes, and once on episodes twice as long.
+
+**63. `long-2`** — Ian · about 29 s
+
+With three times the training, both rewards improved. Our method gained about one and a half points of coverage AUC, and the shared reward gained two and a half. So the gap grew, from two points to just over three, and every seed of our method still scored below every seed of the shared reward. By the end, the training curves had levelled off. More training did not rescue difference rewards. It made the gap wider.
+
+**64. `long-3`** — Ian · about 36 s
+
+Then we doubled the episode length, to one thousand and twenty-four steps. We chose that length on the validation maps, before testing: it is the shortest length at which the tuned heuristic finishes nine maps out of ten. On the test maps, it finished ninety-five percent. The learned teams finished none, with either reward: not one of more than two and a half thousand episodes. On coverage AUC, the shared reward scored about the same as the tuned heuristic, and our method was again about two and a half points behind the shared reward.
+
+**65. `long-4`** — Ian · about 21 s
+
+Here is the same test map as before, now with the longer time limit. On the left, the tuned heuristic. On the right, MAPPO with the shared team reward. The learned team reports steadily, while the heuristic brings its map home in large batches. By the halfway point, the heuristic is ahead.
+
+**66. `long-5`** — Ian · about 20 s
+
+Then they diverge. The heuristic has seen every cell by step seven hundred and fifty, and from then on it only brings the map home. The learned team keeps exploring right up to its final steps, and ends with ninety-six percent of the map. The heuristic finished at step nine hundred and seventy.
+
+**67. `long-6`** — Ian · about 29 s
+
+Across all the test maps, the pattern is the same. About ninety-five percent of the cells the learned teams miss were never seen by any rover. On this map, they are a corner the team never reached, and small pockets along the edges and behind hazards. The learned rovers report early and often, but they have not learned to sweep the last corners of the map. That is what the tuned heuristic does, and it is what finishing a map requires.
+
 ## Conclusions and future work
 
-**62. `end-1`** — Afaq · about 15 s
+**68. `end-1`** — Afaq · about 15 s
 
 To conclude. First, multi-agent reinforcement learning works well here. MAPPO trained from scratch beat our relay heuristic in every test setting, and it is competitive with a heuristic tuned over tens of thousands of settings.
 
-**63. `end-2`** — Afaq · about 18 s
+**69. `end-2`** — Afaq · about 22 s
 
-Second, our proposed reward did not help. Difference rewards made learning slightly worse, and shaping had no measurable effect. With a tuned weight, the CNN actor on both sides, and a five-rover team, the shared reward still came out ahead every time.
+Second, our proposed reward did not help. Difference rewards made learning slightly worse, and shaping had no measurable effect. With a tuned weight, the CNN actor on both sides, a five-rover team, three times the training, and episodes twice as long, the shared reward still came out ahead every time.
 
-**64. `end-3`** — Afaq · about 11 s
+**70. `end-3`** — Afaq · about 11 s
 
 Third, what mattered was what the rovers could observe and communicate: relaying through teammates, an accumulated map as input, and a convolutional actor to read it.
 
-**65. `end-4`** — Afaq · about 10 s
+**71. `end-4`** — Afaq · about 10 s
 
 Fourth, experimental design matters. Our short pilot pointed one way; the longer, pre-registered study pointed the other.
 
-**66. `end-5`** — Afaq · about 21 s
+**72. `end-5`** — Afaq · about 22 s
 
-For future work, we would add a radio range limit, so that distance matters and not just line of sight, and test relay beacons that rovers can deploy to extend their reach. We would also try longer episodes on larger maps, to see whether credit assignment starts to matter with much larger teams. Thank you for watching.
+For future work, we would add a radio range limit, so that distance matters and not just line of sight, and test relay beacons that rovers can deploy to extend their reach. We would also want the learned teams to finish a full-size map, as the tuned heuristic does, which means learning to sweep its last corners. Thank you for watching.

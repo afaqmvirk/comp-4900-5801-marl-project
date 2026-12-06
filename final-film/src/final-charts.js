@@ -69,6 +69,26 @@ function lines(t, {x = 160, y = 190, w = 1130, h = 470, xmax, ymax = 100, series
   return out.join('');
 }
 
+// Before and after on one scale: an open circle at the first value, a filled circle at the second.
+function shifts(t, {x = 80, y = 230, w = 760, rowH = 150, lo, hi, step = 2, items, delay = .4, axis = '', before = '', after = ''}) {
+  const X = v => x + w * (v - lo) / (hi - lo), bottom = y + items.length * rowH, out = [];
+  for (let v = lo; v <= hi; v += step)
+    out.push(`<g opacity="${ease(t, .2, .6)}"><line x1="${X(v)}" y1="${y}" x2="${X(v)}" y2="${bottom}" stroke="${C.grid}" stroke-width="1"/><text x="${X(v)}" y="${bottom + 30}" font-size="19" text-anchor="middle" fill="${C.muted}">${v}</text></g>`);
+  out.push(`<g opacity="${ease(t, .2, .6)}"><text x="${x + w / 2}" y="${bottom + 64}" font-size="22" text-anchor="middle" fill="${C.soft}">${esc(axis)}</text>
+    <circle cx="${x + 10}" cy="${y - 28}" r="9" fill="${C.panel}" stroke="${C.soft}" stroke-width="3"/><text x="${x + 30}" y="${y - 20}" font-size="22" fill="${C.soft}">${esc(before)}</text>
+    <circle cx="${x + 330}" cy="${y - 28}" r="10" fill="${C.soft}"/><text x="${x + 350}" y="${y - 20}" font-size="22" fill="${C.soft}">${esc(after)}</text></g>`);
+  items.forEach((it, i) => {
+    const a = delay + .6 * i, p = ease(t, a + .5, a + 1.5), yy = y + i * rowH + rowH / 2 + 14, x1 = X(it.from), x2 = x1 + (X(it.to) - x1) * p;
+    out.push(`<g opacity="${ease(t, a, a + .4)}"><text x="${x}" y="${yy - 36}" font-size="27" fill="${C.text}">${esc(it.name)}</text>
+      <line x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}" stroke="${it.colour}" stroke-width="5"/>
+      <circle cx="${x1}" cy="${yy}" r="11" fill="${C.panel}" stroke="${it.colour}" stroke-width="4"/>
+      <circle cx="${x2}" cy="${yy}" r="12" fill="${it.colour}" stroke="${C.panel}" stroke-width="2" opacity="${p}"/>
+      <text x="${x1 - 18}" y="${yy + 8}" font-size="23" text-anchor="end" fill="${C.soft}">${fmt(it.from)}</text>
+      <text x="${X(it.to) + 22}" y="${yy + 9}" font-size="26" font-weight="700" fill="${C.text}" opacity="${ease(t, a + 1.3, a + 1.7)}">${fmt(it.to)} (${sign(it.to - it.from)})</text></g>`);
+  });
+  return out.join('');
+}
+
 function panels(t, items, {y = 230, h = 420} = {}) {
   const w = (W - 160 - 40 * (items.length - 1)) / items.length;
   return items.map((it, i) => {
@@ -299,8 +319,56 @@ function addendumChart(name, t) {
       {name: 'Change in AUC gap vs three rovers', d: AD.P2.d, lo: AD.P2.lo, hi: AD.P2.hi, colour: C.method}]});
 }
 
+// Second follow-up study: three times the training, and 1,024-step episodes.
+function longChart(name, t) {
+  const A = data.addendum2;
+  if (!A) return title(t, 'Longer training and longer episodes', 'Results pending');
+  const AD = A.contrasts, ci2 = (cid, nm, colour) => ({name: nm, d: AD[cid].d, lo: AD[cid].lo, hi: AD[cid].hi, colour});
+  const range = r => `${sign(r.d, 2)} (95% CI ${sign(r.lo, 2)} to ${sign(r.hi, 2)})`;
+  if (name === 'longer-training') {
+    const M = A.means.std64, s = A.seed_auc, apart = Math.max(...s['L-full']) < Math.min(...s['L-shared']);
+    return title(t, 'Three times the training', 'Coverage AUC on 256 test maps (64 × 64, 512 steps) · 5 seeds each') +
+      shifts(t, {x: 80, y: 250, w: 720, lo: 48, hi: 58, axis: 'Coverage AUC', before: '8.4 M steps', after: '25.2 M steps', items: [
+        {name: 'Shared team reward', from: M['main:F-shared'].coverage_auc, to: M['L-shared'].coverage_auc, colour: C.shared},
+        {name: 'Difference rewards + shaping', from: M['main:F-full'].coverage_auc, to: M['L-full'].coverage_auc, colour: C.method}]}) +
+      `<text x="900" y="222" font-size="25" fill="${C.soft}" opacity="${ease(t, 2, 2.4)}">Ours minus shared reward, with 95% CI</text>` +
+      diffs(t, {x: 900, y: 260, w: 640, label: 230, rowH: 120, lo: -5, hi: 1, digits: 2, delay: 2.2, items: [
+        {...ci('M1-coverage_auc', '8.4 M steps', C.method)}, ci2('LT-coverage_auc', '25.2 M steps', C.method)]}) +
+      (apart ? `<text x="900" y="600" font-size="25" fill="${C.text}" opacity="${ease(t, 3.4, 4)}">Every seed of ours below every seed of the shared reward</text>` : '');
+  }
+  if (name === 'longer-episodes') {
+    const L = A.means.std64long, F = A.finished;
+    const rows = [{name: 'Tuned heuristic', key: 'hand:best64', colour: C.best}, {name: 'Relay heuristic', key: 'hand:relay64', colour: C.relay},
+      {name: 'Shared team reward', key: 'H-shared', colour: C.shared}, {name: 'Difference + shaping', key: 'H-full', colour: C.method}];
+    return title(t, `Episodes twice as long: ${A.long_horizon.toLocaleString('en-US')} steps`, 'Test episodes on 256 maps (64 × 64) · MAPPO: 5 seeds each') +
+      bars(t, {y: 200, w: 760, label: 300, max: 100, unit: '%', rowH: 92, items: rows.map(r => ({name: r.name, value: 100 * F[r.key][0] / F[r.key][1], colour: r.colour}))}) +
+      `<text x="80" y="600" font-size="24" fill="${C.soft}" opacity="${ease(t, .3, .8)}">Maps finished</text>` +
+      bars(t, {x: 860, y: 200, w: 680, label: 300, max: 100, rowH: 92, delay: 2.2, items: rows.map(r => ({name: r.name, value: L[r.key].coverage_auc, colour: r.colour}))}) +
+      `<text x="860" y="600" font-size="24" fill="${C.soft}" opacity="${ease(t, 2.1, 2.6)}">Coverage AUC</text>` +
+      `<text x="80" y="700" font-size="27" fill="${C.text}" opacity="${ease(t, 3.6, 4.2)}">Ours minus shared reward: ${range(AD['LM-coverage_auc'])}</text>`;
+  }
+  // missed-cells: the replay map with the cells the shared-reward team never saw, and the share over all test maps.
+  const R = A.replay, find = c => Object.values(R).find(v => v.controller === c), team = find('H-shared'), hand = find('hand:best64');
+  const size = 560, side = Math.round(Math.sqrt(R.terrain.length)), px = size / side, x0 = 80, y0 = 180, colour = {1: '#33424b', 3: '#87cfc8'};
+  let cells = '', missed = '';
+  for (let i = 0; i < R.terrain.length; i++) if (colour[R.terrain[i]]) cells += `<rect x="${x0 + (i % side) * px}" y="${y0 + Math.floor(i / side) * px}" width="${px + .2}" height="${px + .2}" fill="${colour[R.terrain[i]]}"/>`;
+  for (const i of team.never_seen) missed += `<rect x="${x0 + (i % side) * px - 1}" y="${y0 + Math.floor(i / side) * px - 1}" width="${px + 2}" height="${px + 2}" fill="${C.shared}"/>`;
+  const steps = (x, head, value, a) => `<g opacity="${ease(t, a, a + .5)}"><text x="${x}" y="622" font-size="25" fill="${C.text}">${esc(head)}</text>
+    <text x="${x}" y="704" font-size="76" font-weight="700" fill="${C.text}">${value.toLocaleString('en-US')}</text></g>`;
+  return title(t, 'Why the learned teams never finish', `Diagnostic, not pre-registered · ${A.long_horizon.toLocaleString('en-US')}-step test episodes (64 × 64)`) +
+    `<g opacity="${ease(t, .3, .9)}"><rect x="${x0}" y="${y0}" width="${size}" height="${size}" fill="#1a252c"/>${cells}</g>
+    <g opacity="${ease(t, 1.4, 2.2)}">${missed}<rect x="${x0}" y="${y0 + size + 26}" width="18" height="18" fill="${C.shared}"/>
+    <text x="${x0 + 30}" y="${y0 + size + 43}" font-size="22" fill="${C.soft}">Never seen by the shared-reward team: ${team.never_seen.length} of ${team.targets.toLocaleString('en-US')} cells</text></g>` +
+    `<g opacity="${ease(t, 3, 3.6)}"><text x="740" y="330" font-size="120" font-weight="700" fill="${C.text}">${fmt(A.never_seen_share, 0)}%</text>
+    <text x="740" y="388" font-size="27" fill="${C.text}">of the cells the learned teams miss</text><text x="740" y="426" font-size="27" fill="${C.text}">were never seen by any rover</text>
+    <text x="740" y="466" font-size="22" fill="${C.muted}">All 256 test maps · both rewards</text></g>` +
+    `<text x="740" y="566" font-size="24" fill="${C.soft}" opacity="${ease(t, 4.2, 4.7)}">This map: step at which each team last saw a new cell</text>` +
+    steps(740, 'Tuned heuristic', hand.last_new_cell, 4.4) + steps(1140, 'Shared team reward', team.last_new_cell, 5);
+}
+
 export function chart(name, t) {
   if (name.startsWith('addendum')) return svg(addendumChart(name, t));
+  if (['longer-training', 'longer-episodes', 'missed-cells'].includes(name)) return svg(longChart(name, t));
   const f = CHARTS[name];
   return svg(f ? f(t) : title(t, `Missing chart: ${name}`));
 }

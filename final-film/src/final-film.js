@@ -36,7 +36,8 @@ const traceCache = new Map();
 // On-screen names for the replayed controllers, in the film's standard terms (the trace files keep their own labels).
 const LABELS = {'hand:relay64': 'Relay heuristic', 'hand:best64': 'Tuned heuristic', 'F-full': 'MAPPO · difference rewards + shaping',
   'F-shared': 'MAPPO · shared team reward', 'F-cnn': 'MAPPO, CNN actor · difference rewards + shaping', 'F-lander': 'MAPPO · lander-only communication',
-  'hand:relay32': 'Relay heuristic (32 × 32)', 'S-full': 'MAPPO · difference rewards + shaping (32 × 32)', 'S-shared': 'MAPPO · shared team reward (32 × 32)'};
+  'hand:relay32': 'Relay heuristic (32 × 32)', 'S-full': 'MAPPO · difference rewards + shaping (32 × 32)', 'S-shared': 'MAPPO · shared team reward (32 × 32)',
+  'H-full': 'MAPPO · difference rewards + shaping', 'H-shared': 'MAPPO · shared team reward'};
 async function traces(names) {
   if (!traceIndex) { const listing = await (await fetch(`${base}traces/index.json`)).json(); traceIndex = listing.traces || listing; }
   return Promise.all(names.map(async name => {

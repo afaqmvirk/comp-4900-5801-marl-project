@@ -347,6 +347,126 @@
     "useful_send_fraction": 0.6030534351145038
    },
    "test_row_match": true
+  },
+  {
+   "id": "std64long-m233-hand-best64",
+   "file": "std64long-m233-hand-best64.json",
+   "controller": "hand:best64",
+   "label": "Tuned heuristic",
+   "seed": null,
+   "setting": "std64long",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.7394637006768339,
+    "coverage": 1.0,
+    "complete": 1,
+    "steps": 970,
+    "relay_cells": 1965,
+    "sends": 105,
+    "useful_send_fraction": 0.8666666666666667
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64long-m233-H-shared-3648696",
+   "file": "std64long-m233-H-shared-3648696.json",
+   "controller": "H-shared",
+   "label": "MAPPO · shared team reward",
+   "seed": 3648696,
+   "setting": "std64long",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.7144131286902341,
+    "coverage": 0.9622695852534562,
+    "complete": 0,
+    "steps": 1024,
+    "relay_cells": 1656,
+    "sends": 214,
+    "useful_send_fraction": 0.6401869158878505
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64long-m233-H-full-4177805",
+   "file": "std64long-m233-H-full-4177805.json",
+   "controller": "H-full",
+   "label": "MAPPO · difference rewards + shaping",
+   "seed": 4177805,
+   "setting": "std64long",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.7164860738587312,
+    "coverage": 0.9691820276497696,
+    "complete": 0,
+    "steps": 1024,
+    "relay_cells": 1614,
+    "sends": 192,
+    "useful_send_fraction": 0.78125
+   },
+   "test_row_match": true
   }
- ]
+ ],
+ "long_missions": {
+  "path": "results/proposal/addendum2",
+  "commit": "e42b5d9160dd3bab77926c84f6f6a86e8bfd83b0",
+  "draw_seed": 326595916,
+  "horizon": 1024,
+  "protocol_sha256": "e651fb8e49a757c24260504a74f912466ab26f7326aa55c91aa91a96ced3815d",
+  "map_rule": "Among the 256 std64long test maps, the map index m minimizing the sum over controllers c of ((x[c,m] - mean_c) / sd_c)^2, where x[c,m] is controller c's frozen test coverage_auc on map m (averaged over its 5 seeds for a learned arm) and mean_c, sd_c are the mean and population standard deviation over the maps. Controllers: hand:relay64, hand:best64, H-full, H-shared. Ties go to the lowest index. (lunar.film_traces's rule, applied to the second addendum's long missions.)",
+  "seed_rule": "Each learned arm uses the seed whose mean std64long test coverage_auc is closest to the arm's mean over its 5 seeds (ties go to the lower seed).",
+  "map": {
+   "map_index": 233,
+   "score": 0.017228255106174442,
+   "median_score": 1.8574591195469037,
+   "controllers": {
+    "hand:relay64": {
+     "coverage_auc": 0.5356690015661002,
+     "map_mean": 0.5484334949885907
+    },
+    "hand:best64": {
+     "coverage_auc": 0.7394637006768433,
+     "map_mean": 0.7400027443561299
+    },
+    "H-full": {
+     "coverage_auc": 0.7201318696896601,
+     "map_mean": 0.7198640947000776
+    },
+    "H-shared": {
+     "coverage_auc": 0.7422114077800981,
+     "map_mean": 0.7441965422856616
+    }
+   }
+  },
+  "seeds": {
+   "H-full": {
+    "seed": 4177805,
+    "arm_auc": 0.7198640947000775,
+    "per_seed": {
+     "4177805": 0.7168947671199233,
+     "4917756": 0.7268207739469803,
+     "7140499": 0.7168058303347589,
+     "7854256": 0.7157381889601968,
+     "8435009": 0.7230609131385282
+    }
+   },
+   "H-shared": {
+    "seed": 3648696,
+    "arm_auc": 0.7441965422856617,
+    "per_seed": {
+     "1272342": 0.7434590669325434,
+     "2121493": 0.7447619228898505,
+     "3287254": 0.7450451184676169,
+     "3648696": 0.7441855480830369,
+     "8844267": 0.7435310550552608
+    }
+   }
+  },
+  "exported_by": "lunar.film_traces_long"
+ }
 }

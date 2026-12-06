@@ -315,6 +315,36 @@ voice: Raiqah
 > chart hand-vs-learned
 Averaged over all two hundred and fifty-six test maps, the comparison depends on the metric. On coverage AUC, the best learned policy, the CNN actor with the flat reward, reaches fifty-seven point three, against fifty-two point four for the tuned heuristic. But by the end of the episode, the heuristic has delivered more of the map: about eighty-nine percent, against eighty-seven. The learned policy reports early and often; the heuristic reports later but covers more. Which is better depends on the mission's priorities.
 
+== long-1 | Longer training and longer episodes
+voice: Ian
+> card Did we stop too early? | Some runs were still improving at 8.4 million steps | At 512 steps, no team can finish a full-size map
+One question was still open: did we stop too early? Some runs were still improving when training ended. And at five hundred and twelve steps, no team can finish a full-size map, so we could only measure completion on the small maps. So we ran a third pre-registered study. We retrained our method and the shared team reward, five seeds each, with three times as much training: once on the standard episodes, and once on episodes twice as long.
+
+== long-2
+voice: Ian
+> chart longer-training
+With three times the training, both rewards improved. Our method gained about one and a half points of coverage AUC, and the shared reward gained two and a half. So the gap grew, from two points to just over three, and every seed of our method still scored below every seed of the shared reward. By the end, the training curves had levelled off. More training did not rescue difference rewards. It made the gap wider.
+
+== long-3
+voice: Ian
+> chart longer-episodes
+Then we doubled the episode length, to one thousand and twenty-four steps. We chose that length on the validation maps, before testing: it is the shortest length at which the tuned heuristic finishes nine maps out of ten. On the test maps, it finished ninety-five percent. The learned teams finished none, with either reward: not one of more than two and a half thousand episodes. On coverage AUC, the shared reward scored about the same as the tuned heuristic, and our method was again about two and a half points behind the shared reward.
+
+== long-4
+voice: Ian
+> replay std64long-m233-hand-best64 std64long-m233-H-shared-3648696 ticks 0-640
+Here is the same test map as before, now with the longer time limit. On the left, the tuned heuristic. On the right, MAPPO with the shared team reward. The learned team reports steadily, while the heuristic brings its map home in large batches. By the halfway point, the heuristic is ahead.
+
+== long-5
+voice: Ian
+> replay std64long-m233-hand-best64 std64long-m233-H-shared-3648696 ticks 640-1024
+Then they diverge. The heuristic has seen every cell by step seven hundred and fifty, and from then on it only brings the map home. The learned team keeps exploring right up to its final steps, and ends with ninety-six percent of the map. The heuristic finished at step nine hundred and seventy.
+
+== long-6
+voice: Ian
+> chart missed-cells
+Across all the test maps, the pattern is the same. About ninety-five percent of the cells the learned teams miss were never seen by any rover. On this map, they are a corner the team never reached, and small pockets along the edges and behind hazards. The learned rovers report early and often, but they have not learned to sweep the last corners of the map. That is what the tuned heuristic does, and it is what finishing a map requires.
+
 == end-1 | Conclusions and future work
 voice: Afaq
 > card Conclusions | 1. MAPPO learns effective exploration and reporting
@@ -338,4 +368,4 @@ Fourth, experimental design matters. Our short pilot pointed one way; the longer
 == end-5
 voice: Afaq
 > proposal conclusion 0-28
-For future work, we would add a radio range limit, so that distance matters and not just line of sight, and test relay beacons that rovers can deploy to extend their reach. We would also try longer episodes on larger maps, to see whether credit assignment starts to matter with much larger teams. Thank you for watching.
+For future work, we would add a radio range limit, so that distance matters and not just line of sight, and test relay beacons that rovers can deploy to extend their reach. We would also want the learned teams to finish a full-size map, as the tuned heuristic does, which means learning to sweep its last corners. Thank you for watching.
