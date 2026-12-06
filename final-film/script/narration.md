@@ -1,279 +1,295 @@
 # Final presentation: narration script
 
-Runtime about 21 min 23 s with the draft voice. Each numbered block is one recording take; the suggested voice follows the proposal video's roles. Read it naturally: the timing follows whatever you record.
+Runtime about 22 min 41 s with the draft voice. Each numbered block is one recording take; the suggested voice follows the proposal video's roles. Read it naturally: the timing follows whatever you record.
 
 ## Opening
 
-**1. `open-1`** — Ian · about 19 s
+**1. `open-0`** — Ian · about 13 s
 
-Picture a small lander sitting on the surface of the Moon. A few rovers roll down off it and head out in different directions. Their job is to map the ground around the lander: where the rocks are, where it's safe to drive, and where the interesting spots are that a scientist would want to look at later.
+Hi, I'm Ian Abcarius, presenting with Afaq Virk and Raiqah Islam. This is our final results presentation on difference-reward MAPPO for credit assignment in cooperative lunar mapping.
 
-**2. `open-2`** — Ian · about 14 s
+**2. `open-1`** — Ian · about 16 s
 
-That isn't science fiction. NASA's Jet Propulsion Laboratory has been building a team of small rovers like this, called CADRE, designed to explore together around a lander. That project was where ours started.
+Picture a lander on the Moon. A few rovers drive off it and spread out. Their job is to map the terrain around the lander: where the hazards are, where it is safe to drive, and where the points of interest are that scientists want to study.
 
-**3. `open-3`** — Ian · about 17 s
+**3. `open-2`** — Ian · about 13 s
 
-The tricky part isn't the driving. It's getting what you've found back home. A rover can only send its map to someone it has a clear line of sight to, and rocks and crater rims get in the way. So a rover can know a lot, and still not be able to tell anyone.
+This is close to a real mission. NASA's Jet Propulsion Laboratory built CADRE, a team of small rovers designed to explore together around a lander. That project was our starting point.
 
-**4. `open-4`** — Ian · about 29 s
+**4. `open-3`** — Ian · about 16 s
 
-Our project asked whether a team of rovers could learn, on their own, to explore and report well, and whether one particular way of rewarding them would help them learn better. This is our final report. We'll recap the world we built and the idea we wanted to test, show you how we tested it, and then go through what we found. Some of it is what we hoped for. The most important part isn't, and we think that part is worth just as much.
+The hard part is not driving. It is getting the map back to the lander. A rover can only transmit to someone with a clear line of sight, and rocks and crater rims block it. So a rover can hold a lot of information that nobody else has.
 
-## The world
+**5. `open-4`** — Ian · about 29 s
 
-**5. `world-1`** — Ian · about 37 s
+We asked two questions. Can a team of rovers learn to explore and report using multi-agent reinforcement learning? And does a specific reward design, difference rewards plus reward shaping, make that learning better? We'll recap the environment and the method, explain how we evaluated it, and then present the results. The first answer is yes. The second is no, and we'll show why that result matters just as much.
 
-Here's the world. It's a square patch of the Moon, cut into a grid of tiles. In the real experiments the grid is sixty-four tiles on each side; here we've zoomed in on a small corner so you can see what's going on. Some tiles are hazards, like big rocks, that a rover can't drive through. A few are points of interest: the spots scientists care about most. In the middle sits the lander, and the three rovers start right next to it. The lander is the team's mailbox. A tile only counts as mapped once the lander knows about it.
+## The environment
 
-**6. `world-2`** — Ian · about 16 s
+**6. `world-1`** — Ian · about 28 s
 
-Every tick, each rover does exactly one thing. It can turn left, turn right, drive forward one tile, or stop and send what it knows. Driving into a rock, or into a teammate, just wastes the move.
+The environment is a square grid of terrain cells. Our experiments use sixty-four by sixty-four; this view zooms in on one corner. About fifteen percent of cells are hazards, which block both movement and line of sight. A few cells are points of interest, or POIs. The lander sits on a clear patch of ground, and three rovers start next to it. A cell only counts as mapped once the lander has it.
 
-**7. `world-3`** — Ian · about 12 s
+**7. `world-2`** — Ian · about 18 s
 
-As a rover drives, it sees a widening wedge of ground ahead of it. But it can't see through rocks. Anything hiding behind one stays dark until a rover drives around it.
+Time advances in discrete steps. At each step, every rover picks one of four actions: turn left, turn right, move forward one cell, or broadcast its map. Moving into a hazard or a teammate fails, but still uses the step.
 
-**8. `world-4`** — Ian · about 13 s
+**8. `world-3`** — Ian · about 11 s
 
-Each rover keeps its own map: everything it has seen, plus everything its teammates have sent it. Nobody shares a brain. What one rover knows, the others only find out by being told.
+Each rover observes a ninety-degree cone up to four cells ahead. Hazards block line of sight, so terrain behind a rock stays unknown until a rover goes around it.
 
-**9. `world-5`** — Ian · about 26 s
+**9. `world-4`** — Ian · about 13 s
 
-To tell someone, a rover has to stop and send, which costs it that turn. The message goes to everyone it has a clear line to: the lander, and any teammates in sight. And this is the part that makes the problem interesting. If a rover is behind a ridge and can't see the lander, it can still send to a teammate who can, and that teammate passes it on. That's a relay.
+Each rover keeps its own map: the cells it has observed, plus anything it has received from teammates. There is no shared memory. A rover only learns what others know through messages.
 
-**10. `world-6`** — Ian · about 17 s
+**10. `world-5`** — Ian · about 23 s
 
-Every mission lasts five hundred and twelve ticks. On the full-size map, that isn't enough time for three rovers to map everything; even a perfect sweep would run out of time. So the real question is how much of the map makes it home, and how soon.
+Broadcasting costs the rover its action for that step. The message reaches everyone with a clear line of sight: the lander, and any teammates in view. This is what makes the problem interesting. A rover behind a ridge can broadcast to a teammate who can see the lander, and that teammate forwards the map on its next broadcast. That is a relay.
 
-## Keeping score
+**11. `world-6`** — Ian · about 15 s
 
-**11. `score-1`** — Raiqah · about 32 s
+Each episode lasts five hundred and twelve steps. On a sixty-four by sixty-four map, that is not enough time for three rovers to map everything. So the question is how much of the map reaches the lander, and how quickly.
 
-That's how we keep score. We don't just look at what reaches the lander at the very end. We track, tick by tick, how much of the map the lander has, and we measure the area under that curve. A team that brings things home early fills the curve sooner, and scores higher than a team that sits on everything until the last minute. If the whole map were somehow at the lander from the very first tick, the score would be a hundred percent. In practice, good teams in our tests land at around fifty.
+## Evaluation metric
 
-**12. `score-2`** — Raiqah · about 21 s
+**12. `score-1`** — Raiqah · about 25 s
 
-This way of scoring came from the feedback on our proposal, and it was a good call. At full size, a team almost never maps everything, so "how long until it's finished" doesn't tell you much. We still measure finishing time as well, but on a smaller map, thirty-two tiles across, where most teams do finish.
+Our main metric follows from that. At every step we record the fraction of the map that the lander has, and we take the area under that curve. We call it coverage AUC. A team that delivers early scores higher than one that delivers the same cells at the end. A hundred percent would mean the whole map was at the lander from the first step. Good teams in our tests reach about fifty.
 
-## How the rovers learn
+**13. `score-2`** — Raiqah · about 18 s
 
-**13. `learn-1`** — Afaq · about 21 s
+We adopted this metric from the feedback on our proposal. At full size, teams almost never map everything, so time to completion is not informative there. We still report completion, on smaller thirty-two by thirty-two maps, where most teams do finish.
 
-So how does a rover learn to do any of this? Each rover runs a small neural network, a kind of brain, that looks at its map and picks the next move. All three rovers share the same brain, but each one uses it from wherever it's standing. At the start, the brain knows nothing, so the rovers just wander.
+## Learning method
 
-**14. `learn-2`** — Afaq · about 20 s
+**14. `learn-1`** — Afaq · about 23 s
 
-Then we let them practise. Thousands of missions, on a pool of a thousand practice maps. After each batch, we nudge the brain toward the choices that led to higher scores, and away from the ones that didn't. That's reinforcement learning: learning by trial and error, guided by a score.
+We train the rovers with MAPPO, multi-agent proximal policy optimization. Every rover runs the same policy network, called the actor, with shared weights. It takes features of that rover's own map and outputs a probability for each of the four actions. At the start of training the weights are random, so the rovers effectively wander.
 
-**15. `learn-3`** — Afaq · about 24 s
+**15. `learn-2`** — Afaq · about 15 s
 
-During practice there's also a coach. The coach sees everything: the true map, where every rover is, and what each one knows. Its job is to judge how good a situation is, so the rovers can tell a smart move from a lucky one. But the coach only exists in practice. On a real mission, each rover has nothing but its own map to go on.
+Training runs thousands of episodes on a pool of about a thousand training maps. After each batch of experience, PPO updates the policy toward actions that led to more reward than expected, and away from actions that led to less.
 
-**16. `learn-4`** — Afaq · about 13 s
+**16. `learn-3`** — Afaq · about 27 s
 
-We also give each rover a few hints: suggestions from simple path planners about where the nearest unexplored ground is. A rover can follow a hint or ignore it. It's never told what to do.
+During training, a centralized critic estimates how good each situation is. It has privileged information: the true map, every rover's position, and what each rover knows. That helps the actor tell a good action from a lucky one. At test time the critic is gone, and each rover acts on its own map alone. This is the standard setup of centralized training with decentralized execution.
 
-## The idea we tested
+**17. `learn-4`** — Afaq · about 13 s
 
-**17. `idea-1`** — Afaq · about 27 s
+The actor also receives suggestions from three simple frontier planners, which point toward the nearest unexplored cells. These are inputs, not commands: the policy learns how much weight to give them.
 
-Now, the idea we set out to test. It's about credit. When the whole team shares one score, every rover gets the same reward for every tile that reaches the lander, no matter who found it. The rover that discovered a whole new valley and the rover that spent the mission turning in circles get the same pat on the back. In principle, that makes it hard for each rover to work out which of its own choices actually helped.
+**18. `learn-5`** — Afaq · about 37 s
 
-**18. `idea-2`** — Afaq · about 19 s
+Here are the details. The actor is a two-layer MLP with sixty-four units per layer. Its input is ninety-six summary features of the rover's own map, plus the planner suggestions. The critic adds forty-six privileged features and uses two layers of a hundred and twenty-eight units. Training uses standard PPO: clipping at zero point two, generalized advantage estimation, sixty-four episodes in parallel, and eight point four million environment steps per run. Later, we also test a convolutional version of the actor.
 
-So we proposed two changes. The first is personal credit. Each rover is paid for the part of the team's score that would disappear if it weren't there. If you delivered something nobody else would have, you get the credit. If a teammate would have brought it home anyway, you don't.
+## Hypothesis: difference rewards and shaping
 
-**19. `idea-3`** — Afaq · about 23 s
+**19. `idea-1`** — Afaq · about 25 s
 
-The second change is about timing. Normally a rover is only rewarded when its map actually reaches the lander, which can be long after the moment it found something. So we added a small bonus at the moment of discovery. It's paid back later, when that ground is delivered, so the total never changes. The reward just arrives sooner.
+Now the hypothesis we tested. It is about credit assignment. With a shared team reward, every rover gets the same reward for every cell that reaches the lander, no matter which rover found it. A rover that explored a new region and a rover that turned in circles receive identical feedback. In principle, that makes it hard for each rover to learn which of its own actions helped.
 
-**20. `idea-4`** — Afaq · about 15 s
+**20. `idea-2`** — Afaq · about 23 s
 
-We expected these two changes to help the team learn faster and do better: rovers spreading out instead of mapping the same ground twice, sends at better moments, more of the map home sooner, and an edge that grows as the team gets bigger.
+We proposed two changes. The first is difference rewards. A rover's difference reward is the team reward, minus the team reward the lander would have received if that rover's observations and messages were removed. If a rover delivered something nobody else would have, it gets the credit. If a teammate would have delivered it anyway, it does not.
 
-## What the feedback changed
+**21. `idea-3`** — Afaq · about 28 s
 
-**21. `feedback-1`** — Raiqah · about 26 s
+The second change addresses delay. A rover is normally rewarded only when its map reaches the lander, which can be long after the discovery. Potential-based reward shaping adds a reward at the moment of discovery, and takes it back when those cells are delivered. Over a full episode, the shaping terms add up to a constant, so in theory the optimal policy does not change. The reward simply arrives earlier.
 
-Before we started, the feedback on our proposal changed the experiment in a few important ways. The first was the baseline. We'd planned to compare against a flat reward: one point per tile delivered. But that changes two things at once. So our main comparison is now against the very same learning setup with one shared team score, and the flat reward stays as an extra comparison.
+**22. `idea-formula`** — Afaq · about 25 s
 
-**22. `feedback-2`** — Raiqah · about 13 s
+Written out, the team reward pays for each cell that reaches the lander: one point, a small bonus for arriving early, five extra points for a point of interest, and a bonus for completing the map. The flat reward is simply one point per delivered cell. Our method gives each rover a quarter of the team reward, plus three quarters of its difference reward, plus the shaping term.
 
-The second was sending. We'd planned for a rover to pick who to send to. But receiving costs nothing, so sending to everyone in reach is never worse. Now every send is a broadcast.
+**23. `idea-4`** — Afaq · about 13 s
 
-**23. `feedback-3`** — Raiqah · about 27 s
+We predicted that this combination would make rovers spread out instead of mapping the same cells, time their broadcasts better, and deliver more of the map sooner, and that the advantage would grow with team size.
 
-The third was the discovery bonus. The way we first wrote it, a rover would actually lose points when it relayed its map to a teammate, which is exactly the behaviour we wanted to encourage. We switched to the fix the feedback suggested: the bonus only shrinks when ground actually reaches the lander. And we removed everything that tied the brain to exactly three rovers, so we could test the same brain with two, four or five.
+## Changes since the proposal
 
-## How we tested it
+**24. `feedback-1`** — Raiqah · about 26 s
 
-**24. `test-1`** — Raiqah · about 20 s
+The feedback on our proposal changed the experiment in a few ways. First, the baseline. We had planned to compare against a flat reward of one point per delivered cell. But that changes two things at once: the credit assignment and the objective. So our main baseline is now the same MAPPO setup with the shared team reward. The flat reward remains as a secondary comparison.
 
-Then we tested it, and we tried hard to make the test fair, including against ourselves. Every learning setup was trained five separate times, from scratch, for about eight million steps of practice each. From each run we kept the version that did best on a separate set of check maps it never practised on.
+**25. `feedback-2`** — Raiqah · about 15 s
 
-**25. `test-2`** — Raiqah · about 28 s
+Second, communication. We had planned for rovers to choose a recipient. But receiving a map costs nothing, so sending to everyone in range is never worse. Every message is now a broadcast.
 
-The final scores come from fresh maps, generated only after we had locked our plan. Before any of them existed, we wrote down every comparison we'd make, and which way we expected each one to go, and committed it to our repository. The maps were then generated from a public random number that was published after that commit. So there was no way for us to choose maps, or training runs, that happened to suit our idea.
+**26. `feedback-3`** — Raiqah · about 27 s
 
-**26. `test-3`** — Raiqah · about 12 s
+Third, the shaping term. As we first wrote it, a rover lost reward when it passed its map to a teammate, which is exactly the behaviour we wanted to encourage. We adopted the suggested fix: the potential only drops when cells reach the lander. Finally, we removed everything that tied the network to exactly three rovers, so the same policy can be tested with two, four or five.
 
-Every result comes with a range: how far it might move if we'd drawn different maps or trained different runs. When that range doesn't include zero, we treat the difference as real.
+## Experimental protocol
 
-**27. `test-4`** — Raiqah · about 20 s
+**27. `test-1`** — Raiqah · about 14 s
 
-We also compared against strategies written by hand. The first is the relay strategy from our proposal. Head for the nearest unexplored ground. Send home when you can see the lander, or pass to a teammate who's closer to it when you can't. And when you're carrying too much, drive back.
+Each configuration was trained with five random seeds, from scratch, for eight point four million environment steps. From each run, we kept the checkpoint that scored best on a separate set of validation maps.
 
-**28. `test-5`** — Raiqah · about 20 s
+**28. `test-2`** — Raiqah · about 24 s
 
-The second is the strongest hand-written rule we could find, tuned by a computer search through tens of thousands of variations. That one is a much tougher opponent. Everything you'll see from here on comes from the locked-in tests, and the missions we replay are real test missions, on a map picked by a fixed rule.
+The test maps were generated only after we pre-registered our analysis. Before any test map existed, we committed every comparison we would make, and the direction we predicted for each, to our repository. The maps were then generated from a public randomness beacon published after that commit. That rules out choosing maps or seeds that happen to favour our method.
 
-## Result one: learning works
+**29. `test-3`** — Raiqah · about 13 s
 
-**29. `result1-1`** — Raiqah · about 17 s
+Every comparison is reported with a ninety-five percent confidence interval, bootstrapped over both test maps and training seeds. If the interval excludes zero, we treat the difference as real.
 
-So, the first question: can rovers learn this at all? Here's a real test mission. On the left, our hand-written relay strategy. On the right, a team that learned. Same map, same starting positions.
+**30. `test-4`** — Raiqah · about 22 s
 
-**30. `result1-2`** — Raiqah · about 16 s
+We also compare against two hand-coded baselines. The first is the relay heuristic from our proposal. Each rover moves toward the nearest unexplored cell. It broadcasts when it can see the lander, or when it can reach a teammate who is closer to the lander. When it holds too many undelivered cells, it drives back.
 
-Watch how quickly the learned rovers split up, each heading off in its own direction, and watch the flashes: those are sends. The lit-up ground is the lander's map. The learned team reports home often, so its map keeps growing the whole way through.
+**31. `test-5`** — Raiqah · about 19 s
 
-**31. `result1-3`** — Raiqah · about 24 s
+The second is a tuned heuristic: the best hand-coded rule we found by searching tens of thousands of parameter settings. It is a much stronger baseline. All results from here on come from the pre-registered test set, and every replay is a real test episode, on a map chosen by a fixed rule.
 
-Across all two hundred and fifty-six test maps, the relay strategy scores about thirty-five. Our method scores fifty-one. That's a gap of sixteen points, and every one of the five training runs beats it. On the small map, where we can measure finishing, the learned team finishes ninety-one percent of maps, against eighty-two for the relay strategy.
+## Result 1: learning beats the relay heuristic
 
-**32. `result1-4`** — Raiqah · about 18 s
+**32. `result1-0`** — Raiqah · about 39 s
 
-And it holds everywhere we looked: maps crowded with rocks, nearly empty maps, smaller maps, bigger maps, two rovers, five rovers. In every one, the learned team beats the relay strategy, usually by ten to seventeen points.
+First, does learning work at all? These are the training curves: coverage AUC on the validation maps every half million steps, averaged over five seeds, with one standard deviation shaded. The untrained policy scores about twenty-seven. After half a million steps, every reward is in the high forties, and all three keep improving slowly. For the first two million steps, the three rewards are hard to tell apart. After that, our method, in blue, levels off near fifty-one, while the shared and flat rewards reach about fifty-three.
 
-## What the learned rovers actually do
+**33. `result1-1`** — Raiqah · about 12 s
 
-**33. `behave-1`** — Ian · about 8 s
+Here is one test episode. On the left, the relay heuristic. On the right, MAPPO with our reward. Same map, same starting positions.
 
-So what are the learned rovers actually doing differently? Three things stand out when you watch them, and the numbers back them up.
+**34. `result1-2`** — Raiqah · about 16 s
 
-**34. `behave-2`** — Ian · about 20 s
+The learned rovers split up quickly, each heading in a different direction. The flashes are broadcasts, and the highlighted cells are the lander's map. The learned team reports often, so the lander's map grows steadily throughout the episode.
 
-First, they talk a lot. A learned team sends about a hundred and thirty times per mission, roughly twice as often as our relay strategy. Not every send carries something new, about three out of four do, but the lander's map keeps growing the whole time, instead of in big, late jumps.
+**35. `result1-3`** — Raiqah · about 24 s
 
-**35. `behave-3`** — Ian · about 20 s
+Across all two hundred and fifty-six test maps, the relay heuristic reaches a coverage AUC of about thirty-five. MAPPO reaches fifty-one, a gap of sixteen points, and all five seeds beat the heuristic. On the thirty-two by thirty-two maps, the learned team completes ninety-one percent of episodes, against eighty-two percent for the heuristic.
 
-Second, they lean on each other. Nearly half of everything that reaches the lander gets there through a teammate relay. For the relay strategy, which was designed around relaying, it's under a third. And when we took relaying away, that half didn't just find another way home. The score dropped.
+**36. `result1-4`** — Raiqah · about 15 s
 
-**36. `behave-4`** — Ian · about 26 s
+The advantage holds in every test setting: denser and sparser hazards, smaller and larger maps, and teams of two to five rovers. In each one, MAPPO beats the relay heuristic, by ten to seventeen points.
 
-Third, and this one surprised us, they don't avoid each other's ground much better than the relay strategy does. About half of the ground they see is seen by more than one rover. The best hand-written rule keeps that down to about a third. So the learned teams win mostly by reporting early and often, not by dividing up the map more cleverly. That's also a hint about where there's still room to improve.
+## Learned behaviour
 
-## Result two: the idea we proposed
+**37. `behave-1`** — Ian · about 8 s
 
-**37. `result2-1`** — Afaq · about 12 s
+So what do the learned policies do differently? Three patterns stand out, and the episode statistics confirm them.
 
-Now the question we actually set out to answer. Does personal credit, together with the discovery bonus, help a team learn better than one shared score? It doesn't.
+**38. `behave-2`** — Ian · about 20 s
 
-**38. `result2-2`** — Afaq · about 23 s
+First, they broadcast a lot: about a hundred and thirty times per episode, roughly twice as often as the relay heuristic. About three out of four broadcasts carry new cells. As a result, the lander's map grows continuously, instead of in large, late jumps.
 
-With one shared team score, the learned team scores fifty-three point four. With a flat point per tile, fifty-three point seven. With our method, fifty-one point three. That's about two points worse than either, and the ranges are nowhere near zero. All five of our method's training runs came in below both of the other averages.
+**39. `behave-3`** — Ian · about 22 s
 
-**39. `result2-3`** — Afaq · about 14 s
+Second, they rely on relays. Nearly half of all cells that reach the lander arrive through a teammate. For the relay heuristic, which was designed around relaying, it is under a third. And when we trained without relays, the rovers did not find another way to deliver those cells. Coverage AUC dropped.
 
-On the small map it's the same story. With one shared score, the team finished ninety-five percent of maps. With our method, ninety-one percent, and on average its missions ran about thirty ticks longer.
+**40. `behave-4`** — Ian · about 26 s
 
-**40. `result2-4`** — Afaq · about 10 s
+Third, and this surprised us, the learned rovers do not divide the map much better than the relay heuristic. About half of the observed cells are seen by more than one rover. We call this overlap. The tuned heuristic keeps overlap to about a third. So the learned teams win mainly by reporting early and often, not by a better division of labour. That is where we see the most room for improvement.
 
-To find out which part was responsible, we trained all four combinations: with and without personal credit, and with and without the discovery bonus.
+## Result 2: difference rewards did not help
 
-**41. `result2-5`** — Afaq · about 18 s
+**41. `result2-1`** — Afaq · about 8 s
 
-The discovery bonus made no measurable difference to anything. Personal credit was the part that mattered, and it hurt. Teams trained with it finished fewer maps, took longer, and, the opposite of what we predicted, mapped more of the same ground twice.
+Now the main research question. Do difference rewards with shaping outperform the shared team reward? They do not.
 
-**42. `result2-6`** — Afaq · about 15 s
+**42. `result2-2`** — Afaq · about 23 s
 
-We also expected personal credit to matter more as the team grew. That went the other way too. Tested with two rovers, the gap is too small to call. With five, our method is more than three points behind.
+With the shared team reward, MAPPO reaches a coverage AUC of fifty-three point four. With the flat reward, fifty-three point seven. With our method, fifty-one point three. That is about two points worse than either, and both confidence intervals exclude zero. All five seeds of our method scored below both baseline means.
 
-**43. `result2-7`** — Afaq · about 21 s
+**43. `result2-3`** — Afaq · about 16 s
 
-So that's a clear answer, and it's the opposite of our prediction. We don't know for certain why. Our best guess is that the coach already does most of the work. Because it sees the whole situation during practice, one shared score isn't nearly as confusing as we thought it would be, and the personal score mostly adds noise.
+The thirty-two by thirty-two maps show the same pattern. With the shared reward, teams completed ninety-five percent of episodes. With our method, ninety-one percent, and episodes took about thirty steps longer on average.
 
-**44. `result2-8`** — Afaq · about 23 s
+**44. `result2-4`** — Afaq · about 9 s
 
-There's a lesson about testing here, too. In our earlier, shorter experiments, about a million steps of practice with a simpler setup, personal credit actually looked like it helped. With eight times more practice and a stronger learning setup, that advantage disappeared, and then reversed. A short pilot can point you the wrong way.
+To find which component was responsible, we ran the full two-by-two ablation: difference rewards on or off, and shaping on or off.
 
-## Result three: what did matter
+**45. `result2-5`** — Afaq · about 17 s
 
-**45. `result3-1`** — Ian · about 19 s
+Shaping had no measurable effect on any metric. Difference rewards were the component that mattered, and they hurt. With them, teams completed fewer episodes, took longer, and, contrary to our prediction, had more overlap.
 
-So if personal credit isn't what makes a team good, what is? The first thing is communication. When we only let rovers send straight to the lander, with no relaying through teammates, scores dropped by more than two points, and the rovers mapped the same ground twice far more often.
+**46. `result2-6`** — Afaq · about 15 s
 
-**46. `result3-2`** — Ian · about 29 s
+We also predicted that difference rewards would matter more as the team grew. The opposite happened. With two rovers, the difference is too small to call. With five, our method is more than three points behind.
 
-We also checked whether the learned rovers actually use what they hear. We took trained teams and, at test time only, hid incoming maps from their brains. The maps still got passed along; the rovers just couldn't read them. Scores dropped by about two points. When we switched relaying off entirely, they dropped by about six. These rovers really do listen to each other, and they depend on each other to carry messages home.
+**47. `result2-7`** — Afaq · about 25 s
 
-**47. `result3-3`** — Afaq · about 17 s
+So the answer is clear, and it is the opposite of our prediction. We cannot say for certain why. Our best explanation is the centralized critic. Because it sees the full state during training, it already gives each rover a good estimate of how its actions affect the team. The shared reward is less noisy than we expected, and the difference reward may mostly add noise.
 
-The second thing is memory. Our rovers carry a map of everything they and their teammates have seen. We tried replacing it with only what a rover can see right now, plus a learned short-term memory. On the small map, that version scored five points lower.
+**48. `result2-8`** — Afaq · about 27 s
 
-**48. `result3-4`** — Afaq · about 17 s
+There is also a lesson about experimental design. In an earlier pilot, with about one million training steps and a simpler training setup, difference rewards appeared to help. With eight times more training and a stronger setup, that advantage disappeared, and then reversed. In the training curves, the gap only becomes clear in the second half of training. A short pilot can point in the wrong direction.
 
-The coach helps in a quieter way. Without it, teams scored about the same, but far more of their sends were wasted, carrying nothing new. With the coach, three out of four sends were useful. Without it, barely more than half.
+## Result 3: what did matter
 
-**49. `result3-5`** — Afaq · about 20 s
+**49. `result3-1`** — Ian · about 18 s
 
-And how much is perfect timing worth? We tried giving rovers free, automatic sending to everyone in reach, every single tick, so nobody ever has to stop to send. Those teams finished about fifty ticks sooner on average. So deciding when to send still costs the learned rovers real time.
+So if credit assignment is not what makes a team good, what is? The first factor is communication. When rovers could only transmit directly to the lander, with no relays, coverage AUC dropped by more than two points, and overlap rose sharply.
 
-**50. `result3-6`** — Afaq · about 17 s
+**50. `result3-2`** — Ian · about 29 s
 
-The biggest single improvement came from how a rover reads its map. Our proposal described a small image-reading network: the rover looks at a close-up of the ground around it, plus a zoomed-out view of the whole map, a bit like a driver glancing between the road and a mini-map.
+We also tested whether trained policies actually use the maps they receive. At test time only, we hid received map information from the actor's input. The messages were still forwarded; the policy just could not see them. Coverage AUC dropped by one and a half to three points. Disabling relays at test time cost about six points. So the policies do use received information, and they depend on relays to deliver it.
 
-**51. `result3-7`** — Afaq · about 13 s
+**51. `result3-3`** — Afaq · about 18 s
 
-With that, the same method scored fifty-five point six, four points higher than the simpler brain, and better on every kind of map we tried. It was the best team in our main round of tests.
+The second factor is memory. The actor's input summarizes everything the rover has observed or received. We replaced it with only the current field of view, plus a recurrent GRU memory. On the thirty-two by thirty-two maps, that version scored five points lower.
 
-## A second round of tests
+**52. `result3-4`** — Afaq · about 24 s
 
-**52. `add-1`** — Raiqah · about 11 s
+The centralized critic matters in a less obvious way. When we removed its privileged inputs, which gives independent PPO, or IPPO, coverage AUC was about the same, but far more broadcasts were wasted. With the centralized critic, about three quarters of broadcasts carried new cells. With IPPO, just over half.
 
-That left three fair questions, and our proposal had actually planned for all three, so we ran them as a second round of locked-in tests, in exactly the same way.
+**53. `result3-5`** — Afaq · about 23 s
 
-**53. `add-2`** — Raiqah · about 27 s
+How much is better broadcast timing worth? We tested an upper bound: free, automatic broadcasts to everyone in range at every step, so rovers never spend an action on communication. Those teams completed episodes about fifty steps sooner on average. So deciding when to broadcast still costs the learned rovers real time.
 
-First, we'd never tuned how much personal credit to mix in. Our proposal said we'd try mixing in half, three quarters, or all of it, and keep whichever did best on the check maps. Half did best on the check maps, and on the test maps it beat three quarters by about a point. But it still came in about a point below one shared score. The less personal credit we mixed in, the better the team did.
+**54. `result3-6`** — Afaq · about 17 s
 
-**54. `add-3`** — Raiqah · about 38 s
+The largest single improvement came from the network architecture. Our proposal described a convolutional actor. It processes two images of the rover's own map: a seventeen by seventeen crop around the rover, and a sixteen by sixteen summary of the whole map.
 
-Second, the image-reading brain had only been trained with our method. A fair comparison needs the same brain on both sides, so we trained it with one shared score, and with the flat reward, too. The image-reading brain helped every reward, by three to four points. But with the same brain on both sides, one shared score still beat personal credit by about a point, the flat reward beat it by a little more, and the gap grew with bigger teams. The best teams in the whole study turned out to be the image-reading brain with a shared score or a flat point per tile, at about fifty-seven.
+**55. `result3-7`** — Afaq · about 13 s
 
-**55. `add-4`** — Raiqah · about 28 s
+With the CNN actor, our method reached fifty-five point six, four points above the MLP actor, and it improved in every test setting. It was the best configuration in the main study.
 
-Third, our proposal said that if credit assignment didn't help at this scale, we'd repeat the comparison with a bigger team. So we trained both versions with five rovers from the very start. With five rovers, personal credit did make the rovers overlap a little less, which is the one prediction of ours that held up in this round. But the team still scored nearly three points lower, and the gap was no smaller than with three rovers.
+## Follow-up experiments
 
-## Against the best hand-written rule
+**56. `add-1`** — Raiqah · about 10 s
 
-**56. `hand-1`** — Raiqah · about 18 s
+That left three fair questions. Our proposal had planned for all three, so we ran them as a second pre-registered study, with the same protocol.
 
-Last comparison: the image-reading teams against the strongest hand-written rule. Here's one of them on our replay map, where the hand-written rule actually comes out ahead. Single missions vary a lot, which is exactly why every result in this talk comes from hundreds of maps.
+**57. `add-2`** — Raiqah · about 27 s
 
-**57. `hand-2`** — Raiqah · about 39 s
+First, we had not tuned how much difference reward to mix in. Our proposal planned to try weights of one half, three quarters and one, and to select on the validation maps. A weight of one half was best on the validation maps, and on the test maps it beat three quarters by about a point. But it was still about a point below the shared reward. The lower the weight, the better the team performed.
 
-Averaged over all two hundred and fifty-six test maps, it's close, and it depends on what you care about. On our score, how much gets home and how soon, the best learned team, the image-reading brain with a flat point per tile, averages fifty-seven point three, against fifty-two point four for the hand-written rule. But by the end of the mission, the hand-written rule has delivered more: about eighty-nine percent of the map, against eighty-seven. The learned rovers report early and often. The hand-written rule is slower to report but more thorough. Which one you'd want depends on the mission.
+**58. `add-3`** — Raiqah · about 37 s
 
-## What we learned
+Second, the CNN actor had only been trained with our method. A fair comparison needs the same architecture on both sides, so we also trained it with the shared and flat rewards. The CNN actor improved every reward, by about four points. But with the same architecture on both sides, the shared reward still beat difference rewards by about a point, the flat reward beat them by a little more, and the gap grew with larger teams. The best configurations in the whole study were the CNN actor with the shared or flat reward, at about fifty-seven.
 
-**58. `end-1`** — Afaq · about 17 s
+**59. `add-4`** — Raiqah · about 27 s
 
-So, what did we learn? First, learning works here, and it works well. A team that learned from scratch beat our hand-written relay strategy on every kind of map we tried, and it holds its own against a rule that took tens of thousands of tries to tune.
+Third, our proposal said that if credit assignment did not help at this scale, we would repeat the comparison with a larger team. So we trained both rewards with five rovers from the start. With five rovers, difference rewards did reduce overlap slightly, the one prediction that held in this study. But coverage AUC was still almost three points lower, and the gap was no smaller than with three rovers.
 
-**59. `end-2`** — Afaq · about 19 s
+## Comparison with the tuned heuristic
 
-Second, the idea we proposed didn't help. Personal credit made learning slightly worse, and the discovery bonus did nothing we could measure. Even with the mix tuned, the image-reading brain on both sides, and a bigger team, one shared score came out ahead every time.
+**60. `hand-1`** — Raiqah · about 16 s
 
-**60. `end-3`** — Afaq · about 12 s
+Finally, the CNN policies against the tuned heuristic. Here is one test episode, where the heuristic comes out ahead. Single episodes vary a lot, which is why every result in this presentation is averaged over hundreds of maps.
 
-Third, what did matter was what the rovers could see and say: being able to relay through teammates, keeping a shared map in memory, and reading that map with the right kind of network.
+**61. `hand-2`** — Raiqah · about 36 s
 
-**61. `end-4`** — Afaq · about 11 s
+Averaged over all two hundred and fifty-six test maps, the comparison depends on the metric. On coverage AUC, the best learned policy, the CNN actor with the flat reward, reaches fifty-seven point three, against fifty-two point four for the tuned heuristic. But by the end of the episode, the heuristic has delivered more of the map: about eighty-nine percent, against eighty-seven. The learned policy reports early and often; the heuristic reports later but covers more. Which is better depends on the mission's priorities.
 
-And fourth, how you test matters. Our early, short experiments pointed one way. Longer, careful, locked-in tests pointed the other.
+## Conclusions and future work
 
-**62. `end-5`** — Afaq · about 21 s
+**62. `end-1`** — Afaq · about 15 s
 
-If we kept going, we'd add a radio range limit, so distance matters and not just line of sight, and try relay beacons that rovers could drop to stretch their reach. We'd also try longer missions on bigger maps, to see whether credit assignment finally starts to matter when the team is really large. Thanks for watching.
+To conclude. First, multi-agent reinforcement learning works well here. MAPPO trained from scratch beat our relay heuristic in every test setting, and it is competitive with a heuristic tuned over tens of thousands of settings.
+
+**63. `end-2`** — Afaq · about 18 s
+
+Second, our proposed reward did not help. Difference rewards made learning slightly worse, and shaping had no measurable effect. With a tuned weight, the CNN actor on both sides, and a five-rover team, the shared reward still came out ahead every time.
+
+**64. `end-3`** — Afaq · about 11 s
+
+Third, what mattered was what the rovers could observe and communicate: relaying through teammates, an accumulated map as input, and a convolutional actor to read it.
+
+**65. `end-4`** — Afaq · about 10 s
+
+Fourth, experimental design matters. Our short pilot pointed one way; the longer, pre-registered study pointed the other.
+
+**66. `end-5`** — Afaq · about 21 s
+
+For future work, we would add a radio range limit, so that distance matters and not just line of sight, and test relay beacons that rovers can deploy to extend their reach. We would also try longer episodes on larger maps, to see whether credit assignment starts to matter with much larger teams. Thank you for watching.

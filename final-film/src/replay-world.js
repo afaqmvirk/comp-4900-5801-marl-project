@@ -602,7 +602,7 @@ class ReplayView {
     place(this.landerTag, this.lander.position.clone().add(new THREE.Vector3(0, 1.9 * this.scale, 0)), 58 * units);
     this.rovers.forEach((rover, r) => place(this.roverTags[r], rover.root.position.clone().add(new THREE.Vector3(0, 1.2 * this.scale, 0)), 28 * units));
     const shown = Math.floor(t + 1e-6);
-    this.tickText.textContent = `tick ${shown} / ${m.horizon}`;
+    this.tickText.textContent = `step ${shown} / ${m.horizon}`;
     const coverage = m.coverageAt(t);
     this.scoreText.textContent = (coverage * 100).toFixed(1);
     const split = this.world.views.length > 1;

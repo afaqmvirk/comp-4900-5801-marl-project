@@ -33,12 +33,20 @@ try { world = new LunarCinema($('#world')); } catch (error) { console.error(erro
 // Replays: one ReplayWorld, reloaded when the shot's trace set changes.
 let replay = null, replayKey = '', traceIndex = null;
 const traceCache = new Map();
+// On-screen names for the replayed controllers, in the film's standard terms (the trace files keep their own labels).
+const LABELS = {'hand:relay64': 'Relay heuristic', 'hand:best64': 'Tuned heuristic', 'F-full': 'MAPPO · difference rewards + shaping',
+  'F-shared': 'MAPPO · shared team reward', 'F-cnn': 'MAPPO, CNN actor · difference rewards + shaping', 'F-lander': 'MAPPO · lander-only communication',
+  'hand:relay32': 'Relay heuristic (32 × 32)', 'S-full': 'MAPPO · difference rewards + shaping (32 × 32)', 'S-shared': 'MAPPO · shared team reward (32 × 32)'};
 async function traces(names) {
   if (!traceIndex) { const listing = await (await fetch(`${base}traces/index.json`)).json(); traceIndex = listing.traces || listing; }
   return Promise.all(names.map(async name => {
     const item = traceIndex.find(x => x.controller === name || x.controller === `hand:${name}` || x.id === name);
     if (!item) throw Error(`No trace for ${name}`);
-    if (!traceCache.has(item.file)) traceCache.set(item.file, await (await fetch(`${base}traces/${item.file}`)).json());
+    if (!traceCache.has(item.file)) {
+      const trace = await (await fetch(`${base}traces/${item.file}`)).json();
+      trace.label = LABELS[item.controller] || trace.label;
+      traceCache.set(item.file, trace);
+    }
     return traceCache.get(item.file);
   }));
 }
@@ -116,7 +124,7 @@ async function draw() {
     $('#panel').classList.add('on');
   }
   $('#shot-note').textContent = v.type === 'proposal' ? 'Illustration from our proposal · not a real run' :
-    v.type === 'replay' ? 'Real test mission, replayed tick by tick' : '';
+    v.type === 'replay' ? 'Real test episode, replayed step by step' : '';
   const section = [...edit.sections].reverse().find(s => clock >= s.start - .05);
   const st = clock - (section?.start ?? 0), show = section && section !== edit.sections[0];
   $('#section-title span').textContent = show ? section.title : '';

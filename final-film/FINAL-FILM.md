@@ -20,7 +20,7 @@ Run from this folder (`final-film/`); `PY` is `../research/.venv/Scripts/python.
 
 ## Recording your own voices
 
-`script/narration.md` lists 62 numbered takes with their ids and suggested speakers. To use your own recordings:
+`script/narration.md` lists 66 numbered takes with their ids and suggested speakers. To use your own recordings:
 
 1. Record each take as `<id>.wav` (or `.m4a`/`.mp3`), for example `open-1.wav`, and put them in one folder.
 2. Run `PY scripts/build_film.py --takes <folder>`.
