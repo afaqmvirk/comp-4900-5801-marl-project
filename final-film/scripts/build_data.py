@@ -4,7 +4,8 @@ Sources (research/ on branch fair-retest):
 - results/proposal/study/result.json, derived.json, episodes/std64/*.csv and maps/std64.npz (main study);
 - results/extension/credit/contrasts.csv (the earlier one-million-step credit study);
 - results/proposal/addendum/result.json, if the addendum has been analysed;
-- public/traces/*.json written by lunar.film_traces (delivered-coverage curves of the replayed missions).
+- results/proposal/addendum2/result.json, derived.json and episodes/ (the second addendum), if analysed;
+- public/traces/*.json written by lunar.film_traces and lunar.film_traces_long (the replayed missions).
 Run from final-film/ with the research virtualenv:  ../research/.venv/Scripts/python.exe scripts/build_data.py
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT.parent / "research"
 MAIN = RESEARCH / "results" / "proposal" / "study"
 ADD = RESEARCH / "results" / "proposal" / "addendum"
+ADD2 = RESEARCH / "results" / "proposal" / "addendum2"
 
 
 def contrast(rows, cid):
@@ -85,6 +87,70 @@ def curves():
     return out
 
 
+def column(path, col):
+    with path.open(newline="") as h:
+        return np.array([float(r[col]) for r in csv.DictReader(h)])
+
+
+def long_replay():
+    """The replayed 1,024-step episodes: when the team last saw a new target cell, and which cells it never saw."""
+    index = json.loads((ROOT / "public" / "traces" / "index.json").read_text())
+    out = {}
+    for item in index["traces"]:
+        if item.get("setting") != "std64long":
+            continue
+        tr = json.loads((ROOT / "public" / "traces" / item["file"]).read_text(encoding="utf-8"))
+        side, terrain, (lx, ly) = tr["side"], tr["terrain"], tr["lander"]
+        fixed = {ly * side + lx} | {y * side + x for x, y in tr["start"]["pos"]}
+        targets = {y * side + x for y in range(side) for x in range(side) if terrain[y][x] != 1} - fixed
+        if len(targets) != tr["targets"]:
+            raise ValueError(f"{item['id']}: target cells do not match the trace")
+        seen, last = set().union(*map(set, tr["initial_seen"])) & targets, 0
+        for f in tr["frames"]:
+            new = set().union(*map(set, f["seen"])) & targets
+            if new - seen:
+                last = f["t"]
+            seen |= new
+        end = tr["frames"][-1]
+        out[item["id"]] = {"controller": item["controller"], "map": item["map_index"], "last_new_cell": last,
+                           "steps": end["t"], "complete": bool(tr["metrics"]["complete"]),
+                           "coverage": round(100 * end["coverage"], 2), "targets": len(targets),
+                           "never_seen": sorted(targets - seen)}
+        out["terrain"] = "".join("".join(str(int(v)) for v in row) for row in terrain)
+    return out
+
+
+def addendum2():
+    a = json.loads((ADD2 / "result.json").read_text())
+    der, main_der = json.loads((ADD2 / "derived.json").read_text()), json.loads((MAIN / "derived.json").read_text())
+    rows = {r["id"]: r for r in a["contrasts"]}
+    ep = lambda setting, name: ADD2 / "episodes" / setting / f"{name}.csv"
+    seeds = {arm: [round(100 * float(column(ep(s, f"{arm}-{x}"), "coverage_auc").mean()), 3) for x in der["seeds"][arm]]
+             for arm, s in (("L-full", "std64"), ("L-shared", "std64"), ("H-full", "std64long"), ("H-shared", "std64long"))}
+    seeds |= {arm: [round(100 * float(column(MAIN / "episodes" / "std64" / f"{arm}-{x}.csv", "coverage_auc").mean()), 3)
+                    for x in main_der["seeds"][arm]] for arm in ("F-full", "F-shared")}
+    # Target cells per map (all non-hazard cells but the lander and the three start cells), to weight the
+    # per-map fractions in the episode files into cell counts.
+    targets = np.array([int((m != 1).sum()) - 4 for m in np.load(MAIN / "maps" / "std64.npz")["maps"]])
+    files = {"H-full": [f"H-full-{x}" for x in der["seeds"]["H-full"]], "H-shared": [f"H-shared-{x}" for x in der["seeds"]["H-shared"]],
+             "hand:best64": ["hand-best64"], "hand:relay64": ["hand-relay64"]}
+    finished, missing = {}, {}
+    for name, fs in files.items():
+        get = lambda col: np.stack([column(ep("std64long", f), col) for f in fs])
+        done, delivered, seen = get("complete"), (get("coverage") * targets).sum(), (get("seen") * targets).sum()
+        total = float(targets.sum() * len(fs))
+        finished[name] = [int(done.sum()), int(done.size)]
+        missing[name] = {"missing": round(100 * (total - delivered) / total, 3), "never_seen": round(100 * (total - seen) / total, 3),
+                         "seen_undelivered": round(100 * (seen - delivered) / total, 3)}
+    learned = [missing["H-full"], missing["H-shared"]]
+    return {"contrasts": {cid: contrast(rows, cid) for cid in rows},
+            "means": {s: {n: {k: round((1 if k in ("steps", "poi_time") else 100) * v, 3) for k, v in x.items() if k != "seed_sd_area"}
+                          for n, x in names.items()} for s, names in a["means"].items()},
+            "validation_curves": a["validation_curves"], "seed_auc": seeds, "finished": finished, "missing": missing,
+            "never_seen_share": round(100 * sum(m["never_seen"] for m in learned) / sum(m["missing"] for m in learned), 2),
+            "long_horizon": a["long_horizon"], "replay": long_replay()}
+
+
 def main():
     res = json.loads((MAIN / "result.json").read_text())
     rows = {r["id"]: r for r in res["contrasts"]}
@@ -118,6 +184,8 @@ def main():
                                               if k != "seed_sd_area"} for n, x in names.items()}
                                       for s, names in a["means"].items()},
                             "validation_curves": a["validation_curves"]}
+    if (ADD2 / "result.json").exists():
+        data["addendum2"] = addendum2()
     (ROOT / "src" / "final-data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     print("wrote src/final-data.json:", ", ".join(k for k in data), f"({len(data['curves'])} curves)")
 

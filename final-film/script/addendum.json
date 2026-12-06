@@ -1,6 +1,6 @@
 {
- "w-sentence": "Half did best on the check maps, and on the test maps it beat three quarters by about a point. But it still came in about a point below one shared score. The less personal credit we mixed in, the better the team did.",
- "cnn-sentence": "The image-reading brain helped every reward, by three to four points. But with the same brain on both sides, one shared score still beat personal credit by about a point, the flat reward beat it by a little more, and the gap grew with bigger teams. The best teams in the whole study turned out to be the image-reading brain with a shared score or a flat point per tile, at about fifty-seven.",
- "team5-sentence": "With five rovers, personal credit did make the rovers overlap a little less, which is the one prediction of ours that held up in this round. But the team still scored nearly three points lower, and the gap was no smaller than with three rovers.",
- "summary-sentence": "Even with the mix tuned, the image-reading brain on both sides, and a bigger team, one shared score came out ahead every time."
+ "w-sentence": "A weight of one half was best on the validation maps, and on the test maps it beat three quarters by about a point. But it was still about a point below the shared reward. The lower the weight, the better the team performed.",
+ "cnn-sentence": "The CNN actor improved every reward, by about four points. But with the same architecture on both sides, the shared reward still beat difference rewards by about a point, the flat reward beat them by a little more, and the gap grew with larger teams. The best configurations in the whole study were the CNN actor with the shared or flat reward, at about fifty-seven.",
+ "team5-sentence": "With five rovers, difference rewards did reduce overlap slightly, the one prediction that held in this study. But coverage AUC was still almost three points lower, and the gap was no smaller than with three rovers.",
+ "summary-sentence": "With a tuned weight, the CNN actor on both sides, a five-rover team, three times the training, and episodes twice as long, the shared reward still came out ahead every time."
 }
