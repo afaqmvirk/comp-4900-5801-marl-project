@@ -1,0 +1,46 @@
+[OK  ] addendum2_study verify passes -- frozen inputs verified
+[OK  ] independent re-hash of 24 code files and 28 inputs matches protocol.json -- mismatches: []
+[OK  ] protocol.json at HEAD is byte-identical to the freeze commit's
+[OK  ] protocol.json in the working tree equals the freeze commit's (line endings normalised)
+[OK  ] protocol.json parses identically
+[OK  ] e42b5d9 is the only commit (any ref) that adds protocol.json -- adds: ['e42b5d9160dd3bab77926c84f6f6a86e8bfd83b0']
+[OK  ] no later commit (any ref) modifies protocol.json -- touching commits: ['e42b5d9160dd3bab77926c84f6f6a86e8bfd83b0']
+[OK  ] derived.json names the freeze commit
+[OK  ] freeze commit is an ancestor of HEAD
+[NOTE] HEAD is on branch 'film/defence-slides' (b21ec4a); branches containing the freeze: ['film/defence-slides']; 'fair-retest' points at 9e8b496 and does NOT contain the freeze
+b21ec4a 2026-12-05T20:21:27-05:00 Revise the final film for the defence: standard terms and method slides
+  2a57a26 2026-12-05T19:41:43-05:00 Derive the second addendum's seeds from the freeze and beacon
+  e42b5d9 2026-12-05T19:31:21-05:00 Freeze the second addendum: longer training and longer missions
+  files in 2a57a26: 2; outside final-film/: ['research/results/proposal/addendum2/derived.json', 'research/results/proposal/addendum2/maps/std64.npz']
+  files in b21ec4a: 8; outside final-film/: []
+[OK  ] commit after the derivation (HEAD) touches only final-film/
+[OK  ] between the freeze and HEAD, research/ only gains derived.json and maps/std64.npz -- ['A\tresearch/results/proposal/addendum2/derived.json', 'A\tresearch/results/proposal/addendum2/maps/std64.npz']
+[OK  ] no tracked file under research/ is modified in the working tree
+[OK  ] derived.json in the working tree equals its committed version (2a57a26)
+[OK  ] maps/std64.npz in the working tree equals its committed version (2a57a26)
+[OK  ] protocol's round_time_utc = genesis + (round-1)*period -- 2026-12-06T00:41:00+00:00
+[OK  ] freeze commit (author and committer) time precedes the beacon round time -- commit 2026-12-06T00:31:21+00:00 vs round 2026-12-06T00:41:00+00:00 (lead 579 s)
+[OK  ] derivation commit is after the round was published -- 2026-12-06T00:41:43+00:00
+[OK  ] derived.json commit_time matches git
+[NOTE] reflog entry for the freeze: ['e42b5d9 HEAD@{2026-12-05 19:31:21 -0500}: commit: Freeze the second addendum: longer training and longer missions']. Git times are local and self-reported (branch is local only), so the ordering rests on git metadata, not on an external timestamp.
+  relay https://drand.cloudflare.com: failed (HTTPError: HTTP Error 403: Forbidden)
+[OK  ] chain info: genesis 1595431050, period 30 s, hash matches the protocol's chain -- scheme pedersen-bls-chained
+[OK  ] round 6702888 fetched from 2 relays -- https://api.drand.sh, https://api2.drand.sh
+[OK  ] relays agree on round and randomness
+[OK  ] randomness equals derived.json's -- b2c3f8c2d85d246bf937d94a3de03f28c7ae786635b2c10a4bfd9e09493e635b
+[OK  ] randomness = SHA-256(signature) (chained-scheme consistency)
+[NOTE] BLS signature itself not verified (no pairing library in the venv; nothing installed)
+[OK  ] re-derived learner seeds equal derived.json -- {"L-full": [4246439, 7175407, 7539191, 7747296, 8268551], "L-shared": [1473470, 4107219, 5138569, 7779812, 8413022], "H-full": [4177805, 4917756, 7140499, 7854256, 8435009], "H-shared": [1272342, 2121493, 3287254, 3648696, 8844267]}
+[OK  ] re-derived bootstrap seed equals derived.json -- 294451905
+[OK  ] sanity: a different beacon gives different seeds
+[OK  ] run folders are exactly the derived seeds -- {"L-full": [4246439, 7175407, 7539191, 7747296, 8268551], "L-shared": [1473470, 4107219, 5138569, 7779812, 8413022], "H-full": [4177805, 4917756, 7140499, 7854256, 8435009], "H-shared": [1272342, 2121493, 3287254, 3648696, 8844267]}
+[OK  ] no extra arm folders under runs/ -- []
+[OK  ] episode CSVs are exactly the 20 learned runs + 2 hand rules (22 files)
+[OK  ] draw seed equals the main study's -- 326595916
+[OK  ] derived beacon = protocol beacon
+[NOTE] addendum-2 seeds shared with the main study's seeds: []
+[OK  ] copied maps/std64.npz = main study's = frozen input hash -- c752a80700f37968de90d0a2c7df2691fc62cbd41901fdcf8cc4fdac39aa5bca
+  main derived.json std64 entry: {'split': 279556062, 'hazard_requested': 0.15, 'shape': [256, 64, 64], 'hazard_realized': 0.15098190307617188, 'sha256': 'c752a80700f37968de90d0a2c7df2691fc62cbd41901fdcf8cc4fdac39aa5bca'}
+[OK  ] copied map array equals the main study's (256 x 64 x 64)
+
+PROBLEMS: 0

@@ -1,0 +1,55 @@
+[OK  ] 256 distinct test maps
+[OK  ] test maps shared with data/train64.npz (1024 maps): 0
+[OK  ] test maps shared with data/val64.npz (48 maps): 0
+[OK  ] train64 and val64 are disjoint
+[OK  ] hand rules were tuned on train64/val64, not on test maps -- relay Q=48 tuned on data/val64.npz at 512 ticks; best64 searched on data/train64.npz at 512 ticks
+[NOTE] both hand rules were tuned for 512-tick missions and scored unchanged at 1024 (as the protocol states); LR-*/LB-*/LS-* compare a learner trained at 1024 with hand rules not re-tuned for it
+[OK  ] checkpoint selection used validation.csv on data/val64.npz only (every run; test stamps carry best.pt hashes)
+[OK  ] re-running the frozen horizon measurement on val64 reproduces horizon.json at all 5 lengths
+[OK  ] rule (shortest candidate with best64 finishing >= 90% of 48) gives 1024; best64 finished 45/48 at 1024
+[NOTE] the frozen module docstring describes a different rule ('90th-percentile finishing tick, rounded up to a multiple of 512') than the code and protocol implement (shortest candidate at which best64 finishes >= 90%)
+
+Leave-one-seed-out (drop one seed from the first arm, the second arm, or one from each; same map draws):
+contrast                          stored variants same label            point range        widest interval
+LT-coverage_auc             contradicted       35      35/35 [   -3.33,    -3.00] [   -3.76,    -2.39]
+[OK  ] LT-coverage_auc: label 'contradicted' survives every leave-one-seed-out variant
+LT-coverage                 contradicted       35      35/35 [   -4.53,    -3.64] [   -5.60,    -2.87]
+LT-poi_time                 contradicted       35      35/35 [  +14.73,   +17.13] [  +10.82,   +19.90]
+LT-overlap                     not shown       35      34/35 [   -0.78,    +1.82] [   -4.45,    +3.34]
+LT-useful_send_fraction     contradicted       35      33/35 [   -8.48,    -4.58] [  -11.51,    -0.39]
+LM-complete                    not shown       35      35/35 [   +0.00,    +0.00] [   +0.00,    +0.00]
+LM-steps                       not shown       35      35/35 [   +0.00,    +0.00] [   +0.00,    +0.00]
+LM-coverage_auc             contradicted       35      35/35 [   -2.63,    -2.31] [   -2.93,    -1.76]
+[OK  ] LM-coverage_auc: label 'contradicted' survives every leave-one-seed-out variant
+LM-coverage                 contradicted       35      35/35 [   -1.22,    -1.03] [   -1.44,    -0.79]
+LM-poi_time                 contradicted       35      35/35 [  +23.81,   +27.49] [  +17.29,   +31.21]
+LM-overlap                     not shown       35      29/35 [   +0.37,    +1.68] [   -1.24,    +2.94]
+LM-useful_send_fraction             held       35      31/35 [   +5.52,   +10.05] [   +0.18,   +13.50]
+LR-complete                 contradicted        5       5/5  [   -2.73,    -2.73] [   -4.69,    -0.78]
+LR-steps                    contradicted        5       5/5  [   +3.00,    +3.00] [   +0.79,    +5.79]
+LR-coverage_auc                     held        5       5/5  [  +16.97,   +17.25] [  +16.12,   +18.38]
+[OK  ] t-quantile helper matches tables (df 4: 2.776, df 8: 2.306)
+
+Seed-level checks for the headline area contrasts (one number per seed, 5 vs 5):
+  LT-coverage_auc: first [52.63, 52.84, 52.86, 52.54, 52.77] vs second [55.35, 55.28, 56.16, 56.3, 56.29]; difference -3.15 pp; exact two-sided permutation p = 0.0079 (minimum possible 0.0079); Welch 95% [-3.78, -2.51] (df 4.6); bootstrap [-3.68, -2.61]
+[OK  ] LT-coverage_auc: every first-arm seed is below every second-arm seed
+  LT-coverage_auc: maps 0-127 -3.22 pp, maps 128-255 -3.07 pp
+  LT-coverage_auc: first arm ahead on 14 of 256 maps (seed-averaged)
+  LM-coverage_auc: first [71.69, 72.68, 71.68, 71.57, 72.31] vs second [74.35, 74.48, 74.5, 74.42, 74.35]; difference -2.43 pp; exact two-sided permutation p = 0.0079 (minimum possible 0.0079); Welch 95% [-3.03, -1.84] (df 4.2); bootstrap [-2.88, -1.95]
+[OK  ] LM-coverage_auc: every first-arm seed is below every second-arm seed
+  LM-coverage_auc: maps 0-127 -2.42 pp, maps 128-255 -2.44 pp
+  LM-coverage_auc: first arm ahead on 16 of 256 maps (seed-averaged)
+
+Seed-level view of every labelled learned-vs-learned contrast (seed means, 5 vs 5; Welch 95% and exact permutation p). The protocol's label uses the crossed bootstrap; this is a robustness lens only.
+  LT-coverage_auc            -3.15  Welch [  -3.78,   -2.51] -> contradicted perm p 0.008 | bootstrap [  -3.68,   -2.61] -> contradicted
+  LT-coverage                -4.09  Welch [  -5.17,   -3.01] -> contradicted perm p 0.008 | bootstrap [  -5.04,   -3.16] -> contradicted
+  LT-poi_time               +15.78  Welch [ +11.90,  +19.66] -> contradicted perm p 0.008 | bootstrap [ +12.22,  +19.40] -> contradicted
+  LT-overlap                 +0.23  Welch [  -2.95,   +3.40] -> not shown    perm p 0.897 | bootstrap [  -2.50,   +2.67] -> not shown
+  LT-useful_send_fraction    -6.21  Welch [ -10.97,   -1.45] -> contradicted perm p 0.032 | bootstrap [  -9.47,   -2.59] -> contradicted
+  LM-coverage_auc            -2.43  Welch [  -3.03,   -1.84] -> contradicted perm p 0.008 | bootstrap [  -2.88,   -1.95] -> contradicted
+  LM-coverage                -1.12  Welch [  -1.34,   -0.90] -> contradicted perm p 0.008 | bootstrap [  -1.37,   -0.87] -> contradicted
+  LM-poi_time               +25.28  Welch [ +18.80,  +31.75] -> contradicted perm p 0.008 | bootstrap [ +19.58,  +30.82] -> contradicted
+  LM-overlap                 +0.99  Welch [  -0.52,   +2.51] -> not shown    perm p 0.159 | bootstrap [  -0.46,   +2.41] -> not shown
+  LM-useful_send_fraction    +7.33  Welch [  +2.08,  +12.58] -> held         perm p 0.016 | bootstrap [  +3.22,  +11.13] -> held
+
+PROBLEMS: 0

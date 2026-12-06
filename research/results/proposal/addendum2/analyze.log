@@ -1,0 +1,23 @@
+LT-coverage_auc            L-full        - L-shared       coverage_auc              -3.15 [-3.68, -2.61] CONTRADICTED
+LT-coverage                L-full        - L-shared       coverage                  -4.09 [-5.04, -3.16] CONTRADICTED
+LT-poi_time                L-full        - L-shared       poi_time                 +15.78 [+12.22, +19.40] CONTRADICTED
+LT-overlap                 L-full        - L-shared       overlap                   +0.23 [-2.50, +2.67] not shown
+LT-useful_send_fraction    L-full        - L-shared       useful_send_fraction      -6.21 [-9.47, -2.59] CONTRADICTED
+LT-gain-full               L-full        - main:F-full    coverage_auc              +1.43 [+0.98, +1.89] 
+LT-gain-shared             L-shared      - main:F-shared  coverage_auc              +2.52 [+1.85, +3.27] 
+LM-complete                H-full        - H-shared       complete                  +0.00 [+0.00, +0.00] not shown
+LM-steps                   H-full        - H-shared       steps                     +0.00 [+0.00, +0.00] not shown
+LM-coverage_auc            H-full        - H-shared       coverage_auc              -2.43 [-2.88, -1.95] CONTRADICTED
+LM-coverage                H-full        - H-shared       coverage                  -1.12 [-1.37, -0.87] CONTRADICTED
+LM-poi_time                H-full        - H-shared       poi_time                 +25.28 [+19.58, +30.82] CONTRADICTED
+LM-overlap                 H-full        - H-shared       overlap                   +0.99 [-0.46, +2.41] not shown
+LM-useful_send_fraction    H-full        - H-shared       useful_send_fraction      +7.33 [+3.22, +11.13] HELD
+LR-complete                H-full        - hand:relay64   complete                  -2.73 [-4.69, -0.78] CONTRADICTED
+LB-complete                H-full        - hand:best64    complete                 -94.92 [-97.27, -92.19] 
+LS-complete                H-shared      - hand:best64    complete                 -94.92 [-97.27, -92.19] 
+LR-steps                   H-full        - hand:relay64   steps                     +3.00 [+0.81, +5.82] CONTRADICTED
+LB-steps                   H-full        - hand:best64    steps                    +91.24 [+78.82, +104.47] 
+LS-steps                   H-shared      - hand:best64    steps                    +91.24 [+78.92, +104.15] 
+LR-coverage_auc            H-full        - hand:relay64   coverage_auc             +17.14 [+16.09, +18.29] HELD
+LB-coverage_auc            H-full        - hand:best64    coverage_auc              -2.01 [-2.59, -1.41] 
+LS-coverage_auc            H-shared      - hand:best64    coverage_auc              +0.42 [-0.00, +0.87] 
