@@ -1,0 +1,397 @@
+{
+  "study": "proposal-study second addendum",
+  "arms": {
+    "L-full": {
+      "trainer": "proposal_train",
+      "module": "lunar.proposal_train",
+      "args": [
+        "--variant",
+        "full",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "25165824",
+        "--eval-every",
+        "1048576"
+      ],
+      "settings": [
+        "std64"
+      ],
+      "description": "per-rover credit + shaping, three times the training, 512-tick missions",
+      "seeds": 5
+    },
+    "L-shared": {
+      "trainer": "proposal_train",
+      "module": "lunar.proposal_train",
+      "args": [
+        "--variant",
+        "shared",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "25165824",
+        "--eval-every",
+        "1048576"
+      ],
+      "settings": [
+        "std64"
+      ],
+      "description": "shared team score, three times the training, 512-tick missions",
+      "seeds": 5
+    },
+    "H-full": {
+      "trainer": "proposal_train",
+      "module": "lunar.proposal_train",
+      "args": [
+        "--variant",
+        "full",
+        "--horizon",
+        "1024",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "25165824",
+        "--eval-every",
+        "1048576"
+      ],
+      "settings": [
+        "std64long"
+      ],
+      "description": "per-rover credit + shaping, 1024-tick missions, three times the training",
+      "seeds": 5
+    },
+    "H-shared": {
+      "trainer": "proposal_train",
+      "module": "lunar.proposal_train",
+      "args": [
+        "--variant",
+        "shared",
+        "--horizon",
+        "1024",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "25165824",
+        "--eval-every",
+        "1048576"
+      ],
+      "settings": [
+        "std64long"
+      ],
+      "description": "shared team score, 1024-tick missions, three times the training",
+      "seeds": 5
+    }
+  },
+  "hands": {
+    "relay64": {
+      "kind": "relay",
+      "q": 48,
+      "settings": [
+        "std64long"
+      ],
+      "description": "the proposal's handwritten relay strategy (Q tuned at 512 ticks)"
+    },
+    "best64": {
+      "kind": "coord",
+      "spec": "results/advantage/hand/coordW512-final/selected.json",
+      "settings": [
+        "std64long"
+      ],
+      "description": "strongest hand rule from the learning-advantage study"
+    }
+  },
+  "settings": {
+    "std64": {
+      "suite": "std64",
+      "team": 3,
+      "horizon": 512
+    },
+    "std64long": {
+      "suite": "std64",
+      "team": 3,
+      "horizon": 1024
+    }
+  },
+  "contrasts": [
+    {
+      "id": "LT-coverage_auc",
+      "setting": "std64",
+      "first": "L-full",
+      "second": "L-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "three times the training: method vs shared score"
+    },
+    {
+      "id": "LT-coverage",
+      "setting": "std64",
+      "first": "L-full",
+      "second": "L-shared",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "three times the training: method vs shared score"
+    },
+    {
+      "id": "LT-poi_time",
+      "setting": "std64",
+      "first": "L-full",
+      "second": "L-shared",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "three times the training: method vs shared score"
+    },
+    {
+      "id": "LT-overlap",
+      "setting": "std64",
+      "first": "L-full",
+      "second": "L-shared",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "three times the training: method vs shared score"
+    },
+    {
+      "id": "LT-useful_send_fraction",
+      "setting": "std64",
+      "first": "L-full",
+      "second": "L-shared",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "three times the training: method vs shared score"
+    },
+    {
+      "id": "LT-gain-full",
+      "setting": "std64",
+      "first": "L-full",
+      "second": "main:F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "three times vs one times the training"
+    },
+    {
+      "id": "LT-gain-shared",
+      "setting": "std64",
+      "first": "L-shared",
+      "second": "main:F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "three times vs one times the training"
+    },
+    {
+      "id": "LM-complete",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "H-shared",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "long missions: method vs shared score"
+    },
+    {
+      "id": "LM-steps",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "H-shared",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "long missions: method vs shared score"
+    },
+    {
+      "id": "LM-coverage_auc",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "H-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "long missions: method vs shared score"
+    },
+    {
+      "id": "LM-coverage",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "H-shared",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "long missions: method vs shared score"
+    },
+    {
+      "id": "LM-poi_time",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "H-shared",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "long missions: method vs shared score"
+    },
+    {
+      "id": "LM-overlap",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "H-shared",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "long missions: method vs shared score"
+    },
+    {
+      "id": "LM-useful_send_fraction",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "H-shared",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "long missions: method vs shared score"
+    },
+    {
+      "id": "LR-complete",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "hand:relay64",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "long missions: method vs relay strategy"
+    },
+    {
+      "id": "LB-complete",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "hand:best64",
+      "metric": "complete",
+      "predicted_sign": null,
+      "note": "long missions: method vs best hand rule"
+    },
+    {
+      "id": "LS-complete",
+      "setting": "std64long",
+      "first": "H-shared",
+      "second": "hand:best64",
+      "metric": "complete",
+      "predicted_sign": null,
+      "note": "long missions: shared vs best hand rule"
+    },
+    {
+      "id": "LR-steps",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "hand:relay64",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "long missions: method vs relay strategy"
+    },
+    {
+      "id": "LB-steps",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "hand:best64",
+      "metric": "steps",
+      "predicted_sign": null,
+      "note": "long missions: method vs best hand rule"
+    },
+    {
+      "id": "LS-steps",
+      "setting": "std64long",
+      "first": "H-shared",
+      "second": "hand:best64",
+      "metric": "steps",
+      "predicted_sign": null,
+      "note": "long missions: shared vs best hand rule"
+    },
+    {
+      "id": "LR-coverage_auc",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "long missions: method vs relay strategy"
+    },
+    {
+      "id": "LB-coverage_auc",
+      "setting": "std64long",
+      "first": "H-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "long missions: method vs best hand rule"
+    },
+    {
+      "id": "LS-coverage_auc",
+      "setting": "std64long",
+      "first": "H-shared",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "long missions: shared vs best hand rule"
+    }
+  ],
+  "horizon": 512,
+  "long_horizon": 1024,
+  "bootstrap": 10000,
+  "beacon": {
+    "service": "drand mainnet",
+    "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "round": 6702888,
+    "round_time_utc": "2026-12-06T00:41:00Z"
+  },
+  "code_sha256": {
+    "lunar/proposal_study.py": "d4aad0df89911622833dcccb31c0f32f48a663252928ff6b7c9e464b6d9dce65",
+    "lunar/proposal_train.py": "d37a4f44ed632e384a05721ba6121221c4ab8f2ff7e1e3b2cd5004747599396e",
+    "lunar/advised.py": "83a8226cf579cae7e5a2598f535f02e493afaf28cea7a10e1d488f8eae73048b",
+    "lunar/advised2.py": "7c10cc0d5255cd35fc13148380e026f5870e714b9a52f6ce573bc77ded49d9b6",
+    "lunar/mapnet.py": "52a57201f76691fc7a4d50347704a25c0cedd5ee5f20df487dd5997b4989e3c7",
+    "lunar/env_maps.py": "6acf034dad5d6d91d9e29734a40b2d3bbc7b20024167045a41b01dac1a0f5bff",
+    "lunar/env_coord.py": "a12a38b34ca4150b989aaedc9ff90219a6aed1e4a3d1bfb7eac08bfe655abf70",
+    "lunar/learn.py": "f0ce545d44a4c3e6b85ee2b99c434db596fada727d560b23d965a9668fcc83e1",
+    "lunar/recurrent.py": "d6b116fac63ac5aa1229210d8c0c20fbdc8f6c011431bd2aab7a17c34aca1baa",
+    "lunar/evaluate.py": "fde532f0c55e3f264b85e155211d3017bcf5b4f243ffa7aaf1b47454fff8e824",
+    "lunar/env.py": "c1b5ffba250e112771c4cace5cbc2f744e0d753392ef3988191d3455670575d0",
+    "lunar/maps.py": "b2eaaeb1b3d1e6d60d0e19eb513eb56b0c888fe26d2aa2bcf3c339e38d42de91",
+    "lunar/advantage.py": "e43e367c5b6cd53f0ce5e3141bd29551cf87575fbc78bd7825801dabc11a5131",
+    "lunar/hand_coord.py": "83ce0b7f9420609cec65e0f077607d31266f12f7130052183b085b87f5535388",
+    "native/sim.cpp": "9cac62c567853655dbc81981cd7ed1536b67b7215e52717e2cac6ba49b7fa68a",
+    "native/sim.hpp": "9e663bd7c70a041907919159f65389f1fcfb2789ccc9eb29cb437c0d9461137f",
+    "native/features.cpp": "83f6bfbca0c6efe402f20019ab84e18c488d3d4438f57b6b90790853fbaf2e54",
+    "native/features.hpp": "9f4a209ce474cf2ad72494d40103c7e77d5f80e2c68616dd7f0102a2b0597307",
+    "native/bridge.cpp": "e3e922c9ef568368e98bc4e63886009363a5e4f5011e8651626221638708cefe",
+    "native/coord.cpp": "8fc9ea3ba650bc8c0675d882c6fb55ccaa17ca1fa59de960852ff048b902bbbd",
+    "native/coord.hpp": "17de36b72dd84f2a93446eb24d9dc4aefa999e7e375fd517f99c1cbc1be43bd8",
+    "native/bridge_coord.cpp": "0738a8681b30cf83d21a7ba3a99896c0aa65c1f32c043e6cdf67fb437d8d6fe9",
+    "native/bridge_maps.cpp": "06db46a847a22373f1a9f1bf14aa370261a74c58bbf3d9a77eeb758635fbcaf4",
+    "lunar/addendum2_study.py": "2b5e955556f06fac77bc0e9d21d4183d6f9cf913e740d0b6601517f5c0f77432"
+  },
+  "input_sha256": {
+    "results/proposal/study/episodes/std64/F-full-1215109.csv": "36084c8edb61c5db247373e9224d6e9374cc79ae1ca81088eaef3cc595392835",
+    "results/proposal/study/episodes/std64/F-full-1215109.json": "bcf8c12a7fe10980d7c3d6b03a33b20e05dcdbfa39debd1f32af4014bdf63052",
+    "results/proposal/study/episodes/std64/F-full-1878422.csv": "555e38af99cdef7d9b7dc572236c4e8def85b2404048a309a1ac4d82fbc2e2a7",
+    "results/proposal/study/episodes/std64/F-full-1878422.json": "b1de1abe78791722543837daa435896daabf13851b9f638c1b371fc60d5ff567",
+    "results/proposal/study/episodes/std64/F-full-3576877.csv": "89677728eb6b05793cfeff74c15b93b2c376d690b87593d959211c259c8fe045",
+    "results/proposal/study/episodes/std64/F-full-3576877.json": "a0c017f30b843135917dab542fe55725141861882f1d6c7730a5701ee669d27d",
+    "results/proposal/study/episodes/std64/F-full-4774786.csv": "6e3cb27d5b73d197c537e5848bf2133dc6a648b7a473d865e31ed0c22e003bd3",
+    "results/proposal/study/episodes/std64/F-full-4774786.json": "3e1700dac6fda39e110ad7de71941d73ce1c0ec6c0ba61b947f301007c620192",
+    "results/proposal/study/episodes/std64/F-full-5084006.csv": "1f256fc9a31c049a1926767a34594daf667b4f8440375f8dc7bf0c04d01dc6dd",
+    "results/proposal/study/episodes/std64/F-full-5084006.json": "f58d9e0fe6b4c19ee956a5531ea76599e63648955e6111d4a049ebde73a3cf33",
+    "results/proposal/study/episodes/std64/F-shared-1040971.csv": "9b30dcddd8bc743858a993a136658f81075598181013d09d0e0c1630853e5098",
+    "results/proposal/study/episodes/std64/F-shared-1040971.json": "097f31e89a70dc2a760ca3757e9a5640cdc93333a513e2066a5391492af82ce1",
+    "results/proposal/study/episodes/std64/F-shared-1762913.csv": "f0d13a6689b9c6237a59fff70dbef69fc11c3acfaaa6e87ef8ab123fa8969b4d",
+    "results/proposal/study/episodes/std64/F-shared-1762913.json": "cc0ec86526e011a6decd1425ba255d0b1bf1bdd6facd03743afe78c94fc99ff1",
+    "results/proposal/study/episodes/std64/F-shared-3267957.csv": "f1ccfede2e3a97ec0992afdcc1dabe9ddbcbc8d97f56af33c6d4e4b8c16e590b",
+    "results/proposal/study/episodes/std64/F-shared-3267957.json": "21f0c1ac452435b2ed905e9bdcf5e1d6dffa8d28bf16ae0f67e6cd4783b14e69",
+    "results/proposal/study/episodes/std64/F-shared-5488489.csv": "df388bccd4b065eb8e8486dd18f11139d3e48eb68a10958bbef2bdbd3795e3d9",
+    "results/proposal/study/episodes/std64/F-shared-5488489.json": "ae6b75ae2ca8ab09669e7f49e4af7cdaf3d69aad20908d3674ced30ab235451a",
+    "results/proposal/study/episodes/std64/F-shared-6458523.csv": "c2200cecc83ff485c7156d75cdef00482d5b69884ddd654efd9559204531c886",
+    "results/proposal/study/episodes/std64/F-shared-6458523.json": "ed84dca4ad1a488cf4b59516dfd1b76c0e372bc7acd17f8068f7a4868789dae5",
+    "results/proposal/study/maps/std64.npz": "c752a80700f37968de90d0a2c7df2691fc62cbd41901fdcf8cc4fdac39aa5bca",
+    "results/proposal/study/derived.json": "7bf3b6c89f41761f083b28d44b70fa8b6402145958980b4b3df40b0c1442d3e1",
+    "results/proposal/study/protocol.json": "8fff8dcdd4cbfacd063f6c83de6791ab1385ba1d4eb6c061eb786de011dcfbc1",
+    "data/train64.npz": "6aa6767d9c9e1640cfa819ccac1cae166bda89970d86d3d52f735461c31522cc",
+    "data/val64.npz": "2f636354eb820cd615fd29883de526f4db76b2b5ac16f19fe026aaaa0d8191b0",
+    "results/advantage/hand/coordW512-final/selected.json": "c463cd3d382cbc7a44a54921cdcd45d017589770198bc2816846e74a50b7698d",
+    "results/proposal/relay_q.json": "0b7c55d3e728d80e6fd706b79d7edc9ba47bf3698dac158a968d1902e6e92cd7",
+    "results/proposal/addendum2/horizon.json": "b2ea74d1c365b3e41591b895f7a63049d88143df8e60918c9cec17db99de5967"
+  }
+}
