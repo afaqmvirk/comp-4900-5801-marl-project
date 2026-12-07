@@ -10,10 +10,12 @@
   ],
   "rewrites": [
     { "source": "/prelim-video", "destination": "/prelim/prelim-video" },
-    { "source": "/final-video", "destination": "/prelim/final-video" }
+    { "source": "/final-video", "destination": "/prelim/final-video" },
+    { "source": "/final-slides", "destination": "/prelim/final-slides" }
   ],
   "headers": [
     { "source": "/prelim-video", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
-    { "source": "/final-video", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+    { "source": "/final-video", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/final-slides", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
   ]
 }

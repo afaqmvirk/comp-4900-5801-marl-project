@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030406" />
+    <meta name="description" content="The slides from the final results of our cooperative lunar mapping study." />
+    <title>Lunar mapping final slides</title>
+    <link rel="icon" type="image/svg+xml" href="/prelim/favicon.svg" />
+    <style>
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #030406; color-scheme: dark; }
+      main { position: fixed; inset: 0; touch-action: pinch-zoom; }
+      #slide { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+      .nav { position: absolute; top: 0; bottom: 0; width: 50%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .nav:focus-visible { outline: 2px solid #8ddcff; outline-offset: -6px; }
+      #prev { left: 0; }
+      #next { right: 0; }
+      #count { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); margin: 0;
+        font: 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #c8d3d0; opacity: .7; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <main aria-label="Lunar mapping final slides">
+      <img id="slide" alt="" draggable="false" />
+      <button class="nav" id="prev" type="button" aria-label="Previous slide"></button>
+      <button class="nav" id="next" type="button" aria-label="Next slide"></button>
+      <p id="count" aria-live="polite"></p>
+    </main>
+    <script>
+      const SLIDES = [["/prelim/images/final-slides/01.webp","Difference-Reward MAPPO for Credit Assignment in Cooperative Lunar Mapping. Afaq Virk, Ian Abcarius, Raiqah Islam. COMP 4900 / COMP 5801 final results, Carleton University, December 2026."],["/prelim/images/final-slides/02.webp","Illustration: Opening"],["/prelim/images/final-slides/03.webp","Photo: CADRE rovers and hardware in a JPL clean room"],["/prelim/images/final-slides/04.webp","Photo: Apollo 17 terrain"],["/prelim/images/final-slides/05.webp","Illustration: Opening"],["/prelim/images/final-slides/06.webp","Two research questions. Can MARL learn to explore and report as a team? Do difference rewards and shaping improve that learning?"],["/prelim/images/final-slides/07.webp","Replay of a real test episode: Opening"],["/prelim/images/final-slides/08.webp","Illustration: The environment"],["/prelim/images/final-slides/09.webp","Illustration: The environment"],["/prelim/images/final-slides/10.webp","Illustration: The environment"],["/prelim/images/final-slides/11.webp","Illustration: The environment"],["/prelim/images/final-slides/12.webp","Illustration: The environment"],["/prelim/images/final-slides/13.webp","Replay of a real test episode: The environment"],["/prelim/images/final-slides/14.webp","Chart: Evaluation metric"],["/prelim/images/final-slides/15.webp","Replay of a real test episode: Evaluation metric"],["/prelim/images/final-slides/16.webp","Chart: Learning method"],["/prelim/images/final-slides/17.webp","MAPPO. Multi-agent proximal policy optimization One actor network, shared by every rover Source: Yu et al., NeurIPS 2022"],["/prelim/images/final-slides/18.webp","Illustration: Learning method"],["/prelim/images/final-slides/19.webp","Illustration: Learning method"],["/prelim/images/final-slides/20.webp","Frontier-planner suggestions. Three planners suggest a move toward unexplored cells The policy learns how much weight to give them"],["/prelim/images/final-slides/21.webp","Chart: Learning method"],["/prelim/images/final-slides/22.webp","Illustration: Hypothesis: difference rewards and shaping"],["/prelim/images/final-slides/23.webp","Illustration: Hypothesis: difference rewards and shaping"],["/prelim/images/final-slides/24.webp","Illustration: Hypothesis: difference rewards and shaping"],["/prelim/images/final-slides/25.webp","Chart: Hypothesis: difference rewards and shaping"],["/prelim/images/final-slides/26.webp","Chart: Hypothesis: difference rewards and shaping"],["/prelim/images/final-slides/27.webp","Predictions from our proposal. Less overlap between rovers Better-timed broadcasts Higher coverage AUC A larger advantage with more rovers"],["/prelim/images/final-slides/28.webp","Changes since the proposal. 1. Main baseline: MAPPO with the shared team reward"],["/prelim/images/final-slides/29.webp","Chart: Changes since the proposal"],["/prelim/images/final-slides/30.webp","Illustration: Changes since the proposal"],["/prelim/images/final-slides/31.webp","Illustration: Changes since the proposal"],["/prelim/images/final-slides/32.webp","Chart: Changes since the proposal"],["/prelim/images/final-slides/33.webp","Chart: Experimental protocol"],["/prelim/images/final-slides/34.webp","Test maps, generated after pre-registration"],["/prelim/images/final-slides/35.webp","Chart: Experimental protocol"],["/prelim/images/final-slides/36.webp","Replay of a real test episode: Experimental protocol"],["/prelim/images/final-slides/37.webp","Replay of a real test episode: Experimental protocol"],["/prelim/images/final-slides/38.webp","Chart: Result 1: learning beats the relay heuristic"],["/prelim/images/final-slides/39.webp","Replay of a real test episode: Result 1: learning beats the relay heuristic"],["/prelim/images/final-slides/40.webp","Chart: Result 1: learning beats the relay heuristic"],["/prelim/images/final-slides/41.webp","Chart: Result 1: learning beats the relay heuristic"],["/prelim/images/final-slides/42.webp","Replay of a real test episode: Learned behaviour"],["/prelim/images/final-slides/43.webp","Chart: Learned behaviour"],["/prelim/images/final-slides/44.webp","Chart: Learned behaviour"],["/prelim/images/final-slides/45.webp","Chart: Learned behaviour"],["/prelim/images/final-slides/46.webp","Chart: Result 2: difference rewards did not help"],["/prelim/images/final-slides/47.webp","Chart: Result 2: difference rewards did not help"],["/prelim/images/final-slides/48.webp","Chart: Result 2: difference rewards did not help"],["/prelim/images/final-slides/49.webp","Chart: Result 2: difference rewards did not help"],["/prelim/images/final-slides/50.webp","A clear negative result. The opposite of our prediction"],["/prelim/images/final-slides/51.webp","Illustration: Result 2: difference rewards did not help"],["/prelim/images/final-slides/52.webp","Chart: Result 2: difference rewards did not help"],["/prelim/images/final-slides/53.webp","Chart: Result 2: difference rewards did not help"],["/prelim/images/final-slides/54.webp","Replay of a real test episode: Result 3: what did matter"],["/prelim/images/final-slides/55.webp","Chart: Result 3: what did matter"],["/prelim/images/final-slides/56.webp","Chart: Result 3: what did matter"],["/prelim/images/final-slides/57.webp","Chart: Result 3: what did matter"],["/prelim/images/final-slides/58.webp","Chart: Result 3: what did matter"],["/prelim/images/final-slides/59.webp","Chart: Result 3: what did matter"],["/prelim/images/final-slides/60.webp","Three follow-up questions. Was the difference-reward weight well chosen? Does the result hold with the CNN actor? Does it hold with a larger team?"],["/prelim/images/final-slides/61.webp","Chart: Follow-up experiments"],["/prelim/images/final-slides/62.webp","Chart: Follow-up experiments"],["/prelim/images/final-slides/63.webp","Chart: Follow-up experiments"],["/prelim/images/final-slides/64.webp","Replay of a real test episode: Comparison with the tuned heuristic"],["/prelim/images/final-slides/65.webp","Chart: Comparison with the tuned heuristic"],["/prelim/images/final-slides/66.webp","Chart: Longer training and longer episodes"],["/prelim/images/final-slides/67.webp","Replay of a real test episode: Longer training and longer episodes"],["/prelim/images/final-slides/68.webp","Chart: Longer training and longer episodes"],["/prelim/images/final-slides/69.webp","Chart: Longer training and longer episodes"],["/prelim/images/final-slides/70.webp","Replay of a real test episode: Longer training and longer episodes"],["/prelim/images/final-slides/71.webp","Replay of a real test episode: Longer training and longer episodes"],["/prelim/images/final-slides/72.webp","Chart: Longer training and longer episodes"],["/prelim/images/final-slides/73.webp","Conclusions. 1. MAPPO learns effective exploration and reporting"],["/prelim/images/final-slides/74.webp","Chart: Conclusions and future work"],["/prelim/images/final-slides/75.webp","Chart: Conclusions and future work"],["/prelim/images/final-slides/76.webp","Conclusions. 1. MAPPO learns effective exploration and reporting 2. Difference rewards helped only without a centralized critic"],["/prelim/images/final-slides/77.webp","Chart: Conclusions and future work"],["/prelim/images/final-slides/78.webp","Chart: Conclusions and future work"],["/prelim/images/final-slides/79.webp","Conclusions. 1. MAPPO learns effective exploration and reporting 2. Difference rewards helped only without a centralized critic 3. Relays, map memory and the CNN actor mattered"],["/prelim/images/final-slides/80.webp","Conclusions. 1. MAPPO learns effective exploration and reporting 2. Difference rewards helped only without a centralized critic 3. Relays, map memory and the CNN actor mattered 4. Short pilots can mislead"],["/prelim/images/final-slides/81.webp","Chart: Conclusions and future work"],["/prelim/images/final-slides/82.webp","Why it matters. Credit assignment is a central problem in cooperative MARL Difference rewards helped only without a centralized critic Pre-registration makes the negative result trustworthy"],["/prelim/images/final-slides/83.webp","Photo: CADRE rovers and hardware in a JPL clean room"],["/prelim/images/final-slides/84.webp","Illustration: Conclusions and future work"],["/prelim/images/final-slides/85.webp","Team. Ian Abcarius: environment and communication rules Raiqah Islam: baselines, test maps and analysis Afaq Virk: learning system AI tools were used in this project"]];
+      const slide = document.getElementById('slide'), count = document.getElementById('count'), main = document.querySelector('main');
+      const fetched = new Set();
+      let index = -1, start = null, swiped = false;
+      const preload = i => { if (i >= 0 && i < SLIDES.length && !fetched.has(i)) { fetched.add(i); new Image().src = SLIDES[i][0]; } };
+      function show(i) {
+        i = Math.max(0, Math.min(SLIDES.length - 1, i));
+        if (i === index) return;
+        const first = index < 0;
+        index = i; fetched.add(i);
+        slide.src = SLIDES[i][0];
+        slide.alt = SLIDES[i][1];
+        count.textContent = `${i + 1} / ${SLIDES.length}`;
+        if (!first || location.hash) history.replaceState(null, '', `#${i + 1}`);
+        [i + 1, i - 1, i + 2].forEach(preload);
+      }
+      const fromHash = () => (parseInt(location.hash.slice(1), 10) || 1) - 1;
+      const STEPS = {ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1};
+      document.addEventListener('keydown', e => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button')) return;
+        if (e.key in STEPS) { e.preventDefault(); show(index + (e.key === ' ' && e.shiftKey ? -1 : STEPS[e.key])); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); show(e.key === 'Home' ? 0 : SLIDES.length - 1); }
+        else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+      });
+      // A swipe moves one slide; the tap areas ignore the click that ends a swipe.
+      main.addEventListener('pointerdown', e => { start = e.isPrimary ? [e.clientX, e.clientY] : null; swiped = false; });
+      main.addEventListener('pointercancel', () => { start = null; });
+      main.addEventListener('pointerup', e => {
+        if (!start || !e.isPrimary) return;
+        const dx = e.clientX - start[0], dy = e.clientY - start[1];
+        start = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) { swiped = true; show(index + (dx < 0 ? 1 : -1)); }
+      });
+      for (const [id, step] of [['prev', -1], ['next', 1]]) {
+        const area = document.getElementById(id);
+        // A click or tap leaves the focus where it was, so Space keeps moving forward.
+        area.addEventListener('mousedown', e => e.preventDefault());
+        area.addEventListener('click', () => { if (!swiped) show(index + step); swiped = false; });
+      }
+      window.addEventListener('hashchange', () => show(fromHash()));
+      show(fromHash());
+    </script>
+  </body>
+</html>
