@@ -1,0 +1,641 @@
+{
+  "protocol_sha256": "2e50283c2dfa14994b8520637192f212478ed7fc748673ef6c756a2803590f58",
+  "derived_sha256": "069969e455f76edb7a57204e60bc958e77ca134a5d45bdc8a43938689c4ce520",
+  "contrasts": [
+    {
+      "id": "X2-coverage_auc",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "without the privileged inputs: method vs shared",
+      "difference": 3.029125305711733,
+      "low95": 2.3930179112244154,
+      "high95": 3.663685807802685,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "first_mean": 50.77899970315561,
+      "second_mean": 47.74987439744388,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 5
+    },
+    {
+      "id": "X2-coverage",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "without the privileged inputs: method vs shared",
+      "difference": 4.054648859322219,
+      "low95": 3.0120516632076852,
+      "high95": 5.092666046202361,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "first_mean": 79.60146810837469,
+      "second_mean": 75.54681924905246,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 5
+    },
+    {
+      "id": "X2-poi_time",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "without the privileged inputs: method vs shared",
+      "difference": -16.02449695121956,
+      "low95": -19.660924733231692,
+      "high95": -12.361532869664607,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "first_mean": 254.34431783536584,
+      "second_mean": 270.3688147865854,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 0
+    },
+    {
+      "id": "X2-overlap",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "without the privileged inputs: method vs shared",
+      "difference": 4.066179987859164,
+      "low95": 1.8570523805623134,
+      "high95": 6.480005679095724,
+      "prediction_held": false,
+      "prediction_contradicted": true,
+      "first_mean": 51.428302886348455,
+      "second_mean": 47.36212289848929,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 5
+    },
+    {
+      "id": "X2-useful_send_fraction",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "without the privileged inputs: method vs shared",
+      "difference": 2.0645644682829145,
+      "low95": -1.8328427815236934,
+      "high95": 5.811608191461076,
+      "prediction_held": false,
+      "prediction_contradicted": false,
+      "first_mean": 87.7350847555298,
+      "second_mean": 85.67052028724689,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 4
+    },
+    {
+      "id": "X3-shared",
+      "setting": "std64",
+      "first": "main:F-shared",
+      "second": "F-shared-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "shared reward: with vs without the privileged inputs",
+      "difference": 5.602995247254183,
+      "low95": 4.894024321408865,
+      "high95": 6.267566117635794,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "first_mean": 53.35286964469807,
+      "second_mean": 47.74987439744388,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 5
+    },
+    {
+      "id": "X3-full",
+      "setting": "std64",
+      "first": "main:F-full",
+      "second": "F-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "method: with vs without the privileged inputs",
+      "difference": 0.5242680719137471,
+      "low95": -0.08952633704581131,
+      "high95": 1.111755862093366,
+      "prediction_held": null,
+      "prediction_contradicted": null,
+      "first_mean": 51.30326777506936,
+      "second_mean": 50.77899970315561,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 4
+    },
+    {
+      "id": "X4-complete",
+      "setting": "std32",
+      "first": "main:S-ippo",
+      "second": "S-shared-ippo",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "32x32 without the privileged inputs: method vs shared",
+      "difference": 4.921874999999998,
+      "low95": 0.8593750000000067,
+      "high95": 9.453125000000007,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "first_mean": 91.40625,
+      "second_mean": 86.484375,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 5
+    },
+    {
+      "id": "X4-steps",
+      "setting": "std32",
+      "first": "main:S-ippo",
+      "second": "S-shared-ippo",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "32x32 without the privileged inputs: method vs shared",
+      "difference": -12.419531249999977,
+      "low95": -26.44999999999999,
+      "high95": 0.5853125000000082,
+      "prediction_held": false,
+      "prediction_contradicted": false,
+      "first_mean": 368.8,
+      "second_mean": 381.21953125,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 0
+    },
+    {
+      "id": "X4-coverage_auc",
+      "setting": "std32",
+      "first": "main:S-ippo",
+      "second": "S-shared-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "32x32 without the privileged inputs: method vs shared",
+      "difference": 1.734815974274262,
+      "low95": 1.3119174805872162,
+      "high95": 2.186358229087445,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "first_mean": 86.01235209911145,
+      "second_mean": 84.2775361248372,
+      "seeds": 5,
+      "maps": 256,
+      "seeds_higher": 5
+    },
+    {
+      "id": "X1",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "terms": [
+        [
+          1,
+          "F-ippo",
+          "std64"
+        ],
+        [
+          -1,
+          "F-shared-ippo",
+          "std64"
+        ],
+        [
+          -1,
+          "main:F-full",
+          "std64"
+        ],
+        [
+          1,
+          "main:F-shared",
+          "std64"
+        ]
+      ],
+      "note": "method minus shared without the privileged inputs, minus the same with them (M1), same 256 maps",
+      "difference": 5.078727175340436,
+      "low95": 4.160416121141501,
+      "high95": 5.963238012369194,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "parts": [
+        50.77899970315561,
+        47.74987439744388,
+        51.30326777506936,
+        53.35286964469807
+      ]
+    },
+    {
+      "id": "X4i-complete",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "terms": [
+        [
+          1,
+          "main:S-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "S-shared-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "main:S-full",
+          "std32"
+        ],
+        [
+          1,
+          "main:S-shared",
+          "std32"
+        ]
+      ],
+      "note": "32x32: method minus shared without the inputs, minus the same with them (S1)",
+      "difference": 8.59375,
+      "low95": 3.8281249999999933,
+      "high95": 13.906249999999998,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "parts": [
+        91.40625,
+        86.484375,
+        91.09375,
+        94.765625
+      ]
+    },
+    {
+      "id": "X4i-steps",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "terms": [
+        [
+          1,
+          "main:S-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "S-shared-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "main:S-full",
+          "std32"
+        ],
+        [
+          1,
+          "main:S-shared",
+          "std32"
+        ]
+      ],
+      "note": "32x32: method minus shared without the inputs, minus the same with them (S1)",
+      "difference": -42.916406249999966,
+      "low95": -58.638457031249935,
+      "high95": -27.551523437500045,
+      "prediction_held": true,
+      "prediction_contradicted": false,
+      "parts": [
+        368.8,
+        381.21953125,
+        370.3046875,
+        339.8078125
+      ]
+    }
+  ],
+  "validation_curves": {
+    "F-ippo": {
+      "mean": [
+        26.78,
+        45.69,
+        46.96,
+        46.47,
+        46.73,
+        46.98,
+        46.68,
+        47.68,
+        49.2,
+        48.31,
+        48.44,
+        49.63,
+        49.13,
+        50.46,
+        50.75,
+        49.3,
+        50.52
+      ],
+      "sd": [
+        0.15,
+        1.08,
+        0.75,
+        0.6,
+        0.6,
+        0.77,
+        1.27,
+        0.31,
+        0.32,
+        0.81,
+        0.2,
+        1.37,
+        0.57,
+        0.94,
+        0.5,
+        0.78,
+        0.3
+      ]
+    },
+    "F-shared-ippo": {
+      "mean": [
+        26.8,
+        42.04,
+        44.71,
+        44.33,
+        44.9,
+        45.14,
+        45.5,
+        45.78,
+        46.03,
+        46.65,
+        46.21,
+        47.13,
+        46.74,
+        47.22,
+        47.41,
+        47.93,
+        48.07
+      ],
+      "sd": [
+        0.08,
+        1.23,
+        1.32,
+        1.3,
+        0.84,
+        1.19,
+        0.59,
+        1.13,
+        0.92,
+        1.08,
+        0.27,
+        0.45,
+        0.79,
+        1.11,
+        0.43,
+        0.74,
+        0.61
+      ]
+    },
+    "S-shared-ippo": {
+      "mean": [
+        71.22,
+        80.13,
+        81.64,
+        81.75,
+        81.93,
+        83.01,
+        83.88,
+        83.69,
+        83.61,
+        84.04,
+        84.26,
+        84.4,
+        84.19,
+        84.06,
+        84.43,
+        84.12,
+        84.73
+      ],
+      "sd": [
+        0.22,
+        1.46,
+        1.09,
+        1.16,
+        1.11,
+        0.84,
+        0.39,
+        0.77,
+        0.43,
+        0.51,
+        0.85,
+        0.47,
+        0.28,
+        0.29,
+        0.44,
+        0.28,
+        0.45
+      ]
+    },
+    "main:F-full": {
+      "mean": [
+        26.89,
+        45.13,
+        47.21,
+        46.81,
+        48.04,
+        48.1,
+        49.4,
+        49.19,
+        49.56,
+        50.12,
+        49.79,
+        50.15,
+        50.58,
+        50.43,
+        50.71,
+        51.16,
+        50.72
+      ],
+      "sd": [
+        0.18,
+        0.78,
+        0.76,
+        1.16,
+        0.65,
+        0.94,
+        0.28,
+        1.06,
+        0.3,
+        0.72,
+        0.73,
+        0.47,
+        0.82,
+        0.77,
+        0.69,
+        0.67,
+        0.33
+      ]
+    },
+    "main:F-shared": {
+      "mean": [
+        26.79,
+        46.03,
+        47.99,
+        48.14,
+        47.81,
+        49.51,
+        49.99,
+        50.37,
+        50.89,
+        51.36,
+        51.75,
+        51.34,
+        52.09,
+        52.18,
+        52.81,
+        53.05,
+        53.11
+      ],
+      "sd": [
+        0.2,
+        0.5,
+        0.86,
+        0.52,
+        0.72,
+        1.04,
+        0.62,
+        1.04,
+        0.99,
+        0.64,
+        1.02,
+        1.03,
+        0.91,
+        0.48,
+        0.58,
+        0.66,
+        0.86
+      ]
+    },
+    "main:S-ippo": {
+      "mean": [
+        71.03,
+        84.33,
+        84.53,
+        84.87,
+        84.85,
+        85.55,
+        85.18,
+        85.81,
+        85.66,
+        85.62,
+        86.03,
+        86.18,
+        86.08,
+        86.22,
+        86.46,
+        86.25,
+        86.21
+      ],
+      "sd": [
+        0.4,
+        0.54,
+        0.29,
+        0.35,
+        0.52,
+        0.42,
+        0.57,
+        0.49,
+        0.46,
+        0.43,
+        0.55,
+        0.4,
+        0.45,
+        0.43,
+        0.63,
+        0.22,
+        0.1
+      ]
+    }
+  },
+  "means": {
+    "std64": {
+      "F-ippo": {
+        "coverage_auc": 0.5077899970315561,
+        "coverage": 0.7960146810837468,
+        "complete": 0.0,
+        "steps": 512.0,
+        "poi_time": 254.34431783536584,
+        "overlap": 0.5142830288634845,
+        "useful_send_fraction": 0.877350847555298,
+        "seed_sd_area": 0.409658252358919
+      },
+      "F-shared-ippo": {
+        "coverage_auc": 0.4774987439744388,
+        "coverage": 0.7554681924905247,
+        "complete": 0.0,
+        "steps": 512.0,
+        "poi_time": 270.3688147865854,
+        "overlap": 0.4736212289848929,
+        "useful_send_fraction": 0.8567052028724689,
+        "seed_sd_area": 0.33218863163134466
+      },
+      "main:F-full": {
+        "coverage_auc": 0.5130326777506936,
+        "coverage": 0.7972263319301777,
+        "complete": 0.0,
+        "steps": 512.0,
+        "poi_time": 251.43441692073173,
+        "overlap": 0.5111706980845171,
+        "useful_send_fraction": 0.7605544564201885,
+        "seed_sd_area": 0.360525587421848
+      },
+      "main:F-shared": {
+        "coverage_auc": 0.5335286964469806,
+        "coverage": 0.8321913727859481,
+        "complete": 0.0,
+        "steps": 512.0,
+        "poi_time": 241.36708841463414,
+        "overlap": 0.4963562047678634,
+        "useful_send_fraction": 0.7528588525425615,
+        "seed_sd_area": 0.5434333158073437
+      }
+    },
+    "std32": {
+      "S-shared-ippo": {
+        "coverage_auc": 0.8427753612483719,
+        "coverage": 0.9958889667994114,
+        "complete": 0.86484375,
+        "steps": 381.21953125,
+        "poi_time": 81.15173100490196,
+        "overlap": 0.7852938963855737,
+        "useful_send_fraction": 0.5266475267179033,
+        "seed_sd_area": 0.3122459272624194
+      },
+      "main:S-full": {
+        "coverage_auc": 0.862302893260711,
+        "coverage": 0.9975025297050111,
+        "complete": 0.9109375,
+        "steps": 370.3046875,
+        "poi_time": 71.63820465686274,
+        "overlap": 0.8482297936127103,
+        "useful_send_fraction": 0.7417759394306381,
+        "seed_sd_area": 0.128808225973009
+      },
+      "main:S-ippo": {
+        "coverage_auc": 0.8601235209911146,
+        "coverage": 0.9982242393808347,
+        "complete": 0.9140625,
+        "steps": 368.8,
+        "poi_time": 72.52339154411764,
+        "overlap": 0.8155973738225615,
+        "useful_send_fraction": 0.5527510733962154,
+        "seed_sd_area": 0.18676460371130144
+      },
+      "main:S-shared": {
+        "coverage_auc": 0.8655291908846321,
+        "coverage": 0.9981222218252036,
+        "complete": 0.94765625,
+        "steps": 339.8078125,
+        "poi_time": 70.43442095588236,
+        "overlap": 0.8107753223751623,
+        "useful_send_fraction": 0.654823726946202,
+        "seed_sd_area": 0.27622044063891055
+      }
+    }
+  }
+}

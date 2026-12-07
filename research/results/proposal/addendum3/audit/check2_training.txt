@@ -1,0 +1,183 @@
+[OK  ] main study F-full: critic input width [154]
+[OK  ] main study F-shared: critic input width [154]
+[OK  ] main study S-full: critic input width [154]
+[OK  ] main study S-shared: critic input width [154]
+[OK  ] main study S-ippo: critic input width [108]
+[OK  ] F-ippo/4535225: run.json matches the arm (variant ippo, 8,388,608 steps, pools 64x64)
+[OK  ] F-ippo/4535225: recipe identical to the main study's F-full run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-ippo/4535225: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-ippo/4535225: pool hashes
+[OK  ] F-ippo/4535225: critic input width 108 (no privileged inputs)
+[OK  ] F-ippo/4535225: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-ippo/4535225: best.pt = argmax validation row (step 7,340,032, area 51.00%)
+[OK  ] F-ippo/4535225: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-ippo/4535225: last.pt is the final weights at 8,388,608
+[OK  ] F-ippo/4535225: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-ippo/4535225: log has exactly 16 progress lines and nothing else
+[OK  ] F-ippo/4988894: run.json matches the arm (variant ippo, 8,388,608 steps, pools 64x64)
+[OK  ] F-ippo/4988894: recipe identical to the main study's F-full run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-ippo/4988894: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-ippo/4988894: pool hashes
+[OK  ] F-ippo/4988894: critic input width 108 (no privileged inputs)
+[OK  ] F-ippo/4988894: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-ippo/4988894: best.pt = argmax validation row (step 6,815,744, area 50.81%)
+[OK  ] F-ippo/4988894: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-ippo/4988894: last.pt is the final weights at 8,388,608
+[OK  ] F-ippo/4988894: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-ippo/4988894: log has exactly 16 progress lines and nothing else
+[OK  ] F-ippo/5662035: run.json matches the arm (variant ippo, 8,388,608 steps, pools 64x64)
+[OK  ] F-ippo/5662035: recipe identical to the main study's F-full run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-ippo/5662035: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-ippo/5662035: pool hashes
+[OK  ] F-ippo/5662035: critic input width 108 (no privileged inputs)
+[OK  ] F-ippo/5662035: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-ippo/5662035: best.pt = argmax validation row (step 8,388,608, area 50.80%)
+[OK  ] F-ippo/5662035: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-ippo/5662035: last.pt is the final weights at 8,388,608
+[OK  ] F-ippo/5662035: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-ippo/5662035: log has exactly 16 progress lines and nothing else
+[OK  ] F-ippo/6526333: run.json matches the arm (variant ippo, 8,388,608 steps, pools 64x64)
+[OK  ] F-ippo/6526333: recipe identical to the main study's F-full run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-ippo/6526333: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-ippo/6526333: pool hashes
+[OK  ] F-ippo/6526333: critic input width 108 (no privileged inputs)
+[OK  ] F-ippo/6526333: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-ippo/6526333: best.pt = argmax validation row (step 6,815,744, area 52.12%)
+[OK  ] F-ippo/6526333: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-ippo/6526333: last.pt is the final weights at 8,388,608
+[OK  ] F-ippo/6526333: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-ippo/6526333: log has exactly 16 progress lines and nothing else
+[OK  ] F-ippo/8377958: run.json matches the arm (variant ippo, 8,388,608 steps, pools 64x64)
+[OK  ] F-ippo/8377958: recipe identical to the main study's F-full run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-ippo/8377958: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-ippo/8377958: pool hashes
+[OK  ] F-ippo/8377958: critic input width 108 (no privileged inputs)
+[OK  ] F-ippo/8377958: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-ippo/8377958: best.pt = argmax validation row (step 7,340,032, area 50.71%)
+[OK  ] F-ippo/8377958: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-ippo/8377958: last.pt is the final weights at 8,388,608
+[OK  ] F-ippo/8377958: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-ippo/8377958: log has exactly 16 progress lines and nothing else
+[OK  ] F-shared-ippo/2122957: run.json matches the arm (variant shared, 8,388,608 steps, pools 64x64)
+[OK  ] F-shared-ippo/2122957: recipe identical to the main study's F-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-shared-ippo/2122957: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] F-shared-ippo/2122957: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-shared-ippo/2122957: pool hashes
+[OK  ] F-shared-ippo/2122957: critic input width 108 (no privileged inputs)
+[OK  ] F-shared-ippo/2122957: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-shared-ippo/2122957: best.pt = argmax validation row (step 8,388,608, area 48.33%)
+[OK  ] F-shared-ippo/2122957: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-shared-ippo/2122957: last.pt is the final weights at 8,388,608
+[OK  ] F-shared-ippo/2122957: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-shared-ippo/2122957: log has exactly 16 progress lines and nothing else
+[OK  ] F-shared-ippo/3849469: run.json matches the arm (variant shared, 8,388,608 steps, pools 64x64)
+[OK  ] F-shared-ippo/3849469: recipe identical to the main study's F-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-shared-ippo/3849469: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] F-shared-ippo/3849469: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-shared-ippo/3849469: pool hashes
+[OK  ] F-shared-ippo/3849469: critic input width 108 (no privileged inputs)
+[OK  ] F-shared-ippo/3849469: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-shared-ippo/3849469: best.pt = argmax validation row (step 4,718,592, area 48.42%)
+[OK  ] F-shared-ippo/3849469: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-shared-ippo/3849469: last.pt is the final weights at 8,388,608
+[OK  ] F-shared-ippo/3849469: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-shared-ippo/3849469: log has exactly 16 progress lines and nothing else
+[OK  ] F-shared-ippo/5195994: run.json matches the arm (variant shared, 8,388,608 steps, pools 64x64)
+[OK  ] F-shared-ippo/5195994: recipe identical to the main study's F-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-shared-ippo/5195994: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] F-shared-ippo/5195994: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-shared-ippo/5195994: pool hashes
+[OK  ] F-shared-ippo/5195994: critic input width 108 (no privileged inputs)
+[OK  ] F-shared-ippo/5195994: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-shared-ippo/5195994: best.pt = argmax validation row (step 7,864,320, area 48.93%)
+[OK  ] F-shared-ippo/5195994: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-shared-ippo/5195994: last.pt is the final weights at 8,388,608
+[OK  ] F-shared-ippo/5195994: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-shared-ippo/5195994: log has exactly 16 progress lines and nothing else
+[OK  ] F-shared-ippo/6629828: run.json matches the arm (variant shared, 8,388,608 steps, pools 64x64)
+[OK  ] F-shared-ippo/6629828: recipe identical to the main study's F-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-shared-ippo/6629828: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] F-shared-ippo/6629828: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-shared-ippo/6629828: pool hashes
+[OK  ] F-shared-ippo/6629828: critic input width 108 (no privileged inputs)
+[OK  ] F-shared-ippo/6629828: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-shared-ippo/6629828: best.pt = argmax validation row (step 8,388,608, area 49.12%)
+[OK  ] F-shared-ippo/6629828: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-shared-ippo/6629828: last.pt is the final weights at 8,388,608
+[OK  ] F-shared-ippo/6629828: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-shared-ippo/6629828: log has exactly 16 progress lines and nothing else
+[OK  ] F-shared-ippo/7456621: run.json matches the arm (variant shared, 8,388,608 steps, pools 64x64)
+[OK  ] F-shared-ippo/7456621: recipe identical to the main study's F-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] F-shared-ippo/7456621: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] F-shared-ippo/7456621: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] F-shared-ippo/7456621: pool hashes
+[OK  ] F-shared-ippo/7456621: critic input width 108 (no privileged inputs)
+[OK  ] F-shared-ippo/7456621: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] F-shared-ippo/7456621: best.pt = argmax validation row (step 8,388,608, area 47.37%)
+[OK  ] F-shared-ippo/7456621: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] F-shared-ippo/7456621: last.pt is the final weights at 8,388,608
+[OK  ] F-shared-ippo/7456621: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] F-shared-ippo/7456621: log has exactly 16 progress lines and nothing else
+[OK  ] S-shared-ippo/2454714: run.json matches the arm (variant shared, 8,388,608 steps, pools 32x32)
+[OK  ] S-shared-ippo/2454714: recipe identical to the main study's S-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] S-shared-ippo/2454714: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] S-shared-ippo/2454714: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] S-shared-ippo/2454714: pool hashes
+[OK  ] S-shared-ippo/2454714: critic input width 108 (no privileged inputs)
+[OK  ] S-shared-ippo/2454714: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] S-shared-ippo/2454714: best.pt = argmax validation row (step 5,242,880, area 84.94%)
+[OK  ] S-shared-ippo/2454714: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] S-shared-ippo/2454714: last.pt is the final weights at 8,388,608
+[OK  ] S-shared-ippo/2454714: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] S-shared-ippo/2454714: log has exactly 16 progress lines and nothing else
+[OK  ] S-shared-ippo/5500215: run.json matches the arm (variant shared, 8,388,608 steps, pools 32x32)
+[OK  ] S-shared-ippo/5500215: recipe identical to the main study's S-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] S-shared-ippo/5500215: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] S-shared-ippo/5500215: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] S-shared-ippo/5500215: pool hashes
+[OK  ] S-shared-ippo/5500215: critic input width 108 (no privileged inputs)
+[OK  ] S-shared-ippo/5500215: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] S-shared-ippo/5500215: best.pt = argmax validation row (step 5,767,168, area 85.31%)
+[OK  ] S-shared-ippo/5500215: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] S-shared-ippo/5500215: last.pt is the final weights at 8,388,608
+[OK  ] S-shared-ippo/5500215: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] S-shared-ippo/5500215: log has exactly 16 progress lines and nothing else
+[OK  ] S-shared-ippo/5666591: run.json matches the arm (variant shared, 8,388,608 steps, pools 32x32)
+[OK  ] S-shared-ippo/5666591: recipe identical to the main study's S-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] S-shared-ippo/5666591: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] S-shared-ippo/5666591: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] S-shared-ippo/5666591: pool hashes
+[OK  ] S-shared-ippo/5666591: critic input width 108 (no privileged inputs)
+[OK  ] S-shared-ippo/5666591: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] S-shared-ippo/5666591: best.pt = argmax validation row (step 7,340,032, area 84.87%)
+[OK  ] S-shared-ippo/5666591: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] S-shared-ippo/5666591: last.pt is the final weights at 8,388,608
+[OK  ] S-shared-ippo/5666591: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] S-shared-ippo/5666591: log has exactly 16 progress lines and nothing else
+[OK  ] S-shared-ippo/5740238: run.json matches the arm (variant shared, 8,388,608 steps, pools 32x32)
+[OK  ] S-shared-ippo/5740238: recipe identical to the main study's S-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] S-shared-ippo/5740238: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] S-shared-ippo/5740238: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] S-shared-ippo/5740238: pool hashes
+[OK  ] S-shared-ippo/5740238: critic input width 108 (no privileged inputs)
+[OK  ] S-shared-ippo/5740238: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] S-shared-ippo/5740238: best.pt = argmax validation row (step 8,388,608, area 84.60%)
+[OK  ] S-shared-ippo/5740238: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] S-shared-ippo/5740238: last.pt is the final weights at 8,388,608
+[OK  ] S-shared-ippo/5740238: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] S-shared-ippo/5740238: log has exactly 16 progress lines and nothing else
+[OK  ] S-shared-ippo/8244057: run.json matches the arm (variant shared, 8,388,608 steps, pools 32x32)
+[OK  ] S-shared-ippo/8244057: recipe identical to the main study's S-shared run apart from the critic's input -- config diffs set(), meta diffs set()
+[OK  ] S-shared-ippo/8244057: addendum3_args.json {'variant': 'shared', 'critic': 'local'}
+[OK  ] S-shared-ippo/8244057: started from 9cb1553; recorded source hashes = files now = frozen -- []
+[OK  ] S-shared-ippo/8244057: pool hashes
+[OK  ] S-shared-ippo/8244057: critic input width 108 (no privileged inputs)
+[OK  ] S-shared-ippo/8244057: validation.csv has 17 finite rows at 0, 524,288, ..., 8,388,608
+[OK  ] S-shared-ippo/8244057: best.pt = argmax validation row (step 8,388,608, area 85.61%)
+[OK  ] S-shared-ippo/8244057: complete.json joint_steps 8,388,608, validation_best = max
+[OK  ] S-shared-ippo/8244057: last.pt is the final weights at 8,388,608
+[OK  ] S-shared-ippo/8244057: training.csv 4096 rows, steps contiguous, all finite
+[OK  ] S-shared-ippo/8244057: log has exactly 16 progress lines and nothing else
+training minutes per run: min 17.9, max 23.5
+
+PROBLEMS: 0
