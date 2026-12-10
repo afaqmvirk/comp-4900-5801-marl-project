@@ -1,15 +1,18 @@
 # What the proposal and the feedback asked for, and where it was answered
 
 This maps each part of the proposal (`proposal.tex`) and of the instructor's feedback to the experiment that
-answers it. Two frozen studies answer them:
+answers it. The proposal-completion study and its first addendum answer the original design:
 
 - the proposal-completion study, [PROPOSAL_STUDY_RESULT.md](PROPOSAL_STUDY_RESULT.md) (contrasts M, S, G and L);
 - its addendum, [PROPOSAL_ADDENDUM_RESULT.md](PROPOSAL_ADDENDUM_RESULT.md) (contrasts T, W, C, GC and P), which ran
   the three steps the main study left open: tuning w, the research question with the CNN actor, and the larger-team
   contingency.
 
-Area is delivered-coverage area in percentage points. Across both studies, 82 of the proposal's predictions were
-checked: 20 held, 37 were contradicted and 25 were not shown (main study 19, 16 and 14; addendum 1, 21 and 11).
+Two frozen follow-ups extend those results: [longer training and missions](PROPOSAL_ADDENDUM2_RESULT.md) and a
+[critic-input ablation](PROPOSAL_ADDENDUM3_RESULT.md). Area is delivered-coverage area in percentage points.
+Across the proposal study and its first two addenda, 97 predictions were checked: 22 held, 46 were contradicted and
+29 were not shown (main study 19/16/14; first addendum 1/21/11; longer-horizon addendum 2/9/4). The critic-input
+addendum separately checked 12 predictions: 9 held, 1 was contradicted and 2 were not shown.
 
 ## Method
 
@@ -47,6 +50,18 @@ checked: 20 held, 37 were contradicted and 25 were not shown (main study 19, 16 
 | All four on/off combinations of difference rewards and shaping | Main study, factorial in section 3 | Difference credit: −4.5 completion, +29 ticks, +3.9 overlap. Shaping: no detectable effect. |
 | QMIX or VDN ("may also explore") | — | Not run (optional) |
 
+## Follow-up experiments
+
+- **Longer training and missions:** 20 runs tested three times the training budget and a 1,024-tick 64×64 deadline.
+  Per-rover credit remained below the shared reward by 3.15 coverage-AUC points at 512 ticks and 2.43 points at
+  1,024 ticks. Neither learned team completed any of the 256 held-out maps at 1,024 ticks. See
+  [PROPOSAL_ADDENDUM2_RESULT.md](PROPOSAL_ADDENDUM2_RESULT.md) and its frozen
+  [protocol](PROPOSAL_ADDENDUM2_PROTOCOL.md).
+- **Critic inputs:** Removing the critic's 46 privileged features moved the reward gap by 5.08 points; per-rover
+  credit then led shared reward by 3.03 points on 64×64 maps (95% interval 2.39–3.66, all five seeds). See
+  [PROPOSAL_ADDENDUM3_RESULT.md](PROPOSAL_ADDENDUM3_RESULT.md) and its frozen
+  [protocol](PROPOSAL_ADDENDUM3_PROTOCOL.md).
+
 ## Feedback
 
 | Feedback | Response |
@@ -67,7 +82,7 @@ checked: 20 held, 37 were contradicted and 25 were not shown (main study 19, 16 
 | State which listening effect is meant | Both are measured |
 | Stretch ideas: radio range, relay beacons | Not run |
 | Time one training run first | Done: about 0.5 h per 64×64 MLP run, 0.5–1.1 h per CNN run, 0.3 h per 32×32 run |
-| Keep everything in a GitHub repository | Local commits only; not yet pushed to GitHub |
+| Keep everything in a GitHub repository | Research code and results are published on the private `film/defence-slides` branch |
 | Name L in the action set | L is the lander. It appeared only in the per-recipient send(j), which the broadcast send replaced. The study documents say "lander" throughout; `proposal.tex` is unchanged. |
 | Render trained runs in the presentation renderer | Done: the [final video](../final-film/FINAL-FILM.md) replays real frozen test missions of `F-full`, `F-shared`, `F-cnn`, `F-lander`, `S-full`, `S-shared` and the relay strategy and strongest hand rule, in the proposal video's Three.js renderer. `python -m lunar.film_traces` re-runs them and checks them against the test CSVs. |
 | Use the full time for the final presentation (about 30–40 minutes) | Open: the video exported on December 5 runs 21 min 23 s |
@@ -75,8 +90,7 @@ checked: 20 held, 37 were contradicted and 25 were not shown (main study 19, 16 
 ## Still open
 
 1. Behaviour heatmaps. Relay events and send timing are summarized only as counts and fractions.
-2. Push the repository to GitHub.
-3. A final presentation of about 30–40 minutes.
+2. A final presentation of about 30–40 minutes.
 
 Tuning w, the main comparison with the CNN actor and the larger-team contingency, all open after the main study,
 were run in the addendum.

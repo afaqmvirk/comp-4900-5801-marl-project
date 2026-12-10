@@ -22,8 +22,12 @@ Its addendum tunes the blend weight w, repeats the comparison with the proposal'
 
 Per-rover difference credit with shaping did not beat the shared team reward. On 64×64 maps it delivered less area in every version tested: −2.05 points with w = 0.75, −0.93 with the tuned w = 0.5, −1.30 with the CNN actor and −2.82 with five rovers. It beat the proposal's handwritten relay strategy by 15.9 points.
 
+Two follow-up addenda tested longer budgets and the centralized critic's privileged inputs. Tripling training and doubling the 64×64 mission deadline still left per-rover credit behind shared reward by 3.15 coverage-AUC points at 512 ticks and 2.43 points at 1,024 ticks; neither learned team completed any held-out map at the longer deadline. Removing the critic's 46 privileged inputs reversed the comparison: per-rover credit led shared reward by 3.03 points (95% interval 2.39–3.66, all five seeds). These results are specific to this simulator and training budget.
+
 - [Study results](research/PROPOSAL_STUDY_RESULT.md) and [protocol](research/PROPOSAL_STUDY_PROTOCOL.md)
 - [Addendum results](research/PROPOSAL_ADDENDUM_RESULT.md) and [protocol](research/PROPOSAL_ADDENDUM_PROTOCOL.md)
+- [Longer training and mission results](research/PROPOSAL_ADDENDUM2_RESULT.md) and [protocol](research/PROPOSAL_ADDENDUM2_PROTOCOL.md)
+- [Critic-input results](research/PROPOSAL_ADDENDUM3_RESULT.md) and [protocol](research/PROPOSAL_ADDENDUM3_PROTOCOL.md)
 - [What the proposal and the feedback asked for, and where it was answered](research/PROPOSAL_ADHERENCE.md)
 - [Final results video](final-film/FINAL-FILM.md), with replays of real test missions
 

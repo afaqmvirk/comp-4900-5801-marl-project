@@ -1,0 +1,62 @@
+DIAGNOSTIC - not part of the frozen protocol or its analysis.
+
+Part A - all test missions, from the episode CSVs (cells summed over maps and seeds)
+controller             ticks missions missing % never seen % seen, undelivered % never-seen share of missing  missions with 0 undelivered seen
+H-full                  1024     1280      3.66         3.46               0.196                       94.6%             801 of 1280
+H-shared                1024     1280      2.54         2.42               0.119                       95.3%             895 of 1280
+hand:best64             1024      256      0.02         0.01               0.013                       47.4%             248 of 256
+hand:relay64            1024      256     16.63        16.57               0.060                       99.6%             178 of 256
+L-full                   512     1280     18.02        16.56               1.452                       91.9%             362 of 1280
+L-shared                 512     1280     13.93        12.86               1.065                       92.4%             415 of 1280
+main:F-full              512     1280     20.28        19.06               1.215   (unweighted means)
+main:F-shared            512     1280     16.78        15.48               1.300   (unweighted means)
+  H-full: missing target cells per mission median 104 (10-90%: 43-233); seen-but-undelivered per mission median 0, max 203
+  H-shared: missing target cells per mission median 72 (10-90%: 26-167); seen-but-undelivered per mission median 0, max 201
+
+Part B - traces on test maps [7, 11, 81, 129, 134, 147, 161, 210, 116, 19, 3, 99] (last 4 = lowest H-full coverage), 1024 ticks, test draw 326595916
+traces took 3 s
+[OK  ] H-full 4177805: traced missions end exactly as in the test CSV (coverage, seen, area, ticks, overlap)
+[OK  ] H-full 4177805: per-cell seen sets rebuilt from the visibility cones reproduce the simulator's seen metric
+[OK  ] H-shared 8844267: traced missions end exactly as in the test CSV (coverage, seen, area, ticks, overlap)
+[OK  ] H-shared 8844267: per-cell seen sets rebuilt from the visibility cones reproduce the simulator's seen metric
+[OK  ] best64: traced missions end exactly as in the test CSV (coverage, seen, area, ticks, overlap)
+[OK  ] best64: per-cell seen sets rebuilt from the visibility cones reproduce the simulator's seen metric
+[OK  ] Python line of sight reproduces the simulator's visibility cone at 15816 sampled poses
+
+ map |              H-full 4177805              |             H-shared 8844267             |                  best64                 
+     |   cov@256/512/768/1024 seen@1024 lastnew |   cov@256/512/768/1024 seen@1024 lastnew |   cov@256/512/768/1024 seen@1024 lastnew
+   7 |  62.5/ 90.4/ 97.4/ 98.7     98.70     985 |  70.7/ 87.1/ 94.3/ 98.4     98.44    1005 |  72.0/ 90.5/ 98.4/100.0    100.00     803
+  11 |  51.1/ 58.5/ 81.1/ 91.6     91.57     955 |  72.8/ 89.7/ 91.7/ 98.9     99.68    1018 |  55.6/ 84.9/ 84.9/100.0    100.00     676
+  81 |  62.3/ 89.4/ 97.0/ 98.4     98.41    1007 |  62.1/ 83.9/ 95.4/ 98.6     98.65    1021 |  68.5/ 91.4/ 98.7/100.0    100.00     731
+ 129 |  55.4/ 76.2/ 87.0/ 95.7     95.71    1020 |  50.0/ 83.4/ 83.7/ 97.2     97.15     997 |  34.3/ 85.2/ 98.6/100.0     99.97     812
+ 134 |  66.7/ 85.3/ 91.3/ 94.0     94.53    1024 |  70.4/ 90.8/ 94.8/ 99.2     99.16     951 |  69.2/ 93.1/100.0/100.0    100.00     676
+ 147 |  55.0/ 85.8/ 91.2/ 96.3     96.30     923 |  62.4/ 78.8/ 92.4/ 93.6     93.58     874 |  33.3/ 75.2/100.0/100.0    100.00     704
+ 161 |  57.0/ 78.3/ 91.9/ 93.1     93.39    1024 |  63.7/ 82.6/ 89.3/ 98.2     98.19     954 |  37.1/ 91.2/100.0/100.0    100.00     768
+ 210 |  49.7/ 70.5/ 83.7/ 98.3     98.53    1006 |  60.6/ 90.3/ 98.0/ 98.6     98.65     961 |  64.4/ 97.2/ 99.1/100.0    100.00     809
+ 116 |  38.5/ 56.0/ 66.9/ 80.6     80.68    1006 |  48.8/ 85.2/ 93.4/ 94.3     94.34     922 |  48.3/ 66.6/ 66.6/100.0    100.00     718
+  19 |  30.0/ 60.8/ 74.9/ 83.2     86.89    1024 |  54.3/ 66.3/ 86.0/ 92.2     92.24     881 |   5.8/ 72.1/ 72.1/100.0    100.00     780
+   3 |  39.2/ 56.8/ 79.9/ 89.1     91.83     996 |  39.0/ 72.4/ 86.0/ 90.9     91.00     999 |  64.5/ 68.0/ 68.0/100.0    100.00     697
+  99 |  37.2/ 68.9/ 78.3/ 82.1     83.15    1024 |   3.2/ 56.1/ 77.0/ 93.2     93.21    1019 |   2.3/ 71.9/ 71.9/100.0    100.00     864
+
+H-full 4177805   : mean coverage at 256/512/768/1024 ticks 50.4/73.1/85.1/91.77%; new target cells first seen in ticks 769-1024: median 122 per map (513-1024: 521); last new cell seen at tick median 1006; last delivery at tick median 998
+H-shared 8844267 : mean coverage at 256/512/768/1024 ticks 54.8/80.5/90.2/96.11%; new target cells first seen in ticks 769-1024: median 84 per map (513-1024: 348); last new cell seen at tick median 979; last delivery at tick median 995
+best64           : mean coverage at 256/512/768/1024 ticks 46.3/82.3/88.2/100.00%; new target cells first seen in ticks 769-1024: median 0 per map (513-1024: 241); last new cell seen at tick median 750; last delivery at tick median 998
+
+Never-seen target cells at tick 1024 (learned), against all target cells of the same maps:
+visibility counted over 166896 reachable rover poses (cell x heading) on 12 maps in 2 s; reachable cells per map: {7: 3473, 11: 3478, 81: 3472, 129: 3478, 134: 3475, 147: 3462, 161: 3481, 210: 3481, 116: 3481, 19: 3481, 3: 3481, 99: 3481}
+target cells visible from no reachable pose (cannot ever be seen): {7: 0, 11: 0, 81: 0, 129: 0, 134: 0, 147: 0, 161: 0, 210: 0, 116: 0, 19: 0, 3: 0, 99: 0}
+H-full 4177805: 3139 never-seen target cells over 12 maps (7.53% of targets); seen by the best hand rule on the same map: 3139 of 3139
+    poses that can see the cell (median; share with <= 8 poses): missing 51 (0%) vs all targets 72 (0%)
+    hazard neighbours (mean of 8): missing 0.99 vs all 0.60; on the map border: missing 22% vs all 6%; Manhattan distance to lander (median): missing 70 vs all 46
+H-shared 8844267: 1588 never-seen target cells over 12 maps (3.81% of targets); seen by the best hand rule on the same map: 1588 of 1588
+    poses that can see the cell (median; share with <= 8 poses): missing 43 (1%) vs all targets 72 (0%)
+    hazard neighbours (mean of 8): missing 1.27 vs all 0.60; on the map border: missing 24% vs all 6%; Manhattan distance to lander (median): missing 71 vs all 46
+best64: 1 never-seen target cells over 12 maps (0.00% of targets); seen by the best hand rule on the same map: 0 of 1
+    poses that can see the cell (median; share with <= 8 poses): missing 56 (0%) vs all targets 72 (0%)
+    hazard neighbours (mean of 8): missing 2.00 vs all 0.60; on the map border: missing 0% vs all 6%; Manhattan distance to lander (median): missing 87 vs all 46
+
+Rover behaviour in ticks 769-1024 (learned) and overall:
+H-full 4177805: late actions turn left 6%, turn right 6%, forward 84%, send 5%; first 256 ticks turn left 6%, turn right 8%, forward 78%, send 8%; distinct cells occupied by the team in ticks 769-1024: median 502
+H-shared 8844267: late actions turn left 7%, turn right 7%, forward 79%, send 8%; first 256 ticks turn left 8%, turn right 6%, forward 78%, send 8%; distinct cells occupied by the team in ticks 769-1024: median 482
+
+PROBLEMS: 0

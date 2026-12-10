@@ -22,11 +22,13 @@ The [field results](FIELD_RESULT.md) include the current team comparison, contro
 
 ### Proposal study
 
-The [proposal-completion study](PROPOSAL_STUDY_RESULT.md) and its [addendum](PROPOSAL_ADDENDUM_RESULT.md) run the project proposal's experiments with the instructor's feedback applied. [PROPOSAL_ADHERENCE.md](PROPOSAL_ADHERENCE.md) maps each request in the proposal and the feedback to the contrast that answers it. Each protocol ([study](PROPOSAL_STUDY_PROTOCOL.md), [addendum](PROPOSAL_ADDENDUM_PROTOCOL.md)) lists its arms, settings and contrasts. The following commands check that the frozen code and inputs still match the hashes recorded at the freeze, without changing any file:
+The [proposal-completion study](PROPOSAL_STUDY_RESULT.md) and three frozen addenda run the project proposal's experiments and follow-ups. The first addendum tunes the difference-reward weight, tests the CNN actor and a five-rover team ([results](PROPOSAL_ADDENDUM_RESULT.md), [protocol](PROPOSAL_ADDENDUM_PROTOCOL.md)). The second tests longer training and missions ([results](PROPOSAL_ADDENDUM2_RESULT.md), [protocol](PROPOSAL_ADDENDUM2_PROTOCOL.md)). The third tests the critic's privileged inputs ([results](PROPOSAL_ADDENDUM3_RESULT.md), [protocol](PROPOSAL_ADDENDUM3_PROTOCOL.md)). [PROPOSAL_ADHERENCE.md](PROPOSAL_ADHERENCE.md) maps the proposal and instructor feedback to the experiments. These commands check the frozen code and inputs against their recorded hashes without changing files:
 
 ```console
 python -m lunar.proposal_study verify
 python -m lunar.addendum_study verify
+python -m lunar.addendum2_study verify
+python -m lunar.addendum3_study verify
 ```
 
 ### Earlier experiments

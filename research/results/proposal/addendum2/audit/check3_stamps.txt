@@ -1,0 +1,56 @@
+[OK  ] std64/L-full-4246439: stamp (draw 326595916, horizon 512, maps c752a807, best.pt d4efc75d)
+[OK  ] std64/L-full-4246439: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 82.62%)
+[OK  ] std64/L-full-7175407: stamp (draw 326595916, horizon 512, maps c752a807, best.pt 0af9e16d)
+[OK  ] std64/L-full-7175407: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 82.01%)
+[OK  ] std64/L-full-7539191: stamp (draw 326595916, horizon 512, maps c752a807, best.pt b5fbce5e)
+[OK  ] std64/L-full-7539191: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 82.14%)
+[OK  ] std64/L-full-7747296: stamp (draw 326595916, horizon 512, maps c752a807, best.pt 39405b87)
+[OK  ] std64/L-full-7747296: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 81.04%)
+[OK  ] std64/L-full-8268551: stamp (draw 326595916, horizon 512, maps c752a807, best.pt 232726eb)
+[OK  ] std64/L-full-8268551: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 82.12%)
+[OK  ] std64/L-shared-1473470: stamp (draw 326595916, horizon 512, maps c752a807, best.pt 2a4bc4c2)
+[OK  ] std64/L-shared-1473470: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 85.41%)
+[OK  ] std64/L-shared-4107219: stamp (draw 326595916, horizon 512, maps c752a807, best.pt a1646e5f)
+[OK  ] std64/L-shared-4107219: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 84.96%)
+[OK  ] std64/L-shared-5138569: stamp (draw 326595916, horizon 512, maps c752a807, best.pt 24c817fc)
+[OK  ] std64/L-shared-5138569: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 86.58%)
+[OK  ] std64/L-shared-7779812: stamp (draw 326595916, horizon 512, maps c752a807, best.pt f433a34b)
+[OK  ] std64/L-shared-7779812: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 86.48%)
+[OK  ] std64/L-shared-8413022: stamp (draw 326595916, horizon 512, maps c752a807, best.pt c8d3205e)
+[OK  ] std64/L-shared-8413022: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 86.94%)
+[OK  ] std64long/H-full-4177805: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt ae1788ec)
+[OK  ] std64long/H-full-4177805: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 96.38%)
+[OK  ] std64long/H-full-4917756: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt 85ee6d3b)
+[OK  ] std64long/H-full-4917756: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 96.50%)
+[OK  ] std64long/H-full-7140499: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt 083bfa3c)
+[OK  ] std64long/H-full-7140499: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 96.13%)
+[OK  ] std64long/H-full-7854256: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt b56ece8b)
+[OK  ] std64long/H-full-7854256: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 96.31%)
+[OK  ] std64long/H-full-8435009: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt 4dc1b8bb)
+[OK  ] std64long/H-full-8435009: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 96.40%)
+[OK  ] std64long/H-shared-1272342: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt 1e6922c4)
+[OK  ] std64long/H-shared-1272342: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 97.20%)
+[OK  ] std64long/H-shared-2121493: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt e3d71412)
+[OK  ] std64long/H-shared-2121493: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 97.43%)
+[OK  ] std64long/H-shared-3287254: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt 1bfa710c)
+[OK  ] std64long/H-shared-3287254: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 97.48%)
+[OK  ] std64long/H-shared-3648696: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt b37b1a3e)
+[OK  ] std64long/H-shared-3648696: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 97.58%)
+[OK  ] std64long/H-shared-8844267: stamp (draw 326595916, horizon 1024, maps c752a807, best.pt 2bf34954)
+[OK  ] std64long/H-shared-8844267: 256 rows, maps 0..255, finite, consistent (finished 0, mean coverage 97.61%)
+[OK  ] std64long/hand-relay64: stamp (draw 326595916, horizon 1024, maps c752a807, relay64)
+[OK  ] std64long/hand-relay64: 256 rows, maps 0..255, finite, consistent (finished 7, mean coverage 83.37%)
+[OK  ] std64long/hand-best64: stamp (draw 326595916, horizon 1024, maps c752a807, best64)
+[OK  ] std64long/hand-best64: 256 rows, maps 0..255, finite, consistent (finished 243, mean coverage 99.98%)
+[OK  ] main std64/F-full-1215109: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-full-1878422: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-full-3576877: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-full-4774786: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-full-5084006: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-shared-1040971: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-shared-1762913: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-shared-3267957: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-shared-5488489: same draw, maps, env; best.pt matches; 512-tick missions
+[OK  ] main std64/F-shared-6458523: same draw, maps, env; best.pt matches; 512-tick missions
+
+PROBLEMS: 0
