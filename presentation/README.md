@@ -1,128 +1,114 @@
-# Cooperative lunar mapping film
+# Lunar mapping proposal film
 
-A 5:00 browser film at **https://5801.afaq.mov/prelim**, built with Three.js
-and plain JavaScript. It opens directly on one rover's return-versus-relay
-decision. Eight chapters cover the world, controlled baseline, learning method,
-experiment, fallback, component tests, and evaluation. The baseline begins at
-1:00 and the learning explanation at 1:35. Separate rule walkthroughs, photo
-introduction, protocol tutorials, and repeated recaps are outside the main cut.
+The current entry point is src/proposal-film.js. The finished cut uses the two
+supplied video recordings and all nine edited takes from Afaq's Recording.m4a.
+Runtime, source cuts, word times and per-speaker durations come from
+src/proposal-edit.json. All narration is recorded. About 13 seconds of measured
+internal pauses are removed; retained speech plays at natural speed.
 
-The viewport is the picture. There are no slide titles, numbers, course labels,
-transport bars, chapter menus, or speaker views. Map labels, short object callouts,
-and timed spoken captions use locally bundled **CMU Sans Serif**, as does the
-narration PDF. The primary composition is 1920 by 1080. Only the current
-spoken line is shown by default; A optionally enables two read-ahead lines.
-C hides or shows captions. The 3D world and diagrams reserve caption space.
+The edit gives more time to motivation, setup, rover movement, internal map
+memory and communication. Method and evaluation receive concise summaries.
+Team responsibilities, course weeks 7–12 and the decision checkpoint are
+omitted at the user's request, with a conclusion in their place.
 
-## Run and control
+The source of truth is proposal.pdf fetched from codex/lunar-mapping-proposal
+at a79cc4f2c2e45920a7353e266b1e9bbc82991394. Its SHA256 is recorded in
+src/proposal-edit.json and the script. public/proposal.pdf matches
+../output/pdf/proposal.pdf. The older inconsistency log is superseded.
 
-```powershell
-npm install
-npm run dev
-```
+## Playback and deliverables
 
-Open the printed URL. Click the picture or press Space to pause/resume.
-Left/right arrows seek five seconds; Shift + arrows change chapters; N jumps to
-the next action cue. Home opens the introduction, End opens evaluation, and F
-or double-click toggles fullscreen. Reduced-motion preference starts paused.
-The film pauses its clock while the browser tab is hidden. Skips within a scene
-play the intervening motion quickly. Scene skips use a short camera glide and
-dissolve, including when playback is paused.
+Run npm install and npm run dev, then open /prelim/. Click or Space starts
+and pauses. Left/right seeks five seconds; Shift plus arrows changes chapter.
+Captions are visible by default and burned into the exported MP4. In browser
+playback, C toggles captions, A enables read-ahead and N advances to an action.
+Home/End changes to the first/last chapter and F opens fullscreen. The media
+clock drives every visual and caption, including after seeks and tab throttling.
 
-Every visual is driven by the same seekable clock. A shot plays once and holds
-its final state. Chapter changes dissolve across camera moves. Deep links such
-as `/prelim#baseline@20` open a precise point inside a chapter. Clickable timings
-are in the PDF, keeping the film free of navigation furniture.
+Deliverables in ../output/narrated-edit/:
 
-## Narration
+- lunar-mapping-final.mp4: finished 1080p film with recorded narration and
+  burned captions.
+- complete-script.pdf and .txt: actual edited narration, source timings and cues.
+- afaq-recording-sheet.pdf: completed Afaq edited-take reference, at its existing
+  filename.
+- edit-decision-list.json and .csv: source cuts and timeline positions. The JSON
+  also records retained audio spans, pause cuts and remapped source-word times.
+- proposal-coverage-audit.txt: section coverage and discarded old claims.
+- review-audio.m4a: the complete assembled narration used by the film.
 
-[Narration and optional speaking points](https://5801.afaq.mov/prelim/narration.pdf)
-contains the new script, one chapter per page, camera cues, chapter timings,
-source/image credits, and open proposal decisions. Read it separately from the
-film, or follow the conversational captions on screen. There is no
-recorded audio or text-to-speech track.
+Both supplied video tracks contain black frames; their speech is used with
+rebuilt visuals. Ian is the speaker in Recording A, the opening recording. The
+speaker in Recording B remains unconfirmed. Afaq's voice comes from
+Recording.m4a. Originals remain intact. The restart near 02:15 in the previous
+cut is replaced with the verified clean second take.
 
-```powershell
-npm run export-notes
-python scripts/make_narration.py
-Copy-Item ../output/pdf/lunar-mapping-narration.pdf public/narration.pdf
-```
+## Current rules and scope
 
-PDF generation uses ReportLab and `public/fonts/cmunss.ttf` / `cmunsx.ttf`.
-`src/content.js` is the single source for narration and timing. Regenerate the
-PDF after editing that file.
+The initial experiment is 64 x 64 with three rovers and a 512-step deadline.
+Smaller 3D layouts are labelled illustrative rule close-ups. They use entire-map
+messages, unlimited-distance clear-line radio, one-step sends, end-of-step
+merging, next-step forwarding, and occupied-at-start movement blocking. There
+is no wait policy action. A visual callout covers the clear 3 x 3 lander area.
+The main baseline allows peer sends and uses flat new-cell reward; its peer
+communication setting is also shown in a callout. Lander-only communication is
+a separate comparison.
 
-## Rendering and rule semantics
+The film explains the lander's mapping goal and gives a short account of
+reward terms, MAPPO, local actors and the training critic. It summarises the
+flat-reward baseline, further comparisons and evaluation protocol. Detailed
+equations, architecture, contingency plans, complete metric and component-study
+tables, and generalisation settings remain in the written proposal. The script's
+coverage appendix and proposal-coverage-audit.txt distinguish these summaries
+from details omitted from the spoken edit.
 
-- `src/lunar-world.js`: full-screen perspective camera director, textured lunar
-  terrain, soft contact shading, vehicle motion, sensing masks, fog of war,
-  packet paths. Directional lunar light keeps the darker surface, with gentle
-  fill and softer cast shadows to retain detail. The white grid dims during
-  teaching close-ups so the sensing and packet highlights remain clear.
-  Points of interest use floating warm-glowing beacons.
-- `src/lunar-assets.js`: matching rover models, lander, terrain material,
-  solar-cell material, subtle thermal-foil relief, bevelled body edges, decorative
-  terrain relief, and reflected-ground lighting.
-- `src/lunar-lines.js`: screen-space line widths for grid, sight rays, radio,
-  movement outlines, turns, and packet paths. Dynamic strokes reuse GPU buffers.
-- `src/annotations.js`: camera-anchored pen-style circles, curved arrows, and
-  short CMU Sans callouts. Marks draw during playback and hold fully when paused.
-- `src/storyboard.js`: once-only timed actions, computed through the rule simulator.
-- `src/detail-content.js`: archived detailed rule narration used by regression
-  checks. These excerpts do not lengthen the main film.
-- `src/research-content.js`: archived 15-minute research cut, also outside main
-  playback. Retired cues remain available for focused regression checks.
-- `src/focus.js`: narration-selected subjects and actual peer-only reception
-  highlights. Matching ground halos and subdued teammates resolve references
-  such as "this rover" without extra explanatory text.
-- `src/simulation.js` and `src/rules.js`: exact visibility and corner occlusion,
-  square radio bounds, simultaneous movement conflicts, private maps,
-  recipient-specific oldest-first packets, automatic reception, end-of-step
-  delivery, next-step forwarding, and locked multi-step sends.
-- `src/overlays.js`: photographs, actual private/lander map records, small action
-  glyphs, training diagram, and clearly illustrative coverage curves.
-- `src/communication.js`: real packet contents, separate peer and lander map
-  updates, and a shared coordinate followed through consecutive deliveries.
-- `src/research.js`: caption-aligned baseline, delayed-credit and PPO diagrams,
-  scripted reference policies, matched budgets, fallback paths, component tests,
-  and evaluation design. No diagram presents invented experimental results.
+The visuals favour rover actions, each rover's changing private map and map
+handoffs, with sparse labels and visible captions. The opening stages moving
+exploration and handoffs; the conclusion brings the rovers and their knowledge
+together around the research question. These are scripted illustrations of the
+proposal. They do not implement or validate the proposed exact counterfactual
+computation. Map counts describe the scripted demonstration. The proposal PDF
+is unedited.
 
-These are scripted demonstrations, not learned policies or research results.
-The 16-by-16 assembly layout is illustrative, not an accepted generator output.
-Some close-ups reposition vehicles or hide others to isolate a rule. The relay
-uses the proposal's 12-by-8 example after Rover 1 has already uploaded its older
-records. A POI can be seen before crossing; it earns ordinary mapping credit
-only at first correct lander receipt. The duplicate example begins after
-R2 has received the same packet; its later upload contains no fresh records.
-Incoming packets in the actions and rover-view examples reveal genuinely new cells.
+## Source and rebuild
 
-Shared starting records remain packet-eligible under the proposal's literal
-unsent-history wording, while excluded from coverage. Unresolved protocol and
-experiment choices remain in the proposal log and PDF. This explainer does not
-silently change the research proposal.
-The external IR² adaptation is explicitly a candidate to assess in pilots,
-with sensing, action, protocol, and scoring differences still to reconcile;
-it is not a replacement for the proposal's controlled main baseline.
+- scripts/rover-story.py: active editorial selections and visual cues. The older
+  compact-story.py is historical.
+- scripts/afaq-takes.json: selected source segments from Afaq's Recording.m4a.
+- scripts/audio_editing.py: measured-silence detection, retained spans and
+  source-word remapping through pause cuts.
+- scripts/prepare-recorded-edit.py: combines source selections and actual word
+  timings into the manifest and captions, and copies the authoritative proposal.
+- src/proposal-content.js and proposal-timeline.js: manifest and timed cues.
+- src/proposal-rules.js, proposal-simulation.js and proposal-storyboard.js:
+  current semantics and scripted rule demonstrations.
+- src/proposal-visuals.js: simulator-backed private maps, learning, evaluation
+  and conclusion visuals. The older proposal-graphics.js is historical.
+- scripts/build-recorded-audio.py: retains the measured audio spans at natural
+  speed, joins quiet edges, matches loudness and concatenates exact sample counts.
+- scripts/make-film-documents.py: final script and completed take-reference PDFs
+  using ReportLab and bundled CMU Sans.
+- scripts/review-recorded-edit.mjs: chapter sampling at 1080p and media-clock QA.
+- scripts/export-recorded-film.mjs: deterministic 1080p MP4 with chapter metadata.
 
-## Check, build, and publish
+From presentation, run scripts/prepare-recorded-edit.py, then
+scripts/build-recorded-audio.py and scripts/make-film-documents.py. The first
+script loads rover-story.py and afaq-takes.json; run the preparer rather than
+executing rover-story.py directly. It trims only measured pauses and remaps actual source-word times to the
+retained audio spans. Then run npm run check and npm run build. Use the bundled
+Python runtime for ReportLab. The browser scripts resolve Playwright/Sharp from
+the Codex runtime on this Windows machine; start npm run dev before browser QA
+or video export. Do not change timing or audio while an export is running.
 
-```powershell
-npm run check
-npm run build
-```
+npm run check validates current radio, packet and movement rules, relay timing,
+POI rewards, duplicates, cue resolution and event bounds. npm run check:archive
+retains older checks as historical regression material. Old content, timeline,
+simulation and film modules are outside current playback.
 
-Checks cover the rules and the actual film choreography, including POI credit,
-relay timing, receiving while moving, collision examples, radio obstruction,
-story order, narration density, event bounds, and final-state holds. Lesson
-checks also verify zero-credit duplicates, useful reception while moving,
-caption-aligned row reveals, relay arrivals, and training/evaluation transitions.
+## Publication
 
-Vercel's `comp5801` project builds from `presentation` on the production branch
-`codex/prelim-explainer`. Build output is `dist/prelim`. The host root redirects
-to `/prelim`; all asset paths use that base. Pushing this branch triggers the
-connected Git deployment. Verify the target commit, custom-domain assets, PDF,
-and rendered browser state after publishing.
-
-Photograph credits and the generated material's complete prompt are in
-[ASSETS.md](ASSETS.md). The previous private Sites identity is retained in
-`.openai/hosting.json` only as historical configuration.
+Vercel's comp5801 project historically builds this folder on
+codex/prelim-explainer to dist/prelim at https://5801.afaq.mov/prelim.
+This edit produces local video artifacts. Publishing requires pushing the
+intended source state and verifying its deployment. The former private Sites
+identity is historical. Photo and texture credits remain in ASSETS.md.

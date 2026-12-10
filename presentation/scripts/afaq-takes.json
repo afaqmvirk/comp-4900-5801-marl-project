@@ -1,0 +1,153 @@
+{
+  "source": "C:/Users/afaqv/OneDrive/Documents/Sound Recordings/Recording.m4a",
+  "transcript": "C:\\Users\\afaqv\\Carleton\\COMP5801\\comp-4900-5801-marl-project\\output\\narrated-edit\\source\\afaq-recording.json",
+  "takes": {
+    "question-04": {
+      "segments": [
+        [
+          0.0,
+          10.34
+        ]
+      ],
+      "notes": "Complete first passage. Recording paraphrases the written script accurately.",
+      "text": "Now, this also creates a credit assignment problem. One rover might discover a cell, but another might deliver it much later, and we want our learning to be able to recognize both of those contributions.",
+      "rawDuration": 10.34
+    },
+    "setup-01": {
+      "segments": [
+        [
+          10.86,
+          14.3
+        ],
+        [
+          15.76,
+          24.52
+        ],
+        [
+          26.64,
+          31.8
+        ]
+      ],
+      "notes": "Removed optional-grid aside and repeated reachability explanation; omitted clear 3x3 detail must be visual.",
+      "text": "Our initial experiment starts with a 64x64 grid. Every episode has a new map and a randomly placed lander. We reject maps with unreachable ground or cells that no rover could ever see, and the landing and starting cells are already known and excluded from the target.",
+      "rawDuration": 17.36
+    },
+    "forward-03": {
+      "segments": [
+        [
+          57.96,
+          62.36
+        ],
+        [
+          82.92,
+          91.66
+        ],
+        [
+          92.6,
+          98.58
+        ]
+      ],
+      "notes": "Clean simultaneous-action and failed-move sentences from take 3, correct complete collision explanation from last take. Excludes all redo instructions and false starts.",
+      "text": "All three rovers act simultaneously. A failed move can still cost a step. Moving into edges, hazards, the lander, two rovers hitting competing destinations, or cells that are occupied at the start can block movement. Rovers that are swapping or following into a cell that was already vacated will fail movement as well.",
+      "rawDuration": 19.12
+    },
+    "occlusion-04": {
+      "segments": [
+        [
+          101.72,
+          103.94
+        ],
+        [
+          104.56,
+          115.62
+        ]
+      ],
+      "notes": "Removes It is of note that preamble. Retains own cell, unlimited unheaded radio and nonblocking rover bodies.",
+      "text": "the rover also does see its own cell. The radio transmission Also uses that same clear line rule without any distance limit or dependence on its current heading. Rover bodies do not block sight nor radio.",
+      "rawDuration": 13.28
+    },
+    "private-map-04": {
+      "segments": [
+        [
+          117.34,
+          129.44
+        ]
+      ],
+      "notes": "Complete take; independently recovered spoken able missed by primary ASR.",
+      "text": "The Rover is also able to see all of the recipient link bits and an unsent to lander mask. without any lander acknowledgments, that mask cannot confirm what teammates have already delivered.",
+      "rawDuration": 12.1
+    },
+    "relay-01": {
+      "segments": [
+        [
+          131.08,
+          138.38
+        ],
+        [
+          152.02,
+          156.5
+        ]
+      ],
+      "notes": "First clean send-selection sentence plus complete ending from second take. Excludes incomplete ending, redo instruction and second take grammar stumble. That is without fail is a spoken clarification of reliable arrival.",
+      "text": "Each send carries the entire internal map to one reachable recipient selected before the incoming messages arrive. Messages will arrive reliably that is without fail at the end of each step.",
+      "rawDuration": 11.78
+    },
+    "learning-02": {
+      "segments": [
+        [
+          159.16,
+          183.2
+        ],
+        [
+          188.66,
+          190.68
+        ],
+        [
+          191.3,
+          196.25
+        ]
+      ],
+      "notes": "Removes hidden redo instruction and first test-terms attempt at 183-188s. Correct second test-terms sentence retained. Cuts explanatory sending aside. Baseline peer-enabled condition must be visual.",
+      "text": "We plan to train with MAPPO and a critic that is used only during training. The baseline gives the exact same networks and observations, but gives everyone one point per new lander cell. Our method adds a small early bonus, five extra points per point of interest, and 500 for completion. Difference rewards, credit contributors, and potential shaping gives uniquely known discoveries earlier feedback. We can test each of those terms separately. duplicate tiles do not earn any new points, and sending it costs only an action,",
+      "rawDuration": 31.01
+    },
+    "evaluation-02": {
+      "segments": [
+        [
+          201.84,
+          223.3
+        ],
+        [
+          224.76,
+          232.64
+        ]
+      ],
+      "notes": "Keeps all evaluation, generalisation and fallback facts. Cuts self-conscious stall aside and redundant mechanisms summary.",
+      "text": "Now with equal budgets and at least five different seeds, we can measure completion time on 100 common unseen maps with 95 % bootstrap intervals over different seeds. We can compare Lander only and handwritten relay strategies, blank messages just to test listening, and vary a bunch of map and team sizes. If we have problems with learning, we can simplify the world, maybe automate sends, use path planners, which can be guided by exploration or delivery logs.",
+      "rawDuration": 29.34
+    },
+    "conclusion-02": {
+      "segments": [
+        [
+          236.7,
+          248.72
+        ]
+      ],
+      "notes": "Complete conclusion. Parent pause compaction can shorten the pause before sooner.",
+      "text": "So our definition of success is just having one usable map at the lander sooner. A team that can learn when to keep exploring and when it's important to bring those discoveries back to the lander.",
+      "rawDuration": 12.02
+    }
+  },
+  "missingPlannedDetails": [
+    "Clear 3x3 lander neighbourhood was not spoken. Show source-faithful visual callout.",
+    "Baseline peer sends enabled was not spoken. Show source-faithful visual callout."
+  ],
+  "wordCorrectionsAppliedToTranscript": true,
+  "noSyntheticSpeech": true,
+  "retakeAudit": [
+    "41-57s movement false starts excluded",
+    "75.56-76.28s spoken redo instruction excluded; hidden by primary ASR",
+    "140.32-142.32s spoken redo instruction excluded; hidden by primary ASR",
+    "183-188.65s first attempt plus redo instruction excluded; primary ASR collapsed We can over this entire interval"
+  ]
+}
