@@ -8,6 +8,27 @@ On **768 unseen standard missions**, the released team delivered **96.4% of the 
 
 [Download the standalone mission replay](research/results/ship/field/demo/mission.html?raw=1) · [Try a new terrain](research/README.md#run-the-shipping-mission) · [Read the release results](research/FIELD_RESULT.md)
 
+## Proposal study and instructor feedback
+
+The proposal-completion study runs the experiments in the [project proposal](proposal.tex), with the changes the instructor's feedback asked for:
+
+- shared-reward MAPPO as the main baseline;
+- a single broadcast send;
+- a shaping potential that drops only on delivery;
+- hazards excluded from the mapping target;
+- completion measured on 32×32 maps.
+
+Its addendum tunes the blend weight w, repeats the comparison with the proposal's CNN actor, and trains and tests with five rovers. Both protocols were frozen before training.
+
+Per-rover difference credit with shaping did not beat the shared team reward. On 64×64 maps it delivered less area in every version tested: −2.05 points with w = 0.75, −0.93 with the tuned w = 0.5, −1.30 with the CNN actor and −2.82 with five rovers. It beat the proposal's handwritten relay strategy by 15.9 points.
+
+- [Study results](research/PROPOSAL_STUDY_RESULT.md) and [protocol](research/PROPOSAL_STUDY_PROTOCOL.md)
+- [Addendum results](research/PROPOSAL_ADDENDUM_RESULT.md) and [protocol](research/PROPOSAL_ADDENDUM_PROTOCOL.md)
+- [What the proposal and the feedback asked for, and where it was answered](research/PROPOSAL_ADHERENCE.md)
+- [Final results video](final-film/FINAL-FILM.md), with replays of real test missions
+
+Three earlier frozen re-tests compare learned teams with the strongest hand rule: the [fair re-test](research/FAIR_RESULT.md), the [same re-test with four times the training](research/FAIR_LONG_RESULT.md) and the [learning-advantage confirmation](research/ADVANTAGE_RESULT.md).
+
 ## Earlier experiments
 
 This repository contains the simulator, learning code, independent replay checker, trained policies and held-out experiments for the COMP 4900 / COMP 5801 project.
@@ -16,7 +37,7 @@ This repository contains the simulator, learning code, independent replay checke
 
 **[What the rovers learned](research/LEARNED_DECISIONS.md)** shows which movement and transmission decisions improved mapping on unseen terrain, and how scouts learned an exactly optimal one-bit relay protocol in a separate communication task.
 
-Across 65 trained policies and 17,900 held-out episodes, the full reward improved average delivered coverage over a mission by 3.07 percentage points on 64×64 maps relative to shared-reward MAPPO (paired 95% seed interval 1.08 to 5.05). On the primary 16×16 task the gain was 0.31 points (−0.04 to 0.68). The frontier planner completed 81% of those missions, compared with 36.4% for the full learned policy.
+Across 65 trained policies and 17,900 held-out episodes, the full reward improved average delivered coverage over a mission by 3.07 percentage points on 64×64 maps relative to shared-reward MAPPO (paired 95% seed interval 1.08 to 5.05). On the primary 16×16 task the gain was 0.31 points (−0.04 to 0.68). The frontier planner completed 81% of those missions, compared with 36.4% for the full learned policy. The later proposal study (above) found the opposite on 64×64 maps: shared-reward MAPPO delivered 2.05 points more area than the full reward.
 
 **[Read the research report](research/report/lunar-mapping.pdf)** or [run a trained policy](research/README.md). The [experiment protocol](research/PROTOCOL.md), [methods](research/METHODS.md) and [machine-readable results](research/results/) accompany the report.
 

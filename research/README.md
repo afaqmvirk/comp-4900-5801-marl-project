@@ -20,6 +20,15 @@ python -m lunar.adaptive_mission --verify-demo
 
 The [field results](FIELD_RESULT.md) include the current team comparison, control experiments and reproduction commands. The [first territorial release](SHIP_RESULT.md) establishes the contribution of training on ordinary terrains.
 
+### Proposal study
+
+The [proposal-completion study](PROPOSAL_STUDY_RESULT.md) and its [addendum](PROPOSAL_ADDENDUM_RESULT.md) run the project proposal's experiments with the instructor's feedback applied. [PROPOSAL_ADHERENCE.md](PROPOSAL_ADHERENCE.md) maps each request in the proposal and the feedback to the contrast that answers it. Each protocol ([study](PROPOSAL_STUDY_PROTOCOL.md), [addendum](PROPOSAL_ADDENDUM_PROTOCOL.md)) lists its arms, settings and contrasts. The following commands check that the frozen code and inputs still match the hashes recorded at the freeze, without changing any file:
+
+```console
+python -m lunar.proposal_study verify
+python -m lunar.addendum_study verify
+```
+
 ### Earlier experiments
 
 The [shared-radio mapping experiment](SHARED_RADIO.md) tests the learned one-bit protocol in the full three-rover mission and measures which learned radio and navigation decisions increase terrain and POI delivery by the deadline.
