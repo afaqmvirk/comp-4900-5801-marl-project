@@ -425,7 +425,7 @@ The first command verifies the checkpoints, map splits and source hashes. The se
 |---|---|---|
 | Ian Abcarius | Environment and communication | Proposed the project idea and the rover world (map, hazards, POIs, actions, internal maps). Edited the proposal. Narrated in the videos. Cleaned up the final repository. |
 | Afaq Virk | Learning system | Directed the AI coding agent that built the simulator, trainers, experiments and both videos. Ran the studies. |
-| Raiqah Islam | Baselines, test maps and analysis | *(to fill in)* |
+| Raiqah Islam | Baselines, test maps and analysis | Narrated in proposal and project defence videos. Assisted in verifying proposal, final code, and final report.  |
 
 ### Major decisions
 
