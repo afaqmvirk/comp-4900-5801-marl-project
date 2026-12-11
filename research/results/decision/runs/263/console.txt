@@ -1,8 +1,0 @@
-large 263 step 131072  area 0.27371  completion 0.000
-large 263 step 262144  area 0.32149  completion 0.000
-large 263 step 393216  area 0.33378  completion 0.000
-large 263 step 524288  area 0.34310  completion 0.000
-large 263 step 655360  area 0.34681  completion 0.000
-large 263 step 786432  area 0.36479  completion 0.000
-large 263 step 917504  area 0.37220  completion 0.000
-large 263 step 1048576  area 0.37540  completion 0.000

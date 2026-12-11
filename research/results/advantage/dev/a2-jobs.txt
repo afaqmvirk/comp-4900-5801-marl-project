@@ -1,8 +1,0 @@
-A 911 --variant full
-A 912 --variant full
-B 911 --variant shared
-B 912 --variant shared
-C 911 --variant full --hidden 128
-C 912 --variant full --hidden 128
-D 911 --variant full --entropy-end 0.01
-D 912 --variant full --entropy-end 0.01

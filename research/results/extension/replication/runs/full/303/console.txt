@@ -1,8 +1,0 @@
-full seed=303 steps=131072 validation_auc=0.3521 best=0.3521 seconds=6.3
-full seed=303 steps=262144 validation_auc=0.3265 best=0.3521 seconds=12.2
-full seed=303 steps=393216 validation_auc=0.3480 best=0.3521 seconds=18.3
-full seed=303 steps=524288 validation_auc=0.3888 best=0.3888 seconds=24.3
-full seed=303 steps=655360 validation_auc=0.4152 best=0.4152 seconds=30.6
-full seed=303 steps=786432 validation_auc=0.4105 best=0.4152 seconds=36.6
-full seed=303 steps=917504 validation_auc=0.4306 best=0.4306 seconds=42.8
-full seed=303 steps=1048576 validation_auc=0.4218 best=0.4306 seconds=49.0

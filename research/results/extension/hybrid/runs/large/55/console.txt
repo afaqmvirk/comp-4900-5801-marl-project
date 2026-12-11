@@ -1,8 +1,0 @@
-large 55 step 131072  area 0.27985  completion 0.000
-large 55 step 262144  area 0.31587  completion 0.000
-large 55 step 393216  area 0.32967  completion 0.000
-large 55 step 524288  area 0.33362  completion 0.000
-large 55 step 655360  area 0.34275  completion 0.000
-large 55 step 786432  area 0.36261  completion 0.000
-large 55 step 917504  area 0.36343  completion 0.000
-large 55 step 1048576  area 0.37445  completion 0.000

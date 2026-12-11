@@ -1,8 +1,0 @@
-large 919 step 131072  area 0.28650  completion 0.000
-large 919 step 262144  area 0.28256  completion 0.000
-large 919 step 393216  area 0.31785  completion 0.000
-large 919 step 524288  area 0.33387  completion 0.000
-large 919 step 655360  area 0.33673  completion 0.000
-large 919 step 786432  area 0.34818  completion 0.000
-large 919 step 917504  area 0.36190  completion 0.000
-large 919 step 1048576  area 0.37948  completion 0.000

@@ -1,9 +1,0 @@
-{
-  "draw_seed": 248395181,
-  "maps_sha256": "23fd10944be39b46844a8bc5fa9de7aa21ddcd050d41ff89edb34c95a9102168",
-  "method": "freq",
-  "arm": "main",
-  "seed": 242946,
-  "hand": null,
-  "checkpoint_sha256": "9dcc3240dba9d85ef935ec6ff008fc349c246ef6c614500e744dcc9bdf2dce16"
-}

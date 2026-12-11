@@ -1,50 +1,36 @@
-# Lunar Survey
+# Difference-Reward MAPPO for Cooperative Lunar Mapping
 
-Three rovers share one radio slot every eight steps. They have 512 steps to explore a 64 × 64 lunar terrain and get each discovery back to their lander. Only the first receipt of each terrain cell or high-value discovery counts.
+COMP 4900 / COMP 5801 group project by Ian Abcarius, Afaq Virk and Raiqah Islam.
 
-On **768 unseen standard missions**, the released team delivered **96.4% of the terrain and 96.5% of high-value discoveries** to the lander. It beat the strongest historical frontier team on every map, averaging **694 extra cells and 40 extra discoveries** by the deadline. The rovers divide the terrain at launch and use their own observations to switch routes when obstacles accumulate.
+Three rovers explore an unknown lunar grid and must get what they find back to a fixed lander. A rover can move, turn or broadcast its map to teammates, who can relay it around obstacles. Only cells that reach the lander count. The [proposal](proposal.tex) ([PDF](output/pdf/proposal.pdf)) asks whether per-rover **difference credit with potential shaping** helps MAPPO compared with a shared team reward.
 
-![The historical and released teams exploring the first held-out field terrain](research/results/ship/field/demo/mission.gif)
+## Results
 
-[Download the standalone mission replay](research/results/ship/field/demo/mission.html?raw=1) · [Try a new terrain](research/README.md#run-the-shipping-mission) · [Read the release results](research/FIELD_RESULT.md)
+The final study runs the proposal's experiments with the changes the instructor's feedback asked for: shared-reward MAPPO as the main baseline, a single broadcast send, a shaping potential that drops only on delivery, hazards excluded from the mapping target, and completion measured on 32×32 maps. Every study was frozen before training.
 
-## Proposal study and instructor feedback
+- **Main study.** On 64×64 maps, per-rover difference credit delivered less area than the shared team reward: −2.05 coverage-AUC points with w = 0.75 (95% interval −2.70 to −1.36, 0 of 5 seeds ahead). Per-rover credit still beat the proposal's handwritten relay strategy by 15.9 points.
+- **Addendum 1.** The result held with the tuned blend weight w = 0.5 (−0.93), the proposal's CNN actor (−1.30) and five rovers (−2.82).
+- **Addendum 2.** Three times the training and twice the mission length still left per-rover credit 3.15 points behind at 512 ticks and 2.43 points behind at 1,024 ticks.
+- **Addendum 3.** Removing the critic's 46 privileged inputs reversed the comparison: per-rover credit then led by 3.03 points (2.39 to 3.66, all five seeds).
 
-The proposal-completion study runs the experiments in the [project proposal](proposal.tex), with the changes the instructor's feedback asked for:
+These results are specific to this simulator and training budget. [PROPOSAL_ADHERENCE.md](research/PROPOSAL_ADHERENCE.md) maps each part of the proposal and the feedback to the experiment that answers it.
 
-- shared-reward MAPPO as the main baseline;
-- a single broadcast send;
-- a shaping potential that drops only on delivery;
-- hazards excluded from the mapping target;
-- completion measured on 32×32 maps.
+| Study | Result | Frozen protocol |
+|---|---|---|
+| Main study | [PROPOSAL_STUDY_RESULT.md](research/PROPOSAL_STUDY_RESULT.md) | [protocol](research/PROPOSAL_STUDY_PROTOCOL.md) |
+| Addendum 1: tuned w, CNN actor, five rovers | [PROPOSAL_ADDENDUM_RESULT.md](research/PROPOSAL_ADDENDUM_RESULT.md) | [protocol](research/PROPOSAL_ADDENDUM_PROTOCOL.md) |
+| Addendum 2: longer training and missions | [PROPOSAL_ADDENDUM2_RESULT.md](research/PROPOSAL_ADDENDUM2_RESULT.md) | [protocol](research/PROPOSAL_ADDENDUM2_PROTOCOL.md) |
+| Addendum 3: critic without privileged inputs | [PROPOSAL_ADDENDUM3_RESULT.md](research/PROPOSAL_ADDENDUM3_RESULT.md) | [protocol](research/PROPOSAL_ADDENDUM3_PROTOCOL.md) |
 
-Its addendum tunes the blend weight w, repeats the comparison with the proposal's CNN actor, and trains and tests with five rovers. Both protocols were frozen before training.
+**Original study.** Before the proposal study, an earlier study trained 65 policies with a 1M-step budget. On 64×64 maps, the full reward improved delivered coverage by 3.07 points over shared-reward MAPPO (1.08 to 5.05). The later, longer-trained proposal study did not reproduce this result. See the [report](research/report/lunar-mapping.pdf), [methods](research/METHODS.md) and [protocol](research/PROTOCOL.md).
 
-Per-rover difference credit with shaping did not beat the shared team reward. On 64×64 maps it delivered less area in every version tested: −2.05 points with w = 0.75, −0.93 with the tuned w = 0.5, −1.30 with the CNN actor and −2.82 with five rovers. It beat the proposal's handwritten relay strategy by 15.9 points.
+## Repository layout
 
-Two follow-up addenda tested longer budgets and the centralized critic's privileged inputs. Tripling training and doubling the 64×64 mission deadline still left per-rover credit behind shared reward by 3.15 coverage-AUC points at 512 ticks and 2.43 points at 1,024 ticks; neither learned team completed any held-out map at the longer deadline. Removing the critic's 46 privileged inputs reversed the comparison: per-rover credit led shared reward by 3.03 points (95% interval 2.39–3.66, all five seeds). These results are specific to this simulator and training budget.
+| Folder | Contents |
+|---|---|
+| [`research/`](research/) | Simulator (C++), MAPPO learner, experiments, trained checkpoints and all results. [How to run](research/README.md) |
+| [`final-film/`](final-film/) | The proposal video and the final results video (Three.js). The final video replays real test missions. [How to run](final-film/README.md) |
+| [`proposal.tex`](proposal.tex), [`output/pdf/`](output/pdf/) | Project proposal source and PDFs |
+| [`recovered-local-work/`](recovered-local-work/) | Local video and planning tools, kept for reference |
 
-- [Study results](research/PROPOSAL_STUDY_RESULT.md) and [protocol](research/PROPOSAL_STUDY_PROTOCOL.md)
-- [Addendum results](research/PROPOSAL_ADDENDUM_RESULT.md) and [protocol](research/PROPOSAL_ADDENDUM_PROTOCOL.md)
-- [Longer training and mission results](research/PROPOSAL_ADDENDUM2_RESULT.md) and [protocol](research/PROPOSAL_ADDENDUM2_PROTOCOL.md)
-- [Critic-input results](research/PROPOSAL_ADDENDUM3_RESULT.md) and [protocol](research/PROPOSAL_ADDENDUM3_PROTOCOL.md)
-- [What the proposal and the feedback asked for, and where it was answered](research/PROPOSAL_ADHERENCE.md)
-- [Final results video](final-film/FINAL-FILM.md), with replays of real test missions
-
-Three earlier frozen re-tests compare learned teams with the strongest hand rule: the [fair re-test](research/FAIR_RESULT.md), the [same re-test with four times the training](research/FAIR_LONG_RESULT.md) and the [learning-advantage confirmation](research/ADVANTAGE_RESULT.md).
-
-## Earlier experiments
-
-This repository contains the simulator, learning code, independent replay checker, trained policies and held-out experiments for the COMP 4900 / COMP 5801 project.
-
-**[One shared radio slot in the full mapping mission](research/SHARED_RADIO.md)** tests the learned protocol against tuned hand radios on fresh terrains. It also isolates which learned motor decisions bring additional terrain and high-value discoveries home by the deadline.
-
-**[What the rovers learned](research/LEARNED_DECISIONS.md)** shows which movement and transmission decisions improved mapping on unseen terrain, and how scouts learned an exactly optimal one-bit relay protocol in a separate communication task.
-
-Across 65 trained policies and 17,900 held-out episodes, the full reward improved average delivered coverage over a mission by 3.07 percentage points on 64×64 maps relative to shared-reward MAPPO (paired 95% seed interval 1.08 to 5.05). On the primary 16×16 task the gain was 0.31 points (−0.04 to 0.68). The frontier planner completed 81% of those missions, compared with 36.4% for the full learned policy. The later proposal study (above) found the opposite on 64×64 maps: shared-reward MAPPO delivered 2.05 points more area than the full reward.
-
-**[Read the research report](research/report/lunar-mapping.pdf)** or [run a trained policy](research/README.md). The [experiment protocol](research/PROTOCOL.md), [methods](research/METHODS.md) and [machine-readable results](research/results/) accompany the report.
-
-Eight follow-up experiments revisit the reward, radio links, planners and time budgets on 700 fresh maps. The [follow-up guide](research/FOLLOWUP.md) summarizes the findings and reproduction commands. The [follow-up report (PDF)](research/report/followup/rover-followup.pdf) includes the full comparisons.
-
-The original [project proposal](proposal.tex) and [presentation](presentation/) are also available.
+Earlier side experiments are not part of the final project and were removed from this branch. They include the shipping "Lunar Survey" team, shared-radio slots, navigation decisions, fair and advantage re-tests and other follow-ups. They remain in git history at commit `3e7e734`.

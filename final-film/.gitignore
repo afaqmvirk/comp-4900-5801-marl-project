@@ -5,3 +5,4 @@ frames/
 *.log
 build/
 public/narration/
+__pycache__/

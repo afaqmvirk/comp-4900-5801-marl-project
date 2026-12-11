@@ -1,8 +1,0 @@
-large 521 step 131072  area 0.29637  completion 0.000
-large 521 step 262144  area 0.30758  completion 0.000
-large 521 step 393216  area 0.32451  completion 0.000
-large 521 step 524288  area 0.33474  completion 0.000
-large 521 step 655360  area 0.34337  completion 0.000
-large 521 step 786432  area 0.35503  completion 0.000
-large 521 step 917504  area 0.36755  completion 0.000
-large 521 step 1048576  area 0.37077  completion 0.000

@@ -84,7 +84,7 @@ addendum separately checked 12 predictions: 9 held, 1 was contradicted and 2 wer
 | Time one training run first | Done: about 0.5 h per 64×64 MLP run, 0.5–1.1 h per CNN run, 0.3 h per 32×32 run |
 | Keep everything in a GitHub repository | Research code and results are published on the private `film/defence-slides` branch |
 | Name L in the action set | L is the lander. It appeared only in the per-recipient send(j), which the broadcast send replaced. The study documents say "lander" throughout; `proposal.tex` is unchanged. |
-| Render trained runs in the presentation renderer | Done: the [final video](../final-film/FINAL-FILM.md) replays real frozen test missions of `F-full`, `F-shared`, `F-cnn`, `F-lander`, `S-full`, `S-shared` and the relay strategy and strongest hand rule, in the proposal video's Three.js renderer. `python -m lunar.film_traces` re-runs them and checks them against the test CSVs. |
+| Render trained runs in the presentation renderer | Done: the [final video](../final-film/README.md) replays real frozen test missions of `F-full`, `F-shared`, `F-cnn`, `F-lander`, `S-full`, `S-shared` and the relay strategy and strongest hand rule, in the proposal video's Three.js renderer. `python -m lunar.film_traces` re-runs them and checks them against the test CSVs. |
 | Use the full time for the final presentation (about 30–40 minutes) | Open: the video exported on December 5 runs 21 min 23 s |
 
 ## Still open

@@ -1,8 +1,0 @@
-large 1051 step 131072  area 0.28662  completion 0.000
-large 1051 step 262144  area 0.30508  completion 0.000
-large 1051 step 393216  area 0.32223  completion 0.000
-large 1051 step 524288  area 0.33119  completion 0.000
-large 1051 step 655360  area 0.33439  completion 0.000
-large 1051 step 786432  area 0.34635  completion 0.000
-large 1051 step 917504  area 0.35473  completion 0.000
-large 1051 step 1048576  area 0.36655  completion 0.000

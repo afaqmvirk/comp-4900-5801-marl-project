@@ -1,8 +1,0 @@
-large 787 step 131072  area 0.29437  completion 0.000
-large 787 step 262144  area 0.28260  completion 0.000
-large 787 step 393216  area 0.32603  completion 0.000
-large 787 step 524288  area 0.34355  completion 0.000
-large 787 step 655360  area 0.34177  completion 0.000
-large 787 step 786432  area 0.35752  completion 0.000
-large 787 step 917504  area 0.36065  completion 0.000
-large 787 step 1048576  area 0.36378  completion 0.000

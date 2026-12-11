@@ -1,9 +1,0 @@
-{
-  "contrasts_audited": 98,
-  "analysis_files": {
-    "contrasts.csv": "2c065897714f39eb43e50ffe4e7e53d74eed37fcfe4de31e9f286b2c49f937b1",
-    "summary.csv": "2bab64b1f6bc59b9c515751d1de47f2a22dbfedff3e0e68c968de2029d9c6ac7",
-    "seed_means.csv": "b4e4b6174ebd9941403eb8ff185fb765dcae646dcd937a88d1645f47c3f438e0",
-    "seed_contrasts.csv": "ede7388e8256d2a40b7d46e21649d94bc7028fcc6163dbf575016f3ae0cca952"
-  }
-}

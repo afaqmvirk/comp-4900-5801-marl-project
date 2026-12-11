@@ -1,9 +1,0 @@
-{
-  "draw_seed": 248395181,
-  "maps_sha256": "23fd10944be39b46844a8bc5fa9de7aa21ddcd050d41ff89edb34c95a9102168",
-  "method": "learned",
-  "arm": "per_rover",
-  "seed": 920868,
-  "hand": null,
-  "checkpoint_sha256": "81ab0bc09ff32e1893ab01561f812e9afd57ed1d354116d7435698345f27ffb9"
-}

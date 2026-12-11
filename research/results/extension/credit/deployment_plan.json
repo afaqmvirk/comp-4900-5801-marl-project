@@ -1,6 +1,0 @@
-{
-  "draw_seed": 993017,
-  "maps": "data/extension/confirm64.npz",
-  "rollouts_per_seed_map": 1,
-  "seal": "Seal all 25 validation-selected actor hashes before the first confirmation rollout."
-}

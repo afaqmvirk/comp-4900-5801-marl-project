@@ -1,47 +1,8 @@
-# Running the lunar mapping study
+# Research code
 
-### Run the shipping mission
+Everything here runs from this `research/` directory. It needs Python 3.12, a C++17 compiler (GCC or Clang; set `CXX` if it is not on the path) and the packages in `requirements.txt`. Training and evaluation run on the CPU, except the CNN arm, which used CUDA. The simulator is compiled and cached automatically the first time an environment is created.
 
-Open the [self-contained mission replay](results/ship/field/demo/mission.html?raw=1) in a browser. Play or scrub the first held-out mission to see the released team and its historical comparator explore the same terrain. Each counter changes when the lander receives a previously unreported cell or discovery.
-
-To generate and play different maps, complete the setup below, then run the following from this directory.
-
-```console
-python -m lunar.adaptive_mission --serve
-```
-
-Open the local address printed by the command, pick a hazard level and select **New terrain**. Reusing the seed and hazard level reproduces the terrain. The following commands create a dense-terrain offline mission and verify the archive.
-
-```console
-python -m lunar.adaptive_mission --seed 42 --hazards 25 --html mission-42.html
-python -m lunar.field_trial verify
-python -m lunar.adaptive_mission --verify-demo
-```
-
-The [field results](FIELD_RESULT.md) include the current team comparison, control experiments and reproduction commands. The [first territorial release](SHIP_RESULT.md) establishes the contribution of training on ordinary terrains.
-
-### Proposal study
-
-The [proposal-completion study](PROPOSAL_STUDY_RESULT.md) and three frozen addenda run the project proposal's experiments and follow-ups. The first addendum tunes the difference-reward weight, tests the CNN actor and a five-rover team ([results](PROPOSAL_ADDENDUM_RESULT.md), [protocol](PROPOSAL_ADDENDUM_PROTOCOL.md)). The second tests longer training and missions ([results](PROPOSAL_ADDENDUM2_RESULT.md), [protocol](PROPOSAL_ADDENDUM2_PROTOCOL.md)). The third tests the critic's privileged inputs ([results](PROPOSAL_ADDENDUM3_RESULT.md), [protocol](PROPOSAL_ADDENDUM3_PROTOCOL.md)). [PROPOSAL_ADHERENCE.md](PROPOSAL_ADHERENCE.md) maps the proposal and instructor feedback to the experiments. These commands check the frozen code and inputs against their recorded hashes without changing files:
-
-```console
-python -m lunar.proposal_study verify
-python -m lunar.addendum_study verify
-python -m lunar.addendum2_study verify
-python -m lunar.addendum3_study verify
-```
-
-### Earlier experiments
-
-The [shared-radio mapping experiment](SHARED_RADIO.md) tests the learned one-bit protocol in the full three-rover mission and measures which learned radio and navigation decisions increase terrain and POI delivery by the deadline.
-
-For the trained-vs-untrained comparisons, movement and radio interventions, and one-bit communication experiment, read [What the rovers learned](LEARNED_DECISIONS.md).
-
-Read the [research report](report/lunar-mapping.pdf) for the findings, the [methods](METHODS.md) for the world and credit rules, and the [frozen protocol](PROTOCOL.md) for the comparisons. The [calibration record](CALIBRATION.md) explains the training budget and choice of endpoint. All commands below run from this `research/` directory with Python 3.12, a C++17 compiler (GCC or Clang), and the dependencies in `requirements.txt`. Training and inference use the CPU. The first environment creation builds and caches the simulator.
-
-The eight follow-up experiments have a [results and reproduction guide](FOLLOWUP.md) and a [typeset follow-up report](report/followup/rover-followup.pdf).
-
-### Setup on Windows PowerShell
+## Setup
 
 ```powershell
 uv venv --python 3.12 .venv
@@ -51,9 +12,46 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 python -m pytest -q
 ```
 
-On Linux or macOS, use `.venv/bin/python` and `source .venv/bin/activate`. On macOS, install the PyPI torch distribution. The study host used Python 3.12.12, NumPy 2.2.6, PyTorch 2.8.0+cpu and GCC 13.2.0 on an Intel Core Ultra 7 265K. The encoder and simulator are in [native](native/). The Python interface is in [lunar/env.py](lunar/env.py).
+On Linux or macOS, use `.venv/bin/python` and `source .venv/bin/activate`.
 
-### Run a released checkpoint
+## Code map
+
+| Part | Files |
+|---|---|
+| Simulator | `native/sim.cpp` (physics, sensing, radio and delivery), `native/features.cpp` (observations). `lunar/env.py` is the Python batch interface. `env_coord.py` and `env_maps.py` add the hand rule and CNN map planes. |
+| Learning | `lunar/learn.py` (MAPPO/IPPO, reward variants), `proposal_train.py` (the proposal study's trainer), `mapnet.py` (CNN actor), `advised*.py`, `recurrent.py` |
+| Baselines | `hand_coord.py` and `native/coord.cpp` (teammate-aware frontier rule), `decision_baselines.py`, `hand_search.py`, `hand_full.py`, `hybrid.py` |
+| Proposal study | `proposal_study.py`, `addendum_study.py`, `addendum2_study.py`, `addendum3_study.py`, the `*_train.py` and `*_report.py` files, `film_traces*.py` (replays for the final video) |
+| Original study | `study.py`, `analyze.py`, `release.py`, `figures.py`, `report.py`, `demo.py` |
+| Shared tools | `maps.py` (terrain generation), `evaluate.py` (paired evaluation), `replay_check.py` (independent replay checker) |
+
+Some modules are imported by the frozen studies or are part of their recorded code hashes. Do not edit them; see below.
+
+## Proposal study and addenda
+
+Each study was frozen before training. Its code and input hashes are recorded in `results/proposal/<study>/protocol.json`, and every subcommand checks them first. Check that nothing has changed:
+
+```console
+python -m lunar.proposal_study verify
+python -m lunar.addendum_study verify
+python -m lunar.addendum2_study verify
+python -m lunar.addendum3_study verify
+```
+
+Each study's subcommands are `build`, `prepare`, `train-all`, `evaluate-all` and `analyze`. The main study and addendum 1 also have `evaluate-gpu`, and addendum 2 starts with `measure-horizon`. They run in that order, and the protocol files explain each step. The result write-ups are generated from the result files, not typed by hand:
+
+```console
+python -m lunar.proposal_report      # PROPOSAL_STUDY_RESULT.md
+python -m lunar.addendum_report      # and addendum2_report, addendum3_report
+```
+
+`python -m lunar.film_traces all` and `python -m lunar.film_traces_long` re-run selected test missions exactly, check them against the test CSVs, and write the replays for the final video.
+
+## Original study
+
+The world and credit rules are in [METHODS.md](METHODS.md), the frozen comparisons in [PROTOCOL.md](PROTOCOL.md) and the training-budget choice in [CALIBRATION.md](CALIBRATION.md).
+
+Run a released checkpoint:
 
 ```console
 python -m lunar.demo
@@ -61,14 +59,16 @@ python -m lunar.evaluate --pool data/test.npz --checkpoint results/runs/base/ful
 python -m lunar.evaluate --pool data/size64.npz --checkpoint results/runs/large/shared/22/best.pt --horizon 512 --output results/_scratch/large-22.csv
 ```
 
-The first command compares one learned rollout with the frontier and random controllers. The second evaluates all 100 nominal maps for the indicated seed, checks per-step coverage against the reported area and writes one row per map. The third runs a separately trained large-map checkpoint. For zero-shot transfer to 64×64, use a `base` checkpoint with that same pool and horizon. A fresh evaluation uses the study's stochastic per-map action streams by default.
-
-### Reproduce the experiments
-
-The training and evaluation commands expect relative paths under `data/` and `results/`. To rerun the whole study independently, use a fresh directory with the research source and frozen `data/`, and an empty `results/` directory. The release includes completed run markers, so invoking the batch launcher in the released tree skips finished work. A single independent training run can write to any fresh output directory.
+Verify the released checkpoints, terrain splits and replay traces:
 
 ```console
-python -m lunar.learn --train-pool data/train.npz --val-pool data/val.npz --output results/_scratch/full-11 --variant full --seed 11 --steps 1048576 --batch 64 --rollout 32 --minibatch 1024 --eval-every 131072
+python -m lunar.release
+python -m lunar.replay_check results/traces/*.json
+```
+
+Reproduce the study from scratch. Use a fresh directory containing the source, `data/` and an empty `results/`, because finished runs are skipped:
+
+```console
 python -m lunar.study tune
 python -m lunar.study train --workers 4
 python -m lunar.study baseline
@@ -77,26 +77,25 @@ python -m lunar.study traces
 python -m lunar.analyze
 python -m lunar.release --write
 python -m lunar.figures
-python -m lunar.report
+python -m lunar.report        # needs pdfLaTeX
 ```
 
-To run a subset, use e.g. `python -m lunar.study train --scales base --methods full shared --seeds 11 22 --workers 2`. Training resumes from the last validation checkpoint using the saved optimizer, random generator and lane states. Set `CXX` if the compiler is not on the default path. The original terrain arrays are shipped with their [generation manifest](data/manifest.json). Running `python -m lunar.maps --out results/_scratch/regenerated` regenerates every split and checks content hashes and cross-split uniqueness. Generation wall times vary by machine.
+One training run on its own:
 
-### Read the evidence
+```console
+python -m lunar.learn --train-pool data/train.npz --val-pool data/val.npz --output results/_scratch/full-11 --variant full --seed 11 --steps 1048576 --batch 64 --rollout 32 --minibatch 1024 --eval-every 131072
+```
 
-| File or directory | Contents |
+`python -m lunar.maps --out results/_scratch/regenerated` regenerates every terrain split and checks the hashes in `data/manifest.json`.
+
+## Where the results are
+
+| Path | Contents |
 |---|---|
-| [audit.json](results/audit.json) | Verified run, step, map and held-out episode counts |
-| [summary.csv](results/summary.csv) | All endpoint means and 95% intervals by method, scale and deployment condition |
-| [contrasts.csv](results/contrasts.csv) | Paired seed contrasts, communication interventions and reward-factorial effects |
-| [seed_means.csv](results/seed_means.csv) | One row per checkpoint and evaluation condition |
-| [sensitivity.csv](results/sensitivity.csv) | Additional paired seed-and-map resampling, individual seed wins and sign-flip checks for the main comparison |
-| [checkpoints.csv](results/checkpoints.csv) | SHA-256 of each selected actor and resumable training checkpoint |
-| [episodes](results/episodes/) | Raw metrics and terrain hash for each held-out rollout |
-| [runs](results/runs/) | Per-seed training, validation, checkpoint and provenance files |
-| [traces](results/traces/) | Actual action sequences for predesignated median and low-coverage missions |
-| [figures](results/figures/) | Vector and raster research figures from the released measurements |
-
-Each physical episode has one row. There are five independently trained policies per learned condition. The 100 paired terrains provide repeated observations of each policy. The 95% intervals for learned policies resample the five seed means. Handwritten and random controllers have map-based intervals. Relay-cell counts include only cells whose transmitting rover(s) lacked personal sight of the cell at first delivery.
-
-Run `python -m lunar.release` to validate the released checkpoint inventory, map splits, source hashes and selection rule. The optional report build requires pdfLaTeX. The experiment's local run commits include an earlier presentation commit. The published research branch was replayed onto the repository's remote main so it contains only this study. Source hashes in each run identify the exact simulator and learning implementation. Repeating the full seed-11 base training run on the study host reproduced the selected actor and both numerical CSV logs byte for byte, and reproduced both final actor and critic tensors exactly.
+| `results/proposal/` | Proposal study and addenda: protocols, maps, checkpoints, per-episode CSVs, analyses and independent audits |
+| `results/runs/`, `results/episodes/` | Original study: per-seed training runs and checkpoints, per-episode test metrics |
+| `results/summary.csv`, `contrasts.csv`, `seed_means.csv`, `sensitivity.csv` | Original study endpoint means, paired contrasts and robustness checks |
+| `results/audit.json`, `checkpoints.csv`, `traces/`, `figures/`, `calibration/` | Original study audit counts, checkpoint hashes, replay traces, figures and the training-budget calibration |
+| `results/advantage/hand/coordW512-final/` | Tuned hand rule used as the "best64/best32" baseline (frozen input to the proposal study) |
+| `results/extension/credit/contrasts.csv` | Earlier 1M-step credit contrast, shown in the final video |
+| `report/lunar-mapping.pdf` | Original study report |
