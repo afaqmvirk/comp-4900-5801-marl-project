@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-10-21T04:13:26.828Z",
+  "allIdentical": true,
+  "results": [
+    {
+      "file": "assets/index-DL_JY9od.js",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "assets/index-taOEDcKj.css",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "favicon.svg",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "fonts/cmunbx.ttf",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "fonts/cmunrm.ttf",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "fonts/cmunss.ttf",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "fonts/cmunsx.ttf",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "fonts/cmuntt.ttf",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "fonts/OFL.txt",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "images/apollo-terrain.jpg",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "images/cadre-rovers.jpg",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "images/regolith.png",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "images/tycho.png",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "index.html",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "narration.pdf",
+      "status": 200,
+      "identical": true
+    },
+    {
+      "file": "proposal.pdf",
+      "status": 200,
+      "identical": true
+    }
+  ]
+}

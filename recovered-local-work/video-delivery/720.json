@@ -1,0 +1,17 @@
+{
+  "quality": "720",
+  "file": "C:\\Users\\afaqv\\Carleton\\COMP5801\\comp-4900-5801-marl-project\\output\\streaming-optimized\\lunar-720.ts",
+  "pathname": "prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+  "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+  "size": 65864672,
+  "duration": 463.166667,
+  "segments": 116,
+  "bandwidth": 2317081,
+  "averageBandwidth": 1137641,
+  "fallback": {
+    "file": "C:\\Users\\afaqv\\Carleton\\COMP5801\\comp-4900-5801-marl-project\\output\\streaming-optimized\\lunar-720.mp4",
+    "pathname": "prelim-video/stream-v1/lunar-720-49df0119431d.mp4",
+    "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-49df0119431d.mp4",
+    "size": 63015556
+  }
+}

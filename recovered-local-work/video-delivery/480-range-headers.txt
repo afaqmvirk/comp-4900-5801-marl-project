@@ -1,0 +1,20 @@
+HTTP/1.1 206 Partial Content
+Accept-Ranges: bytes
+Access-Control-Allow-Headers: content-type
+Access-Control-Allow-Origin: *
+Age: 0
+Cache-Control: public, max-age=31536000
+Content-Disposition: inline; filename="lunar-480-79d712640e9a.ts"
+Content-Length: 4096
+Content-Range: bytes 0-4095/31345240
+Content-Security-Policy: default-src 'none'; media-src 'self'; style-src 'unsafe-inline'; img-src 'self'
+Content-Type: video/mp2t
+Date: Wed, 21 Oct 2026 04:09:04 GMT
+Etag: "8f18a326d1740a68da7c20b2ad469f1a-4"
+Last-Modified: Wed, 21 Oct 2026 04:09:04 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Content-Type-Options: nosniff
+X-Vercel-Cache: MISS
+X-Vercel-Id: yul1::kvr4k-1792555743901-3c5af1d9ff00
+

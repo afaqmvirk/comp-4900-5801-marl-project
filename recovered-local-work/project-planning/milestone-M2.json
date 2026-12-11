@@ -1,0 +1,5 @@
+{
+  "state": "open",
+  "title": "W7–W8 — Tested environment",
+  "description": "Exit by W8: deterministic map generation, transitions, vision, communication, provenance and replay pass the environment acceptance suite; measured throughput is recorded."
+}

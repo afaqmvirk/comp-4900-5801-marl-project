@@ -1,0 +1,5 @@
+{
+  "state": "open",
+  "title": "W8–W9 — Baselines and learning gate",
+  "description": "Exit by W9: flat-reward MAPPO and heuristic run on small maps, pilots show whether learning progresses, and the team records any justified fallback before expensive runs."
+}
