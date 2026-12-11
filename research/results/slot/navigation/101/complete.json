@@ -1,0 +1,12 @@
+{
+  "seed": 101,
+  "steps": 1048576,
+  "parent": "82dbe87cacc5096458ab481dbf067cd516fb0a219865afcfb1ed729d65de901f",
+  "best": "59b1965496f4cec7cebdc947e50b9f5b2dfeeb980148d0c2a3afec96e71dbfb2",
+  "last": "fc6ff4c7eadc9550eacc58c63ebe28274ef22b3e45617c49218dbd15c31f3f89",
+  "best_objective": 0.6216572439480957,
+  "lr": 0.00035,
+  "train_pool": "6aa6767d9c9e1640cfa819ccac1cae166bda89970d86d3d52f735461c31522cc",
+  "val_pool": "2f636354eb820cd615fd29883de526f4db76b2b5ac16f19fe026aaaa0d8191b0",
+  "radio": "6e33ffee8bd38c1910959e779b0bdd8f9a72b65d8457c5ba3bbf636b7ae335a9"
+}

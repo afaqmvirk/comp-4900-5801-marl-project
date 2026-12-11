@@ -1,0 +1,230 @@
+[
+  {
+    "arm": "main",
+    "suite": "standard",
+    "learned": 87.35015676153472,
+    "best_area_rule": "std",
+    "its_final": 89.32102286949561,
+    "vs_area_rule": -1.9708661079608891,
+    "ci_area": [
+      -2.549660393524217,
+      -1.3918447390888913
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 91.668942164706,
+    "vs_final_rule": -4.318785403171265,
+    "ci_final": [
+      -4.904824978295825,
+      -3.74051015087438
+    ]
+  },
+  {
+    "arm": "main",
+    "suite": "dense",
+    "learned": 74.58493145511916,
+    "best_area_rule": "dense",
+    "its_final": 67.7294795091777,
+    "vs_area_rule": 6.855451945941471,
+    "ci_area": [
+      4.610317567217978,
+      7.783282621850768
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 79.87937467611698,
+    "vs_final_rule": -5.294443220997824,
+    "ci_final": [
+      -6.8589259384388646,
+      -3.928894661936286
+    ]
+  },
+  {
+    "arm": "main",
+    "suite": "sparse",
+    "learned": 94.29450787327725,
+    "best_area_rule": "sparse",
+    "its_final": 97.5918033646939,
+    "vs_area_rule": -3.297295491416641,
+    "ci_area": [
+      -3.6948111755635704,
+      -2.2952552648562867
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 97.5918033646939,
+    "vs_final_rule": -3.297295491416641,
+    "ci_final": [
+      -3.7106797550930604,
+      -2.904076532401205
+    ]
+  },
+  {
+    "arm": "input_only",
+    "suite": "standard",
+    "learned": 84.41293490518916,
+    "best_area_rule": "std",
+    "its_final": 89.32102286949561,
+    "vs_area_rule": -4.908087964306452,
+    "ci_area": [
+      -5.501597393441875,
+      -4.305608386780879
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 91.668942164706,
+    "vs_final_rule": -7.256007259516828,
+    "ci_final": [
+      -7.906477876032114,
+      -6.606798193129382
+    ]
+  },
+  {
+    "arm": "input_only",
+    "suite": "dense",
+    "learned": 69.42720227170882,
+    "best_area_rule": "dense",
+    "its_final": 67.7294795091777,
+    "vs_area_rule": 1.6977227625311286,
+    "ci_area": [
+      -0.3569138006907257,
+      2.3870973846199277
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 79.87937467611698,
+    "vs_final_rule": -10.452172404408167,
+    "ci_final": [
+      -11.906456817557766,
+      -9.119817188466309
+    ]
+  },
+  {
+    "arm": "input_only",
+    "suite": "sparse",
+    "learned": 93.50100259805447,
+    "best_area_rule": "sparse",
+    "its_final": 97.5918033646939,
+    "vs_area_rule": -4.090800766639424,
+    "ci_area": [
+      -4.584817946283113,
+      -3.08196815749066
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 97.5918033646939,
+    "vs_final_rule": -4.090800766639424,
+    "ci_final": [
+      -4.624377520737628,
+      -3.5744884728313546
+    ]
+  },
+  {
+    "arm": "plain",
+    "suite": "standard",
+    "learned": 84.75418662597077,
+    "best_area_rule": "std",
+    "its_final": 89.32102286949561,
+    "vs_area_rule": -4.5668362435248415,
+    "ci_area": [
+      -5.343114191382651,
+      -3.7940592580420645
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 91.668942164706,
+    "vs_final_rule": -6.914755538735218,
+    "ci_final": [
+      -7.759359702168596,
+      -6.0894544749530075
+    ]
+  },
+  {
+    "arm": "plain",
+    "suite": "dense",
+    "learned": 65.4010720053204,
+    "best_area_rule": "dense",
+    "its_final": 67.7294795091777,
+    "vs_area_rule": -2.3284075038572882,
+    "ci_area": [
+      -4.915807761865164,
+      -1.1285276638824393
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 79.87937467611698,
+    "vs_final_rule": -14.478302670796584,
+    "ci_final": [
+      -16.48933200104396,
+      -12.633066259995584
+    ]
+  },
+  {
+    "arm": "plain",
+    "suite": "sparse",
+    "learned": 93.80486861077712,
+    "best_area_rule": "sparse",
+    "its_final": 97.5918033646939,
+    "vs_area_rule": -3.786934753916782,
+    "ci_area": [
+      -4.2301672330102384,
+      -2.7627589483002697
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 97.5918033646939,
+    "vs_final_rule": -3.786934753916782,
+    "ci_final": [
+      -4.268696555020763,
+      -3.342497309988896
+    ]
+  },
+  {
+    "arm": "per_rover",
+    "suite": "standard",
+    "learned": 81.27319939358269,
+    "best_area_rule": "std",
+    "its_final": 89.32102286949561,
+    "vs_area_rule": -8.04782347591293,
+    "ci_area": [
+      -8.978995562049906,
+      -7.012525157199128
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 91.668942164706,
+    "vs_final_rule": -10.395742771123306,
+    "ci_final": [
+      -11.367233236673846,
+      -9.306658587486636
+    ]
+  },
+  {
+    "arm": "per_rover",
+    "suite": "dense",
+    "learned": 65.35265109767448,
+    "best_area_rule": "dense",
+    "its_final": 67.7294795091777,
+    "vs_area_rule": -2.376828411503207,
+    "ci_area": [
+      -4.812988639517403,
+      -1.2821942096606254
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 79.87937467611698,
+    "vs_final_rule": -14.526723578442502,
+    "ci_final": [
+      -16.314848788206554,
+      -12.831788385300435
+    ]
+  },
+  {
+    "arm": "per_rover",
+    "suite": "sparse",
+    "learned": 92.03149466709455,
+    "best_area_rule": "sparse",
+    "its_final": 97.5918033646939,
+    "vs_area_rule": -5.560308697599348,
+    "ci_area": [
+      -6.43352388102781,
+      -4.329555026402716
+    ],
+    "best_final_rule": "sparse",
+    "best_final": 97.5918033646939,
+    "vs_final_rule": -5.560308697599348,
+    "ci_final": [
+      -6.486541308373497,
+      -4.71943993262713
+    ]
+  }
+]

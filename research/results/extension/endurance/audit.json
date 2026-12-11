@@ -1,0 +1,36 @@
+{
+  "episodes": 2800,
+  "distinct_terrains": 100,
+  "guided_checkpoints": 5,
+  "full_checkpoints": 5,
+  "planner": "Q32",
+  "primary": [
+    "full",
+    "frontier",
+    "guided"
+  ],
+  "post_observation_explanatory_controls": [
+    "uniform",
+    "prior",
+    "frontier128"
+  ],
+  "announced_deadlines": [
+    512,
+    8192
+  ],
+  "draw_seed": 102227,
+  "percent_thresholds": [
+    90,
+    95,
+    99,
+    100
+  ],
+  "long_deadline_prefixes": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "endurance_terrain_sha256": "affe098a5254f936441f071c5cecb3fd50823101e1f728c80342f024b24fe8ba"
+}

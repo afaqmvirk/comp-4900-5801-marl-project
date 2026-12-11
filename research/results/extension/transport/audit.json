@@ -1,0 +1,26 @@
+{
+  "frozen_full_and_shared_checkpoints": 20,
+  "draw_seed": 993017,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "maps_per_scale": 200,
+  "scales": [
+    "base",
+    "large"
+  ],
+  "factorial_outcomes": 16000,
+  "paired_physical_trajectories": 8000,
+  "canonical_parity_episodes": 8000,
+  "metrics_per_parity_check": 13,
+  "confidence_unit": "matched training seeds; 3125 ordered resamples; fixed 200 terrains",
+  "sensitivity_interval": "10000 crossed map-and-seed bootstrap replicates for coverage area",
+  "terrain_archives": {
+    "confirm16": "872b5c915c2f4ce3b1ad47fa92c2d4271ba870399b53739c0bbebb70ac72c9b6",
+    "confirm64": "e5800608c7903c0f2eb8aa9df4855c5bc9d8278e8afce13f7c1cf7febd144ab7"
+  }
+}

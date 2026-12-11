@@ -1,0 +1,4 @@
+E1 931 --variant shared --objective area --gamma 1.0 --lam 0.95
+E1 932 --variant shared --objective area --gamma 1.0 --lam 0.95
+E2 931 --variant shared --gamma 0.997 --lam 0.97
+E2 932 --variant shared --gamma 0.997 --lam 0.97

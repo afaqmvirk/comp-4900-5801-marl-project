@@ -1,0 +1,1195 @@
+{
+  "study": "proposal-completion study",
+  "smoke": false,
+  "arms": {
+    "F-full": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "full",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5",
+        "listen_blackout",
+        "listen_nopeer"
+      ],
+      "description": "the proposal's method: MAPPO, per-rover difference credit + potential shaping",
+      "seeds": 5
+    },
+    "F-shared": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "shared",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5",
+        "listen_blackout",
+        "listen_nopeer"
+      ],
+      "description": "baseline recommended by the feedback: MAPPO on the full shared team reward",
+      "seeds": 5
+    },
+    "F-flat": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "flat",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5"
+      ],
+      "description": "the proposal's original flat-reward baseline (one point per delivered cell)",
+      "seeds": 5
+    },
+    "F-lander": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "full",
+        "--comm",
+        "lander_only",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5"
+      ],
+      "comm": "lander_only",
+      "description": "the proposal's method with lander-only communication",
+      "seeds": 5
+    },
+    "F-cnn": {
+      "trainer": "mapnet",
+      "args": [
+        "--variant",
+        "full",
+        "--no-coord-vote",
+        "--device",
+        "cuda",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5"
+      ],
+      "description": "the proposal's method with the proposal's CNN actor (17x17 crop + 16x16 whole-map view)",
+      "seeds": 5
+    },
+    "S-full": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "full",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32: difference credit + shaping",
+      "seeds": 5
+    },
+    "S-shared": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "shared",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32: shared team reward (difference off, shaping off)",
+      "seeds": 5
+    },
+    "S-difference": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "difference",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32: difference credit only (no shaping)",
+      "seeds": 5
+    },
+    "S-shaping": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "shaping",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32: shaping only (no difference credit, w = 0)",
+      "seeds": 5
+    },
+    "S-flat": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "flat",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32: flat reward",
+      "seeds": 5
+    },
+    "S-ippo": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "ippo",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32: the proposal's method without the centralized critic (IPPO)",
+      "seeds": 5
+    },
+    "S-auto": {
+      "trainer": "proposal_train",
+      "args": [
+        "--variant",
+        "full",
+        "--comm",
+        "auto",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "comm": "auto",
+      "description": "32x32: automatic free sending to every reachable agent every step",
+      "seeds": 5
+    },
+    "S-prim": {
+      "trainer": "learn",
+      "args": [
+        "--variant",
+        "full",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288",
+        "--batch",
+        "64",
+        "--rollout",
+        "32",
+        "--minibatch",
+        "1024",
+        "--horizon",
+        "512"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32, original trainer: internal-map features, primitive actions",
+      "seeds": 5
+    },
+    "S-gru": {
+      "trainer": "learn",
+      "args": [
+        "--variant",
+        "recurrent",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288",
+        "--batch",
+        "64",
+        "--rollout",
+        "32",
+        "--minibatch",
+        "1024",
+        "--horizon",
+        "512"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32, original trainer: local view + recurrent memory instead of the internal map",
+      "seeds": 5
+    }
+  },
+  "hands": {
+    "relay64": {
+      "kind": "relay",
+      "q": 48,
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5"
+      ],
+      "description": "the proposal's handwritten relay strategy, Q tuned on val64"
+    },
+    "relay32": {
+      "kind": "relay",
+      "q": 48,
+      "settings": [
+        "std32"
+      ],
+      "description": "the same strategy, Q tuned on val32"
+    },
+    "best64": {
+      "kind": "coord",
+      "spec": "results/advantage/hand/coordW512-final/selected.json",
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5"
+      ],
+      "description": "strongest hand rule from the learning-advantage study (reference)"
+    },
+    "best32": {
+      "kind": "coord",
+      "spec": "results/advantage/hand/coordW512-final/selected.json",
+      "settings": [
+        "std32"
+      ],
+      "description": "the same rule on 32x32 maps (not re-tuned; reference)"
+    }
+  },
+  "suites": {
+    "std64": {
+      "side": 64,
+      "hazard": 0.15,
+      "maps": 256
+    },
+    "dense64": {
+      "side": 64,
+      "hazard": 0.25,
+      "maps": 128
+    },
+    "sparse64": {
+      "side": 64,
+      "hazard": 0.08,
+      "maps": 128
+    },
+    "grid48": {
+      "side": 48,
+      "hazard": 0.15,
+      "maps": 128
+    },
+    "grid80": {
+      "side": 80,
+      "hazard": 0.15,
+      "maps": 128
+    },
+    "std32": {
+      "side": 32,
+      "hazard": 0.15,
+      "maps": 256
+    }
+  },
+  "settings": {
+    "std64": {
+      "suite": "std64",
+      "team": 3
+    },
+    "dense64": {
+      "suite": "dense64",
+      "team": 3
+    },
+    "sparse64": {
+      "suite": "sparse64",
+      "team": 3
+    },
+    "grid48": {
+      "suite": "grid48",
+      "team": 3
+    },
+    "grid80": {
+      "suite": "grid80",
+      "team": 3
+    },
+    "std32": {
+      "suite": "std32",
+      "team": 3
+    },
+    "team2": {
+      "suite": "std64",
+      "team": 2,
+      "maps": 128
+    },
+    "team4": {
+      "suite": "std64",
+      "team": 4,
+      "maps": 128
+    },
+    "team5": {
+      "suite": "std64",
+      "team": 5,
+      "maps": 128
+    },
+    "listen_blackout": {
+      "suite": "std64",
+      "team": 3,
+      "maps": 128,
+      "blackout": true
+    },
+    "listen_nopeer": {
+      "suite": "std64",
+      "team": 3,
+      "maps": 128,
+      "comm": "lander_only"
+    }
+  },
+  "contrasts": [
+    {
+      "id": "M1-coverage_auc",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "research question vs feedback's baseline"
+    },
+    {
+      "id": "M2-coverage_auc",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-flat",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "vs the proposal's flat baseline"
+    },
+    {
+      "id": "M1-coverage",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "research question vs feedback's baseline"
+    },
+    {
+      "id": "M2-coverage",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-flat",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "vs the proposal's flat baseline"
+    },
+    {
+      "id": "M1-poi_time",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "research question vs feedback's baseline"
+    },
+    {
+      "id": "M2-poi_time",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-flat",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "vs the proposal's flat baseline"
+    },
+    {
+      "id": "M1-overlap",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "research question vs feedback's baseline"
+    },
+    {
+      "id": "M2-overlap",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-flat",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "vs the proposal's flat baseline"
+    },
+    {
+      "id": "M1-useful_send_fraction",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "research question vs feedback's baseline"
+    },
+    {
+      "id": "M2-useful_send_fraction",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-flat",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "vs the proposal's flat baseline"
+    },
+    {
+      "id": "M3",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "vs the proposal's handwritten relay strategy"
+    },
+    {
+      "id": "M4",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-lander",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "does relaying between rovers add?"
+    },
+    {
+      "id": "M4-relay",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "F-lander",
+      "metric": "relay_cells",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "M5",
+      "setting": "std64",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "the proposal's CNN actor vs the pooled MLP actor"
+    },
+    {
+      "id": "M6",
+      "setting": "std64",
+      "first": "F-cnn",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "M7",
+      "setting": "std64",
+      "first": "F-shared",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "M8",
+      "setting": "std64",
+      "first": "F-flat",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "M9",
+      "setting": "std64",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "reference: strongest hand rule found"
+    },
+    {
+      "id": "S1-complete",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-shared",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "completion time on a grid where maps finish"
+    },
+    {
+      "id": "S2-complete",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-flat",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "S7-complete",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "hand:relay32",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "vs the handwritten relay strategy"
+    },
+    {
+      "id": "S4-complete",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-ippo",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "centralized critic"
+    },
+    {
+      "id": "S6-complete",
+      "setting": "std32",
+      "first": "S-prim",
+      "second": "S-gru",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "internal map vs local view + recurrent memory"
+    },
+    {
+      "id": "S5-complete",
+      "setting": "std32",
+      "first": "S-auto",
+      "second": "S-full",
+      "metric": "complete",
+      "predicted_sign": null,
+      "note": "upper bound of free automatic sending"
+    },
+    {
+      "id": "S8-complete",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "hand:best32",
+      "metric": "complete",
+      "predicted_sign": null,
+      "note": "reference"
+    },
+    {
+      "id": "S1-steps",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-shared",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "completion time on a grid where maps finish"
+    },
+    {
+      "id": "S2-steps",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-flat",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": ""
+    },
+    {
+      "id": "S7-steps",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "hand:relay32",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "vs the handwritten relay strategy"
+    },
+    {
+      "id": "S4-steps",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-ippo",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "centralized critic"
+    },
+    {
+      "id": "S6-steps",
+      "setting": "std32",
+      "first": "S-prim",
+      "second": "S-gru",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "internal map vs local view + recurrent memory"
+    },
+    {
+      "id": "S5-steps",
+      "setting": "std32",
+      "first": "S-auto",
+      "second": "S-full",
+      "metric": "steps",
+      "predicted_sign": null,
+      "note": "upper bound of free automatic sending"
+    },
+    {
+      "id": "S8-steps",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "hand:best32",
+      "metric": "steps",
+      "predicted_sign": null,
+      "note": "reference"
+    },
+    {
+      "id": "S1-coverage_auc",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "completion time on a grid where maps finish"
+    },
+    {
+      "id": "S2-coverage_auc",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-flat",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "S7-coverage_auc",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "hand:relay32",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "vs the handwritten relay strategy"
+    },
+    {
+      "id": "S4-coverage_auc",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "centralized critic"
+    },
+    {
+      "id": "S6-coverage_auc",
+      "setting": "std32",
+      "first": "S-prim",
+      "second": "S-gru",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "internal map vs local view + recurrent memory"
+    },
+    {
+      "id": "S5-coverage_auc",
+      "setting": "std32",
+      "first": "S-auto",
+      "second": "S-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "upper bound of free automatic sending"
+    },
+    {
+      "id": "S8-coverage_auc",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "hand:best32",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "reference"
+    },
+    {
+      "id": "S4-useful",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-ippo",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "S9-overlap",
+      "setting": "std32",
+      "first": "S-full",
+      "second": "S-shaping",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "no difference reward -> higher overlap"
+    },
+    {
+      "id": "G-dense64-relay",
+      "setting": "dense64",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-dense64-shared",
+      "setting": "dense64",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-dense64-cnn",
+      "setting": "dense64",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-dense64-best",
+      "setting": "dense64",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-sparse64-relay",
+      "setting": "sparse64",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-sparse64-shared",
+      "setting": "sparse64",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-sparse64-cnn",
+      "setting": "sparse64",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-sparse64-best",
+      "setting": "sparse64",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-grid48-relay",
+      "setting": "grid48",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-grid48-shared",
+      "setting": "grid48",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-grid48-cnn",
+      "setting": "grid48",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-grid48-best",
+      "setting": "grid48",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-grid80-relay",
+      "setting": "grid80",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-grid80-shared",
+      "setting": "grid80",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-grid80-cnn",
+      "setting": "grid80",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-grid80-best",
+      "setting": "grid80",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-team2-relay",
+      "setting": "team2",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-team2-shared",
+      "setting": "team2",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-team2-cnn",
+      "setting": "team2",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-team2-best",
+      "setting": "team2",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-team4-relay",
+      "setting": "team4",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-team4-shared",
+      "setting": "team4",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-team4-cnn",
+      "setting": "team4",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-team4-best",
+      "setting": "team4",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-team5-relay",
+      "setting": "team5",
+      "first": "F-full",
+      "second": "hand:relay64",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-team5-shared",
+      "setting": "team5",
+      "first": "F-full",
+      "second": "F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": ""
+    },
+    {
+      "id": "G-team5-cnn",
+      "setting": "team5",
+      "first": "F-cnn",
+      "second": "F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "G-team5-best",
+      "setting": "team5",
+      "first": "F-full",
+      "second": "hand:best64",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": ""
+    },
+    {
+      "id": "L-F-full-blackout",
+      "setting": null,
+      "first": "F-full@std64",
+      "second": "F-full@listen_blackout",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "listening effect: received maps hidden from the actor, relays still flow"
+    },
+    {
+      "id": "L-F-full-nopeer",
+      "setting": null,
+      "first": "F-full@std64",
+      "second": "F-full@listen_nopeer",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "relays disabled at test time"
+    },
+    {
+      "id": "L-F-shared-blackout",
+      "setting": null,
+      "first": "F-shared@std64",
+      "second": "F-shared@listen_blackout",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "listening effect: received maps hidden from the actor, relays still flow"
+    },
+    {
+      "id": "L-F-shared-nopeer",
+      "setting": null,
+      "first": "F-shared@std64",
+      "second": "F-shared@listen_nopeer",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "relays disabled at test time"
+    }
+  ],
+  "factorial": {
+    "id": "FACT",
+    "setting": "std32",
+    "arms": {
+      "full": "S-full",
+      "difference": "S-difference",
+      "shaping": "S-shaping",
+      "shared": "S-shared"
+    },
+    "metrics": [
+      "coverage_auc",
+      "complete",
+      "steps",
+      "overlap"
+    ]
+  },
+  "horizon": 512,
+  "bootstrap": 10000,
+  "beacon": {
+    "service": "drand mainnet",
+    "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "round": 6700155,
+    "round_time_utc": "2026-12-05T01:54:30Z"
+  },
+  "code_sha256": {
+    "lunar/proposal_study.py": "d4aad0df89911622833dcccb31c0f32f48a663252928ff6b7c9e464b6d9dce65",
+    "lunar/proposal_train.py": "d37a4f44ed632e384a05721ba6121221c4ab8f2ff7e1e3b2cd5004747599396e",
+    "lunar/advised.py": "83a8226cf579cae7e5a2598f535f02e493afaf28cea7a10e1d488f8eae73048b",
+    "lunar/advised2.py": "7c10cc0d5255cd35fc13148380e026f5870e714b9a52f6ce573bc77ded49d9b6",
+    "lunar/mapnet.py": "52a57201f76691fc7a4d50347704a25c0cedd5ee5f20df487dd5997b4989e3c7",
+    "lunar/env_maps.py": "6acf034dad5d6d91d9e29734a40b2d3bbc7b20024167045a41b01dac1a0f5bff",
+    "lunar/env_coord.py": "a12a38b34ca4150b989aaedc9ff90219a6aed1e4a3d1bfb7eac08bfe655abf70",
+    "lunar/learn.py": "f0ce545d44a4c3e6b85ee2b99c434db596fada727d560b23d965a9668fcc83e1",
+    "lunar/recurrent.py": "d6b116fac63ac5aa1229210d8c0c20fbdc8f6c011431bd2aab7a17c34aca1baa",
+    "lunar/evaluate.py": "fde532f0c55e3f264b85e155211d3017bcf5b4f243ffa7aaf1b47454fff8e824",
+    "lunar/env.py": "c1b5ffba250e112771c4cace5cbc2f744e0d753392ef3988191d3455670575d0",
+    "lunar/maps.py": "b2eaaeb1b3d1e6d60d0e19eb513eb56b0c888fe26d2aa2bcf3c339e38d42de91",
+    "lunar/advantage.py": "e43e367c5b6cd53f0ce5e3141bd29551cf87575fbc78bd7825801dabc11a5131",
+    "lunar/hand_coord.py": "83ce0b7f9420609cec65e0f077607d31266f12f7130052183b085b87f5535388",
+    "native/sim.cpp": "9cac62c567853655dbc81981cd7ed1536b67b7215e52717e2cac6ba49b7fa68a",
+    "native/sim.hpp": "9e663bd7c70a041907919159f65389f1fcfb2789ccc9eb29cb437c0d9461137f",
+    "native/features.cpp": "83f6bfbca0c6efe402f20019ab84e18c488d3d4438f57b6b90790853fbaf2e54",
+    "native/features.hpp": "9f4a209ce474cf2ad72494d40103c7e77d5f80e2c68616dd7f0102a2b0597307",
+    "native/bridge.cpp": "e3e922c9ef568368e98bc4e63886009363a5e4f5011e8651626221638708cefe",
+    "native/coord.cpp": "8fc9ea3ba650bc8c0675d882c6fb55ccaa17ca1fa59de960852ff048b902bbbd",
+    "native/coord.hpp": "17de36b72dd84f2a93446eb24d9dc4aefa999e7e375fd517f99c1cbc1be43bd8",
+    "native/bridge_coord.cpp": "0738a8681b30cf83d21a7ba3a99896c0aa65c1f32c043e6cdf67fb437d8d6fe9",
+    "native/bridge_maps.cpp": "06db46a847a22373f1a9f1bf14aa370261a74c58bbf3d9a77eeb758635fbcaf4"
+  },
+  "input_sha256": {
+    "results/proposal/relay_q.json": "0b7c55d3e728d80e6fd706b79d7edc9ba47bf3698dac158a968d1902e6e92cd7",
+    "results/proposal/pools/train32.npz": "c7dce9d0957e0a3362bd5bcbf1d60dbe3f3baa66e0308f4fb89543652bc68a52",
+    "results/proposal/pools/val32.npz": "6448aabe4eb4945e806a06350b717761919e6f20cf14a827fe5f22b60614b3c3",
+    "results/advantage/hand/coordW512-final/selected.json": "c463cd3d382cbc7a44a54921cdcd45d017589770198bc2816846e74a50b7698d",
+    "data/train64.npz": "6aa6767d9c9e1640cfa819ccac1cae166bda89970d86d3d52f735461c31522cc",
+    "data/val64.npz": "2f636354eb820cd615fd29883de526f4db76b2b5ac16f19fe026aaaa0d8191b0"
+  }
+}

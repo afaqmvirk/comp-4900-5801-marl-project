@@ -1,0 +1,82 @@
+{
+  "training_seeds": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "development_missions": [
+    48100,
+    48227
+  ],
+  "independent_test_missions": [
+    690000,
+    692047
+  ],
+  "mission_pairs": 64,
+  "train_updates": 1200,
+  "pairs_per_update": 2048,
+  "learning_rate": 0.035,
+  "validation_selection": "highest empirical delivered science, measured every 100 updates; first tie",
+  "observation": "public terrain regime; private science and recovery category; grant holder also sees one bit",
+  "training": "joint stochastic REINFORCE with action-independent state baseline, no imitation or oracle gradients",
+  "endpoint": "mean science units delivered per two-window pair, 64 pairs per mission",
+  "primary": "learned minus the knowledge-matched Bayes-optimal silent allocator; crossed lower 95% bound > 0",
+  "oracle": "enumerate all 512 binary messages per regime with Bayes receiver; full-information loss ordering",
+  "deployment": "greedy threshold >0 on local logits; a zero grant logit retains the slot",
+  "comparators": [
+    "tdma",
+    "no_bit_bayes",
+    "value_bit_bayes",
+    "contact_bit_bayes",
+    "one_bit_bayes",
+    "central_forecast",
+    "clairvoyant",
+    "weights_reset",
+    "broken_link"
+  ],
+  "broken_link": "replace the requester's bit with one from an independent same-regime product; grant policy frozen",
+  "inference": "10000 jointly paired map/seed bootstrap draws, entropy 24228, and exact 1024 seed sign flips",
+  "contact_probabilities": [
+    0.0,
+    0.45,
+    0.9
+  ],
+  "values": [
+    2.0,
+    5.0,
+    12.0
+  ],
+  "type_probabilities": [
+    [
+      0.0825,
+      0.1925,
+      0.275,
+      0.048,
+      0.11199999999999999,
+      0.16,
+      0.0195,
+      0.0455,
+      0.065
+    ],
+    [
+      0.1,
+      0.1,
+      0.05,
+      0.18000000000000002,
+      0.18000000000000002,
+      0.09000000000000001,
+      0.12,
+      0.12,
+      0.06
+    ]
+  ],
+  "terrain_draw": "equiprobable per pair",
+  "code_version": 1
+}

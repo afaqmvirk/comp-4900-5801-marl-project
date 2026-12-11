@@ -1,0 +1,172 @@
+{
+  "candidates": {
+    "t16_p8": [
+      16,
+      0.08
+    ],
+    "t16_p10": [
+      16,
+      0.1
+    ],
+    "t16_p12": [
+      16,
+      0.12
+    ],
+    "t16_p14": [
+      16,
+      0.14
+    ],
+    "t16_p15": [
+      16,
+      0.15
+    ],
+    "t16_p16": [
+      16,
+      0.16
+    ],
+    "t16_p17": [
+      16,
+      0.17
+    ],
+    "t32_p8": [
+      32,
+      0.08
+    ],
+    "t32_p10": [
+      32,
+      0.1
+    ],
+    "t32_p12": [
+      32,
+      0.12
+    ],
+    "t32_p14": [
+      32,
+      0.14
+    ],
+    "t32_p15": [
+      32,
+      0.15
+    ],
+    "t32_p16": [
+      32,
+      0.16
+    ],
+    "t32_p17": [
+      32,
+      0.17
+    ],
+    "t64_p8": [
+      64,
+      0.08
+    ],
+    "t64_p10": [
+      64,
+      0.1
+    ],
+    "t64_p12": [
+      64,
+      0.12
+    ],
+    "t64_p14": [
+      64,
+      0.14
+    ],
+    "t64_p15": [
+      64,
+      0.15
+    ],
+    "t64_p16": [
+      64,
+      0.16
+    ],
+    "t64_p17": [
+      64,
+      0.17
+    ],
+    "t96_p8": [
+      96,
+      0.08
+    ],
+    "t96_p10": [
+      96,
+      0.1
+    ],
+    "t96_p12": [
+      96,
+      0.12
+    ],
+    "t96_p14": [
+      96,
+      0.14
+    ],
+    "t96_p15": [
+      96,
+      0.15
+    ],
+    "t96_p16": [
+      96,
+      0.16
+    ],
+    "t96_p17": [
+      96,
+      0.17
+    ],
+    "t128_p8": [
+      128,
+      0.08
+    ],
+    "t128_p10": [
+      128,
+      0.1
+    ],
+    "t128_p12": [
+      128,
+      0.12
+    ],
+    "t128_p14": [
+      128,
+      0.14
+    ],
+    "t128_p15": [
+      128,
+      0.15
+    ],
+    "t128_p16": [
+      128,
+      0.16
+    ],
+    "t128_p17": [
+      128,
+      0.17
+    ],
+    "role": [
+      0,
+      1.0
+    ],
+    "hand": [
+      0,
+      0.0
+    ],
+    "previous_gate": [
+      64,
+      0.18
+    ]
+  },
+  "draws": 340937,
+  "radio": "h252",
+  "cohorts": {
+    "screen": [
+      340929,
+      24
+    ],
+    "development": [
+      340931,
+      48
+    ]
+  },
+  "previous_selection": "e3612d3405d34774bfacb90c9fbf1408f7d1dccfb87a190f25cfe459849b7cff",
+  "entry": "Keep settings with at least 25% dense rover switches, at most 35% nominal switches, and nominal joint at most 0.005 below the role navigator, independently on both calibration samples.",
+  "ranking": "Maximize the equally weighted mixed development joint endpoint among eligible candidates. Lexicographic label breaks ties. If none qualify keep the original e361 field selector.",
+  "provenance": "The wider search was requested after observing the original selector's low dense activation on these same development grids. These samples are for calibration."
+}

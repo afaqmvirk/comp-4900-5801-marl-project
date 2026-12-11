@@ -1,0 +1,102 @@
+{
+  "pool": "results/advantage/maps/tune_dense.npz",
+  "horizon": 512,
+  "draw_seed": 61513,
+  "metric": "coverage_auc",
+  "screen_maps": 32,
+  "full_maps": 256,
+  "joint_steps_upper_bound": 225034240,
+  "evaluated_candidates": 6567,
+  "unique_specs": 5543,
+  "winner": {
+    "family": "coord",
+    "beta": 0.701903635547708,
+    "radius": 24.300362237829617,
+    "extra": 1.0673353939202075,
+    "q_send": 27,
+    "q_peer": 15,
+    "q_home": 474,
+    "sweep_k": 9,
+    "commit": 3,
+    "send_gap": 20,
+    "id": "coord-05376"
+  },
+  "winner_score": {
+    "id": "coord-05376",
+    "value": 0.3724597581393496,
+    "coverage_auc": 0.3724597581393496,
+    "complete": 0.0,
+    "steps": 512.0
+  },
+  "family_winners": {
+    "coord": {
+      "spec": {
+        "family": "coord",
+        "beta": 0.701903635547708,
+        "radius": 24.300362237829617,
+        "extra": 1.0673353939202075,
+        "q_send": 27,
+        "q_peer": 15,
+        "q_home": 474,
+        "sweep_k": 9,
+        "commit": 3,
+        "send_gap": 20,
+        "id": "coord-05376"
+      },
+      "score": {
+        "id": "coord-05376",
+        "value": 0.3724597581393496,
+        "coverage_auc": 0.3724597581393496,
+        "complete": 0.0,
+        "steps": 512.0
+      }
+    },
+    "full": {
+      "spec": {
+        "family": "full",
+        "early_q": 128,
+        "late_q": 4,
+        "switch_time": 0.8695895614923554,
+        "switch_known": 0.7115664651015142,
+        "unstick": true,
+        "sweep": true,
+        "look": 20.370408439412685,
+        "region_known": 0.1961474265737389,
+        "sweep_until": 0.7733272590196166,
+        "sweep_prob": 0.9451885461656386,
+        "repel": false,
+        "repel_radius": 6.651202714710218,
+        "repel_prob": 0.7032179494235119,
+        "peer_gain": 43.710054053925376,
+        "peer_age": 22.682083639313085,
+        "new_peer_age": 51.97126123805518,
+        "new_peer_frac": 0.34134346807864,
+        "lander_on": false,
+        "lander_gain": 138.43613698878346,
+        "lander_age": 51.75136176072794,
+        "dense_on": false,
+        "dense_cut": 0.1456081011965984,
+        "d_region_known": 0.22760645271546875,
+        "d_sweep_prob": 0.4995176165795974,
+        "d_sweep_until": 0.6487926799779034,
+        "d_repel_prob": 0.7588968300177998,
+        "d_peer_gain": 44.94038975273406,
+        "mixer_on": false,
+        "mixer_after": 0.21653875366452785,
+        "v0": 2.003385572266354,
+        "v1": -1.9903961321509551,
+        "v2": 3.7194558193806495,
+        "forward_bias": -0.9299023113584739,
+        "send_bias": -5.39896544191283,
+        "id": "full-00565"
+      },
+      "score": {
+        "id": "full-00565",
+        "value": 0.3247307328884368,
+        "coverage_auc": 0.3247307328884368,
+        "complete": 0.0,
+        "steps": 512.0
+      }
+    }
+  }
+}

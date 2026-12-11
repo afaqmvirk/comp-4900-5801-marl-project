@@ -1,0 +1,4 @@
+M1-overlap         pred=-1 lo mean +0.0221 sd 0.0202 | hi mean +2.9152 sd 0.0194 | held 0% contradicted 92% not shown 8% over 50 runs of B=10000
+S1-coverage_auc    pred=+1 lo mean -0.6637 sd 0.0048 | hi mean +0.0321 sd 0.0058 | held 0% contradicted 0% not shown 100% over 50 runs of B=10000
+S4-coverage_auc    pred=+1 lo mean -0.0872 sd 0.0045 | hi mean +0.5141 sd 0.0043 | held 0% contradicted 0% not shown 100% over 50 runs of B=10000
+S6-steps           pred=-1 lo mean -2.4610 sd 0.0275 | hi mean +0.1686 sd 0.0196 | held 0% contradicted 0% not shown 100% over 50 runs of B=10000

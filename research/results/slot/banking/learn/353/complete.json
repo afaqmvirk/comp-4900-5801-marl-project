@@ -1,0 +1,26 @@
+{
+  "seed": 353,
+  "seconds": 71.50488399993628,
+  "training_missions": 6048,
+  "files": {
+    "learned_0.npz": "6f34ff609174a5f17d51beda98a07f7fedf366cfacaf59579be56c0abe678611",
+    "learned_1.npz": "bca5750416e42c5d5e565bbaf1c2e76af309f1941df9e19831af08ec6a1417ac",
+    "learned_2.npz": "8af288447b8b70422cf7273dbbfc9c7b5035b4cab1d3392d9f994c399c7fab19",
+    "learned_3.npz": "4f5b40e3830f910c5e37b04fdcb654e2a58d95eeb0e5cbe822b4d59cfcae68d3",
+    "learned_4.npz": "e11c1a80cd921d8448c03c169d0d0321e8d4ad56a714246671cbd321c3343d65",
+    "learned_5.npz": "33df39912f16f2e24c202762cc93bf77c51d0f6ccfd8236b1129ad4264405b06",
+    "learned_6.npz": "0749fd31b7f6c1cb2cd809d92a689dbf73f5d03c05f3549f970fdac6131d3cd2",
+    "learned_check.npz": "cc2d4ec0ef180a5ce554a2672b36286d08d878576d476254830159634180fc69",
+    "selected.json": "8547b4c5a1ecd6c025a342c81861e79373aa62bcea5e24dbd97c18e9481fedd3",
+    "sham_0.npz": "2ca0612115bedf3fb857864084b3ae680d807475e926821cfc16279aeacbd1b7",
+    "sham_1.npz": "4df3cac8d2de50f8e3baf49de4b476187c3c5bba93ebd646d381e38cf4acbbbe",
+    "sham_2.npz": "33265d5b6570b808e42f09477470ceccbcf6b1c8e0f3e27ef0a3733e8b7f7c87",
+    "sham_3.npz": "26055e443203441e11fc67f2834a06d5ec2e8aead5b0ac394bf9872d28994893",
+    "sham_4.npz": "4dc3328310a4373f9610095fb8eb1a36315e0953f3078656cbca8ec94757c40e",
+    "sham_5.npz": "e8a55ccc9b455a19fc8607fb6a8dc8442b418976fd72845873816eb8aa591503",
+    "sham_6.npz": "2806aed457bfaeec8214278d6fa89367629b2cc7214de771b86a9be4ae7e8c4f",
+    "sham_check.npz": "a892113e910c649aa5596d052b04423e2daf8438051299c27a44eac30379c839"
+  },
+  "trainer_sha": "d76e675a95358a2f3e2292f6f43aa42fbec176942fd22f8f976b745a3bf92f06",
+  "protocol": "4abd5b9806f1dd4c0b756eb0f80d9465a1a8b0b549f5e8876441d9df44b3832c"
+}

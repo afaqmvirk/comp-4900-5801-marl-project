@@ -1,0 +1,264 @@
+[OK  ] protocol steps = 3 x the main study's 8,388,608
+[OK  ] L-full/4246439: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-full/4246439: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-full/4246439: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[NOTE] files whose raw hash differs from the protocol's only by CRLF line endings: ['lunar/advantage.py', 'lunar/advised2.py', 'lunar/hand_coord.py', 'lunar/mapnet.py', 'lunar/proposal_study.py']
+[OK  ] L-full/4246439: pool hashes
+[OK  ] L-full/4246439: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-full/4246439: validation horizon 512
+[OK  ] L-full/4246439: best.pt = argmax validation row (step 16,777,216, area 53.00%) -- best.pt says step 16777216, auc 0.5300342691688841
+[OK  ] L-full/4246439: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-full/4246439: last.pt is the final weights at 25,165,824
+[OK  ] L-full/4246439: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-full/4246439: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-full/7175407: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-full/7175407: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-full/7175407: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-full/7175407: pool hashes
+[OK  ] L-full/7175407: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-full/7175407: validation horizon 512
+[OK  ] L-full/7175407: best.pt = argmax validation row (step 25,165,824, area 52.71%) -- best.pt says step 25165824, auc 0.5270745352407404
+[OK  ] L-full/7175407: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-full/7175407: last.pt is the final weights at 25,165,824
+[OK  ] L-full/7175407: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-full/7175407: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-full/7539191: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-full/7539191: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-full/7539191: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-full/7539191: pool hashes
+[OK  ] L-full/7539191: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-full/7539191: validation horizon 512
+[OK  ] L-full/7539191: best.pt = argmax validation row (step 22,020,096, area 52.83%) -- best.pt says step 22020096, auc 0.5282839752363441
+[OK  ] L-full/7539191: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-full/7539191: last.pt is the final weights at 25,165,824
+[OK  ] L-full/7539191: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-full/7539191: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-full/7747296: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-full/7747296: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-full/7747296: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-full/7747296: pool hashes
+[OK  ] L-full/7747296: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-full/7747296: validation horizon 512
+[OK  ] L-full/7747296: best.pt = argmax validation row (step 13,631,488, area 52.74%) -- best.pt says step 13631488, auc 0.5274005285010585
+[OK  ] L-full/7747296: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-full/7747296: last.pt is the final weights at 25,165,824
+[OK  ] L-full/7747296: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-full/7747296: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-full/8268551: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-full/8268551: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-full/8268551: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-full/8268551: pool hashes
+[OK  ] L-full/8268551: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-full/8268551: validation horizon 512
+[OK  ] L-full/8268551: best.pt = argmax validation row (step 24,117,248, area 52.64%) -- best.pt says step 24117248, auc 0.5263886713500733
+[OK  ] L-full/8268551: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-full/8268551: last.pt is the final weights at 25,165,824
+[OK  ] L-full/8268551: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-full/8268551: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-shared/1473470: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-shared/1473470: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-shared/1473470: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-shared/1473470: pool hashes
+[OK  ] L-shared/1473470: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-shared/1473470: validation horizon 512
+[OK  ] L-shared/1473470: best.pt = argmax validation row (step 24,117,248, area 55.80%) -- best.pt says step 24117248, auc 0.5579532510585996
+[OK  ] L-shared/1473470: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-shared/1473470: last.pt is the final weights at 25,165,824
+[OK  ] L-shared/1473470: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-shared/1473470: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-shared/4107219: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-shared/4107219: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-shared/4107219: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-shared/4107219: pool hashes
+[OK  ] L-shared/4107219: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-shared/4107219: validation horizon 512
+[OK  ] L-shared/4107219: best.pt = argmax validation row (step 23,068,672, area 55.37%) -- best.pt says step 23068672, auc 0.5537376381602476
+[OK  ] L-shared/4107219: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-shared/4107219: last.pt is the final weights at 25,165,824
+[OK  ] L-shared/4107219: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-shared/4107219: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-shared/5138569: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-shared/5138569: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-shared/5138569: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-shared/5138569: pool hashes
+[OK  ] L-shared/5138569: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-shared/5138569: validation horizon 512
+[OK  ] L-shared/5138569: best.pt = argmax validation row (step 24,117,248, area 56.67%) -- best.pt says step 24117248, auc 0.5667453234728654
+[OK  ] L-shared/5138569: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-shared/5138569: last.pt is the final weights at 25,165,824
+[OK  ] L-shared/5138569: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-shared/5138569: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-shared/7779812: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-shared/7779812: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-shared/7779812: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-shared/7779812: pool hashes
+[OK  ] L-shared/7779812: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-shared/7779812: validation horizon 512
+[OK  ] L-shared/7779812: best.pt = argmax validation row (step 22,020,096, area 56.55%) -- best.pt says step 22020096, auc 0.5655349194832642
+[OK  ] L-shared/7779812: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-shared/7779812: last.pt is the final weights at 25,165,824
+[OK  ] L-shared/7779812: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-shared/7779812: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] L-shared/8413022: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 512, pools train64/val64)
+[OK  ] L-shared/8413022: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] L-shared/8413022: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] L-shared/8413022: pool hashes
+[OK  ] L-shared/8413022: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] L-shared/8413022: validation horizon 512
+[OK  ] L-shared/8413022: best.pt = argmax validation row (step 24,117,248, area 56.09%) -- best.pt says step 24117248, auc 0.5608815075718504
+[OK  ] L-shared/8413022: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] L-shared/8413022: last.pt is the final weights at 25,165,824
+[OK  ] L-shared/8413022: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] L-shared/8413022: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-full/4177805: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-full/4177805: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-full/4177805: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-full/4177805: pool hashes
+[OK  ] H-full/4177805: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-full/4177805: validation horizon 1024
+[OK  ] H-full/4177805: best.pt = argmax validation row (step 19,922,944, area 71.88%) -- best.pt says step 19922944, auc 0.7187918012856147
+[OK  ] H-full/4177805: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-full/4177805: last.pt is the final weights at 25,165,824
+[OK  ] H-full/4177805: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-full/4177805: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-full/4917756: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-full/4917756: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-full/4917756: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-full/4917756: pool hashes
+[OK  ] H-full/4917756: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-full/4917756: validation horizon 1024
+[OK  ] H-full/4917756: best.pt = argmax validation row (step 22,020,096, area 72.32%) -- best.pt says step 22020096, auc 0.7232431032862497
+[OK  ] H-full/4917756: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-full/4917756: last.pt is the final weights at 25,165,824
+[OK  ] H-full/4917756: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-full/4917756: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-full/7140499: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-full/7140499: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-full/7140499: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-full/7140499: pool hashes
+[OK  ] H-full/7140499: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-full/7140499: validation horizon 1024
+[OK  ] H-full/7140499: best.pt = argmax validation row (step 24,117,248, area 72.32%) -- best.pt says step 24117248, auc 0.7232398293108596
+[OK  ] H-full/7140499: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-full/7140499: last.pt is the final weights at 25,165,824
+[OK  ] H-full/7140499: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-full/7140499: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-full/7854256: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-full/7854256: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-full/7854256: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-full/7854256: pool hashes
+[OK  ] H-full/7854256: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-full/7854256: validation horizon 1024
+[OK  ] H-full/7854256: best.pt = argmax validation row (step 23,068,672, area 71.83%) -- best.pt says step 23068672, auc 0.7183083989412232
+[OK  ] H-full/7854256: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-full/7854256: last.pt is the final weights at 25,165,824
+[OK  ] H-full/7854256: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-full/7854256: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-full/8435009: run.json matches the arm (variant full, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-full/8435009: recipe identical to the main study's full run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-full/8435009: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-full/8435009: pool hashes
+[OK  ] H-full/8435009: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-full/8435009: validation horizon 1024
+[OK  ] H-full/8435009: best.pt = argmax validation row (step 23,068,672, area 72.76%) -- best.pt says step 23068672, auc 0.7275713712861465
+[OK  ] H-full/8435009: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-full/8435009: last.pt is the final weights at 25,165,824
+[OK  ] H-full/8435009: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-full/8435009: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-shared/1272342: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-shared/1272342: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-shared/1272342: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-shared/1272342: pool hashes
+[OK  ] H-shared/1272342: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-shared/1272342: validation horizon 1024
+[OK  ] H-shared/1272342: best.pt = argmax validation row (step 23,068,672, area 74.70%) -- best.pt says step 23068672, auc 0.747023865714242
+[OK  ] H-shared/1272342: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-shared/1272342: last.pt is the final weights at 25,165,824
+[OK  ] H-shared/1272342: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-shared/1272342: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-shared/2121493: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-shared/2121493: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-shared/2121493: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-shared/2121493: pool hashes
+[OK  ] H-shared/2121493: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-shared/2121493: validation horizon 1024
+[NOTE] H-shared/2121493: validation at step 4,194,304 finished 1 of 48 validation maps (mean episode 1021.98 ticks)
+[OK  ] H-shared/2121493: best.pt = argmax validation row (step 25,165,824, area 74.28%) -- best.pt says step 25165824, auc 0.7428386531716349
+[OK  ] H-shared/2121493: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-shared/2121493: last.pt is the final weights at 25,165,824
+[OK  ] H-shared/2121493: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-shared/2121493: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-shared/3287254: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-shared/3287254: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-shared/3287254: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-shared/3287254: pool hashes
+[OK  ] H-shared/3287254: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-shared/3287254: validation horizon 1024
+[OK  ] H-shared/3287254: best.pt = argmax validation row (step 24,117,248, area 75.23%) -- best.pt says step 24117248, auc 0.7523254647404419
+[OK  ] H-shared/3287254: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-shared/3287254: last.pt is the final weights at 25,165,824
+[OK  ] H-shared/3287254: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-shared/3287254: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-shared/3648696: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-shared/3648696: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-shared/3648696: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-shared/3648696: pool hashes
+[OK  ] H-shared/3648696: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-shared/3648696: validation horizon 1024
+[OK  ] H-shared/3648696: best.pt = argmax validation row (step 23,068,672, area 74.33%) -- best.pt says step 23068672, auc 0.7432813849856355
+[OK  ] H-shared/3648696: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-shared/3648696: last.pt is the final weights at 25,165,824
+[OK  ] H-shared/3648696: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-shared/3648696: log has exactly 24 progress lines matching validation.csv, nothing else
+[OK  ] H-shared/8844267: run.json matches the arm (variant shared, steps 25,165,824, eval 1,048,576, horizon 1024, pools train64/val64)
+[OK  ] H-shared/8844267: recipe identical to the main study's shared run apart from steps/eval/horizon/seed -- config diffs set(), meta diffs set()
+[OK  ] H-shared/8844267: started from 2a57a26; every frozen code file then = now = frozen (up to line endings) -- mismatch []
+[OK  ] H-shared/8844267: pool hashes
+[OK  ] H-shared/8844267: validation.csv has 25 finite rows at 0, 1,048,576, ..., 25,165,824
+[OK  ] H-shared/8844267: validation horizon 1024
+[OK  ] H-shared/8844267: best.pt = argmax validation row (step 15,728,640, area 74.66%) -- best.pt says step 15728640, auc 0.7465973391613013
+[OK  ] H-shared/8844267: complete.json joint_steps 25,165,824, validation_best = max
+[OK  ] H-shared/8844267: last.pt is the final weights at 25,165,824
+[OK  ] H-shared/8844267: training.csv 12288 rows, steps 2048..25,165,824 contiguous, all finite
+[OK  ] H-shared/8844267: log has exactly 24 progress lines matching validation.csv, nothing else
+
+run | minutes | best step | best val area % | final val area % | entropy first/last 64 | max KL | max clip frac | max value loss | final lr | team reward (last 512 updates)
+L-full/4246439       76.1  16,777,216  53.00  52.25  0.423/0.083  0.0034 0.047    0.502 4.07e-08    7.261
+L-full/7175407       75.7  25,165,824  52.71  52.71  0.389/0.071  0.0032 0.039    0.557 4.07e-08    7.282
+L-full/7539191       76.1  22,020,096  52.83  52.33  0.459/0.083  0.0040 0.053    0.507 4.07e-08    7.218
+L-full/7747296       76.3  13,631,488  52.74  52.67  0.441/0.078  0.0038 0.054    0.461 4.07e-08    7.343
+L-full/8268551       76.1  24,117,248  52.64  52.34  0.413/0.080  0.0035 0.041    0.416 4.07e-08    7.278
+L-shared/1473470     83.0  24,117,248  55.80  55.21  0.581/0.081  0.0037 0.045    0.484 4.07e-08    7.705
+L-shared/4107219     82.1  23,068,672  55.37  55.07  0.533/0.090  0.0038 0.046    0.480 4.07e-08    7.650
+L-shared/5138569     82.0  24,117,248  56.67  55.93  0.497/0.081  0.0039 0.049    0.475 4.07e-08    7.723
+L-shared/7779812     82.0  22,020,096  56.55  55.94  0.534/0.079  0.0035 0.046    0.445 4.07e-08    7.740
+L-shared/8413022     81.4  24,117,248  56.09  55.71  0.521/0.084  0.0040 0.050    0.487 4.07e-08    7.716
+H-full/4177805       76.9  19,922,944  71.88  71.00  0.377/0.101  0.0039 0.047    0.456 4.07e-08    4.311
+H-full/4917756       76.8  22,020,096  72.32  71.12  0.458/0.085  0.0037 0.050    0.442 4.07e-08    4.326
+H-full/7140499       77.3  24,117,248  72.32  72.13  0.413/0.097  0.0035 0.042    0.465 4.07e-08    4.331
+H-full/7854256       77.7  23,068,672  71.83  71.63  0.415/0.079  0.0044 0.045    0.526 4.07e-08    4.339
+H-full/8435009       77.6  23,068,672  72.76  71.44  0.453/0.085  0.0038 0.048    0.486 4.07e-08    4.346
+H-shared/1272342     81.8  23,068,672  74.70  73.83  0.522/0.118  0.0038 0.054    0.464 4.07e-08    4.391
+H-shared/2121493     81.9  25,165,824  74.28  74.28  0.538/0.113  0.0034 0.046    0.460 4.07e-08    4.400
+H-shared/3287254     82.0  24,117,248  75.23  74.76  0.523/0.118  0.0049 0.055    0.492 4.07e-08    4.403
+H-shared/3648696     81.5  23,068,672  74.33  74.30  0.602/0.125  0.0037 0.050    0.546 4.07e-08    4.396
+H-shared/8844267     81.1  15,728,640  74.66  74.34  0.575/0.125  0.0036 0.049    0.521 4.07e-08    4.383
+
+training minutes: min 75.7, max 83.0 (report says 76-83)
+[OK  ] report's 76-83 minutes matches complete.json
+run.json written between 19:41:48 and 19:41:49 (local); complete.json between 20:57:41 and 21:04:54
+[OK  ] all 20 runs started within 2 minutes (one launch, all in parallel)
+wall-clock run.json->complete.json minutes: 75.9-83.1
+[OK  ] every episode file was written after the last run finished -- first episode 21:05:51, last complete.json 21:04:54
+[NOTE] train-all.log size 0 bytes (empty = no exception from train-all); logs dir holds 20 files
+reflog entries while training ran:
+  2a57a26 HEAD@{2026-12-05 20:19:50 -0500}: checkout: moving from film/defence-slides to fair-retest-docs
+  9e8b496 HEAD@{2026-12-05 20:20:35 -0500}: checkout: moving from fair-retest-docs to fair-retest
+  f59344c HEAD@{2026-12-05 20:20:38 -0500}: commit: Revise the final film for the defence: standard terms and method slides
+  9e8b496 HEAD@{2026-12-05 20:21:33 -0500}: reset: moving to HEAD~1
+  b21ec4a HEAD@{2026-12-05 20:21:40 -0500}: 
+  b21ec4a HEAD@{2026-12-05 20:22:55 -0500}: reset: moving to HEAD
+[NOTE] checking out 9e8b496 (fair-retest) mid-training removed these tracked research/ files until HEAD moved to b21ec4a ~65 s later: ['D\tresearch/PROPOSAL_ADDENDUM2_PROTOCOL.md', 'D\tresearch/lunar/addendum2_study.py', 'D\tresearch/results/proposal/addendum2/derived.json', 'D\tresearch/results/proposal/addendum2/horizon.json', 'D\tresearch/results/proposal/addendum2/maps/std64.npz', 'D\tresearch/results/proposal/addendum2/protocol.json']. The 20 trainer processes had already loaded their code, pools and native library and do not read these files; train-all only polls exit codes. No effect on the runs, but the working tree did not stay on the frozen tree throughout.
+best checkpoint position (x 1,048,576 steps) by arm: {'L-full': [16, 24, 21, 13, 23], 'L-shared': [23, 22, 23, 21, 23], 'H-full': [19, 21, 23, 22, 22], 'H-shared': [22, 24, 23, 22, 15]}
+
+PROBLEMS: 0

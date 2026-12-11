@@ -1,0 +1,89 @@
+{
+  "seed": 353,
+  "hand": {
+    "kind": "thresholds",
+    "group": "deadline",
+    "reserve": 8.0,
+    "cost": 0.0,
+    "invite": 1.0,
+    "minimum": 64.0,
+    "science": 0.0,
+    "cargo_clock": 0.0,
+    "away_clock": 0.0,
+    "scarce_clock": 0.0,
+    "windfall": 0.0,
+    "id": "b014"
+  },
+  "learned": {
+    "weights": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "winner": 0,
+    "hand_fallback": true,
+    "validation": {
+      "unique_cells": 2561.1875,
+      "unique_pois": 153.20833333333334,
+      "coverage": 0.737088738725487,
+      "poi_coverage": 0.7473577235772358,
+      "objective": 0.7422232311513614
+    },
+    "reserve": {
+      "unique_cells": 2562.3125,
+      "unique_pois": 152.67708333333334,
+      "coverage": 0.7376831857127507,
+      "poi_coverage": 0.7447662601626015,
+      "objective": 0.7412247229376763
+    }
+  },
+  "sham": {
+    "weights": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "winner": 0,
+    "hand_fallback": true,
+    "validation": {
+      "unique_cells": 2561.1875,
+      "unique_pois": 153.20833333333334,
+      "coverage": 0.737088738725487,
+      "poi_coverage": 0.7473577235772358,
+      "objective": 0.7422232311513614
+    },
+    "reserve": {
+      "unique_cells": 2562.3125,
+      "unique_pois": 152.67708333333334,
+      "coverage": 0.7376831857127507,
+      "poi_coverage": 0.7447662601626015,
+      "objective": 0.7412247229376763
+    }
+  }
+}

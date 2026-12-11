@@ -1,0 +1,8 @@
+shaping seed=55 steps=131072 validation_auc=0.7513 best=0.7513 seconds=5.0
+shaping seed=55 steps=262144 validation_auc=0.8099 best=0.8099 seconds=10.0
+shaping seed=55 steps=393216 validation_auc=0.8215 best=0.8215 seconds=15.0
+shaping seed=55 steps=524288 validation_auc=0.8339 best=0.8339 seconds=20.1
+shaping seed=55 steps=655360 validation_auc=0.8325 best=0.8339 seconds=25.1
+shaping seed=55 steps=786432 validation_auc=0.8500 best=0.8500 seconds=30.4
+shaping seed=55 steps=917504 validation_auc=0.8486 best=0.8500 seconds=35.4
+shaping seed=55 steps=1048576 validation_auc=0.8502 best=0.8502 seconds=40.5

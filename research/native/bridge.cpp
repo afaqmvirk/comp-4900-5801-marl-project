@@ -1,0 +1,195 @@
+#include "features.hpp"
+#include <algorithm>
+#include <exception>
+#include <memory>
+#include <stdexcept>
+#include <string>
+
+#if defined(_WIN32)
+#define LUNAR_API extern "C" __declspec(dllexport)
+#else
+#define LUNAR_API extern "C" __attribute__((visibility("default")))
+#endif
+
+namespace {
+using namespace lunar;
+thread_local std::string error;
+
+template <class F> int guarded(F fn) {
+    try { fn(); return 0; }
+    catch (const std::exception& exc) { error = exc.what(); return -1; }
+    catch (...) { error = "unknown native simulator error"; return -1; }
+}
+
+struct Lane {
+    Sim sim;
+    FeatureState history;
+    void step(const int* actions, bool blackout) {
+        int previous[MAX_ROVERS];
+        std::copy_n(sim.pos, sim.n, previous);
+        sim.step(actions);
+        history.after_step(sim, actions, previous, blackout);
+    }
+};
+struct Batch {
+    std::vector<Lane> lanes;
+    Layout layout;
+    int team, horizon, mode, radio;
+    bool blackout;
+};
+}
+
+LUNAR_API const char* lm_error() { return error.c_str(); }
+LUNAR_API int lm_actor_dim() { return lunar::kActorDim; }
+LUNAR_API int lm_critic_dim() { return lunar::kCriticDim; }
+
+LUNAR_API int lm_create(int batch, int team, int horizon, int mode, int range,
+                        int blackout, void** out) {
+    return guarded([&]() {
+        if (batch < 1 || team < 2 || team > lunar::MAX_ROVERS || horizon < 1 ||
+            mode < 0 || mode > 2 || range < 0 || range > 1024)
+            throw std::invalid_argument("invalid batch or episode configuration");
+        auto obj = std::make_unique<Batch>();
+        obj->team = team; obj->horizon = horizon; obj->mode = mode;
+        obj->radio = range; obj->blackout = blackout != 0;
+        obj->lanes.resize(batch);
+        *out = obj.release();
+    });
+}
+LUNAR_API void lm_destroy(Batch* b) { delete b; }
+
+LUNAR_API int lm_reset(Batch* b, int count, const int* indices,
+                       const uint8_t* maps, int side) {
+    return guarded([&]() {
+        // Stage the replacement episodes so malformed input never leaves a live
+        // batch containing a partially reset lane.
+        if (side < 3 || side > 256) throw std::invalid_argument("invalid map side");
+        std::vector<Lane> fresh(count);
+        for (int k = 0; k < count; ++k) {
+            if (indices[k] < 0 || indices[k] >= static_cast<int>(b->lanes.size()))
+                throw std::invalid_argument("invalid batch index");
+            fresh[k].sim.reset(maps + k * side * side, side, b->team, b->horizon, b->mode, b->radio);
+            fresh[k].history.reset(fresh[k].sim);
+        }
+        b->layout.reset(side);
+        for (int k = 0; k < count; ++k) b->lanes[indices[k]] = std::move(fresh[k]);
+    });
+}
+
+LUNAR_API int lm_observe(Batch* b, float* actor, float* critic, uint8_t* mask) {
+    return guarded([&]() {
+        for (size_t lane = 0; lane < b->lanes.size(); ++lane) {
+            auto& e = b->lanes[lane];
+            const size_t i = lane * b->team;
+            lunar::observe(e.sim, b->layout, e.history, b->blackout,
+                           actor + i * lunar::kActorDim,
+                           critic ? critic + i * lunar::kCriticDim : nullptr,
+                           mask + i * 4);
+        }
+    });
+}
+
+LUNAR_API int lm_reactive(Batch* b, float* obs) {
+    return guarded([&]() {
+        constexpr int dx[4] = {0, 1, 0, -1}, dy[4] = {-1, 0, 1, 0};
+        for (const auto& lane : b->lanes) {
+            const auto& sim = lane.sim;
+            for (int i = 0; i < sim.n; ++i, obs += 80) {
+                std::fill_n(obs, 80, 0.0f);
+                const int p = sim.pos[i], x = p % sim.side, y = p / sim.side;
+                const int h = sim.heading[i], r = (h + 1) % 4;
+                int k = 0;
+                for (int f = 0; f <= lunar::SENSOR_RANGE; ++f) {
+                    for (int l = -f; l <= f; ++l, ++k) {
+                        const int nx = x + dx[h] * f + dx[r] * l;
+                        const int ny = y + dy[h] * f + dy[r] * l;
+                        if (nx < 0 || ny < 0 || nx >= sim.side || ny >= sim.side) {
+                            obs[3*k + 1] = 1;
+                            continue;
+                        }
+                        const int c = ny * sim.side + nx;
+                        if (!sim.line_of_sight(p, c)) continue;
+                        obs[3*k] = 1;
+                        obs[3*k + 1] = sim.terrain[c] == lunar::HAZARD || c == sim.lander;
+                        obs[3*k + 2] = sim.terrain[c] == lunar::POI;
+                    }
+                }
+                const int to_x = sim.lander % sim.side - x, to_y = sim.lander / sim.side - y;
+                obs[75] = static_cast<float>(sim.t) / sim.horizon;
+                obs[76] = static_cast<float>(to_x * dx[h] + to_y * dy[h]) / (sim.side - 1);
+                obs[77] = static_cast<float>(to_x * dx[r] + to_y * dy[r]) / (sim.side - 1);
+                obs[78] = sim.links[i][lunar::LANDER_LINK];
+                for (int j = 0; j < sim.n; ++j) if (sim.links[i][j]) obs[79] = 1;
+            }
+        }
+    });
+}
+
+LUNAR_API int lm_step(Batch* b, const int* actions, float* reward, uint8_t* done) {
+    return guarded([&]() {
+        const size_t count = b->lanes.size() * b->team;
+        if (std::any_of(actions, actions + count, [](int a){ return a < 0 || a > 3; }))
+            throw std::invalid_argument("unknown rover action");
+        for (size_t lane = 0; lane < b->lanes.size(); ++lane) {
+            auto& e = b->lanes[lane];
+            const auto offset = lane * b->team;
+            auto* r = reward + 4 * offset;
+            if (e.sim.done) std::fill_n(r, 4 * b->team, 0.0f);
+            else {
+                e.step(actions + offset, b->blackout);
+                for (int i = 0; i < b->team; ++i) {
+                    r[4*i] = static_cast<float>(e.sim.reward.team);
+                    r[4*i+1] = static_cast<float>(e.sim.reward.difference[i]);
+                    r[4*i+2] = static_cast<float>(e.sim.reward.shaping[i]);
+                    r[4*i+3] = static_cast<float>(e.sim.reward.flat);
+                }
+            }
+            done[lane] = e.sim.done;
+        }
+    });
+}
+
+LUNAR_API int lm_heuristic(Batch* b, int q, int* actions) {
+    return guarded([&]() {
+        for (size_t lane = 0; lane < b->lanes.size(); ++lane) {
+            auto& e = b->lanes[lane];
+            for (int i = 0; i < b->team; ++i)
+                actions[lane*b->team+i] = lunar::frontier_action(e.sim, e.history, i, q, b->blackout);
+        }
+    });
+}
+
+LUNAR_API int lm_run_heuristic(Batch* b, int q) {
+    return guarded([&]() {
+        for (auto& e : b->lanes) {
+            int actions[lunar::MAX_ROVERS];
+            while (!e.sim.done) {
+                for (int i = 0; i < b->team; ++i)
+                    actions[i] = lunar::frontier_action(e.sim, e.history, i, q, b->blackout);
+                e.step(actions, b->blackout);
+            }
+        }
+    });
+}
+
+LUNAR_API int lm_metrics(Batch* b, double* out) {
+    return guarded([&]() {
+        for (size_t lane = 0; lane < b->lanes.size(); ++lane) {
+            const auto metrics = b->lanes[lane].sim.metrics();
+            std::copy(metrics.begin(), metrics.end(), out + lane * metrics.size());
+        }
+    });
+}
+
+LUNAR_API int lm_state(Batch* b, int* pos, int* heading, int* times, int* delivered, int* target) {
+    return guarded([&]() {
+        for (size_t k = 0; k < b->lanes.size(); ++k) {
+            const auto& sim = b->lanes[k].sim;
+            std::copy_n(sim.pos, sim.n, pos + k*b->team);
+            std::copy_n(sim.heading, sim.n, heading + k*b->team);
+            times[k] = sim.t;
+            delivered[k] = sim.delivered_count;
+            target[k] = sim.target_count;
+        }
+    });
+}

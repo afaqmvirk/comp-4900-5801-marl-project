@@ -1,0 +1,81 @@
+{
+  "pool": "data/val64.npz",
+  "horizon": 2048,
+  "draw_seed": 61513,
+  "metric": "steps",
+  "evaluated_candidates": 2368,
+  "unique_specs": 2176,
+  "winner": {
+    "family": "mixer",
+    "votes": [
+      1.2284054786817995,
+      0.4615801932353484,
+      5.281896308891493
+    ],
+    "send_bias": 2.501417301792416,
+    "forward_bias": -0.1969530440050127,
+    "id": "mixer-02128"
+  },
+  "winner_score": {
+    "id": "mixer-02128",
+    "value": 1046.8541666666667,
+    "coverage_auc": 0.8110750222665054,
+    "complete": 1.0,
+    "steps": 1046.8541666666667
+  },
+  "family_winners": {
+    "mixer": {
+      "spec": {
+        "family": "mixer",
+        "votes": [
+          1.2284054786817995,
+          0.4615801932353484,
+          5.281896308891493
+        ],
+        "send_bias": 2.501417301792416,
+        "forward_bias": -0.1969530440050127,
+        "id": "mixer-02128"
+      },
+      "score": {
+        "id": "mixer-02128",
+        "value": 1046.8541666666667,
+        "coverage_auc": 0.8110750222665054,
+        "complete": 1.0,
+        "steps": 1046.8541666666667
+      }
+    },
+    "adaptive": {
+      "spec": {
+        "family": "adaptive",
+        "early_q": 128,
+        "late_q": 4,
+        "switch_time": 0.942219222991528,
+        "switch_known": 0.9911178053957427,
+        "unstick": true,
+        "peer_gain_cells": 3,
+        "id": "adaptive-01577"
+      },
+      "score": {
+        "id": "adaptive-01577",
+        "value": 1124.9791666666667,
+        "coverage_auc": 0.8085785591750284,
+        "complete": 0.9375,
+        "steps": 1124.9791666666667
+      }
+    },
+    "static": {
+      "spec": {
+        "family": "static",
+        "q": 376,
+        "id": "static-00987"
+      },
+      "score": {
+        "id": "static-00987",
+        "value": 1352.1666666666667,
+        "coverage_auc": 0.7271619439155049,
+        "complete": 0.875,
+        "steps": 1352.1666666666667
+      }
+    }
+  }
+}

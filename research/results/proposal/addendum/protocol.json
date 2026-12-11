@@ -1,0 +1,742 @@
+{
+  "study": "proposal-study addendum",
+  "arms": {
+    "F-w50": {
+      "trainer": "proposal_train",
+      "module": "lunar.addendum_train",
+      "args": [
+        "--variant",
+        "full",
+        "--weight",
+        "0.5",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64"
+      ],
+      "description": "the proposal's method with w = 0.5",
+      "seeds": 5
+    },
+    "F-w100": {
+      "trainer": "proposal_train",
+      "module": "lunar.addendum_train",
+      "args": [
+        "--variant",
+        "full",
+        "--weight",
+        "1.0",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64"
+      ],
+      "description": "the proposal's method with w = 1 (deletion credit only)",
+      "seeds": 5
+    },
+    "F-cnn-shared": {
+      "trainer": "mapnet",
+      "module": "lunar.mapnet",
+      "args": [
+        "--variant",
+        "shared",
+        "--no-coord-vote",
+        "--device",
+        "cuda",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64",
+        "dense64",
+        "sparse64",
+        "grid48",
+        "grid80",
+        "team2",
+        "team4",
+        "team5"
+      ],
+      "description": "the proposal's CNN actor on the shared team reward",
+      "seeds": 5
+    },
+    "F-cnn-flat": {
+      "trainer": "mapnet",
+      "module": "lunar.mapnet",
+      "args": [
+        "--variant",
+        "flat",
+        "--no-coord-vote",
+        "--device",
+        "cuda",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64"
+      ],
+      "description": "the proposal's CNN actor on the flat reward",
+      "seeds": 5
+    },
+    "F5-full": {
+      "trainer": "proposal_train",
+      "module": "lunar.addendum_train",
+      "args": [
+        "--variant",
+        "full",
+        "--team-size",
+        "5",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64x5",
+        "team5"
+      ],
+      "description": "the proposal's method, trained with 5 rovers",
+      "seeds": 5
+    },
+    "F5-shared": {
+      "trainer": "proposal_train",
+      "module": "lunar.addendum_train",
+      "args": [
+        "--variant",
+        "shared",
+        "--team-size",
+        "5",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64x5",
+        "team5"
+      ],
+      "description": "the shared team reward, trained with 5 rovers",
+      "seeds": 5
+    }
+  },
+  "hands": {},
+  "settings": {
+    "std64": {
+      "suite": "std64",
+      "team": 3
+    },
+    "dense64": {
+      "suite": "dense64",
+      "team": 3
+    },
+    "sparse64": {
+      "suite": "sparse64",
+      "team": 3
+    },
+    "grid48": {
+      "suite": "grid48",
+      "team": 3
+    },
+    "grid80": {
+      "suite": "grid80",
+      "team": 3
+    },
+    "team2": {
+      "suite": "std64",
+      "team": 2,
+      "maps": 128
+    },
+    "team4": {
+      "suite": "std64",
+      "team": 4,
+      "maps": 128
+    },
+    "team5": {
+      "suite": "std64",
+      "team": 5,
+      "maps": 128
+    },
+    "std64x5": {
+      "suite": "std64",
+      "team": 5
+    }
+  },
+  "contrasts": [
+    {
+      "id": "T1-coverage_auc",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "method with tuned w vs shared reward"
+    },
+    {
+      "id": "T2-coverage_auc",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-flat",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "method with tuned w vs flat reward"
+    },
+    {
+      "id": "T1-coverage",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-shared",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "method with tuned w vs shared reward"
+    },
+    {
+      "id": "T2-coverage",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-flat",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "method with tuned w vs flat reward"
+    },
+    {
+      "id": "T1-poi_time",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-shared",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "method with tuned w vs shared reward"
+    },
+    {
+      "id": "T2-poi_time",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-flat",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "method with tuned w vs flat reward"
+    },
+    {
+      "id": "T1-overlap",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-shared",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "method with tuned w vs shared reward"
+    },
+    {
+      "id": "T2-overlap",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-flat",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "method with tuned w vs flat reward"
+    },
+    {
+      "id": "T1-useful_send_fraction",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-shared",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "method with tuned w vs shared reward"
+    },
+    {
+      "id": "T2-useful_send_fraction",
+      "setting": "std64",
+      "first": "tuned",
+      "second": "main:F-flat",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "method with tuned w vs flat reward"
+    },
+    {
+      "id": "W50",
+      "setting": "std64",
+      "first": "F-w50",
+      "second": "main:F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "w = 0.5 vs w = 0.75"
+    },
+    {
+      "id": "W100",
+      "setting": "std64",
+      "first": "F-w100",
+      "second": "main:F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "w = 1 vs w = 0.75"
+    },
+    {
+      "id": "C1-coverage_auc",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor: method vs shared reward"
+    },
+    {
+      "id": "C2-coverage_auc",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-flat",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor: method vs flat reward"
+    },
+    {
+      "id": "C1-coverage",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "CNN actor: method vs shared reward"
+    },
+    {
+      "id": "C2-coverage",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-flat",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "CNN actor: method vs flat reward"
+    },
+    {
+      "id": "C1-poi_time",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "CNN actor: method vs shared reward"
+    },
+    {
+      "id": "C2-poi_time",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-flat",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "CNN actor: method vs flat reward"
+    },
+    {
+      "id": "C1-overlap",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "CNN actor: method vs shared reward"
+    },
+    {
+      "id": "C2-overlap",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-flat",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "CNN actor: method vs flat reward"
+    },
+    {
+      "id": "C1-useful_send_fraction",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "CNN actor: method vs shared reward"
+    },
+    {
+      "id": "C2-useful_send_fraction",
+      "setting": "std64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-flat",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "CNN actor: method vs flat reward"
+    },
+    {
+      "id": "C3",
+      "setting": "std64",
+      "first": "F-cnn-shared",
+      "second": "main:F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "CNN vs MLP actor, both on the shared reward"
+    },
+    {
+      "id": "GC-dense64",
+      "setting": "dense64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor, generalization"
+    },
+    {
+      "id": "GC-sparse64",
+      "setting": "sparse64",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor, generalization"
+    },
+    {
+      "id": "GC-grid48",
+      "setting": "grid48",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor, generalization"
+    },
+    {
+      "id": "GC-grid80",
+      "setting": "grid80",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor, generalization"
+    },
+    {
+      "id": "GC-team2",
+      "setting": "team2",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor, generalization"
+    },
+    {
+      "id": "GC-team4",
+      "setting": "team4",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor, generalization"
+    },
+    {
+      "id": "GC-team5",
+      "setting": "team5",
+      "first": "main:F-cnn",
+      "second": "F-cnn-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "CNN actor, generalization"
+    },
+    {
+      "id": "P1-coverage_auc",
+      "setting": "std64x5",
+      "first": "F5-full",
+      "second": "F5-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "trained and tested with 5 rovers"
+    },
+    {
+      "id": "P1-coverage",
+      "setting": "std64x5",
+      "first": "F5-full",
+      "second": "F5-shared",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "trained and tested with 5 rovers"
+    },
+    {
+      "id": "P1-poi_time",
+      "setting": "std64x5",
+      "first": "F5-full",
+      "second": "F5-shared",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "trained and tested with 5 rovers"
+    },
+    {
+      "id": "P1-overlap",
+      "setting": "std64x5",
+      "first": "F5-full",
+      "second": "F5-shared",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "trained and tested with 5 rovers"
+    },
+    {
+      "id": "P1-useful_send_fraction",
+      "setting": "std64x5",
+      "first": "F5-full",
+      "second": "F5-shared",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "trained and tested with 5 rovers"
+    },
+    {
+      "id": "P3",
+      "setting": "team5",
+      "first": "F5-full",
+      "second": "main:F-full",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "trained with 5 vs 3 rovers, tested with 5"
+    },
+    {
+      "id": "P4",
+      "setting": "team5",
+      "first": "F5-shared",
+      "second": "main:F-shared",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "trained with 5 vs 3 rovers, tested with 5"
+    }
+  ],
+  "combos": [
+    {
+      "id": "P2",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "terms": [
+        [
+          1,
+          "F5-full",
+          "std64x5"
+        ],
+        [
+          -1,
+          "F5-shared",
+          "std64x5"
+        ],
+        [
+          -1,
+          "main:F-full",
+          "std64"
+        ],
+        [
+          1,
+          "main:F-shared",
+          "std64"
+        ]
+      ],
+      "note": "method minus shared reward, trained and tested with 5 rovers, minus the same with 3 (same 256 maps)"
+    }
+  ],
+  "selection": {
+    "candidates": {
+      "0.5": "F-w50",
+      "0.75": "main:F-full",
+      "1.0": "F-w100"
+    },
+    "rule": "highest mean over seeds of each run's best validation coverage_auc (maximum of validation.csv); ties go to the smaller w"
+  },
+  "horizon": 512,
+  "bootstrap": 10000,
+  "beacon": {
+    "service": "drand mainnet",
+    "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "round": 6700564,
+    "round_time_utc": "2026-12-05T05:19:00Z"
+  },
+  "code_sha256": {
+    "lunar/proposal_study.py": "d4aad0df89911622833dcccb31c0f32f48a663252928ff6b7c9e464b6d9dce65",
+    "lunar/proposal_train.py": "d37a4f44ed632e384a05721ba6121221c4ab8f2ff7e1e3b2cd5004747599396e",
+    "lunar/advised.py": "83a8226cf579cae7e5a2598f535f02e493afaf28cea7a10e1d488f8eae73048b",
+    "lunar/advised2.py": "7c10cc0d5255cd35fc13148380e026f5870e714b9a52f6ce573bc77ded49d9b6",
+    "lunar/mapnet.py": "52a57201f76691fc7a4d50347704a25c0cedd5ee5f20df487dd5997b4989e3c7",
+    "lunar/env_maps.py": "6acf034dad5d6d91d9e29734a40b2d3bbc7b20024167045a41b01dac1a0f5bff",
+    "lunar/env_coord.py": "a12a38b34ca4150b989aaedc9ff90219a6aed1e4a3d1bfb7eac08bfe655abf70",
+    "lunar/learn.py": "f0ce545d44a4c3e6b85ee2b99c434db596fada727d560b23d965a9668fcc83e1",
+    "lunar/recurrent.py": "d6b116fac63ac5aa1229210d8c0c20fbdc8f6c011431bd2aab7a17c34aca1baa",
+    "lunar/evaluate.py": "fde532f0c55e3f264b85e155211d3017bcf5b4f243ffa7aaf1b47454fff8e824",
+    "lunar/env.py": "c1b5ffba250e112771c4cace5cbc2f744e0d753392ef3988191d3455670575d0",
+    "lunar/maps.py": "b2eaaeb1b3d1e6d60d0e19eb513eb56b0c888fe26d2aa2bcf3c339e38d42de91",
+    "lunar/advantage.py": "e43e367c5b6cd53f0ce5e3141bd29551cf87575fbc78bd7825801dabc11a5131",
+    "lunar/hand_coord.py": "83ce0b7f9420609cec65e0f077607d31266f12f7130052183b085b87f5535388",
+    "native/sim.cpp": "9cac62c567853655dbc81981cd7ed1536b67b7215e52717e2cac6ba49b7fa68a",
+    "native/sim.hpp": "9e663bd7c70a041907919159f65389f1fcfb2789ccc9eb29cb437c0d9461137f",
+    "native/features.cpp": "83f6bfbca0c6efe402f20019ab84e18c488d3d4438f57b6b90790853fbaf2e54",
+    "native/features.hpp": "9f4a209ce474cf2ad72494d40103c7e77d5f80e2c68616dd7f0102a2b0597307",
+    "native/bridge.cpp": "e3e922c9ef568368e98bc4e63886009363a5e4f5011e8651626221638708cefe",
+    "native/coord.cpp": "8fc9ea3ba650bc8c0675d882c6fb55ccaa17ca1fa59de960852ff048b902bbbd",
+    "native/coord.hpp": "17de36b72dd84f2a93446eb24d9dc4aefa999e7e375fd517f99c1cbc1be43bd8",
+    "native/bridge_coord.cpp": "0738a8681b30cf83d21a7ba3a99896c0aa65c1f32c043e6cdf67fb437d8d6fe9",
+    "native/bridge_maps.cpp": "06db46a847a22373f1a9f1bf14aa370261a74c58bbf3d9a77eeb758635fbcaf4",
+    "lunar/addendum_study.py": "28f4536cdc86437685bbe6d7b8bcad4575ec868e8c228ac40eb1c5676cbaeb70",
+    "lunar/addendum_train.py": "ac00e5cc8353f501617663db4df34cadfbd5e45d13d65b444cf05e622773c66f"
+  },
+  "input_sha256": {
+    "results/proposal/study/episodes/dense64/F-cnn-2745135.csv": "1153ed84b161dd2f048a2ecad5dbd9a4ce87b4a697c8eeb92bcde524ba6efc67",
+    "results/proposal/study/episodes/dense64/F-cnn-2745135.json": "247b73ca5c47fb86485482a161daa4baee3f62e381662297bb637ce61c134c1a",
+    "results/proposal/study/episodes/dense64/F-cnn-3106819.csv": "9a1bdf3c9a6e81a3681432a5466ecbcb17c2e97d32677669aa771cf7ba48b002",
+    "results/proposal/study/episodes/dense64/F-cnn-3106819.json": "1088d1b50a899d292e91dcda53bfdd444390d3d7e506f1236a7816ec71053c0d",
+    "results/proposal/study/episodes/dense64/F-cnn-5386531.csv": "151bef98963dbda889a00fbb364554af390f64313c0a09d422a7926f83d6e09d",
+    "results/proposal/study/episodes/dense64/F-cnn-5386531.json": "5ac808f67b43f9e73a66e2150645d5d5a5439fece521307ae7bbee4e33f228a3",
+    "results/proposal/study/episodes/dense64/F-cnn-7147177.csv": "101a4af6fa8d9870e7f952309d3e0a6d6fc39283e1e1438f7194ad9fc5cee6c4",
+    "results/proposal/study/episodes/dense64/F-cnn-7147177.json": "86d8e6af25a9d471c98e3df646ed12cc1fd360e77b011edc375b06fa39949604",
+    "results/proposal/study/episodes/dense64/F-cnn-8932041.csv": "38e8f6195ed5f041afced7c3c26a8645951ae2e6b5949a003576a0b2fceceefc",
+    "results/proposal/study/episodes/dense64/F-cnn-8932041.json": "7f1ffe55fe02cbd1821eb2e337b8e36a35c77b5b912796ad43d08fe471d34e07",
+    "results/proposal/study/episodes/grid48/F-cnn-2745135.csv": "767eb1bdf27c2e1f7fcbcd66d3b0d58901b5a5fb405787315dc52cf27c7d44d2",
+    "results/proposal/study/episodes/grid48/F-cnn-2745135.json": "f7e0b0d7325f2a3c35dad801ad214e81476c237fa03608407dc45773f827aefb",
+    "results/proposal/study/episodes/grid48/F-cnn-3106819.csv": "68cf40ab8087e135b614624eed0c7bb7d9118c17c36c3ec87a77a5f216f0fa05",
+    "results/proposal/study/episodes/grid48/F-cnn-3106819.json": "c0ce6559b97d0a39166b9a6bad6a794b5dadb9737f504956ab5526c6a8d99f8c",
+    "results/proposal/study/episodes/grid48/F-cnn-5386531.csv": "0ea2c419d904bef91587108e3c8f69b6de1c182ced332cd86311230afe922388",
+    "results/proposal/study/episodes/grid48/F-cnn-5386531.json": "ced431ecb4540f439308cd7cf9126b9a8aefb550bc9ad76db84c65f15db89663",
+    "results/proposal/study/episodes/grid48/F-cnn-7147177.csv": "5eb992983fca77a0c50229222ca92918ddf28ef2d2468db16577387a38ed4fa3",
+    "results/proposal/study/episodes/grid48/F-cnn-7147177.json": "a0f80231b04a619641bc3cded5aaa990f8d4159b699404e84f7ec4d9964421d8",
+    "results/proposal/study/episodes/grid48/F-cnn-8932041.csv": "3196053061278ad3c4c32da40fcad4fe508e59541feb41a5aef8307cbac35b55",
+    "results/proposal/study/episodes/grid48/F-cnn-8932041.json": "3f4d1dab59b899d1a06a3816167c9155f3ebe6d087bff88709202016f8591d73",
+    "results/proposal/study/episodes/grid80/F-cnn-2745135.csv": "8864b21cd764cf1713814092ec2874983dfc9eccf647c0758ff2ec568cf1e0e4",
+    "results/proposal/study/episodes/grid80/F-cnn-2745135.json": "135b5b91917f9503c59a19b9008215d046dc97ab5d1046a6f2de108672e3c76c",
+    "results/proposal/study/episodes/grid80/F-cnn-3106819.csv": "266cf43acba1424625a85e850b4724631dbd2d17146bcbe4439f2d1d813e1de4",
+    "results/proposal/study/episodes/grid80/F-cnn-3106819.json": "8397981d1eb54cdfabf340df28179a66ee6ab63ba867529d78e7332937cae311",
+    "results/proposal/study/episodes/grid80/F-cnn-5386531.csv": "ce490ff6abd0454daa77049ef515fb6b271052b88ad08b71455bfcc05c9fc83d",
+    "results/proposal/study/episodes/grid80/F-cnn-5386531.json": "84bc77ececbd156e89fd1dddcb7db5304455595587dfaff268a5e7e3c212bca7",
+    "results/proposal/study/episodes/grid80/F-cnn-7147177.csv": "7d9666cfb3ceae1738fb1eba9120f36cb7873b0bf4aeda507b1f9efa9fa305b0",
+    "results/proposal/study/episodes/grid80/F-cnn-7147177.json": "a4c863d70ca2636a2a2bc093d17397d44037bf3ab27398ea52518fcf15a1826e",
+    "results/proposal/study/episodes/grid80/F-cnn-8932041.csv": "c2d99c2ed0e9aee03bae28a0decd97d196f2de92d193dea420202ffa67da3fa0",
+    "results/proposal/study/episodes/grid80/F-cnn-8932041.json": "3fae61ed5d1376ece160ecdee6617059ef1c70edfd70b519c57f2b1132a311bd",
+    "results/proposal/study/episodes/sparse64/F-cnn-2745135.csv": "3fd4947cf213e8f43f92ac98ea875e0b1279006ead7b0d2c6d457518db997137",
+    "results/proposal/study/episodes/sparse64/F-cnn-2745135.json": "d323cc96ac727a08c18e4e863dfea4f4f709448b2a942fafc41f15b2d8e16dfb",
+    "results/proposal/study/episodes/sparse64/F-cnn-3106819.csv": "3a3cbfa22a53276a6657432087adfcc0752b626e96f6fcf834d03818ad3c4389",
+    "results/proposal/study/episodes/sparse64/F-cnn-3106819.json": "054d6cb190b552d46b6e5d25b516747ff663fe05c015a68c6082b2eb72f6efc5",
+    "results/proposal/study/episodes/sparse64/F-cnn-5386531.csv": "b27010f890d882a08e122404f8b78bad50194d80d772ad0739c93db93c32e533",
+    "results/proposal/study/episodes/sparse64/F-cnn-5386531.json": "a0fb77c930e9c7c4030e1edc169bc11b1baba92b0bf3b00c8d5b1f60745d7f4b",
+    "results/proposal/study/episodes/sparse64/F-cnn-7147177.csv": "582a035cfb2f112d6cf35b9eb70ed5c50f7d0f815d987d7e00c616037d26be50",
+    "results/proposal/study/episodes/sparse64/F-cnn-7147177.json": "2ff6e38f26a50469d757d62a863bb58146314cad4ce2cc050d1a3ff2bbe06830",
+    "results/proposal/study/episodes/sparse64/F-cnn-8932041.csv": "3c3fe3ac069f52157a5cb2cfad09180c6523568c041e901eb3fefe294ca84574",
+    "results/proposal/study/episodes/sparse64/F-cnn-8932041.json": "fd141b0cd113282817bfb0a26afdf3394a8c7c07d003150d5a1d8720b1964f0f",
+    "results/proposal/study/episodes/std64/F-cnn-2745135.csv": "42adb746adc358a0e6d3ed072454322aca234368dd312bc0e3f4c4648381e626",
+    "results/proposal/study/episodes/std64/F-cnn-2745135.json": "9976731535803082679ace608c388b55957acaea449d05ffd3dd6e273e82dcd6",
+    "results/proposal/study/episodes/std64/F-cnn-3106819.csv": "aa3ae8ca48b18fc0f5e1a455690d4c6923b06ca648ada44bc13ff114ff94c58e",
+    "results/proposal/study/episodes/std64/F-cnn-3106819.json": "8d4c732be33d8c2fcbf1c0fc0140ac82713e9ee2d1efe461c933509c0801f1df",
+    "results/proposal/study/episodes/std64/F-cnn-5386531.csv": "c8502355cad06c99f840aba3bddc30adc5ce9da0d058c3d32f52c62e25139f18",
+    "results/proposal/study/episodes/std64/F-cnn-5386531.json": "7b3d770be977ddbdcbb12bc639f9f926258b21df480dfb916886c6064435b30b",
+    "results/proposal/study/episodes/std64/F-cnn-7147177.csv": "f7440b29d9800bd0144efb60a8a1c89ad4943be8b1b71a24d867b458d323d71c",
+    "results/proposal/study/episodes/std64/F-cnn-7147177.json": "26efff3b91af7254c0015c3539bdfc60d6e75c6a6a29e8b61d6a8f46aec64dc6",
+    "results/proposal/study/episodes/std64/F-cnn-8932041.csv": "57eb6ad78ee112bf57c69449ac533622d715878031e4ce79e93929be13bafb92",
+    "results/proposal/study/episodes/std64/F-cnn-8932041.json": "47fb45411fd25bd4145cdf44f83f1c68a50e0c0f8ed6e9a62649f7965833cd4f",
+    "results/proposal/study/episodes/team2/F-cnn-2745135.csv": "cb97325717afdfad0ad05751676a61043c558d0966c65c387e07d518dcce449c",
+    "results/proposal/study/episodes/team2/F-cnn-2745135.json": "f141beb51d4ec19a7da334cd2eba0e4434a00c0cc45ae7512ec06277a0892a4b",
+    "results/proposal/study/episodes/team2/F-cnn-3106819.csv": "d0b0830475adcc08df4bf3f79dd23160b99b116536f19040b93e01cb82b4fc79",
+    "results/proposal/study/episodes/team2/F-cnn-3106819.json": "9234eddcbcc8fb9881ca94b9803d14e4d127e163a041f6cb89b6dca3351b1324",
+    "results/proposal/study/episodes/team2/F-cnn-5386531.csv": "c79dac2286f4e08bfed2d468caa062344fab06935bbfe0d669a052c8d77ba744",
+    "results/proposal/study/episodes/team2/F-cnn-5386531.json": "cff9f551fdf8c1fffbeac7c634166587ab791bc64dba57705a7f551201ea49d6",
+    "results/proposal/study/episodes/team2/F-cnn-7147177.csv": "6813f04f7dd4f21ec813ee21c5fcc16fe957abf2cdf1211d93d31c927ef709d3",
+    "results/proposal/study/episodes/team2/F-cnn-7147177.json": "bd0fe6f30bc8fe3a5945cce7a41f3f62bf7e3ed2cf4312a7352916916c55b4b5",
+    "results/proposal/study/episodes/team2/F-cnn-8932041.csv": "ec44a75e8b211be0d191603e5adbe4baaeb4170a0b7a7fa63730913288f2db71",
+    "results/proposal/study/episodes/team2/F-cnn-8932041.json": "86f14c01ff25bcbee2f739330ff7c7afa85d95940072198b8f2b888a6e16a373",
+    "results/proposal/study/episodes/team4/F-cnn-2745135.csv": "2dc660ebe86db51a6dedd309925408dcc1535eadc5461b9534eaf7310e356fae",
+    "results/proposal/study/episodes/team4/F-cnn-2745135.json": "4c73f76479e638d225d8dd3fdf40c8fde2aa1facd2f8a07f1f1644c81e85b5de",
+    "results/proposal/study/episodes/team4/F-cnn-3106819.csv": "857184eacc1e1a0cce37cdb2238fea79623e0ebd9fcf1585735fef150a06aa88",
+    "results/proposal/study/episodes/team4/F-cnn-3106819.json": "83bb8607f0b2cd1d961a8e74266627e394a483c2d87f11baa612d7954fe43226",
+    "results/proposal/study/episodes/team4/F-cnn-5386531.csv": "ade8727c9bd57c081a3e2b8f96af4623333f867a5f0cb86a99f7f9a53ee9eae5",
+    "results/proposal/study/episodes/team4/F-cnn-5386531.json": "db3077a1d991d3488b7318a17273351650ee8f2222fd92f36251ea7dda441cf5",
+    "results/proposal/study/episodes/team4/F-cnn-7147177.csv": "d631fd89cf916a53d951c653c6781d5affc5f89a77d0921a158fa83c49fe856b",
+    "results/proposal/study/episodes/team4/F-cnn-7147177.json": "fe388e80ff5325ef246371658043aed2047495638e7cb8327b0964a053204ea9",
+    "results/proposal/study/episodes/team4/F-cnn-8932041.csv": "dcbb1ea4ae4799262bf301d17cf71da2f01395d063419fef2ba7dde0ce155447",
+    "results/proposal/study/episodes/team4/F-cnn-8932041.json": "38240cf6bdb473cf0821c02c8e56c7c74088ffbbb4920d54fdd2d2e16dfda2dc",
+    "results/proposal/study/episodes/team5/F-cnn-2745135.csv": "808b0695759845808208c095c1b12e52532384b5706da1362b3b3f5178f6a4c5",
+    "results/proposal/study/episodes/team5/F-cnn-2745135.json": "d17522c4ed581827f4aabbadc50a704f801871f4e7af95ec9ab1a68fe85dea62",
+    "results/proposal/study/episodes/team5/F-cnn-3106819.csv": "b537d080fc932cb61728a3c66e9714fad6f2571972cb1fadee7cafec09f6f997",
+    "results/proposal/study/episodes/team5/F-cnn-3106819.json": "9952493cb351d992742cef45156d3f199a3240b851e21d6d623248c327ccfad7",
+    "results/proposal/study/episodes/team5/F-cnn-5386531.csv": "2389fb95fe0b814c26e47e4bf61618f9e2037afb919d72f3e80391575ff6cb5e",
+    "results/proposal/study/episodes/team5/F-cnn-5386531.json": "9aa85ae0e05924e0e37b30a52cbe3981441d333c64d6e4e8edab337df3763758",
+    "results/proposal/study/episodes/team5/F-cnn-7147177.csv": "0f531e25b5f44dc6c71f95c245dc35bf55cfdf3e679a3d7b37f7b679bb17903c",
+    "results/proposal/study/episodes/team5/F-cnn-7147177.json": "1883646b96b0246f7dde2393983a53a92792b1b416fce993a778ba1cbf0f75b7",
+    "results/proposal/study/episodes/team5/F-cnn-8932041.csv": "b3e3b27b448e5de4264794738944e3dc84f2958390550b516a55001974d8779e",
+    "results/proposal/study/episodes/team5/F-cnn-8932041.json": "e8c88918752affc041c14b9c782941d68252e78d9f889fa6b1d74abc1faac95a",
+    "results/proposal/study/episodes/std64/F-flat-1152205.csv": "2580a3c0d480aa2d662abeced0da173d079749e0593105dc63abb6b706c20898",
+    "results/proposal/study/episodes/std64/F-flat-1152205.json": "59dfaf4a3e082da0c663c6d469e5206564c953172470441657e2e6f4118ffb9f",
+    "results/proposal/study/episodes/std64/F-flat-1193142.csv": "72e9f4c524bd25d1276135881639ba6a2f42870698fdb01dbd251dadffa8ca07",
+    "results/proposal/study/episodes/std64/F-flat-1193142.json": "dc58c8ef149d10d5d8d16878fab92d05b30d3c16e1caf905bd97a9d7f817fbf7",
+    "results/proposal/study/episodes/std64/F-flat-2811460.csv": "29027dec0446fd69dedfc9134ff65c62765d55b62690b48aace3f1a625fa88cc",
+    "results/proposal/study/episodes/std64/F-flat-2811460.json": "6ffc1ec3b32a9e18042a1b90702f424bc9b0d42a3e0ee9290a185f464992c3da",
+    "results/proposal/study/episodes/std64/F-flat-2858198.csv": "7f31cf36ed86d611403cae13bc0316b8b90f2678f5ab3045bf094c418fe7f969",
+    "results/proposal/study/episodes/std64/F-flat-2858198.json": "515c5d67d1ab4d10ebe73561b87f9b98794caf6b622a9a1debbbab9d4f7b382b",
+    "results/proposal/study/episodes/std64/F-flat-2888978.csv": "634575049b46f5071607b64a149a81a2065b4b81f864ff002de327c0ee3ac1f0",
+    "results/proposal/study/episodes/std64/F-flat-2888978.json": "cec50a8d99c0eaf277cca6657aae8ac90bf93dc33c221831f7b9b7a92b979262",
+    "results/proposal/study/episodes/std64/F-full-1215109.csv": "36084c8edb61c5db247373e9224d6e9374cc79ae1ca81088eaef3cc595392835",
+    "results/proposal/study/episodes/std64/F-full-1215109.json": "bcf8c12a7fe10980d7c3d6b03a33b20e05dcdbfa39debd1f32af4014bdf63052",
+    "results/proposal/study/episodes/std64/F-full-1878422.csv": "555e38af99cdef7d9b7dc572236c4e8def85b2404048a309a1ac4d82fbc2e2a7",
+    "results/proposal/study/episodes/std64/F-full-1878422.json": "b1de1abe78791722543837daa435896daabf13851b9f638c1b371fc60d5ff567",
+    "results/proposal/study/episodes/std64/F-full-3576877.csv": "89677728eb6b05793cfeff74c15b93b2c376d690b87593d959211c259c8fe045",
+    "results/proposal/study/episodes/std64/F-full-3576877.json": "a0c017f30b843135917dab542fe55725141861882f1d6c7730a5701ee669d27d",
+    "results/proposal/study/episodes/std64/F-full-4774786.csv": "6e3cb27d5b73d197c537e5848bf2133dc6a648b7a473d865e31ed0c22e003bd3",
+    "results/proposal/study/episodes/std64/F-full-4774786.json": "3e1700dac6fda39e110ad7de71941d73ce1c0ec6c0ba61b947f301007c620192",
+    "results/proposal/study/episodes/std64/F-full-5084006.csv": "1f256fc9a31c049a1926767a34594daf667b4f8440375f8dc7bf0c04d01dc6dd",
+    "results/proposal/study/episodes/std64/F-full-5084006.json": "f58d9e0fe6b4c19ee956a5531ea76599e63648955e6111d4a049ebde73a3cf33",
+    "results/proposal/study/episodes/team5/F-full-1215109.csv": "f837fb20ce33581defe21242c71bbb0552b8cb74af84d872d2dc38f5005b2761",
+    "results/proposal/study/episodes/team5/F-full-1215109.json": "6a6357dbcb77dfe6ec72dbca621a3cd8ba30598c18155710a50932ba90fda505",
+    "results/proposal/study/episodes/team5/F-full-1878422.csv": "d57ca667a3df397e9e0b26da4a119ffe632aa2ff970dca397aec9c6078efb577",
+    "results/proposal/study/episodes/team5/F-full-1878422.json": "d04d0a4970669419501856bc2d9790eaf6028eb0efaf13ccabbd7a408326d054",
+    "results/proposal/study/episodes/team5/F-full-3576877.csv": "3b11fccaa7be57193e797fcd4dbff7a45a5e30ea55fd6068e93eb5a3742f9042",
+    "results/proposal/study/episodes/team5/F-full-3576877.json": "e8a9b46c2dddde46e5458726f537119ccd0b7f0875823e8b577d4a42c31d36a9",
+    "results/proposal/study/episodes/team5/F-full-4774786.csv": "292c10d92044ebbb7adca9c78cd6a2f7399b2a1bce1abf370319a2e558c7c547",
+    "results/proposal/study/episodes/team5/F-full-4774786.json": "ce790a67f880a16ef58e7d9204739e6aecf12ae8ea230764adc8081bb3e59c05",
+    "results/proposal/study/episodes/team5/F-full-5084006.csv": "36ec27cf9133382295767e0370a2b5752e88ca57f74c024816d53cd819a4d982",
+    "results/proposal/study/episodes/team5/F-full-5084006.json": "853b7ad33307cde72424a13c4fe1dda6204102af0efcdaab2cc7fdeb7b2bb1b8",
+    "results/proposal/study/episodes/std64/F-shared-1040971.csv": "9b30dcddd8bc743858a993a136658f81075598181013d09d0e0c1630853e5098",
+    "results/proposal/study/episodes/std64/F-shared-1040971.json": "097f31e89a70dc2a760ca3757e9a5640cdc93333a513e2066a5391492af82ce1",
+    "results/proposal/study/episodes/std64/F-shared-1762913.csv": "f0d13a6689b9c6237a59fff70dbef69fc11c3acfaaa6e87ef8ab123fa8969b4d",
+    "results/proposal/study/episodes/std64/F-shared-1762913.json": "cc0ec86526e011a6decd1425ba255d0b1bf1bdd6facd03743afe78c94fc99ff1",
+    "results/proposal/study/episodes/std64/F-shared-3267957.csv": "f1ccfede2e3a97ec0992afdcc1dabe9ddbcbc8d97f56af33c6d4e4b8c16e590b",
+    "results/proposal/study/episodes/std64/F-shared-3267957.json": "21f0c1ac452435b2ed905e9bdcf5e1d6dffa8d28bf16ae0f67e6cd4783b14e69",
+    "results/proposal/study/episodes/std64/F-shared-5488489.csv": "df388bccd4b065eb8e8486dd18f11139d3e48eb68a10958bbef2bdbd3795e3d9",
+    "results/proposal/study/episodes/std64/F-shared-5488489.json": "ae6b75ae2ca8ab09669e7f49e4af7cdaf3d69aad20908d3674ced30ab235451a",
+    "results/proposal/study/episodes/std64/F-shared-6458523.csv": "c2200cecc83ff485c7156d75cdef00482d5b69884ddd654efd9559204531c886",
+    "results/proposal/study/episodes/std64/F-shared-6458523.json": "ed84dca4ad1a488cf4b59516dfd1b76c0e372bc7acd17f8068f7a4868789dae5",
+    "results/proposal/study/episodes/team5/F-shared-1040971.csv": "b310a746f060ab0241785bc9aacab7aa0df62375cc4667fe62e8632766559ef5",
+    "results/proposal/study/episodes/team5/F-shared-1040971.json": "899975b8914f0299c09887ed3a0580ffc9534c2c7a177fe0941a171dfcc9edb2",
+    "results/proposal/study/episodes/team5/F-shared-1762913.csv": "ed4edfafd3eb63dc05e86dbc82599e8d1c7a6b5c29620701bb3889c984b4b6b8",
+    "results/proposal/study/episodes/team5/F-shared-1762913.json": "3e00b780ca26ff7bf07855c03ce1fa3a17ead454ba77e96a7ef1901ec66d5ec7",
+    "results/proposal/study/episodes/team5/F-shared-3267957.csv": "40d2a79315e9b5317a652eb60f534e5255a8559f0477d05dfe56c5a8e8eba661",
+    "results/proposal/study/episodes/team5/F-shared-3267957.json": "37f16a196a6dc90e70344b928feb6d6a670f98638f331644d79dad881c1e61ee",
+    "results/proposal/study/episodes/team5/F-shared-5488489.csv": "70eb9176b918e913b062ca521311e00fe3b6faa46355d6cadd95049f9f8c4e20",
+    "results/proposal/study/episodes/team5/F-shared-5488489.json": "4911466d9bf8abd9eb10bed3bdc3f4e61e4c73122af322db06ab2eba14892180",
+    "results/proposal/study/episodes/team5/F-shared-6458523.csv": "fbf66320a265d1689ca33cbee727f8032e034c9f6e359e2381dd73afb24e7a3f",
+    "results/proposal/study/episodes/team5/F-shared-6458523.json": "6a0e5251b902aa1589f7c9cbe1d3da4e4dd38ef0cff8d9a483b62841edee863f",
+    "results/proposal/study/runs/F-full/1215109/validation.csv": "c9d6d223ee1f46416d47332298af410b547a09fded26a18d9f2116b8e4a493f5",
+    "results/proposal/study/runs/F-full/1878422/validation.csv": "2c347f3338e08cd8b0f31a4820953d35b5b29ada84b529c431cafef86f8fabe9",
+    "results/proposal/study/runs/F-full/3576877/validation.csv": "65337970a5633785b65c839ab25b09543ba85046e228bc054160e67f0d809a17",
+    "results/proposal/study/runs/F-full/4774786/validation.csv": "c11932c6cbff030671283efad0b2b299ca6c0133c706556971d629f92cf39d0e",
+    "results/proposal/study/runs/F-full/5084006/validation.csv": "c7493ca5e83fe63604e05b7927703b961d53e37e81656895df3343e4f8173e0d",
+    "results/proposal/study/maps/std64.npz": "c752a80700f37968de90d0a2c7df2691fc62cbd41901fdcf8cc4fdac39aa5bca",
+    "results/proposal/study/maps/dense64.npz": "8476706f9cce71a4b82f01cf442aa0043375e9d95ef1c142976449ef648b3d8f",
+    "results/proposal/study/maps/sparse64.npz": "8b3cd73e17938bfb202c2e6f04681f35780f30a2dfed1b3dcfa5e6a3a4ed7080",
+    "results/proposal/study/maps/grid48.npz": "649b2ef6aa9ecfba0673894a881b181b91351b6693c3408f91c94489daee6f14",
+    "results/proposal/study/maps/grid80.npz": "29da14c9b12ce173eebafe648d2880ce4f8fb2ce579078819fa76d687f477651",
+    "results/proposal/study/derived.json": "7bf3b6c89f41761f083b28d44b70fa8b6402145958980b4b3df40b0c1442d3e1",
+    "results/proposal/study/protocol.json": "8fff8dcdd4cbfacd063f6c83de6791ab1385ba1d4eb6c061eb786de011dcfbc1",
+    "data/train64.npz": "6aa6767d9c9e1640cfa819ccac1cae166bda89970d86d3d52f735461c31522cc",
+    "data/val64.npz": "2f636354eb820cd615fd29883de526f4db76b2b5ac16f19fe026aaaa0d8191b0"
+  }
+}

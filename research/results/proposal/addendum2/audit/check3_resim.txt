@@ -1,0 +1,52 @@
+[OK  ] L-full-4246439 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-full-4246439.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 9 s; mean coverage re-sim 82.615% vs csv 82.615%; finished 0
+[OK  ] L-full-7175407 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-full-7175407.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 9 s; mean coverage re-sim 82.012% vs csv 82.012%; finished 0
+[OK  ] L-full-7539191 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-full-7539191.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 10 s; mean coverage re-sim 82.137% vs csv 82.137%; finished 0
+[OK  ] L-full-7747296 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-full-7747296.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 9 s; mean coverage re-sim 81.042% vs csv 81.042%; finished 0
+[OK  ] L-full-8268551 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-full-8268551.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 9 s; mean coverage re-sim 82.116% vs csv 82.116%; finished 0
+[OK  ] L-shared-1473470 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-shared-1473470.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 11 s; mean coverage re-sim 85.411% vs csv 85.411%; finished 0
+[OK  ] L-shared-4107219 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-shared-4107219.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 11 s; mean coverage re-sim 84.961% vs csv 84.961%; finished 0
+[OK  ] L-shared-5138569 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-shared-5138569.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 11 s; mean coverage re-sim 86.577% vs csv 86.577%; finished 0
+[OK  ] L-shared-7779812 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-shared-7779812.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 11 s; mean coverage re-sim 86.480% vs csv 86.480%; finished 0
+[OK  ] L-shared-8413022 (original 64-lane batches): 256 maps at 512 ticks re-simulated, every metric identical to std64/L-shared-8413022.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 11 s; mean coverage re-sim 86.943% vs csv 86.943%; finished 0
+[OK  ] H-full-4177805 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-full-4177805.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 19 s; mean coverage re-sim 96.380% vs csv 96.380%; finished 0
+[OK  ] H-full-4917756 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-full-4917756.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 19 s; mean coverage re-sim 96.499% vs csv 96.499%; finished 0
+[OK  ] H-full-7140499 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-full-7140499.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 19 s; mean coverage re-sim 96.128% vs csv 96.128%; finished 0
+[OK  ] H-full-7854256 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-full-7854256.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 19 s; mean coverage re-sim 96.309% vs csv 96.309%; finished 0
+[OK  ] H-full-8435009 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-full-8435009.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 19 s; mean coverage re-sim 96.398% vs csv 96.398%; finished 0
+[OK  ] H-shared-1272342 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-shared-1272342.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 21 s; mean coverage re-sim 97.203% vs csv 97.203%; finished 0
+[OK  ] H-shared-2121493 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-shared-2121493.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 21 s; mean coverage re-sim 97.430% vs csv 97.430%; finished 0
+[OK  ] H-shared-3287254 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-shared-3287254.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 21 s; mean coverage re-sim 97.480% vs csv 97.480%; finished 0
+[OK  ] H-shared-3648696 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-shared-3648696.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 22 s; mean coverage re-sim 97.582% vs csv 97.582%; finished 0
+[OK  ] H-shared-8844267 (original 64-lane batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/H-shared-8844267.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 22 s; mean coverage re-sim 97.610% vs csv 97.610%; finished 0
+[OK  ] hand-relay64 (original batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/hand-relay64.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 4 s; mean coverage re-sim 83.369% vs csv 83.369%; finished 7
+[OK  ] hand-best64 (original batches): 256 maps at 1024 ticks re-simulated, every metric identical to std64long/hand-best64.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 9 s; mean coverage re-sim 99.976% vs csv 99.976%; finished 243
+[OK  ] H-full-4177805 (32 random maps, one 32-lane batch): 32 maps at 1024 ticks re-simulated, every metric identical to std64long/H-full-4177805.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 3 s; mean coverage re-sim 96.214% vs csv 96.214%; finished 0
+[OK  ] H-full-4177805 (4 maps, one lane each): 4 maps at 1024 ticks re-simulated, every metric identical to std64long/H-full-4177805.csv -- 0 maps differ, e.g. [], max abs diff 0
+    cpu 1 s; mean coverage re-sim 96.744% vs csv 96.744%; finished 0
+
+total re-simulation CPU 5.3 min, wall 0.6 min; subset maps [14, 20, 35, 40, 45, 46, 49, 50, 61, 62, 67, 71, 72, 79, 90, 102, 109, 136, 141, 145, 149, 152, 162, 169, 176, 190, 192, 222, 225, 231, 252, 255]; single maps [65, 52, 144, 41]
+
+PROBLEMS: 0

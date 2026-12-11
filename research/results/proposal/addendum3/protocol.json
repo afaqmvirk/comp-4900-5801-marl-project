@@ -1,0 +1,371 @@
+{
+  "study": "proposal-study third addendum",
+  "arms": {
+    "F-ippo": {
+      "trainer": "proposal_train",
+      "module": "lunar.proposal_train",
+      "args": [
+        "--variant",
+        "ippo",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64"
+      ],
+      "description": "64x64: per-rover credit + shaping without the critic's privileged inputs (the main study's ippo variant, as in S-ippo)",
+      "seeds": 5
+    },
+    "F-shared-ippo": {
+      "trainer": "proposal_train",
+      "module": "lunar.addendum3_train",
+      "args": [
+        "--variant",
+        "shared",
+        "--critic",
+        "local",
+        "--train-pool",
+        "data/train64.npz",
+        "--val-pool",
+        "data/val64.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std64"
+      ],
+      "description": "64x64: the shared team reward without the critic's privileged inputs",
+      "seeds": 5
+    },
+    "S-shared-ippo": {
+      "trainer": "proposal_train",
+      "module": "lunar.addendum3_train",
+      "args": [
+        "--variant",
+        "shared",
+        "--critic",
+        "local",
+        "--train-pool",
+        "results/proposal/pools/train32.npz",
+        "--val-pool",
+        "results/proposal/pools/val32.npz",
+        "--steps",
+        "8388608",
+        "--eval-every",
+        "524288"
+      ],
+      "settings": [
+        "std32"
+      ],
+      "description": "32x32: the shared team reward without the critic's privileged inputs",
+      "seeds": 5
+    }
+  },
+  "hands": {},
+  "settings": {
+    "std64": {
+      "suite": "std64",
+      "team": 3
+    },
+    "std32": {
+      "suite": "std32",
+      "team": 3
+    }
+  },
+  "contrasts": [
+    {
+      "id": "X2-coverage_auc",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "without the privileged inputs: method vs shared"
+    },
+    {
+      "id": "X2-coverage",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "coverage",
+      "predicted_sign": 1,
+      "note": "without the privileged inputs: method vs shared"
+    },
+    {
+      "id": "X2-poi_time",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "poi_time",
+      "predicted_sign": -1,
+      "note": "without the privileged inputs: method vs shared"
+    },
+    {
+      "id": "X2-overlap",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "overlap",
+      "predicted_sign": -1,
+      "note": "without the privileged inputs: method vs shared"
+    },
+    {
+      "id": "X2-useful_send_fraction",
+      "setting": "std64",
+      "first": "F-ippo",
+      "second": "F-shared-ippo",
+      "metric": "useful_send_fraction",
+      "predicted_sign": 1,
+      "note": "without the privileged inputs: method vs shared"
+    },
+    {
+      "id": "X3-shared",
+      "setting": "std64",
+      "first": "main:F-shared",
+      "second": "F-shared-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "shared reward: with vs without the privileged inputs"
+    },
+    {
+      "id": "X3-full",
+      "setting": "std64",
+      "first": "main:F-full",
+      "second": "F-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": null,
+      "note": "method: with vs without the privileged inputs"
+    },
+    {
+      "id": "X4-complete",
+      "setting": "std32",
+      "first": "main:S-ippo",
+      "second": "S-shared-ippo",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "note": "32x32 without the privileged inputs: method vs shared"
+    },
+    {
+      "id": "X4-steps",
+      "setting": "std32",
+      "first": "main:S-ippo",
+      "second": "S-shared-ippo",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "note": "32x32 without the privileged inputs: method vs shared"
+    },
+    {
+      "id": "X4-coverage_auc",
+      "setting": "std32",
+      "first": "main:S-ippo",
+      "second": "S-shared-ippo",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "note": "32x32 without the privileged inputs: method vs shared"
+    }
+  ],
+  "combos": [
+    {
+      "id": "X1",
+      "metric": "coverage_auc",
+      "predicted_sign": 1,
+      "terms": [
+        [
+          1,
+          "F-ippo",
+          "std64"
+        ],
+        [
+          -1,
+          "F-shared-ippo",
+          "std64"
+        ],
+        [
+          -1,
+          "main:F-full",
+          "std64"
+        ],
+        [
+          1,
+          "main:F-shared",
+          "std64"
+        ]
+      ],
+      "note": "method minus shared without the privileged inputs, minus the same with them (M1), same 256 maps"
+    },
+    {
+      "id": "X4i-complete",
+      "metric": "complete",
+      "predicted_sign": 1,
+      "terms": [
+        [
+          1,
+          "main:S-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "S-shared-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "main:S-full",
+          "std32"
+        ],
+        [
+          1,
+          "main:S-shared",
+          "std32"
+        ]
+      ],
+      "note": "32x32: method minus shared without the inputs, minus the same with them (S1)"
+    },
+    {
+      "id": "X4i-steps",
+      "metric": "steps",
+      "predicted_sign": -1,
+      "terms": [
+        [
+          1,
+          "main:S-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "S-shared-ippo",
+          "std32"
+        ],
+        [
+          -1,
+          "main:S-full",
+          "std32"
+        ],
+        [
+          1,
+          "main:S-shared",
+          "std32"
+        ]
+      ],
+      "note": "32x32: method minus shared without the inputs, minus the same with them (S1)"
+    }
+  ],
+  "horizon": 512,
+  "bootstrap": 10000,
+  "beacon": {
+    "service": "drand mainnet",
+    "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "round": 6706301,
+    "round_time_utc": "2026-12-07T05:07:30Z"
+  },
+  "code_sha256": {
+    "lunar/proposal_study.py": "d4aad0df89911622833dcccb31c0f32f48a663252928ff6b7c9e464b6d9dce65",
+    "lunar/proposal_train.py": "d37a4f44ed632e384a05721ba6121221c4ab8f2ff7e1e3b2cd5004747599396e",
+    "lunar/advised.py": "83a8226cf579cae7e5a2598f535f02e493afaf28cea7a10e1d488f8eae73048b",
+    "lunar/advised2.py": "7c10cc0d5255cd35fc13148380e026f5870e714b9a52f6ce573bc77ded49d9b6",
+    "lunar/mapnet.py": "52a57201f76691fc7a4d50347704a25c0cedd5ee5f20df487dd5997b4989e3c7",
+    "lunar/env_maps.py": "6acf034dad5d6d91d9e29734a40b2d3bbc7b20024167045a41b01dac1a0f5bff",
+    "lunar/env_coord.py": "a12a38b34ca4150b989aaedc9ff90219a6aed1e4a3d1bfb7eac08bfe655abf70",
+    "lunar/learn.py": "f0ce545d44a4c3e6b85ee2b99c434db596fada727d560b23d965a9668fcc83e1",
+    "lunar/recurrent.py": "d6b116fac63ac5aa1229210d8c0c20fbdc8f6c011431bd2aab7a17c34aca1baa",
+    "lunar/evaluate.py": "fde532f0c55e3f264b85e155211d3017bcf5b4f243ffa7aaf1b47454fff8e824",
+    "lunar/env.py": "c1b5ffba250e112771c4cace5cbc2f744e0d753392ef3988191d3455670575d0",
+    "lunar/maps.py": "b2eaaeb1b3d1e6d60d0e19eb513eb56b0c888fe26d2aa2bcf3c339e38d42de91",
+    "lunar/advantage.py": "e43e367c5b6cd53f0ce5e3141bd29551cf87575fbc78bd7825801dabc11a5131",
+    "lunar/hand_coord.py": "83ce0b7f9420609cec65e0f077607d31266f12f7130052183b085b87f5535388",
+    "native/sim.cpp": "9cac62c567853655dbc81981cd7ed1536b67b7215e52717e2cac6ba49b7fa68a",
+    "native/sim.hpp": "9e663bd7c70a041907919159f65389f1fcfb2789ccc9eb29cb437c0d9461137f",
+    "native/features.cpp": "83f6bfbca0c6efe402f20019ab84e18c488d3d4438f57b6b90790853fbaf2e54",
+    "native/features.hpp": "9f4a209ce474cf2ad72494d40103c7e77d5f80e2c68616dd7f0102a2b0597307",
+    "native/bridge.cpp": "e3e922c9ef568368e98bc4e63886009363a5e4f5011e8651626221638708cefe",
+    "native/coord.cpp": "8fc9ea3ba650bc8c0675d882c6fb55ccaa17ca1fa59de960852ff048b902bbbd",
+    "native/coord.hpp": "17de36b72dd84f2a93446eb24d9dc4aefa999e7e375fd517f99c1cbc1be43bd8",
+    "native/bridge_coord.cpp": "0738a8681b30cf83d21a7ba3a99896c0aa65c1f32c043e6cdf67fb437d8d6fe9",
+    "native/bridge_maps.cpp": "06db46a847a22373f1a9f1bf14aa370261a74c58bbf3d9a77eeb758635fbcaf4",
+    "lunar/addendum3_study.py": "15da386091896cf2a5613d4ec5ab08abdb35f4de1ff5e3af024f39954eda9ae7",
+    "lunar/addendum3_train.py": "2f0a538770118399cb7a523008d2e2c72da9e34c779c765ec9c1c196f9f29ec7"
+  },
+  "input_sha256": {
+    "results/proposal/study/episodes/std64/F-full-1215109.csv": "36084c8edb61c5db247373e9224d6e9374cc79ae1ca81088eaef3cc595392835",
+    "results/proposal/study/episodes/std64/F-full-1215109.json": "bcf8c12a7fe10980d7c3d6b03a33b20e05dcdbfa39debd1f32af4014bdf63052",
+    "results/proposal/study/episodes/std64/F-full-1878422.csv": "555e38af99cdef7d9b7dc572236c4e8def85b2404048a309a1ac4d82fbc2e2a7",
+    "results/proposal/study/episodes/std64/F-full-1878422.json": "b1de1abe78791722543837daa435896daabf13851b9f638c1b371fc60d5ff567",
+    "results/proposal/study/episodes/std64/F-full-3576877.csv": "89677728eb6b05793cfeff74c15b93b2c376d690b87593d959211c259c8fe045",
+    "results/proposal/study/episodes/std64/F-full-3576877.json": "a0c017f30b843135917dab542fe55725141861882f1d6c7730a5701ee669d27d",
+    "results/proposal/study/episodes/std64/F-full-4774786.csv": "6e3cb27d5b73d197c537e5848bf2133dc6a648b7a473d865e31ed0c22e003bd3",
+    "results/proposal/study/episodes/std64/F-full-4774786.json": "3e1700dac6fda39e110ad7de71941d73ce1c0ec6c0ba61b947f301007c620192",
+    "results/proposal/study/episodes/std64/F-full-5084006.csv": "1f256fc9a31c049a1926767a34594daf667b4f8440375f8dc7bf0c04d01dc6dd",
+    "results/proposal/study/episodes/std64/F-full-5084006.json": "f58d9e0fe6b4c19ee956a5531ea76599e63648955e6111d4a049ebde73a3cf33",
+    "results/proposal/study/episodes/std64/F-shared-1040971.csv": "9b30dcddd8bc743858a993a136658f81075598181013d09d0e0c1630853e5098",
+    "results/proposal/study/episodes/std64/F-shared-1040971.json": "097f31e89a70dc2a760ca3757e9a5640cdc93333a513e2066a5391492af82ce1",
+    "results/proposal/study/episodes/std64/F-shared-1762913.csv": "f0d13a6689b9c6237a59fff70dbef69fc11c3acfaaa6e87ef8ab123fa8969b4d",
+    "results/proposal/study/episodes/std64/F-shared-1762913.json": "cc0ec86526e011a6decd1425ba255d0b1bf1bdd6facd03743afe78c94fc99ff1",
+    "results/proposal/study/episodes/std64/F-shared-3267957.csv": "f1ccfede2e3a97ec0992afdcc1dabe9ddbcbc8d97f56af33c6d4e4b8c16e590b",
+    "results/proposal/study/episodes/std64/F-shared-3267957.json": "21f0c1ac452435b2ed905e9bdcf5e1d6dffa8d28bf16ae0f67e6cd4783b14e69",
+    "results/proposal/study/episodes/std64/F-shared-5488489.csv": "df388bccd4b065eb8e8486dd18f11139d3e48eb68a10958bbef2bdbd3795e3d9",
+    "results/proposal/study/episodes/std64/F-shared-5488489.json": "ae6b75ae2ca8ab09669e7f49e4af7cdaf3d69aad20908d3674ced30ab235451a",
+    "results/proposal/study/episodes/std64/F-shared-6458523.csv": "c2200cecc83ff485c7156d75cdef00482d5b69884ddd654efd9559204531c886",
+    "results/proposal/study/episodes/std64/F-shared-6458523.json": "ed84dca4ad1a488cf4b59516dfd1b76c0e372bc7acd17f8068f7a4868789dae5",
+    "results/proposal/study/episodes/std32/S-full-2888525.csv": "0402e139f0e936282584a40d23519824066436c23c811a7ca8969eb44410139b",
+    "results/proposal/study/episodes/std32/S-full-2888525.json": "6a8f3801682553bfdcb5ee9ea28ba8b6902b7eec2f219a48452a552e559b2b18",
+    "results/proposal/study/episodes/std32/S-full-5877284.csv": "64538636fcf71b2ec1c1fa99191d34aa1d5e8102dd4a417c9d092cca2998f4df",
+    "results/proposal/study/episodes/std32/S-full-5877284.json": "3d4e733268fc3709b7b39d57cfc5113aa20a66927d852a6c5efc46288873fd73",
+    "results/proposal/study/episodes/std32/S-full-7632971.csv": "f14e03a2c1bffdca2a126b88b2aec7becd7c0927c5e95117758cea0e263834d1",
+    "results/proposal/study/episodes/std32/S-full-7632971.json": "d4c505370854e69bab270e37c0e5e348298a936b324a24d9622ab02fe559a267",
+    "results/proposal/study/episodes/std32/S-full-7800980.csv": "5e192809e15d11b951df6c9997cd73a62240e99110a97febe39a1ad335f7725f",
+    "results/proposal/study/episodes/std32/S-full-7800980.json": "bfc748196d2ac9e691aeb6a7f859a2f29b5920fc60edd50256f773e9399767bd",
+    "results/proposal/study/episodes/std32/S-full-8711165.csv": "b4c944d8da9645fcf93e6eeccf61d057060672c609f867c43abf06a290bd4112",
+    "results/proposal/study/episodes/std32/S-full-8711165.json": "8cef8c06af5af2c48889f0bf33a11a778764f49b40c25426ac888ffc99fae3ac",
+    "results/proposal/study/episodes/std32/S-ippo-3660424.csv": "545273e9e97fc6df0368a641c53039a732ac179b36788ba2fac62e62abbe93a4",
+    "results/proposal/study/episodes/std32/S-ippo-3660424.json": "f81202f221cdc6c22e7cbea089716626476fd98264fac867ccf006cf8137c5b4",
+    "results/proposal/study/episodes/std32/S-ippo-7495930.csv": "895341dab2cdf765fad96dbf798a3b0d680bfba223274b4a94625c110176da1f",
+    "results/proposal/study/episodes/std32/S-ippo-7495930.json": "e475c706434c6d7e1a8a7e5b93031edb20cb38cd418bbac9c1da642d4590f4a5",
+    "results/proposal/study/episodes/std32/S-ippo-7660236.csv": "8d4b5d9e18c15829733c31f7f43e0a504ae9619158b641aac2e50f060b51dfd9",
+    "results/proposal/study/episodes/std32/S-ippo-7660236.json": "3945a9cbb41328252fd4c865dcbcc7e82185f97705e19d61baca171bbf3576f2",
+    "results/proposal/study/episodes/std32/S-ippo-7841193.csv": "03a1a2c4dad0de714c45ae404b20835bdc35a875d5b78b0065b4bf80d115ed3f",
+    "results/proposal/study/episodes/std32/S-ippo-7841193.json": "36457e8196a9cdb0914b0dc9c6f27a258020bcc45d657873ed162f2d974e4352",
+    "results/proposal/study/episodes/std32/S-ippo-8784730.csv": "2497eea0309c0fa2728f9b8b0f37f773cbf1f5e227628024763ffc82caa9859d",
+    "results/proposal/study/episodes/std32/S-ippo-8784730.json": "80bb6aa40f182886ab6c1c29ed562de512b31db4fe9e79f6e7ea653f6b40fb85",
+    "results/proposal/study/episodes/std32/S-shared-2226327.csv": "0dfa2d397898d52dc5564474ff9e8141b1e1df35a3e33addb319ca3f2881ea34",
+    "results/proposal/study/episodes/std32/S-shared-2226327.json": "a7c986dee5ff8e7da2c9fa6d275a494a7104908fa8d8be87027da91dc67ae1d1",
+    "results/proposal/study/episodes/std32/S-shared-4055654.csv": "270e88e62518abf3cc658bb024dfee8028784c5e05779c711e75a35831d37b8c",
+    "results/proposal/study/episodes/std32/S-shared-4055654.json": "7a3fc967556d898151f0fb743291b2a332154575d10894627c89b83b966b626a",
+    "results/proposal/study/episodes/std32/S-shared-6230595.csv": "2785a6f6083c3a4220077ad9a732ec0c4ca12d0397972bda7f9b9e63e0a79dea",
+    "results/proposal/study/episodes/std32/S-shared-6230595.json": "1cb568d73bfef3d1a11b35606f3627afab43c29adbca577a8d488ecf2d52821d",
+    "results/proposal/study/episodes/std32/S-shared-6763297.csv": "d5996de2819a9b4b28d55e835dd989ace64bdfcd32257e0e373447ec9963d061",
+    "results/proposal/study/episodes/std32/S-shared-6763297.json": "b6f62f017dc7ad695d8d6f378beef64be49f1ce571596eec2434ac64323b6909",
+    "results/proposal/study/episodes/std32/S-shared-6913073.csv": "105b28fef1bb626acde98bd9cb8b2c2976b9908159142293214f908a0b43a340",
+    "results/proposal/study/episodes/std32/S-shared-6913073.json": "e931d365239d9a130ca9bf0989fafe64fda546cc1ffdec36cb033ee3dfae6ded",
+    "results/proposal/study/runs/F-full/1215109/validation.csv": "c9d6d223ee1f46416d47332298af410b547a09fded26a18d9f2116b8e4a493f5",
+    "results/proposal/study/runs/F-full/1878422/validation.csv": "2c347f3338e08cd8b0f31a4820953d35b5b29ada84b529c431cafef86f8fabe9",
+    "results/proposal/study/runs/F-full/3576877/validation.csv": "65337970a5633785b65c839ab25b09543ba85046e228bc054160e67f0d809a17",
+    "results/proposal/study/runs/F-full/4774786/validation.csv": "c11932c6cbff030671283efad0b2b299ca6c0133c706556971d629f92cf39d0e",
+    "results/proposal/study/runs/F-full/5084006/validation.csv": "c7493ca5e83fe63604e05b7927703b961d53e37e81656895df3343e4f8173e0d",
+    "results/proposal/study/runs/F-shared/1040971/validation.csv": "cf5c194fc14fa00290a23970ddee990e801b929d30226351fcf125703ed33551",
+    "results/proposal/study/runs/F-shared/1762913/validation.csv": "0c0910ead3bf9d08284469713cad14a93b45b222ae44394d32f6b8a2a8c22b40",
+    "results/proposal/study/runs/F-shared/3267957/validation.csv": "d0d5bd8583729889680ed0fe459a134cafdca5cd5d0891eb641f62c382828019",
+    "results/proposal/study/runs/F-shared/5488489/validation.csv": "7d8579bc3fbae29ef25cb7c64b2b2e4a9d130e299a6401ab27e8b8cc570c0fc1",
+    "results/proposal/study/runs/F-shared/6458523/validation.csv": "a23d6dfcdc22491911522b7ec84c621fa0be866564672febb75c58cc9dc4f954",
+    "results/proposal/study/runs/S-ippo/3660424/validation.csv": "7521094c654f6c48d1d592a0f4ab2f82646ca5433c53221bf0fea5476bc16572",
+    "results/proposal/study/runs/S-ippo/7495930/validation.csv": "f3ddef4b5a4ea5bf5603a6ce02ca6fb9351f8b018ef375c9d84b52d7e67d3ef9",
+    "results/proposal/study/runs/S-ippo/7660236/validation.csv": "131033862be05ffb76cff9800280ee011472bba3d5bc0258d578ce2f1430258b",
+    "results/proposal/study/runs/S-ippo/7841193/validation.csv": "8bef0f733b5ae212da7c4a0bd1b3c7f3c5336956ce070d27920da8a35c8b147e",
+    "results/proposal/study/runs/S-ippo/8784730/validation.csv": "b7f142bd943f74067a048ce80f2e92b3b3a152d2323ed9ff1945cc1d66ba2a3b",
+    "results/proposal/study/maps/std64.npz": "c752a80700f37968de90d0a2c7df2691fc62cbd41901fdcf8cc4fdac39aa5bca",
+    "results/proposal/study/maps/std32.npz": "35640edc44efc76d22a19636e48504c27a2b6c11874d05a4be6365f8e0cf0ed8",
+    "results/proposal/study/derived.json": "7bf3b6c89f41761f083b28d44b70fa8b6402145958980b4b3df40b0c1442d3e1",
+    "results/proposal/study/protocol.json": "8fff8dcdd4cbfacd063f6c83de6791ab1385ba1d4eb6c061eb786de011dcfbc1",
+    "data/train64.npz": "6aa6767d9c9e1640cfa819ccac1cae166bda89970d86d3d52f735461c31522cc",
+    "data/val64.npz": "2f636354eb820cd615fd29883de526f4db76b2b5ac16f19fe026aaaa0d8191b0",
+    "results/proposal/pools/train32.npz": "c7dce9d0957e0a3362bd5bcbf1d60dbe3f3baa66e0308f4fb89543652bc68a52",
+    "results/proposal/pools/val32.npz": "6448aabe4eb4945e806a06350b717761919e6f20cf14a827fe5f22b60614b3c3"
+  }
+}

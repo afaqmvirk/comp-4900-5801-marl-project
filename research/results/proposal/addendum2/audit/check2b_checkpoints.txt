@@ -1,0 +1,44 @@
+[OK  ] L-full/4246439 best.pt: re-validation at step 16,777,216 reproduces validation.csv (area 53.0034%) -- {}
+[OK  ] L-full/4246439 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 52.2544%) -- {}
+[OK  ] L-full/7175407 best.pt: re-validation at step 25,165,824 reproduces validation.csv (area 52.7075%) -- {}
+[OK  ] L-full/7175407 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 52.7075%) -- {}
+[OK  ] L-full/7539191 best.pt: re-validation at step 22,020,096 reproduces validation.csv (area 52.8284%) -- {}
+[OK  ] L-full/7539191 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 52.3335%) -- {}
+[OK  ] L-full/7747296 best.pt: re-validation at step 13,631,488 reproduces validation.csv (area 52.7401%) -- {}
+[OK  ] L-full/7747296 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 52.6697%) -- {}
+[OK  ] L-full/8268551 best.pt: re-validation at step 24,117,248 reproduces validation.csv (area 52.6389%) -- {}
+[OK  ] L-full/8268551 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 52.3395%) -- {}
+[OK  ] L-shared/1473470 best.pt: re-validation at step 24,117,248 reproduces validation.csv (area 55.7953%) -- {}
+[OK  ] L-shared/1473470 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 55.2133%) -- {}
+[OK  ] L-shared/4107219 best.pt: re-validation at step 23,068,672 reproduces validation.csv (area 55.3738%) -- {}
+[OK  ] L-shared/4107219 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 55.0679%) -- {}
+[OK  ] L-shared/5138569 best.pt: re-validation at step 24,117,248 reproduces validation.csv (area 56.6745%) -- {}
+[OK  ] L-shared/5138569 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 55.9334%) -- {}
+[OK  ] L-shared/7779812 best.pt: re-validation at step 22,020,096 reproduces validation.csv (area 56.5535%) -- {}
+[OK  ] L-shared/7779812 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 55.9421%) -- {}
+[OK  ] L-shared/8413022 best.pt: re-validation at step 24,117,248 reproduces validation.csv (area 56.0882%) -- {}
+[OK  ] L-shared/8413022 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 55.7090%) -- {}
+[OK  ] H-full/4177805 best.pt: re-validation at step 19,922,944 reproduces validation.csv (area 71.8792%) -- {}
+[OK  ] H-full/4177805 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 70.9995%) -- {}
+[OK  ] H-full/4917756 best.pt: re-validation at step 22,020,096 reproduces validation.csv (area 72.3243%) -- {}
+[OK  ] H-full/4917756 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 71.1164%) -- {}
+[OK  ] H-full/7140499 best.pt: re-validation at step 24,117,248 reproduces validation.csv (area 72.3240%) -- {}
+[OK  ] H-full/7140499 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 72.1314%) -- {}
+[OK  ] H-full/7854256 best.pt: re-validation at step 23,068,672 reproduces validation.csv (area 71.8308%) -- {}
+[OK  ] H-full/7854256 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 71.6301%) -- {}
+[OK  ] H-full/8435009 best.pt: re-validation at step 23,068,672 reproduces validation.csv (area 72.7571%) -- {}
+[OK  ] H-full/8435009 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 71.4373%) -- {}
+[OK  ] H-shared/1272342 best.pt: re-validation at step 23,068,672 reproduces validation.csv (area 74.7024%) -- {}
+[OK  ] H-shared/1272342 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 73.8276%) -- {}
+[OK  ] H-shared/2121493 best.pt: re-validation at step 25,165,824 reproduces validation.csv (area 74.2839%) -- {}
+[OK  ] H-shared/2121493 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 74.2839%) -- {}
+[OK  ] H-shared/3287254 best.pt: re-validation at step 24,117,248 reproduces validation.csv (area 75.2325%) -- {}
+[OK  ] H-shared/3287254 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 74.7589%) -- {}
+[OK  ] H-shared/3648696 best.pt: re-validation at step 23,068,672 reproduces validation.csv (area 74.3281%) -- {}
+[OK  ] H-shared/3648696 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 74.2984%) -- {}
+[OK  ] H-shared/8844267 best.pt: re-validation at step 15,728,640 reproduces validation.csv (area 74.6597%) -- {}
+[OK  ] H-shared/8844267 last.pt: re-validation at step 25,165,824 reproduces validation.csv (area 74.3407%) -- {}
+
+CPU 1.8 min
+
+PROBLEMS: 0

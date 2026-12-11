@@ -1,0 +1,19 @@
+{
+  "seed": 269,
+  "seconds": 17.180744200013578,
+  "train_missions": 3360,
+  "validation_missions": 672,
+  "verification_missions": 48,
+  "terminal_ticks_per_mission": 512,
+  "checksums": {
+    "generation_00.npz": "15b9cae588933b8759cff29d9cf9058c0327205190ec6bb9ffb79d331f479868",
+    "generation_01.npz": "8dfc4484b4d43f8c167d03f4ae4c17ff86a777ac9ae465314047e7ed87bfe3e5",
+    "generation_02.npz": "6db52fb30e619430d1712460c7187ab197978247e91d57cfe89dee07b63d868b",
+    "generation_03.npz": "fd3b6a770732dde45bba3700da13ce24766ac32a3e946e3a117b8bc68b4f78b8",
+    "generation_04.npz": "4db79ab979e2653a52165e94abd8bd6204bb2f5ece1f7bcf775b4f9a2c5838b5",
+    "generation_05.npz": "69f666e5d536d956592d98fea86776183a9857f65207c627e453650b2c89744a",
+    "generation_06.npz": "fbc825dfed0f6615a0acd315ae5aaf1edb431284f3fdd7d9f90630e217b33af0",
+    "best.json": "5a8c0518c9f67d9f07d7af2cb2c90d9d70f8262468054b9e1f001338d19d8fb1"
+  },
+  "protocol_sha256": "f6dd550875735cf677d24fa514dae85bc9e55b9210da9a04dbc042182fda4f34"
+}

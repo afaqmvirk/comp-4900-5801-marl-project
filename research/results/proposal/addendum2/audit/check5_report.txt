@@ -1,0 +1,57 @@
+[OK  ] the .md is exactly what the generator produces from the current files (no hand edits)
+[OK  ] table row LT-coverage_auc: -3.15 [-3.68, -2.61] 0/5 + **contradicted**
+[OK  ] table row LT-coverage: -4.09 [-5.04, -3.16] 0/5 + **contradicted**
+[OK  ] table row LT-poi_time: +15.78 [+12.22, +19.40] 5/5 − **contradicted**
+[OK  ] table row LT-overlap: +0.23 [-2.50, +2.67] 3/5 − not shown
+[OK  ] table row LT-useful_send_fraction: -6.21 [-9.47, -2.59] 0/5 + **contradicted**
+[OK  ] table row LT-gain-full: +1.43 [+0.98, +1.89] 5/5  (descriptive)
+[OK  ] table row LT-gain-shared: +2.52 [+1.85, +3.27] 5/5  (descriptive)
+[FAIL] table row LM-complete: 0.00 [0.00, 0.00] 0/5 + not shown
+[FAIL] table row LM-steps: 0.00 [0.00, 0.00] 0/5 − not shown
+[OK  ] table row LM-coverage_auc: -2.43 [-2.88, -1.95] 0/5 + **contradicted**
+[OK  ] table row LM-coverage: -1.12 [-1.37, -0.87] 0/5 + **contradicted**
+[OK  ] table row LM-poi_time: +25.28 [+19.58, +30.82] 5/5 − **contradicted**
+[OK  ] table row LM-overlap: +0.99 [-0.46, +2.41] 4/5 − not shown
+[OK  ] table row LM-useful_send_fraction: +7.33 [+3.22, +11.13] 5/5 + held
+[OK  ] table row LR-complete: -2.73 [-4.69, -0.78] 0/5 + **contradicted**
+[OK  ] table row LR-steps: +3.00 [+0.81, +5.82] 5/5 − **contradicted**
+[OK  ] table row LR-coverage_auc: +17.14 [+16.09, +18.29] 5/5 + held
+[OK  ] table row LB-complete: -94.92 [-97.27, -92.19] 0/5  (descriptive)
+[OK  ] table row LB-steps: +91.24 [+78.82, +104.47] 5/5  (descriptive)
+[OK  ] table row LB-coverage_auc: -2.01 [-2.59, -1.41] 0/5  (descriptive)
+[OK  ] table row LS-complete: -94.92 [-97.27, -92.19] 0/5  (descriptive)
+[OK  ] table row LS-steps: +91.24 [+78.92, +104.15] 5/5  (descriptive)
+[FAIL] table row LS-coverage_auc: +0.42 [-0.003, +0.87] 5/5  (descriptive)
+[OK  ] all 23 contrasts appear once in the .md tables
+[OK  ] means row std64/L-full: 52.73 | 81.98 | 0.0 | 512 | 243 | 51.2 | 76.2 | 0.12 -- want 52.73 | 81.98 | 0.0 | 512 | 243 | 51.2 | 76.2 | 0.12
+[OK  ] means row std64/L-shared: 55.88 | 86.07 | 0.0 | 512 | 228 | 51.0 | 82.4 | 0.46 -- want 55.88 | 86.07 | 0.0 | 512 | 228 | 51.0 | 82.4 | 0.46
+[OK  ] means row std64/main:F-full: 51.30 | 79.72 | 0.0 | 512 | 251 | 51.1 | 76.1 | 0.36 -- want 51.30 | 79.72 | 0.0 | 512 | 251 | 51.1 | 76.1 | 0.36
+[OK  ] means row std64/main:F-shared: 53.35 | 83.22 | 0.0 | 512 | 241 | 49.6 | 75.3 | 0.54 -- want 53.35 | 83.22 | 0.0 | 512 | 241 | 49.6 | 75.3 | 0.54
+[OK  ] means row std64long/H-full: 71.99 | 96.34 | 0.0 | 1024 | 288 | 75.2 | 70.1 | 0.43 -- want 71.99 | 96.34 | 0.0 | 1024 | 288 | 75.2 | 70.1 | 0.43
+[OK  ] means row std64long/H-shared: 74.42 | 97.46 | 0.0 | 1024 | 263 | 74.2 | 62.8 | 0.06 -- want 74.42 | 97.46 | 0.0 | 1024 | 263 | 74.2 | 62.8 | 0.06
+[OK  ] means row std64long/hand:relay64: 54.84 | 83.37 | 2.7 | 1021 | 467 | 65.7 | 85.6 |  -- want 54.84 | 83.37 | 2.7 | 1021 | 467 | 65.7 | 85.6 | 
+[OK  ] means row std64long/hand:best64: 74.00 | 99.98 | 94.9 | 933 | 269 | 61.0 | 88.8 |  -- want 74.00 | 99.98 | 94.9 | 933 | 269 | 61.0 | 88.8 | 
+[OK  ] means tables have 8 rows
+[OK  ] validation curve L-full: 13 points at 0, 2,097,152, ..., 25,165,824 steps match validation.csv (SD is ddof=0)
+[OK  ] validation curve L-shared: 13 points at 0, 2,097,152, ..., 25,165,824 steps match validation.csv (SD is ddof=0)
+[OK  ] validation curve H-full: 13 points at 0, 2,097,152, ..., 25,165,824 steps match validation.csv (SD is ddof=0)
+[OK  ] validation curve H-shared: 13 points at 0, 2,097,152, ..., 25,165,824 steps match validation.csv (SD is ddof=0)
+[OK  ] mission-length row 1024
+[FAIL] mission-length row 1536
+[OK  ] mission-length row 2048
+[FAIL] mission-length row 3072
+[FAIL] mission-length row 4096
+[NOTE] median ticks ending in .5 are rounded half-to-even by Python's format (e.g. 1495.5 -> 1496, 3032.5 -> 3032): {'1024': [], '1536': ['best64'], '2048': [], '3072': ['best64'], '4096': ['relay64', 'best64']}
+[OK  ] prediction tally sentence
+[OK  ] freeze commit and beacon in the header
+[OK  ] Runs note: counts, steps, minutes
+  H-full: per-seed mean final coverage [96.38, 96.5, 96.13, 96.31, 96.4]; worst mission 80.65%; maps >= 99% coverage: 70 of 1280
+  H-shared: per-seed mean final coverage [97.2, 97.43, 97.48, 97.58, 97.61]; worst mission 85.97%; maps >= 99% coverage: 211 of 1280
+[OK  ] long-mission note numbers (finished, average and best final coverage, hand rules) -- Missions finished: H-full 0 of 1280 (final coverage 96.3% on average, best mission 99.80%); H-shared 0 of 1280 (final coverage 97.5% on average, best mission 99.94%); the best hand rule 243 of 256 and the relay strategy 7 of 256.
+[OK  ] LM-complete and LM-steps are exactly zero with zero-width intervals
+[NOTE] LS-coverage_auc interval prints as [-0.00, +0.87]; the stored lower bound is -0.0034 (descriptive contrast, no label)
+[NOTE] best64 finishing ticks on test maps: median 974, 10-90% 735-1007 of a 1024 deadline; the protocol says its finishing tick 'says nothing about speed', but the report's LB-/LS-steps rows and the 933-tick mean carry no such caveat
+[NOTE] relay64 finished maps [7, 47, 60, 174, 214, 216, 232] at ticks [943, 872, 1004, 824, 870, 981, 905]: LR-steps (+3.00) is only those 7 maps' unused ticks, i.e. LR-complete restated
+[NOTE] 'No learned team finished a map at 1024 ticks' holds for the 2,560 test missions; during training, H-shared 2121493's validation at step 4,194,304 finished 1 of 48 validation maps
+
+PROBLEMS: 6 -> table row LM-complete: 0.00 [0.00, 0.00] 0/5 + not shown; table row LM-steps: 0.00 [0.00, 0.00] 0/5 − not shown; table row LS-coverage_auc: +0.42 [-0.003, +0.87] 5/5  (descriptive); mission-length row 1536; mission-length row 3072; mission-length row 4096

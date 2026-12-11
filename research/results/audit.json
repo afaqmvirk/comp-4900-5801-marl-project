@@ -1,0 +1,8 @@
+{
+  "training_runs": 65,
+  "joint_training_steps": 68157440,
+  "rover_training_decisions": 204472320,
+  "heldout_episodes": 17900,
+  "evaluation_files": 179,
+  "unique_heldout_maps": 600
+}

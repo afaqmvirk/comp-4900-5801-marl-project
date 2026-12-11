@@ -1,0 +1,20 @@
+{
+  "seed": 202,
+  "seconds": 55.06933129997924,
+  "train_missions": 2240,
+  "learned_validation_missions": 672,
+  "hand_validation_missions": 3888,
+  "verification_missions": 144,
+  "sha256": {
+    "gen_00.npz": "60ea062f35d2b98f50f68824cf56aac6bde85a2589c0a8686568333953dde526",
+    "gen_01.npz": "134d76e563e588ccb7f5e0ec100cd92fd4f63954587f34817c0636ceb0b850d8",
+    "gen_02.npz": "b859a195cf72284bd2de26ac4083dae6d5a6f9256a388180f350d5a78c030404",
+    "gen_03.npz": "21e7faba9975e35cce11c4fbb9c05b093bf99449c11ec95fb13efb21343efdf7",
+    "gen_04.npz": "bda13650725aa55ee0a87a864416678e35bad805e9390e0334eee661096c2451",
+    "gen_05.npz": "97b25c3da8fe5e90602f62ba455dd2ceda1b34db89bee07d5b8779134ea64272",
+    "gen_06.npz": "e56974de27a57c233c1624022e4b915f12e0ddb2b97b72ee6eace84ec1175390",
+    "hand_validation.npz": "8b2294002bff69f191b9a2a8a00f78ee61a0c798bdc3886b53b4f759d5814a6b",
+    "selected.json": "1c464121fe5f806b93b4265d68e17d1a94d153fd3aa18faf64cdf18998bffa01"
+  },
+  "protocol_sha256": "aa1a2c28bb5ee2132bf0e343f10ccf15fb9fc5d3b5293a763e68cb1d7f06d97a"
+}

@@ -1,0 +1,29 @@
+{
+  "draw_seed": 326595916,
+  "maps_sha256": "29da14c9b12ce173eebafe648d2880ce4f8fb2ce579078819fa76d687f477651",
+  "setting": {
+    "suite": "grid80",
+    "team": 3
+  },
+  "env": {
+    "team_size": 3,
+    "peer": true,
+    "auto_send": false,
+    "blackout": false
+  },
+  "hand": {
+    "kind": "coord",
+    "spec": "results/advantage/hand/coordW512-final/selected.json",
+    "settings": [
+      "std64",
+      "dense64",
+      "sparse64",
+      "grid48",
+      "grid80",
+      "team2",
+      "team4",
+      "team5"
+    ],
+    "description": "strongest hand rule from the learning-advantage study (reference)"
+  }
+}

@@ -1,0 +1,8 @@
+recurrent seed=44 steps=131072 validation_auc=0.7597 best=0.7597 seconds=12.6
+recurrent seed=44 steps=262144 validation_auc=0.7843 best=0.7843 seconds=25.7
+recurrent seed=44 steps=393216 validation_auc=0.7883 best=0.7883 seconds=39.1
+recurrent seed=44 steps=524288 validation_auc=0.7811 best=0.7883 seconds=52.6
+recurrent seed=44 steps=655360 validation_auc=0.7721 best=0.7883 seconds=66.2
+recurrent seed=44 steps=786432 validation_auc=0.7956 best=0.7956 seconds=79.6
+recurrent seed=44 steps=917504 validation_auc=0.8072 best=0.8072 seconds=92.9
+recurrent seed=44 steps=1048576 validation_auc=0.7944 best=0.8072 seconds=106.6

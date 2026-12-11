@@ -1,0 +1,17 @@
+{
+  "winner": {
+    "family": "coord",
+    "beta": 0.5911979356288126,
+    "radius": 30.243511874090533,
+    "extra": 2.178023563022754,
+    "q_send": 41,
+    "q_peer": 10,
+    "q_home": 0,
+    "sweep_k": 6,
+    "commit": 2,
+    "send_gap": 8,
+    "id": "coord-04617"
+  },
+  "note": "coord-04617: a full-stage candidate (rank 35 of 1,024) of the first teammate-aware search (results/advantage/hand/coord512), used as the main arm's advice rule because development learners advised by it scored highest; it is also one of the declared hand comparators",
+  "value": 0.5090982718509879
+}

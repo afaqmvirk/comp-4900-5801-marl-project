@@ -1,0 +1,56 @@
+{
+  "winner": "71",
+  "label": "sh71g4best",
+  "settings": {
+    "17": {
+      "method": 2,
+      "partition": 4,
+      "radius": 5,
+      "sector": 3.696682366045565,
+      "travel": 1.4913889483036462,
+      "spacing": 7,
+      "sweep_fraction": 0.8945748926598619,
+      "scan": 0,
+      "return_factor": 1.6106398406392253,
+      "return_reserve": 16,
+      "lifetime": 43,
+      "grid": 3
+    },
+    "43": {
+      "method": 2,
+      "partition": 4,
+      "radius": 4,
+      "sector": 4.029537608459972,
+      "travel": 1.5735748857411402,
+      "spacing": 8,
+      "sweep_fraction": 0.7537733451467141,
+      "scan": 0,
+      "return_factor": 1.5441491087095311,
+      "return_reserve": 16,
+      "lifetime": 42,
+      "grid": 3
+    },
+    "71": {
+      "method": 2,
+      "partition": 4,
+      "radius": 5,
+      "sector": 3.4759257663718994,
+      "travel": 1.4358629895008588,
+      "spacing": 9,
+      "sweep_fraction": 0.684456976205348,
+      "scan": 0,
+      "return_factor": 1.4255103854512174,
+      "return_reserve": 14,
+      "lifetime": 41,
+      "grid": 3
+    }
+  },
+  "sibling": "b54517827ece22e3b53c79809d471a9ddcbe540b29bb5991cf30eace8ebd862c",
+  "validations": "661fcfed50e6f96b5534d6ab7be06f5a5d3cd028dca5c3ee2c323ed9429d542a",
+  "source": "ad8a9c2fa933257005b4fdf50613286b64f2a971dcbf49a67b3858301e8f7a83",
+  "all_seed_evidence": {
+    "17": "f3de75cddb27bfa82115dd5540444ad86b1fedb23516fd1cf16ea8a4b90a3ac4",
+    "43": "495fcd909e7f95ef52c4c6463fe4553f4199f0f387701b0ee8d471b9d0b98d2a",
+    "71": "3a5a0a1c6ad01cdeabb184b6439c2cdd1e849122d86fd207c51f0116a4f75fa8"
+  }
+}

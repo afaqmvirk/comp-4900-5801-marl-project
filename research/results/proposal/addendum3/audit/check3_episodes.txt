@@ -1,0 +1,38 @@
+[OK  ] std64/F-ippo-4535225: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-ippo-4988894: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-ippo-5662035: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-ippo-6526333: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-ippo-8377958: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-shared-ippo-2122957: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-shared-ippo-3849469: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-shared-ippo-5195994: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-shared-ippo-6629828: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/F-shared-ippo-7456621: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std32/S-shared-ippo-2454714: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std32/S-shared-ippo-5500215: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std32/S-shared-ippo-5666591: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std32/S-shared-ippo-5740238: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std32/S-shared-ippo-8244057: sidecar (main draw seed, maps, deployed checkpoint, env) and 256 rows
+[OK  ] std64/main:F-full: 5 episode files on the same maps and action draw, 256 rows each
+[OK  ] std64/main:F-shared: 5 episode files on the same maps and action draw, 256 rows each
+[OK  ] std32/main:S-full: 5 episode files on the same maps and action draw, 256 rows each
+[OK  ] std32/main:S-shared: 5 episode files on the same maps and action draw, 256 rows each
+[OK  ] std32/main:S-ippo: 5 episode files on the same maps and action draw, 256 rows each
+[OK  ] std64/F-ippo-4535225: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-ippo-4988894: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-ippo-5662035: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-ippo-6526333: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-ippo-8377958: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-shared-ippo-2122957: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-shared-ippo-3849469: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-shared-ippo-5195994: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-shared-ippo-6629828: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std64/F-shared-ippo-7456621: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std32/S-shared-ippo-2454714: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std32/S-shared-ippo-5500215: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std32/S-shared-ippo-5666591: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std32/S-shared-ippo-5740238: re-simulated 256 maps match the episode file exactly -- []
+[OK  ] std32/S-shared-ippo-8244057: re-simulated 256 maps match the episode file exactly -- []
+re-simulated runs with any mismatch: 0
+
+PROBLEMS: 0

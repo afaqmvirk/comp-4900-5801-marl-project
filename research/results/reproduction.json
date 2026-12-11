@@ -1,0 +1,32 @@
+{
+  "scale": "base",
+  "method": "full",
+  "seed": 11,
+  "number_of_joint_steps": 1048576,
+  "runtime": "Python 3.12.12, torch 2.8.0+cpu, same Windows CPU host",
+  "comparisons": {
+    "best.pt": {
+      "original_sha256": "989111d89a9e8501ca0e5657860e46918315c203ac238b9fef6aee450a419982",
+      "independent_run_sha256": "989111d89a9e8501ca0e5657860e46918315c203ac238b9fef6aee450a419982",
+      "byte_identical": true
+    },
+    "training.csv": {
+      "original_sha256": "8f4c0c8fe7fd7a73d30d34fdf9becc86a876ee616897285a8f34663910c3d3e4",
+      "independent_run_sha256": "8f4c0c8fe7fd7a73d30d34fdf9becc86a876ee616897285a8f34663910c3d3e4",
+      "byte_identical": true
+    },
+    "validation.csv": {
+      "original_sha256": "15cc912b1feae012f39a0416f701dfadcff53875aa76c7c667379d4bb562a168",
+      "independent_run_sha256": "15cc912b1feae012f39a0416f701dfadcff53875aa76c7c667379d4bb562a168",
+      "byte_identical": true
+    },
+    "last_actor": {
+      "equal_tensors": 6,
+      "bit_identical": true
+    },
+    "last_critic": {
+      "equal_tensors": 6,
+      "bit_identical": true
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "navigators": [
+    "roles-learned",
+    "h148"
+  ],
+  "radio": "h252",
+  "gate": "Single private decision, smoothed terrain estimate (hazards+4.8)/(known+32) >= cutoff.",
+  "selection": "Top six hybrid settings by screen mixed joint, then top development mixed joint. Equal map weights across three equally sized density groups. Lexicographic candidate name breaks exact ties. Pure controls reported separately.",
+  "draws": 340937,
+  "cohorts": {
+    "screen": [
+      340929,
+      24
+    ],
+    "development": [
+      340931,
+      48
+    ]
+  },
+  "candidates": {
+    "t24_p18": [
+      24,
+      0.18
+    ],
+    "t24_p20": [
+      24,
+      0.2
+    ],
+    "t24_p21": [
+      24,
+      0.21
+    ],
+    "t24_p22": [
+      24,
+      0.22
+    ],
+    "t24_p24": [
+      24,
+      0.24
+    ],
+    "t40_p18": [
+      40,
+      0.18
+    ],
+    "t40_p20": [
+      40,
+      0.2
+    ],
+    "t40_p21": [
+      40,
+      0.21
+    ],
+    "t40_p22": [
+      40,
+      0.22
+    ],
+    "t40_p24": [
+      40,
+      0.24
+    ],
+    "t64_p18": [
+      64,
+      0.18
+    ],
+    "t64_p20": [
+      64,
+      0.2
+    ],
+    "t64_p21": [
+      64,
+      0.21
+    ],
+    "t64_p22": [
+      64,
+      0.22
+    ],
+    "t64_p24": [
+      64,
+      0.24
+    ],
+    "t96_p18": [
+      96,
+      0.18
+    ],
+    "t96_p20": [
+      96,
+      0.2
+    ],
+    "t96_p21": [
+      96,
+      0.21
+    ],
+    "t96_p22": [
+      96,
+      0.22
+    ],
+    "t96_p24": [
+      96,
+      0.24
+    ],
+    "role": [
+      0,
+      1.0
+    ],
+    "hand": [
+      0,
+      0.0
+    ]
+  }
+}

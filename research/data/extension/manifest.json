@@ -1,0 +1,46 @@
+{
+  "confirm16": {
+    "entropy": [
+      58014900,
+      7319
+    ],
+    "size": 16,
+    "maps": 200,
+    "sha256_terrain": "3e0009c1a689e347eb5c16d5f94d9a9844cadd4e2f50a2be3a491bf058504182",
+    "rejected": 12,
+    "mean_hazard_fraction": 0.14966796875
+  },
+  "confirm64": {
+    "entropy": [
+      58014900,
+      7321
+    ],
+    "size": 64,
+    "maps": 200,
+    "sha256_terrain": "7deb438198d81fcba1fe00ecc7c0ebdf5a850333dddb7622c867f9888dae7e5b",
+    "rejected": 1,
+    "mean_hazard_fraction": 0.150902099609375
+  },
+  "endurance64": {
+    "entropy": [
+      58014900,
+      7333
+    ],
+    "size": 64,
+    "maps": 100,
+    "sha256_terrain": "affe098a5254f936441f071c5cecb3fd50823101e1f728c80342f024b24fe8ba",
+    "rejected": 0,
+    "mean_hazard_fraction": 0.150625
+  },
+  "dispatch16": {
+    "entropy": [
+      58014900,
+      7349
+    ],
+    "size": 16,
+    "maps": 200,
+    "sha256_terrain": "31f87ad1b3bb5e5ff689f486b608310262c2914cb070ca539096dd10161542ea",
+    "rejected": 12,
+    "mean_hazard_fraction": 0.14994140625
+  }
+}

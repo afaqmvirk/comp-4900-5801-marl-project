@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+build/
+*.dll
+*.so
+*.dylib
+*.exe
+*.partial
+results/_scratch/
+.venv/
+.venv-cuda/

@@ -1,0 +1,17 @@
+{
+  "timing": "Added following the original-validation hand selection and before new terrain generation or scoring.",
+  "endpoint_selector": "Earliest best validation POI rule b004 tied b014 on validation POIs. The original joint and terrain rule remains b014.",
+  "deployment": [
+    [
+      "hand",
+      "hand_poi",
+      0
+    ],
+    [
+      "transfer",
+      "hand_poi",
+      0
+    ]
+  ],
+  "interpretation": "Descriptive sensitivity, additional to the three frozen primary controls."
+}
