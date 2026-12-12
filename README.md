@@ -320,6 +320,27 @@ python -m pytest -q
 
 (On Windows, use `.venv/Scripts/python.exe` and `.venv/Scripts/Activate.ps1`. All commands below run from the `research/` directory.)
 
+To install the C++ Compiler, use the following steps:
+1. Download MSYS2 from the official website: https://www.msys2.org/
+2. Run the installer and use the default installation directory (C:\msys64)
+3. Open the MSYS2 UCRT64 terminal from the Windows Start menu
+4. Update the MSYS2 package database and core packages:
+```bash
+    pacman -Syu
+```
+ 5. Install the GCC compiler:
+```bash
+    pacman -S --needed mingw-w64-ucrt-x86_64-gcc
+```
+ 6. Add the GCC installation directory to the Windows PATH environment variable:
+```bash
+   C:\msys64\ucrt64\bin
+```
+ 7. Open a new PowerShell terminal and verify that GCC is installed:
+```bash
+   g++ --version
+```
+
 ### Try a trained policy
 
 ```bash
