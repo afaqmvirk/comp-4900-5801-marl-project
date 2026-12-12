@@ -1,0 +1,626 @@
+{
+ "open-0": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 16.13,
+  "measured_lufs": -29.5,
+  "gain_db": 9.5,
+  "peak": 0.89
+ },
+ "open-1": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 19.34,
+  "measured_lufs": -26.4,
+  "gain_db": 6.4,
+  "peak": 0.89
+ },
+ "open-2": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 14.6,
+  "measured_lufs": -25.0,
+  "gain_db": 5.0,
+  "peak": 0.89
+ },
+ "open-3": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 20.97,
+  "measured_lufs": -25.3,
+  "gain_db": 5.3,
+  "peak": 0.89
+ },
+ "open-4": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 31.84,
+  "measured_lufs": -23.9,
+  "gain_db": 3.9,
+  "peak": 0.89
+ },
+ "world-1": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 46.6,
+  "measured_lufs": -26.8,
+  "gain_db": 6.8,
+  "peak": 0.89
+ },
+ "world-2": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 22.63,
+  "measured_lufs": -25.8,
+  "gain_db": 5.8,
+  "peak": 0.89
+ },
+ "world-3": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 14.86,
+  "measured_lufs": -26.9,
+  "gain_db": 6.9,
+  "peak": 0.89
+ },
+ "world-4": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 30.0,
+  "measured_lufs": -25.8,
+  "gain_db": 5.8,
+  "peak": 0.89
+ },
+ "world-5": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 51.1,
+  "measured_lufs": -24.7,
+  "gain_db": 4.7,
+  "peak": 0.89
+ },
+ "world-6": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 14.72,
+  "measured_lufs": -26.4,
+  "gain_db": 6.4,
+  "peak": 0.89
+ },
+ "score-1": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 40.72,
+  "measured_lufs": -12.1,
+  "gain_db": -7.9,
+  "peak": 0.89
+ },
+ "score-2": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 38.88,
+  "measured_lufs": -11.7,
+  "gain_db": -8.3,
+  "peak": 0.89
+ },
+ "learn-1": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 29.89,
+  "measured_lufs": -27.9,
+  "gain_db": 7.9,
+  "peak": 0.89
+ },
+ "learn-2": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 10.62,
+  "measured_lufs": -28.2,
+  "gain_db": 8.2,
+  "peak": 0.89
+ },
+ "learn-3": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 23.26,
+  "measured_lufs": -29.4,
+  "gain_db": 9.4,
+  "peak": 0.89
+ },
+ "learn-4": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 11.8,
+  "measured_lufs": -29.4,
+  "gain_db": 9.4,
+  "peak": 0.89
+ },
+ "learn-5": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 16.67,
+  "measured_lufs": -28.3,
+  "gain_db": 8.3,
+  "peak": 0.89
+ },
+ "idea-1": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 20.58,
+  "measured_lufs": -28.3,
+  "gain_db": 8.3,
+  "peak": 0.827
+ },
+ "idea-2": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 24.76,
+  "measured_lufs": -28.4,
+  "gain_db": 8.4,
+  "peak": 0.89
+ },
+ "idea-3": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 37.72,
+  "measured_lufs": -29.8,
+  "gain_db": 9.8,
+  "peak": 0.89
+ },
+ "idea-formula": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 22.46,
+  "measured_lufs": -28.9,
+  "gain_db": 8.9,
+  "peak": 0.89
+ },
+ "idea-4": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 10.55,
+  "measured_lufs": -29.1,
+  "gain_db": 9.1,
+  "peak": 0.8
+ },
+ "feedback-1": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 36.15,
+  "measured_lufs": -11.7,
+  "gain_db": -8.3,
+  "peak": 0.89
+ },
+ "feedback-2": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 25.07,
+  "measured_lufs": -12.4,
+  "gain_db": -7.6,
+  "peak": 0.89
+ },
+ "feedback-3": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 41.13,
+  "measured_lufs": -11.9,
+  "gain_db": -8.1,
+  "peak": 0.89
+ },
+ "test-1": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 30.98,
+  "measured_lufs": -11.4,
+  "gain_db": -8.6,
+  "peak": 0.89
+ },
+ "test-2": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 34.31,
+  "measured_lufs": -10.6,
+  "gain_db": -9.4,
+  "peak": 0.89
+ },
+ "test-3": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 30.54,
+  "measured_lufs": -11.3,
+  "gain_db": -8.7,
+  "peak": 0.821
+ },
+ "test-4": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 41.43,
+  "measured_lufs": -12.0,
+  "gain_db": -8.0,
+  "peak": 0.89
+ },
+ "test-5": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 25.09,
+  "measured_lufs": -11.4,
+  "gain_db": -8.6,
+  "peak": 0.718
+ },
+ "result1-0": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 31.89,
+  "measured_lufs": -29.6,
+  "gain_db": 9.6,
+  "peak": 0.89
+ },
+ "result1-1": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 15.99,
+  "measured_lufs": -28.5,
+  "gain_db": 8.5,
+  "peak": 0.89
+ },
+ "result1-2": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 14.84,
+  "measured_lufs": -30.3,
+  "gain_db": 10.3,
+  "peak": 0.89
+ },
+ "result1-3": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 16.9,
+  "measured_lufs": -29.0,
+  "gain_db": 9.0,
+  "peak": 0.89
+ },
+ "result1-4": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 14.0,
+  "measured_lufs": -28.5,
+  "gain_db": 8.5,
+  "peak": 0.89
+ },
+ "behave-1": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 7.5,
+  "measured_lufs": -24.4,
+  "gain_db": 4.4,
+  "peak": 0.89
+ },
+ "behave-2": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 23.23,
+  "measured_lufs": -23.8,
+  "gain_db": 3.8,
+  "peak": 0.89
+ },
+ "behave-3": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 23.73,
+  "measured_lufs": -23.0,
+  "gain_db": 3.0,
+  "peak": 0.89
+ },
+ "behave-4": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 33.81,
+  "measured_lufs": -23.0,
+  "gain_db": 3.0,
+  "peak": 0.89
+ },
+ "result2-1": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 9.12,
+  "measured_lufs": -29.1,
+  "gain_db": 9.1,
+  "peak": 0.776
+ },
+ "result2-2": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 26.2,
+  "measured_lufs": -30.1,
+  "gain_db": 10.1,
+  "peak": 0.89
+ },
+ "result2-3": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 9.86,
+  "measured_lufs": -29.1,
+  "gain_db": 9.1,
+  "peak": 0.879
+ },
+ "result2-4": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 11.26,
+  "measured_lufs": -29.7,
+  "gain_db": 9.7,
+  "peak": 0.89
+ },
+ "result2-5": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 15.5,
+  "measured_lufs": -30.2,
+  "gain_db": 10.2,
+  "peak": 0.89
+ },
+ "result2-6": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 12.79,
+  "measured_lufs": -29.6,
+  "gain_db": 9.6,
+  "peak": 0.89
+ },
+ "result2-7": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 14.15,
+  "measured_lufs": -29.7,
+  "gain_db": 9.7,
+  "peak": 0.885
+ },
+ "result2-7b": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 19.38,
+  "measured_lufs": -29.9,
+  "gain_db": 9.9,
+  "peak": 0.89
+ },
+ "result2-8": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 21.08,
+  "measured_lufs": -28.5,
+  "gain_db": 8.5,
+  "peak": 0.89
+ },
+ "result3-1": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 19.19,
+  "measured_lufs": -25.0,
+  "gain_db": 5.0,
+  "peak": 0.89
+ },
+ "result3-2": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 36.39,
+  "measured_lufs": -26.1,
+  "gain_db": 6.1,
+  "peak": 0.89
+ },
+ "result3-3": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 20.91,
+  "measured_lufs": -23.6,
+  "gain_db": 3.6,
+  "peak": 0.89
+ },
+ "result3-4": {
+  "speaker": "Ian",
+  "audio": "recorded",
+  "seconds": 18.21,
+  "measured_lufs": -23.5,
+  "gain_db": 3.5,
+  "peak": 0.89
+ },
+ "result3-5": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 17.85,
+  "measured_lufs": -29.0,
+  "gain_db": 9.0,
+  "peak": 0.89
+ },
+ "result3-6": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 21.36,
+  "measured_lufs": -28.9,
+  "gain_db": 8.9,
+  "peak": 0.89
+ },
+ "result3-7": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 9.92,
+  "measured_lufs": -29.2,
+  "gain_db": 9.2,
+  "peak": 0.89
+ },
+ "add-1": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 23.09,
+  "measured_lufs": -10.3,
+  "gain_db": -9.7,
+  "peak": 0.89
+ },
+ "add-2": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 41.27,
+  "measured_lufs": -11.0,
+  "gain_db": -9.0,
+  "peak": 0.89
+ },
+ "add-3": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 43.12,
+  "measured_lufs": -11.5,
+  "gain_db": -8.5,
+  "peak": 0.89
+ },
+ "add-4": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 40.74,
+  "measured_lufs": -11.6,
+  "gain_db": -8.4,
+  "peak": 0.89
+ },
+ "hand-1": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 24.69,
+  "measured_lufs": -15.5,
+  "gain_db": -4.5,
+  "peak": 0.89
+ },
+ "hand-2": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 9.61,
+  "measured_lufs": -15.1,
+  "gain_db": -4.9,
+  "peak": 0.764
+ },
+ "hand-2-afaq": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 9.85,
+  "measured_lufs": -30.3,
+  "gain_db": 10.3,
+  "peak": 0.89
+ },
+ "hand-2-rest": {
+  "speaker": "Raiqah",
+  "audio": "recorded",
+  "seconds": 36.48,
+  "measured_lufs": -13.3,
+  "gain_db": -6.7,
+  "peak": 0.781
+ },
+ "long-1": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 21.56,
+  "measured_lufs": -27.8,
+  "gain_db": 7.8,
+  "peak": 0.89
+ },
+ "long-2": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 19.9,
+  "measured_lufs": -29.5,
+  "gain_db": 9.5,
+  "peak": 0.89
+ },
+ "long-3": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 23.2,
+  "measured_lufs": -30.2,
+  "gain_db": 10.2,
+  "peak": 0.89
+ },
+ "long-4": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 18.89,
+  "measured_lufs": -28.5,
+  "gain_db": 8.5,
+  "peak": 0.89
+ },
+ "long-5": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 13.76,
+  "measured_lufs": -28.8,
+  "gain_db": 8.8,
+  "peak": 0.749
+ },
+ "long-6": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 20.77,
+  "measured_lufs": -29.5,
+  "gain_db": 9.5,
+  "peak": 0.89
+ },
+ "end-1": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 20.91,
+  "measured_lufs": -28.3,
+  "gain_db": 8.3,
+  "peak": 0.89
+ },
+ "end-2": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 18.41,
+  "measured_lufs": -28.0,
+  "gain_db": 8.0,
+  "peak": 0.89
+ },
+ "end-2b": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 4.44,
+  "measured_lufs": -27.9,
+  "gain_db": 7.9,
+  "peak": 0.89
+ },
+ "end-3": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 9.64,
+  "measured_lufs": -29.2,
+  "gain_db": 9.2,
+  "peak": 0.89
+ },
+ "end-4": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 8.11,
+  "measured_lufs": -28.5,
+  "gain_db": 8.5,
+  "peak": 0.89
+ },
+ "end-why": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 21.41,
+  "measured_lufs": -28.8,
+  "gain_db": 8.8,
+  "peak": 0.89
+ },
+ "end-5": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 14.04,
+  "measured_lufs": -30.4,
+  "gain_db": 10.4,
+  "peak": 0.89
+ },
+ "end-team": {
+  "speaker": "Afaq",
+  "audio": "recorded",
+  "seconds": 21.9,
+  "measured_lufs": -30.0,
+  "gain_db": 10.0,
+  "peak": 0.89
+ }
+}

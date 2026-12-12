@@ -1,0 +1,83 @@
+{
+  "map_rule": "Among the 256 std64long test maps, the map index m minimizing the sum over controllers c of ((x[c,m] - mean_c) / sd_c)^2, where x[c,m] is controller c's frozen test coverage_auc on map m (averaged over its 5 seeds for a learned arm) and mean_c, sd_c are the mean and population standard deviation over the maps. Controllers: hand:relay64, hand:best64, H-full, H-shared. Ties go to the lowest index. (lunar.film_traces's rule, applied to the second addendum's long missions.)",
+  "seed_rule": "Each learned arm uses the seed whose mean std64long test coverage_auc is closest to the arm's mean over its 5 seeds (ties go to the lower seed).",
+  "map": {
+    "map_index": 233,
+    "score": 0.017228255106174442,
+    "median_score": 1.8574591195469037,
+    "controllers": {
+      "hand:relay64": {
+        "coverage_auc": 0.5356690015661002,
+        "map_mean": 0.5484334949885907
+      },
+      "hand:best64": {
+        "coverage_auc": 0.7394637006768433,
+        "map_mean": 0.7400027443561299
+      },
+      "H-full": {
+        "coverage_auc": 0.7201318696896601,
+        "map_mean": 0.7198640947000776
+      },
+      "H-shared": {
+        "coverage_auc": 0.7422114077800981,
+        "map_mean": 0.7441965422856616
+      }
+    }
+  },
+  "seeds": {
+    "H-full": {
+      "seed": 4177805,
+      "arm_auc": 0.7198640947000775,
+      "per_seed": {
+        "4177805": 0.7168947671199233,
+        "4917756": 0.7268207739469803,
+        "7140499": 0.7168058303347589,
+        "7854256": 0.7157381889601968,
+        "8435009": 0.7230609131385282
+      }
+    },
+    "H-shared": {
+      "seed": 3648696,
+      "arm_auc": 0.7441965422856617,
+      "per_seed": {
+        "1272342": 0.7434590669325434,
+        "2121493": 0.7447619228898505,
+        "3287254": 0.7450451184676169,
+        "3648696": 0.7441855480830369,
+        "8844267": 0.7435310550552608
+      }
+    }
+  },
+  "episodes": [
+    {
+      "id": "std64long-m233-hand-best64",
+      "controller": "hand:best64",
+      "label": "Tuned heuristic",
+      "seed": null,
+      "map": 233,
+      "name": "hand-best64",
+      "hand": "best64",
+      "arm": null
+    },
+    {
+      "id": "std64long-m233-H-shared-3648696",
+      "controller": "H-shared",
+      "label": "MAPPO · shared team reward",
+      "seed": 3648696,
+      "map": 233,
+      "name": "H-shared-3648696",
+      "hand": null,
+      "arm": "H-shared"
+    },
+    {
+      "id": "std64long-m233-H-full-4177805",
+      "controller": "H-full",
+      "label": "MAPPO · difference rewards + shaping",
+      "seed": 4177805,
+      "map": 233,
+      "name": "H-full-4177805",
+      "hand": null,
+      "arm": "H-full"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+exact replay of the frozen bootstrap (seed 326595916, B=10000): max |bound - result.json| = 0.000e+00

@@ -1,0 +1,1006 @@
+{
+  "url": "https://5801.afaq.mov/prelim-video",
+  "createdAt": "2026-10-21T04:08:55.979Z",
+  "baseline": true,
+  "scenarios": [
+    {
+      "name": "steady-2Mbps",
+      "network": {
+        "initialKbps": 2000,
+        "latencyMs": 80,
+        "cacheDisabled": true
+      },
+      "samples": [
+        {
+          "wallMs": 6616.100000000559,
+          "phase": "steady-2Mbps",
+          "time": 0.269011,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.09365600000000002,
+          "buffered": [
+            [
+              0,
+              0.362667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 7126.700000000186,
+          "phase": "steady-2Mbps",
+          "time": 0.340097,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.32123599999999997,
+          "buffered": [
+            [
+              0,
+              0.661333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 7636,
+          "phase": "steady-2Mbps",
+          "time": 0.621204,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.27479600000000004,
+          "buffered": [
+            [
+              0,
+              0.896
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 8148.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 1.004065,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.14793499999999993,
+          "buffered": [
+            [
+              0,
+              1.152
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 8649.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 1.004065,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.3612679999999999,
+          "buffered": [
+            [
+              0,
+              1.365333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 9163.800000000745,
+          "phase": "steady-2Mbps",
+          "time": 1.004065,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.6172679999999999,
+          "buffered": [
+            [
+              0,
+              1.621333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 9677.100000000559,
+          "phase": "steady-2Mbps",
+          "time": 1.081831,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.8168360000000001,
+          "buffered": [
+            [
+              0,
+              1.898667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 10190.5,
+          "phase": "steady-2Mbps",
+          "time": 1.593594,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.5610729999999999,
+          "buffered": [
+            [
+              0,
+              2.154667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 10700.200000000186,
+          "phase": "steady-2Mbps",
+          "time": 2.103284,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.3073830000000002,
+          "buffered": [
+            [
+              0,
+              2.410667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 11211.600000000559,
+          "phase": "steady-2Mbps",
+          "time": 2.615169,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.07283100000000031,
+          "buffered": [
+            [
+              0,
+              2.688
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 11721.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 2.665384,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.278616,
+          "buffered": [
+            [
+              0,
+              2.944
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 12236.100000000559,
+          "phase": "steady-2Mbps",
+          "time": 2.665384,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.5346160000000002,
+          "buffered": [
+            [
+              0,
+              3.2
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 12748.200000000186,
+          "phase": "steady-2Mbps",
+          "time": 2.665384,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.7479490000000002,
+          "buffered": [
+            [
+              0,
+              3.413333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 13262.900000000373,
+          "phase": "steady-2Mbps",
+          "time": 2.665384,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.9826160000000002,
+          "buffered": [
+            [
+              0,
+              3.648
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 13776.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 2.665384,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.2812830000000002,
+          "buffered": [
+            [
+              0,
+              3.946667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 14287.5,
+          "phase": "steady-2Mbps",
+          "time": 2.665384,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.537283,
+          "buffered": [
+            [
+              0,
+              4.202667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 14799.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 2.978583,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.4587499999999998,
+          "buffered": [
+            [
+              0,
+              4.437333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 15309.700000000186,
+          "phase": "steady-2Mbps",
+          "time": 3.48937,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.203963,
+          "buffered": [
+            [
+              0,
+              4.693333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 15819.200000000186,
+          "phase": "steady-2Mbps",
+          "time": 3.999508,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.9924919999999999,
+          "buffered": [
+            [
+              0,
+              4.992
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 16330.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 4.510194,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.6524729999999996,
+          "buffered": [
+            [
+              0,
+              5.162667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 16837.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 5.017277,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.4227230000000004,
+          "buffered": [
+            [
+              0,
+              5.44
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 17345.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 5.525191,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.17080899999999932,
+          "buffered": [
+            [
+              0,
+              5.696
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 17854.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.16260299999999983,
+          "buffered": [
+            [
+              0,
+              5.952
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 18361.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.43993599999999944,
+          "buffered": [
+            [
+              0,
+              6.229333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 18873.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.6959359999999997,
+          "buffered": [
+            [
+              0,
+              6.485333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 19374.60000000056,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 0.9519359999999999,
+          "buffered": [
+            [
+              0,
+              6.741333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 19885.60000000056,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.250603,
+          "buffered": [
+            [
+              0,
+              7.04
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 20398.60000000056,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.442603,
+          "buffered": [
+            [
+              0,
+              7.232
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 20911,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.6986030000000003,
+          "buffered": [
+            [
+              0,
+              7.488
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 21418.60000000056,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 1.9546029999999996,
+          "buffered": [
+            [
+              0,
+              7.744
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 21928.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.231936,
+          "buffered": [
+            [
+              0,
+              8.021333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 22434.900000000373,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.4879360000000004,
+          "buffered": [
+            [
+              0,
+              8.277333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 22943.60000000056,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.7439360000000006,
+          "buffered": [
+            [
+              0,
+              8.533333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 23444.700000000186,
+          "phase": "steady-2Mbps",
+          "time": 5.789397,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 2,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.999935999999999,
+          "buffered": [
+            [
+              0,
+              8.789333
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 23952.800000000745,
+          "phase": "steady-2Mbps",
+          "time": 6.190415,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.876252000000001,
+          "buffered": [
+            [
+              0,
+              9.066667
+            ]
+          ],
+          "error": null,
+          "hls": null
+        },
+        {
+          "wallMs": 24460.800000000745,
+          "phase": "steady-2Mbps",
+          "time": 6.697983,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 3,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.5820169999999996,
+          "buffered": [
+            [
+              0,
+              9.28
+            ]
+          ],
+          "error": null,
+          "hls": null
+        }
+      ],
+      "seeks": [],
+      "responses": [
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/lunar-mapping-f55e5b6d2c11.mp4",
+          "status": 206,
+          "contentRange": "bytes 0-504102724/504102725"
+        }
+      ],
+      "requestFailures": [],
+      "javascriptErrors": [],
+      "failures": [],
+      "pageStatus": 200,
+      "metadataMs": 5930,
+      "initial": {
+        "wallMs": 5930.200000000186,
+        "phase": "loading",
+        "time": 0,
+        "duration": 463.166667,
+        "width": 1920,
+        "height": 1080,
+        "readyState": 3,
+        "paused": true,
+        "seeking": false,
+        "controls": true,
+        "bufferAhead": 0,
+        "buffered": [],
+        "error": null,
+        "hls": null
+      },
+      "startupMs": 679,
+      "playbackAdvanced": 6.430613,
+      "final": {
+        "wallMs": 24974.5,
+        "phase": "steady-2Mbps",
+        "time": 7.209521,
+        "duration": 463.166667,
+        "width": 1920,
+        "height": 1080,
+        "readyState": 3,
+        "paused": true,
+        "seeking": false,
+        "controls": true,
+        "bufferAhead": 2.326479,
+        "buffered": [
+          [
+            0,
+            9.536
+          ]
+        ],
+        "error": null,
+        "hls": null
+      },
+      "audit": {
+        "events": [
+          {
+            "type": "loadedmetadata",
+            "wallMs": 5927,
+            "phase": "loading",
+            "time": 0,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 5927,
+            "phase": "loading",
+            "time": 0,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "play",
+            "wallMs": 5952.700000000186,
+            "phase": "startup",
+            "time": 0,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 5952.800000000745,
+            "phase": "startup",
+            "time": 0,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "waiting",
+            "wallMs": 6688.700000000186,
+            "phase": "steady-2Mbps",
+            "time": 0.340097,
+            "readyState": 2,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 7358.4000000003725,
+            "phase": "steady-2Mbps",
+            "time": 0.384409,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 7358.5,
+            "phase": "steady-2Mbps",
+            "time": 0.384491,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "waiting",
+            "wallMs": 8019.200000000186,
+            "phase": "steady-2Mbps",
+            "time": 1.004065,
+            "readyState": 2,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 9600.600000000559,
+            "phase": "steady-2Mbps",
+            "time": 1.045396,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 9600.600000000559,
+            "phase": "steady-2Mbps",
+            "time": 1.0455,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "waiting",
+            "wallMs": 11262,
+            "phase": "steady-2Mbps",
+            "time": 2.665384,
+            "readyState": 2,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 14488.5,
+            "phase": "steady-2Mbps",
+            "time": 2.709443,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 14488.600000000559,
+            "phase": "steady-2Mbps",
+            "time": 2.709546,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "waiting",
+            "wallMs": 17609.700000000186,
+            "phase": "steady-2Mbps",
+            "time": 5.789397,
+            "readyState": 2,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 23567.200000000186,
+            "phase": "steady-2Mbps",
+            "time": 5.845411,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 23567.200000000186,
+            "phase": "steady-2Mbps",
+            "time": 5.845501,
+            "readyState": 3,
+            "error": null
+          },
+          {
+            "type": "pause",
+            "wallMs": 24972.60000000056,
+            "phase": "steady-2Mbps",
+            "time": 7.209521,
+            "readyState": 3,
+            "error": null
+          }
+        ],
+        "hlsErrors": [],
+        "levelChanges": [],
+        "phase": "steady-2Mbps",
+        "startedAt": 2937,
+        "finishedAt": 24975.5
+      },
+      "waiting": {
+        "count": 4,
+        "totalMs": 11435.300000000745,
+        "longestMs": 5957.5,
+        "intervals": [
+          {
+            "phase": "steady-2Mbps",
+            "startMs": 6688.700000000186,
+            "endMs": 7358.5,
+            "durationMs": 669.7999999998137,
+            "atTime": 0.340097
+          },
+          {
+            "phase": "steady-2Mbps",
+            "startMs": 8019.200000000186,
+            "endMs": 9600.600000000559,
+            "durationMs": 1581.4000000003725,
+            "atTime": 1.004065
+          },
+          {
+            "phase": "steady-2Mbps",
+            "startMs": 11262,
+            "endMs": 14488.600000000559,
+            "durationMs": 3226.600000000559,
+            "atTime": 2.665384
+          },
+          {
+            "phase": "steady-2Mbps",
+            "startMs": 17609.700000000186,
+            "endMs": 23567.200000000186,
+            "durationMs": 5957.5,
+            "atTime": 5.789397
+          }
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

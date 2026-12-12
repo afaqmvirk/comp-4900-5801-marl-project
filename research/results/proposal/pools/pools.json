@@ -1,0 +1,25 @@
+{
+  "previously_seen_maps": 14828,
+  "train32": {
+    "split": 99101,
+    "hazard_requested": 0.15,
+    "shape": [
+      1024,
+      32,
+      32
+    ],
+    "hazard_realized": 0.15164947509765625,
+    "sha256": "c7dce9d0957e0a3362bd5bcbf1d60dbe3f3baa66e0308f4fb89543652bc68a52"
+  },
+  "val32": {
+    "split": 99102,
+    "hazard_requested": 0.15,
+    "shape": [
+      48,
+      32,
+      32
+    ],
+    "hazard_realized": 0.15167236328125,
+    "sha256": "6448aabe4eb4945e806a06350b717761919e6f20cf14a827fe5f22b60614b3c3"
+  }
+}

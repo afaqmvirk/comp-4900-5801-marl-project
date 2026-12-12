@@ -1,0 +1,8 @@
+node_modules/
+dist/
+output/
+frames/
+*.log
+build/
+public/narration/
+__pycache__/

@@ -1,0 +1,74 @@
+{
+ "pool": "data/val64.npz",
+ "candidates": [
+  1024,
+  1536,
+  2048,
+  3072,
+  4096
+ ],
+ "horizon": 1024,
+ "results": {
+  "1024": {
+   "relay64": {
+    "finished": 0,
+    "maps": 48,
+    "median_finish": null
+   },
+   "best64": {
+    "finished": 45,
+    "maps": 48,
+    "median_finish": 982.0
+   }
+  },
+  "1536": {
+   "relay64": {
+    "finished": 17,
+    "maps": 48,
+    "median_finish": 1260.0
+   },
+   "best64": {
+    "finished": 46,
+    "maps": 48,
+    "median_finish": 1495.5
+   }
+  },
+  "2048": {
+   "relay64": {
+    "finished": 28,
+    "maps": 48,
+    "median_finish": 1364.0
+   },
+   "best64": {
+    "finished": 46,
+    "maps": 48,
+    "median_finish": 2009.0
+   }
+  },
+  "3072": {
+   "relay64": {
+    "finished": 33,
+    "maps": 48,
+    "median_finish": 1471.0
+   },
+   "best64": {
+    "finished": 46,
+    "maps": 48,
+    "median_finish": 3032.5
+   }
+  },
+  "4096": {
+   "relay64": {
+    "finished": 34,
+    "maps": 48,
+    "median_finish": 1486.5
+   },
+   "best64": {
+    "finished": 46,
+    "maps": 48,
+    "median_finish": 4054.5
+   }
+  }
+ },
+ "rule": "the shortest candidate length at which the best hand rule finishes at least 90% of the 48 validation maps"
+}

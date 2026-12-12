@@ -1,0 +1,163 @@
+[OK  ] protocol bootstrap draws = 10,000
+[OK  ] result.json has the 23 protocol contrasts in protocol order
+
+contrast                     point   result.json interval        replay interval    fresh-seed interval  label
+LT-coverage_auc             -3.147 [  -3.682,   -2.606] [  -3.682,   -2.606] [  -3.676,   -2.606]  contradicted
+[OK  ] LT-coverage_auc: point estimate
+[OK  ] LT-coverage_auc: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LT-coverage_auc: fresh-seed bootstrap interval within 12% of the width -- gap 0.005, width 1.076
+[OK  ] LT-coverage_auc: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LT-coverage_auc: first/second means, seeds 5x5, maps 256, seeds_higher 0
+LT-coverage                 -4.090 [  -5.036,   -3.159] [  -5.036,   -3.159] [  -5.023,   -3.157]  contradicted
+[OK  ] LT-coverage: point estimate
+[OK  ] LT-coverage: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LT-coverage: fresh-seed bootstrap interval within 12% of the width -- gap 0.013, width 1.877
+[OK  ] LT-coverage: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LT-coverage: first/second means, seeds 5x5, maps 256, seeds_higher 0
+LT-poi_time                +15.780 [ +12.217,  +19.399] [ +12.217,  +19.399] [ +12.148,  +19.371]  contradicted
+[OK  ] LT-poi_time: point estimate
+[OK  ] LT-poi_time: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LT-poi_time: fresh-seed bootstrap interval within 12% of the width -- gap 0.069, width 7.182
+[OK  ] LT-poi_time: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LT-poi_time: first/second means, seeds 5x5, maps 256, seeds_higher 5
+LT-overlap                  +0.225 [  -2.504,   +2.672] [  -2.504,   +2.672] [  -2.492,   +2.697]  not shown
+[OK  ] LT-overlap: point estimate
+[OK  ] LT-overlap: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LT-overlap: fresh-seed bootstrap interval within 12% of the width -- gap 0.025, width 5.175
+[OK  ] LT-overlap: label 'not shown' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LT-overlap: first/second means, seeds 5x5, maps 256, seeds_higher 3
+LT-useful_send_fraction     -6.207 [  -9.470,   -2.588] [  -9.470,   -2.588] [  -9.470,   -2.533]  contradicted
+[OK  ] LT-useful_send_fraction: point estimate
+[OK  ] LT-useful_send_fraction: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LT-useful_send_fraction: fresh-seed bootstrap interval within 12% of the width -- gap 0.054, width 6.882
+[OK  ] LT-useful_send_fraction: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LT-useful_send_fraction: first/second means, seeds 5x5, maps 256, seeds_higher 0
+LT-gain-full                +1.427 [  +0.982,   +1.893] [  +0.982,   +1.893] [  +0.986,   +1.904]  -
+[OK  ] LT-gain-full: point estimate
+[OK  ] LT-gain-full: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LT-gain-full: fresh-seed bootstrap interval within 12% of the width -- gap 0.011, width 0.910
+[OK  ] LT-gain-full: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LT-gain-full: first/second means, seeds 5x5, maps 256, seeds_higher 5
+LT-gain-shared              +2.524 [  +1.851,   +3.269] [  +1.851,   +3.269] [  +1.830,   +3.256]  -
+[OK  ] LT-gain-shared: point estimate
+[OK  ] LT-gain-shared: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LT-gain-shared: fresh-seed bootstrap interval within 12% of the width -- gap 0.022, width 1.418
+[OK  ] LT-gain-shared: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LT-gain-shared: first/second means, seeds 5x5, maps 256, seeds_higher 5
+LM-complete                 +0.000 [  +0.000,   +0.000] [  +0.000,   +0.000] [  +0.000,   +0.000]  not shown
+[OK  ] LM-complete: point estimate
+[OK  ] LM-complete: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LM-complete: fresh-seed bootstrap interval within 12% of the width -- gap 0.000, width 0.000
+[OK  ] LM-complete: label 'not shown' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LM-complete: first/second means, seeds 5x5, maps 256, seeds_higher 0
+LM-steps                    +0.000 [  +0.000,   +0.000] [  +0.000,   +0.000] [  +0.000,   +0.000]  not shown
+[OK  ] LM-steps: point estimate
+[OK  ] LM-steps: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LM-steps: fresh-seed bootstrap interval within 12% of the width -- gap 0.000, width 0.000
+[OK  ] LM-steps: label 'not shown' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LM-steps: first/second means, seeds 5x5, maps 256, seeds_higher 0
+LM-coverage_auc             -2.433 [  -2.875,   -1.951] [  -2.875,   -1.951] [  -2.869,   -1.964]  contradicted
+[OK  ] LM-coverage_auc: point estimate
+[OK  ] LM-coverage_auc: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LM-coverage_auc: fresh-seed bootstrap interval within 12% of the width -- gap 0.013, width 0.924
+[OK  ] LM-coverage_auc: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LM-coverage_auc: first/second means, seeds 5x5, maps 256, seeds_higher 0
+LM-coverage                 -1.118 [  -1.371,   -0.869] [  -1.371,   -0.869] [  -1.373,   -0.864]  contradicted
+[OK  ] LM-coverage: point estimate
+[OK  ] LM-coverage: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LM-coverage: fresh-seed bootstrap interval within 12% of the width -- gap 0.005, width 0.502
+[OK  ] LM-coverage: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LM-coverage: first/second means, seeds 5x5, maps 256, seeds_higher 0
+LM-poi_time                +25.276 [ +19.581,  +30.823] [ +19.581,  +30.823] [ +19.625,  +30.599]  contradicted
+[OK  ] LM-poi_time: point estimate
+[OK  ] LM-poi_time: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LM-poi_time: fresh-seed bootstrap interval within 12% of the width -- gap 0.224, width 11.242
+[OK  ] LM-poi_time: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LM-poi_time: first/second means, seeds 5x5, maps 256, seeds_higher 5
+LM-overlap                  +0.994 [  -0.460,   +2.406] [  -0.460,   +2.406] [  -0.435,   +2.408]  not shown
+[OK  ] LM-overlap: point estimate
+[OK  ] LM-overlap: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LM-overlap: fresh-seed bootstrap interval within 12% of the width -- gap 0.025, width 2.866
+[OK  ] LM-overlap: label 'not shown' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LM-overlap: first/second means, seeds 5x5, maps 256, seeds_higher 4
+LM-useful_send_fraction     +7.329 [  +3.216,  +11.131] [  +3.216,  +11.131] [  +3.141,  +11.137]  held
+[OK  ] LM-useful_send_fraction: point estimate
+[OK  ] LM-useful_send_fraction: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LM-useful_send_fraction: fresh-seed bootstrap interval within 12% of the width -- gap 0.075, width 7.915
+[OK  ] LM-useful_send_fraction: label 'held' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LM-useful_send_fraction: first/second means, seeds 5x5, maps 256, seeds_higher 5
+LR-complete                 -2.734 [  -4.688,   -0.781] [  -4.688,   -0.781] [  -4.688,   -0.781]  contradicted
+[OK  ] LR-complete: point estimate
+[OK  ] LR-complete: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LR-complete: fresh-seed bootstrap interval within 12% of the width -- gap 0.000, width 3.906
+[OK  ] LR-complete: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LR-complete: first/second means, seeds 5x1, maps 256, seeds_higher 0
+LB-complete                -94.922 [ -97.266,  -92.188] [ -97.266,  -92.188] [ -97.266,  -92.188]  -
+[OK  ] LB-complete: point estimate
+[OK  ] LB-complete: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LB-complete: fresh-seed bootstrap interval within 12% of the width -- gap 0.000, width 5.078
+[OK  ] LB-complete: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LB-complete: first/second means, seeds 5x1, maps 256, seeds_higher 0
+LS-complete                -94.922 [ -97.266,  -92.188] [ -97.266,  -92.188] [ -97.266,  -92.188]  -
+[OK  ] LS-complete: point estimate
+[OK  ] LS-complete: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LS-complete: fresh-seed bootstrap interval within 12% of the width -- gap 0.000, width 5.078
+[OK  ] LS-complete: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LS-complete: first/second means, seeds 5x1, maps 256, seeds_higher 0
+LR-steps                    +3.004 [  +0.809,   +5.817] [  +0.809,   +5.817] [  +0.781,   +5.762]  contradicted
+[OK  ] LR-steps: point estimate
+[OK  ] LR-steps: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LR-steps: fresh-seed bootstrap interval within 12% of the width -- gap 0.055, width 5.008
+[OK  ] LR-steps: label 'contradicted' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LR-steps: first/second means, seeds 5x1, maps 256, seeds_higher 5
+LB-steps                   +91.238 [ +78.820, +104.466] [ +78.820, +104.466] [ +78.745, +104.270]  -
+[OK  ] LB-steps: point estimate
+[OK  ] LB-steps: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LB-steps: fresh-seed bootstrap interval within 12% of the width -- gap 0.195, width 25.646
+[OK  ] LB-steps: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LB-steps: first/second means, seeds 5x1, maps 256, seeds_higher 5
+LS-steps                   +91.238 [ +78.925, +104.152] [ +78.925, +104.152] [ +78.804, +104.371]  -
+[OK  ] LS-steps: point estimate
+[OK  ] LS-steps: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LS-steps: fresh-seed bootstrap interval within 12% of the width -- gap 0.219, width 25.228
+[OK  ] LS-steps: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LS-steps: first/second means, seeds 5x1, maps 256, seeds_higher 5
+LR-coverage_auc            +17.143 [ +16.091,  +18.290] [ +16.091,  +18.290] [ +16.069,  +18.295]  held
+[OK  ] LR-coverage_auc: point estimate
+[OK  ] LR-coverage_auc: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LR-coverage_auc: fresh-seed bootstrap interval within 12% of the width -- gap 0.021, width 2.199
+[OK  ] LR-coverage_auc: label 'held' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LR-coverage_auc: first/second means, seeds 5x1, maps 256, seeds_higher 5
+LB-coverage_auc             -2.014 [  -2.586,   -1.408] [  -2.586,   -1.408] [  -2.590,   -1.413]  -
+[OK  ] LB-coverage_auc: point estimate
+[OK  ] LB-coverage_auc: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LB-coverage_auc: fresh-seed bootstrap interval within 12% of the width -- gap 0.006, width 1.178
+[OK  ] LB-coverage_auc: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LB-coverage_auc: first/second means, seeds 5x1, maps 256, seeds_higher 0
+LS-coverage_auc             +0.419 [  -0.003,   +0.871] [  -0.003,   +0.871] [  -0.018,   +0.873]  -
+[OK  ] LS-coverage_auc: point estimate
+[OK  ] LS-coverage_auc: replayed bootstrap reproduces result.json's interval exactly
+[OK  ] LS-coverage_auc: fresh-seed bootstrap interval within 12% of the width -- gap 0.015, width 0.875
+[OK  ] LS-coverage_auc: label 'None' follows from the interval and predicted sign (also under the fresh seed)
+[OK  ] LS-coverage_auc: first/second means, seeds 5x1, maps 256, seeds_higher 5
+
+largest |fresh-seed - stored| interval-end gap as a share of interval width: 2.0%
+[OK  ] predictions: 15 checked, 2 held, 9 contradicted, 4 not shown
+units: steps and poi_time are in ticks (scale 1); coverage_auc, coverage, complete, overlap and useful_send_fraction are fractions x 100, i.e. percentage points
+[OK  ] means[std64][L-full] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means[std64][L-shared] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means[std64][main:F-full] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means[std64][main:F-shared] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means[std64long][H-full] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means[std64long][H-shared] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means[std64long][hand:relay64] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means[std64long][hand:best64] recomputed from the CSVs (raw fractions; SD of seed means, ddof=0, x100) -- []
+[OK  ] means table rows are the expected controllers
+[OK  ] validation curve L-full: 25 points (every 1,048,576 steps) match validation.csv (mean, SD ddof=0)
+[OK  ] validation curve L-shared: 25 points (every 1,048,576 steps) match validation.csv (mean, SD ddof=0)
+[OK  ] validation curve H-full: 25 points (every 1,048,576 steps) match validation.csv (mean, SD ddof=0)
+[OK  ] validation curve H-shared: 25 points (every 1,048,576 steps) match validation.csv (mean, SD ddof=0)
+[OK  ] long horizon 1024 in result.json and protocol
+[OK  ] result.json records the current protocol.json and derived.json hashes
+
+PROBLEMS: 0

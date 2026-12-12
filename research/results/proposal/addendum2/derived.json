@@ -1,0 +1,44 @@
+{
+  "commit": "e42b5d9160dd3bab77926c84f6f6a86e8bfd83b0",
+  "commit_time": "2026-12-05T19:31:21-05:00",
+  "beacon": {
+    "service": "drand mainnet",
+    "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "round": 6702888,
+    "round_time_utc": "2026-12-06T00:41:00Z",
+    "randomness": "b2c3f8c2d85d246bf937d94a3de03f28c7ae786635b2c10a4bfd9e09493e635b"
+  },
+  "seeds": {
+    "L-full": [
+      4246439,
+      7175407,
+      7539191,
+      7747296,
+      8268551
+    ],
+    "L-shared": [
+      1473470,
+      4107219,
+      5138569,
+      7779812,
+      8413022
+    ],
+    "H-full": [
+      4177805,
+      4917756,
+      7140499,
+      7854256,
+      8435009
+    ],
+    "H-shared": [
+      1272342,
+      2121493,
+      3287254,
+      3648696,
+      8844267
+    ]
+  },
+  "bootstrap_seed": 294451905,
+  "draw_seed": 326595916,
+  "maps_from": "results/proposal/study/maps"
+}

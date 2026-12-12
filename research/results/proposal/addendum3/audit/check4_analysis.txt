@@ -1,0 +1,31 @@
+[OK  ] result.json has exactly the 13 pre-declared contrasts
+[OK  ] X2-coverage_auc: point estimate +3.0291 recomputed from episode files
+[OK  ] X2-coverage_auc: independent interval [+2.40, +3.67] vs study [+2.39, +3.66]; label held
+[OK  ] X2-coverage: point estimate +4.0546 recomputed from episode files
+[OK  ] X2-coverage: independent interval [+3.03, +5.10] vs study [+3.01, +5.09]; label held
+[OK  ] X2-poi_time: point estimate -16.0245 recomputed from episode files
+[OK  ] X2-poi_time: independent interval [-19.75, -12.33] vs study [-19.66, -12.36]; label held
+[OK  ] X2-overlap: point estimate +4.0662 recomputed from episode files
+[OK  ] X2-overlap: independent interval [+1.84, +6.52] vs study [+1.86, +6.48]; label contradicted
+[OK  ] X2-useful_send_fraction: point estimate +2.0646 recomputed from episode files
+[OK  ] X2-useful_send_fraction: independent interval [-1.82, +5.69] vs study [-1.83, +5.81]; label not shown
+[OK  ] X3-shared: point estimate +5.6030 recomputed from episode files
+[OK  ] X3-shared: independent interval [+4.87, +6.29] vs study [+4.89, +6.27]; label held
+[OK  ] X3-full: point estimate +0.5243 recomputed from episode files
+[OK  ] X3-full: independent interval [-0.10, +1.10] vs study [-0.09, +1.11]; label None
+[OK  ] X4-complete: point estimate +4.9219 recomputed from episode files
+[OK  ] X4-complete: independent interval [+0.94, +9.45] vs study [+0.86, +9.45]; label held
+[OK  ] X4-steps: point estimate -12.4195 recomputed from episode files
+[OK  ] X4-steps: independent interval [-26.19, +0.79] vs study [-26.45, +0.59]; label not shown
+[OK  ] X4-coverage_auc: point estimate +1.7348 recomputed from episode files
+[OK  ] X4-coverage_auc: independent interval [+1.32, +2.19] vs study [+1.31, +2.19]; label held
+[OK  ] X1: point estimate +5.0787 recomputed from episode files
+[OK  ] X1: independent interval [+4.16, +5.99] vs study [+4.16, +5.96]; label held
+[OK  ] X4i-complete: point estimate +8.5938 recomputed from episode files
+[OK  ] X4i-complete: independent interval [+3.75, +14.06] vs study [+3.83, +13.91]; label held
+[OK  ] X4i-steps: point estimate -42.9164 recomputed from episode files
+[OK  ] X4i-steps: independent interval [-58.75, -27.25] vs study [-58.64, -27.55]; label held
+largest interval-end gap, as a share of the interval width: 0.016
+[OK  ] every per-arm mean in result.json recomputed from the episode files -- []
+
+PROBLEMS: 0

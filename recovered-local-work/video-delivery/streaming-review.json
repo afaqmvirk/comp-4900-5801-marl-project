@@ -1,0 +1,5340 @@
+{
+  "url": "https://5801.afaq.mov/prelim-video",
+  "createdAt": "2026-10-21T04:13:02.660Z",
+  "baseline": false,
+  "scenarios": [
+    {
+      "name": "steady-2Mbps",
+      "network": {
+        "initialKbps": 2000,
+        "latencyMs": 80,
+        "cacheDisabled": true
+      },
+      "samples": [
+        {
+          "wallMs": 3506.2000000001863,
+          "phase": "steady-2Mbps",
+          "time": 0.258333,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 3.750333,
+          "buffered": [
+            [
+              0.083333,
+              4.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1937175.959450001,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 4009.2000000001863,
+          "phase": "steady-2Mbps",
+          "time": 0.760696,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 3.2479699999999996,
+          "buffered": [
+            [
+              0.083333,
+              4.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1937175.959450001,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 4524.800000000745,
+          "phase": "steady-2Mbps",
+          "time": 1.277618,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.731048,
+          "buffered": [
+            [
+              0.083333,
+              4.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1937175.959450001,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 5037.9000000003725,
+          "phase": "steady-2Mbps",
+          "time": 1.789351,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 6.229982,
+          "buffered": [
+            [
+              0.083333,
+              8.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1968589.410168311,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 5547.9000000003725,
+          "phase": "steady-2Mbps",
+          "time": 2.299756,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 5.719576999999999,
+          "buffered": [
+            [
+              0.083333,
+              8.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1968589.410168311,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 6061.9000000003725,
+          "phase": "steady-2Mbps",
+          "time": 2.81417,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.194496000000001,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1984251.3418312315,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 6569.200000000186,
+          "phase": "steady-2Mbps",
+          "time": 3.321759,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.686907,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1984251.3418312315,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 7078.600000000559,
+          "phase": "steady-2Mbps",
+          "time": 3.831152,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.177514,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1984251.3418312315,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 7579.5,
+          "phase": "steady-2Mbps",
+          "time": 4.331077,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.677589,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1984251.3418312315,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 8092.4000000003725,
+          "phase": "steady-2Mbps",
+          "time": 4.844102,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.1645639999999995,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1984251.3418312315,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 8604.800000000745,
+          "phase": "steady-2Mbps",
+          "time": 5.356106,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 6.65256,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1984251.3418312315,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 9113.900000000373,
+          "phase": "steady-2Mbps",
+          "time": 5.866897,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 6.141769,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1984251.3418312315,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 9625.200000000186,
+          "phase": "steady-2Mbps",
+          "time": 6.37799,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.641342999999999,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992456.9315811067,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 10139.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 6.891873,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.12746,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992456.9315811067,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 10651.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 7.404411,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.614922,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992456.9315811067,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 11154.5,
+          "phase": "steady-2Mbps",
+          "time": 7.906154,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.113178999999999,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992456.9315811067,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 11656.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 8.407666,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.611666999999999,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992456.9315811067,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 12166.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 8.918261,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.101072,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992456.9315811067,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 12679.100000000559,
+          "phase": "steady-2Mbps",
+          "time": 9.431001,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.577665000000001,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1991350.0021200895,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 13191,
+          "phase": "steady-2Mbps",
+          "time": 9.942154,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.066512000000001,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1991350.0021200895,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 13701.100000000559,
+          "phase": "steady-2Mbps",
+          "time": 10.452508,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.556158000000002,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1991350.0021200895,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 14202.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 10.954502,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.054164000000002,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1991350.0021200895,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 14712.900000000373,
+          "phase": "steady-2Mbps",
+          "time": 11.465382,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.543284000000002,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1991350.0021200895,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 15223,
+          "phase": "steady-2Mbps",
+          "time": 11.974885,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.033781000000001,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1991350.0021200895,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 15737.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 12.489392,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.519274000000001,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1991350.0021200895,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 16251.5,
+          "phase": "steady-2Mbps",
+          "time": 13.00339,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.015943,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992115.263633764,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 16765.60000000056,
+          "phase": "steady-2Mbps",
+          "time": 13.518075,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.501258,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992115.263633764,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 17267.10000000056,
+          "phase": "steady-2Mbps",
+          "time": 14.018453,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.00088,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992115.263633764,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 17780.5,
+          "phase": "steady-2Mbps",
+          "time": 14.532188,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.487145,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992115.263633764,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 18295.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 15.047406,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.971926999999999,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992115.263633764,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 18803.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 15.555559,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.463773999999999,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992115.263633764,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 19313.200000000186,
+          "phase": "steady-2Mbps",
+          "time": 16.065113,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.954219999999999,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1992115.263633764,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 19824.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 16.575708,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.432958000000003,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1990406.6080300729,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 20336.10000000056,
+          "phase": "steady-2Mbps",
+          "time": 17.087118,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.921548000000001,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1990406.6080300729,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 20843.60000000056,
+          "phase": "steady-2Mbps",
+          "time": 17.596618,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.412048000000002,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1990406.6080300729,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 21357.5,
+          "phase": "steady-2Mbps",
+          "time": 18.110094,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.898572000000001,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1990406.6080300729,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 21873.5,
+          "phase": "steady-2Mbps",
+          "time": 18.626258,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.382408000000002,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1990406.6080300729,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 22380.900000000373,
+          "phase": "steady-2Mbps",
+          "time": 19.133288,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.886045000000003,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1993700.8627723358,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 22893.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 19.644489,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.374844000000003,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1993700.8627723358,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 23404.400000000373,
+          "phase": "steady-2Mbps",
+          "time": 20.157192,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.862141000000005,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1993700.8627723358,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 23912.300000000745,
+          "phase": "steady-2Mbps",
+          "time": 20.665129,
+          "duration": 463.166667,
+          "width": 1280,
+          "height": 720,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.354204000000003,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 1,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1993700.8627723358,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 27220.60000000056,
+          "phase": "after-seek",
+          "time": 300.015129,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 4.004204000000016,
+          "buffered": [
+            [
+              296.083333,
+              304.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 2001905.4477106652,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 27726.200000000186,
+          "phase": "after-seek",
+          "time": 300.4797,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 3.5396330000000376,
+          "buffered": [
+            [
+              296.083333,
+              304.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 2001905.4477106652,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 28237.300000000745,
+          "phase": "after-seek",
+          "time": 300.990764,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.017901999999992,
+          "buffered": [
+            [
+              296.083333,
+              308.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 2001407.672021982,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 28751.200000000186,
+          "phase": "after-seek",
+          "time": 301.505596,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.513736999999992,
+          "buffered": [
+            [
+              296.083333,
+              312.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 2000724.5780973502,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 29266.800000000745,
+          "phase": "after-seek",
+          "time": 302.020636,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.998696999999993,
+          "buffered": [
+            [
+              296.083333,
+              312.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 2000724.5780973502,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 29776.900000000373,
+          "phase": "after-seek",
+          "time": 302.53076,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.48857300000003,
+          "buffered": [
+            [
+              296.083333,
+              312.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 2000724.5780973502,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 30292.5,
+          "phase": "after-seek",
+          "time": 303.04661,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.97272300000003,
+          "buffered": [
+            [
+              296.083333,
+              312.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 2000724.5780973502,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        }
+      ],
+      "seeks": [
+        {
+          "target": 145,
+          "elapsedMs": 1923,
+          "snapshot": {
+            "wallMs": 25836.60000000056,
+            "phase": "caption-seek",
+            "time": 145.015694,
+            "duration": 463.166667,
+            "width": 854,
+            "height": 480,
+            "readyState": 4,
+            "paused": false,
+            "seeking": false,
+            "controls": true,
+            "bufferAhead": 2.992972000000009,
+            "buffered": [
+              [
+                144.083333,
+                148.008666
+              ]
+            ],
+            "error": null,
+            "hls": {
+              "currentLevel": 0,
+              "nextAutoLevel": 0,
+              "autoLevelEnabled": true,
+              "bandwidthEstimate": 1995564.299757417,
+              "levels": [
+                {
+                  "index": 0,
+                  "bitrate": 1055695,
+                  "width": 854,
+                  "height": 480
+                },
+                {
+                  "index": 1,
+                  "bitrate": 2317081,
+                  "width": 1280,
+                  "height": 720
+                },
+                {
+                  "index": 2,
+                  "bitrate": 3969319,
+                  "width": 1920,
+                  "height": 1080
+                }
+              ]
+            }
+          }
+        },
+        {
+          "target": 300,
+          "elapsedMs": 1318,
+          "snapshot": {
+            "wallMs": 27219.400000000373,
+            "phase": "seek-300",
+            "time": 300.013939,
+            "duration": 463.166667,
+            "width": 854,
+            "height": 480,
+            "readyState": 4,
+            "paused": false,
+            "seeking": false,
+            "controls": true,
+            "bufferAhead": 4.005394000000024,
+            "buffered": [
+              [
+                296.083333,
+                304.019333
+              ]
+            ],
+            "error": null,
+            "hls": {
+              "currentLevel": 0,
+              "nextAutoLevel": 0,
+              "autoLevelEnabled": true,
+              "bandwidthEstimate": 2001905.4477106652,
+              "levels": [
+                {
+                  "index": 0,
+                  "bitrate": 1055695,
+                  "width": 854,
+                  "height": 480
+                },
+                {
+                  "index": 1,
+                  "bitrate": 2317081,
+                  "width": 1280,
+                  "height": 720
+                },
+                {
+                  "index": 2,
+                  "bitrate": 3969319,
+                  "width": 1920,
+                  "height": 1080
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "responses": [
+        {
+          "url": "https://5801.afaq.mov/prelim/player/stream-v1/master.m3u8",
+          "status": 200,
+          "contentRange": null
+        },
+        {
+          "url": "https://5801.afaq.mov/prelim/player/stream-v1/480.m3u8",
+          "status": 200,
+          "contentRange": null
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 0-267523/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 267524-548583/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 548584-821371/31345240"
+        },
+        {
+          "url": "https://5801.afaq.mov/prelim/player/stream-v1/720.m3u8",
+          "status": 200,
+          "contentRange": null
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "status": 206,
+          "contentRange": "bytes 1428424-2257503/65864672"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "status": 206,
+          "contentRange": "bytes 2257504-2939567/65864672"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "status": 206,
+          "contentRange": "bytes 2939568-3873175/65864672"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "status": 206,
+          "contentRange": "bytes 3873176-4731395/65864672"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "status": 206,
+          "contentRange": "bytes 4731396-5376047/65864672"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "status": 206,
+          "contentRange": "bytes 5376048-5994567/65864672"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 12861268-13307955/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 22576356-22717167/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 22717168-22856475/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 22856476-22999731/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 22999732-23181527/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "status": 206,
+          "contentRange": "bytes 48107320-48561339/65864672"
+        }
+      ],
+      "requestFailures": [
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-720-9b9b5b5fd60a.ts",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "javascriptErrors": [],
+      "failures": [],
+      "pageStatus": 200,
+      "metadataMs": 3357,
+      "initial": {
+        "wallMs": 3356.800000000745,
+        "phase": "loading",
+        "time": 0,
+        "duration": 463.166667,
+        "width": 854,
+        "height": 480,
+        "readyState": 1,
+        "paused": true,
+        "seeking": false,
+        "controls": true,
+        "bufferAhead": 0,
+        "buffered": [
+          [
+            0.083333,
+            4.008666
+          ]
+        ],
+        "error": null,
+        "hls": {
+          "currentLevel": 0,
+          "nextAutoLevel": 0,
+          "autoLevelEnabled": true,
+          "bandwidthEstimate": 1937175.959450001,
+          "levels": [
+            {
+              "index": 0,
+              "bitrate": 1055695,
+              "width": 854,
+              "height": 480
+            },
+            {
+              "index": 1,
+              "bitrate": 2317081,
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "index": 2,
+              "bitrate": 3969319,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        }
+      },
+      "startupMs": 145,
+      "playbackAdvanced": 20.407872,
+      "final": {
+        "wallMs": 30299.200000000186,
+        "phase": "after-seek",
+        "time": 303.051976,
+        "duration": 463.166667,
+        "width": 854,
+        "height": 480,
+        "readyState": 4,
+        "paused": true,
+        "seeking": false,
+        "controls": true,
+        "bufferAhead": 8.967356999999993,
+        "buffered": [
+          [
+            296.083333,
+            312.019333
+          ]
+        ],
+        "error": null,
+        "hls": {
+          "currentLevel": 0,
+          "nextAutoLevel": 1,
+          "autoLevelEnabled": true,
+          "bandwidthEstimate": 2000724.5780973502,
+          "levels": [
+            {
+              "index": 0,
+              "bitrate": 1055695,
+              "width": 854,
+              "height": 480
+            },
+            {
+              "index": 1,
+              "bitrate": 2317081,
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "index": 2,
+              "bitrate": 3969319,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        }
+      },
+      "audit": {
+        "events": [
+          {
+            "type": "loadedmetadata",
+            "wallMs": 3349.7000000001863,
+            "phase": "loading",
+            "time": 0,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "play",
+            "wallMs": 3373.9000000003725,
+            "phase": "startup",
+            "time": 0,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "waiting",
+            "wallMs": 3374,
+            "phase": "startup",
+            "time": 0,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "seeking",
+            "wallMs": 3375.2000000001863,
+            "phase": "startup",
+            "time": 0.183333,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "seeked",
+            "wallMs": 3390.7000000001863,
+            "phase": "startup",
+            "time": 0.183775,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 3390.7000000001863,
+            "phase": "startup",
+            "time": 0.183823,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 3390.800000000745,
+            "phase": "startup",
+            "time": 0.183869,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "seeking",
+            "wallMs": 23917.60000000056,
+            "phase": "caption-seek",
+            "time": 145,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "waiting",
+            "wallMs": 23919.200000000186,
+            "phase": "caption-seek",
+            "time": 145,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "seeked",
+            "wallMs": 25821,
+            "phase": "caption-seek",
+            "time": 145.000165,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 25821.400000000373,
+            "phase": "caption-seek",
+            "time": 145.000527,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 25821.400000000373,
+            "phase": "caption-seek",
+            "time": 145.000537,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "seeking",
+            "wallMs": 25904.300000000745,
+            "phase": "seek-300",
+            "time": 300,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "waiting",
+            "wallMs": 25904.5,
+            "phase": "seek-300",
+            "time": 300,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "seeked",
+            "wallMs": 27205.60000000056,
+            "phase": "seek-300",
+            "time": 300.000133,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 27205.700000000186,
+            "phase": "seek-300",
+            "time": 300.000226,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 27205.700000000186,
+            "phase": "seek-300",
+            "time": 300.000235,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "pause",
+            "wallMs": 30298.10000000056,
+            "phase": "after-seek",
+            "time": 303.051976,
+            "readyState": 4,
+            "error": null
+          }
+        ],
+        "hlsErrors": [
+          {
+            "wallMs": 3375,
+            "fatal": false,
+            "type": "mediaError",
+            "details": "bufferSeekOverHole",
+            "message": "fragment loaded with buffer holes, seeking from 0 to 0.18333300000000002"
+          },
+          {
+            "wallMs": 23919.200000000186,
+            "fatal": false,
+            "type": "networkError",
+            "details": "aborted",
+            "message": "Aborted"
+          },
+          {
+            "wallMs": 25904.5,
+            "fatal": false,
+            "type": "networkError",
+            "details": "aborted",
+            "message": "Aborted"
+          }
+        ],
+        "levelChanges": [
+          {
+            "wallMs": 3390.5,
+            "level": 0
+          },
+          {
+            "wallMs": 15290,
+            "level": 1
+          },
+          {
+            "wallMs": 25821.400000000373,
+            "level": 0
+          }
+        ],
+        "phase": "after-seek",
+        "startedAt": 191.90000000037253,
+        "finishedAt": 30300.200000000186
+      },
+      "waiting": {
+        "count": 0,
+        "totalMs": 0,
+        "longestMs": 0,
+        "intervals": []
+      }
+    },
+    {
+      "name": "adaptive-drop",
+      "network": {
+        "initialKbps": 8000,
+        "latencyMs": 80,
+        "cacheDisabled": true
+      },
+      "samples": [
+        {
+          "wallMs": 1697.7000000001863,
+          "phase": "high-bandwidth",
+          "time": 0.26208,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 3.7465859999999997,
+          "buffered": [
+            [
+              0.083333,
+              4.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7402947.077145478,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 2202.5999999996275,
+          "phase": "high-bandwidth",
+          "time": 0.767181,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 3.241485,
+          "buffered": [
+            [
+              0.083333,
+              4.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7402947.077145478,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 2712.5,
+          "phase": "high-bandwidth",
+          "time": 1.277172,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 2.7314939999999996,
+          "buffered": [
+            [
+              0.083333,
+              4.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 1,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7402947.077145478,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 3223.5999999996275,
+          "phase": "high-bandwidth",
+          "time": 1.787117,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 6.232215999999999,
+          "buffered": [
+            [
+              0.083333,
+              8.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7641157.4710293375,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 3736.5999999996275,
+          "phase": "high-bandwidth",
+          "time": 2.300678,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 5.718655,
+          "buffered": [
+            [
+              0.083333,
+              8.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7641157.4710293375,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 4246.4000000003725,
+          "phase": "high-bandwidth",
+          "time": 2.810767,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 5.208565999999999,
+          "buffered": [
+            [
+              0.083333,
+              8.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7641157.4710293375,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 4760.0999999996275,
+          "phase": "high-bandwidth",
+          "time": 3.324253,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 4.695079999999999,
+          "buffered": [
+            [
+              0.083333,
+              8.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7641157.4710293375,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 5270.700000000186,
+          "phase": "high-bandwidth",
+          "time": 3.834543,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 8.174123,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 5845326.946512972,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 5773.4000000003725,
+          "phase": "high-bandwidth",
+          "time": 4.338496,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.67017,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 5845326.946512972,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 6285.799999999814,
+          "phase": "high-bandwidth",
+          "time": 4.850195,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 7.158471,
+          "buffered": [
+            [
+              0.083333,
+              12.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 5845326.946512972,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 6787.200000000186,
+          "phase": "high-bandwidth",
+          "time": 5.350825,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.668508,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 6695881.6252205195,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 7301,
+          "phase": "high-bandwidth",
+          "time": 5.866151,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.153182,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 6695881.6252205195,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 7817.299999999814,
+          "phase": "high-bandwidth",
+          "time": 6.382371,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.636962,
+          "buffered": [
+            [
+              0.083333,
+              16.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 6695881.6252205195,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 8330.099999999627,
+          "phase": "high-bandwidth",
+          "time": 6.894844,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 13.113822000000003,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7075748.245192956,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 8840.200000000186,
+          "phase": "high-bandwidth",
+          "time": 7.404015,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.604651,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7075748.245192956,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 9343.200000000186,
+          "phase": "high-bandwidth",
+          "time": 7.907199,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.101467000000001,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7075748.245192956,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 9857.099999999627,
+          "phase": "high-bandwidth",
+          "time": 8.420751,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.587915000000002,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7075748.245192956,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 9858.799999999814,
+          "phase": "bandwidth-drop",
+          "time": 8.422523,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.586143000000002,
+          "buffered": [
+            [
+              0.083333,
+              20.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7075748.245192956,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 10368.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 8.932117,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 15.087216,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7378860.553666117,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 10877.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 9.440771,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 14.578562,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7378860.553666117,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 11391.400000000373,
+          "phase": "bandwidth-drop",
+          "time": 9.955174,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 14.064159,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 2,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 7378860.553666117,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 11906.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 10.470823,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 13.54851,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 12415.400000000373,
+          "phase": "bandwidth-drop",
+          "time": 10.978745,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 13.040588,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 12928.700000000186,
+          "phase": "bandwidth-drop",
+          "time": 11.493611,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.525722,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 13441.099999999627,
+          "phase": "bandwidth-drop",
+          "time": 12.005583,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.01375,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 13952.5,
+          "phase": "bandwidth-drop",
+          "time": 12.516402,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.502931,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 14462.299999999814,
+          "phase": "bandwidth-drop",
+          "time": 13.026845,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.992488,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 14970.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 13.534054,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 10.485279,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 15475.299999999814,
+          "phase": "bandwidth-drop",
+          "time": 14.040141,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 9.979192,
+          "buffered": [
+            [
+              0.083333,
+              24.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 1055695,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 15984.400000000373,
+          "phase": "bandwidth-drop",
+          "time": 14.54798,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 13.460686,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803420.4469903082,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 16494.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 15.057733,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.950933000000001,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803420.4469903082,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 17007.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 15.571657,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.437009000000002,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803420.4469903082,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 17523.599999999627,
+          "phase": "bandwidth-drop",
+          "time": 16.088399,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.920267000000003,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803420.4469903082,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 18036,
+          "phase": "bandwidth-drop",
+          "time": 16.599742,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 11.408924000000003,
+          "buffered": [
+            [
+              0.083333,
+              28.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803420.4469903082,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 18549.799999999814,
+          "phase": "bandwidth-drop",
+          "time": 17.114419,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 14.904914000000002,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 805595.1724543852,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 19062.5,
+          "phase": "bandwidth-drop",
+          "time": 17.626305,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 14.393028000000005,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 805595.1724543852,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 19574.299999999814,
+          "phase": "bandwidth-drop",
+          "time": 18.138868,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 13.880465000000004,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 805595.1724543852,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 20088.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 18.652586,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 13.366747000000004,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 805595.1724543852,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 20597.900000000373,
+          "phase": "bandwidth-drop",
+          "time": 19.16267,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.856663000000005,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 805595.1724543852,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 21107,
+          "phase": "bandwidth-drop",
+          "time": 19.671229,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 12.348104000000003,
+          "buffered": [
+            [
+              0.083333,
+              32.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 805595.1724543852,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 21620,
+          "phase": "bandwidth-drop",
+          "time": 20.183737,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 15.824928999999997,
+          "buffered": [
+            [
+              0.083333,
+              36.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 802475.5861749559,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 22137.099999999627,
+          "phase": "bandwidth-drop",
+          "time": 20.700683,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 15.307982999999997,
+          "buffered": [
+            [
+              0.083333,
+              36.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 802475.5861749559,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 22652.299999999814,
+          "phase": "bandwidth-drop",
+          "time": 21.217116,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 14.791549999999997,
+          "buffered": [
+            [
+              0.083333,
+              36.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 802475.5861749559,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 23167.200000000186,
+          "phase": "bandwidth-drop",
+          "time": 21.732104,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 14.276561999999998,
+          "buffered": [
+            [
+              0.083333,
+              36.008666
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 802475.5861749559,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 23677.599999999627,
+          "phase": "bandwidth-drop",
+          "time": 22.241774,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 17.777559000000004,
+          "buffered": [
+            [
+              0.083333,
+              40.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803804.5657717277,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 24185.5,
+          "phase": "bandwidth-drop",
+          "time": 22.749361,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 17.269972000000003,
+          "buffered": [
+            [
+              0.083333,
+              40.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803804.5657717277,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 24691.5,
+          "phase": "bandwidth-drop",
+          "time": 23.256561,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 16.762772000000002,
+          "buffered": [
+            [
+              0.083333,
+              40.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803804.5657717277,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 25205,
+          "phase": "bandwidth-drop",
+          "time": 23.7701,
+          "duration": 463.166667,
+          "width": 1920,
+          "height": 1080,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 16.249233000000004,
+          "buffered": [
+            [
+              0.083333,
+              40.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 2,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803804.5657717277,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        },
+        {
+          "wallMs": 25717.599999999627,
+          "phase": "bandwidth-drop",
+          "time": 24.281733,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 15.737600000000004,
+          "buffered": [
+            [
+              0.083333,
+              40.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803804.5657717277,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        }
+      ],
+      "seeks": [],
+      "responses": [
+        {
+          "url": "https://5801.afaq.mov/prelim/player/stream-v1/master.m3u8",
+          "status": 200,
+          "contentRange": null
+        },
+        {
+          "url": "https://5801.afaq.mov/prelim/player/stream-v1/480.m3u8",
+          "status": 200,
+          "contentRange": null
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 0-267523/31345240"
+        },
+        {
+          "url": "https://5801.afaq.mov/prelim/player/stream-v1/1080.m3u8",
+          "status": 200,
+          "contentRange": null
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-1080-11710027c773.ts",
+          "status": 206,
+          "contentRange": "bytes 1039452-2123083/150094500"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-1080-11710027c773.ts",
+          "status": 206,
+          "contentRange": "bytes 2123084-3168175/150094500"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-1080-11710027c773.ts",
+          "status": 206,
+          "contentRange": "bytes 3168176-4692667/150094500"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-1080-11710027c773.ts",
+          "status": 206,
+          "contentRange": "bytes 4692668-6224303/150094500"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-1080-11710027c773.ts",
+          "status": 206,
+          "contentRange": "bytes 6224304-7757443/150094500"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-1080-11710027c773.ts",
+          "status": 206,
+          "contentRange": "bytes 7757444-9389471/150094500"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 2065556-2458287/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 2458288-2709831/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 2709832-2960811/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 2960812-3193555/31345240"
+        },
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-480-79d712640e9a.ts",
+          "status": 206,
+          "contentRange": "bytes 3193556-3419531/31345240"
+        }
+      ],
+      "requestFailures": [
+        {
+          "url": "https://4sxl9efygqhjgnhy.public.blob.vercel-storage.com/prelim-video/stream-v1/lunar-1080-11710027c773.ts",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "javascriptErrors": [],
+      "failures": [],
+      "pageStatus": 200,
+      "metadataMs": 1380,
+      "initial": {
+        "wallMs": 1380.4000000003725,
+        "phase": "loading",
+        "time": 0,
+        "duration": 463.166667,
+        "width": 854,
+        "height": 480,
+        "readyState": 1,
+        "paused": true,
+        "seeking": false,
+        "controls": true,
+        "bufferAhead": 0,
+        "buffered": [
+          [
+            0.083333,
+            4.008666
+          ]
+        ],
+        "error": null,
+        "hls": {
+          "currentLevel": 0,
+          "nextAutoLevel": 2,
+          "autoLevelEnabled": true,
+          "bandwidthEstimate": 7402947.077145478,
+          "levels": [
+            {
+              "index": 0,
+              "bitrate": 1055695,
+              "width": 854,
+              "height": 480
+            },
+            {
+              "index": 1,
+              "bitrate": 2317081,
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "index": 2,
+              "bitrate": 3969319,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        }
+      },
+      "startupMs": 314,
+      "beforeDrop": {
+        "wallMs": 9857.099999999627,
+        "phase": "high-bandwidth",
+        "time": 8.420751,
+        "duration": 463.166667,
+        "width": 1920,
+        "height": 1080,
+        "readyState": 4,
+        "paused": false,
+        "seeking": false,
+        "controls": true,
+        "bufferAhead": 11.587915000000002,
+        "buffered": [
+          [
+            0.083333,
+            20.008666
+          ]
+        ],
+        "error": null,
+        "hls": {
+          "currentLevel": 2,
+          "nextAutoLevel": 2,
+          "autoLevelEnabled": true,
+          "bandwidthEstimate": 7075748.245192956,
+          "levels": [
+            {
+              "index": 0,
+              "bitrate": 1055695,
+              "width": 854,
+              "height": 480
+            },
+            {
+              "index": 1,
+              "bitrate": 2317081,
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "index": 2,
+              "bitrate": 3969319,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        }
+      },
+      "drop": {
+        "kbps": 800,
+        "wallMs": 15860,
+        "playbackAdvanced": 15.860982,
+        "final": {
+          "wallMs": 25717.599999999627,
+          "phase": "bandwidth-drop",
+          "time": 24.281733,
+          "duration": 463.166667,
+          "width": 854,
+          "height": 480,
+          "readyState": 4,
+          "paused": false,
+          "seeking": false,
+          "controls": true,
+          "bufferAhead": 15.737600000000004,
+          "buffered": [
+            [
+              0.083333,
+              40.019333
+            ]
+          ],
+          "error": null,
+          "hls": {
+            "currentLevel": 0,
+            "nextAutoLevel": 0,
+            "autoLevelEnabled": true,
+            "bandwidthEstimate": 803804.5657717277,
+            "levels": [
+              {
+                "index": 0,
+                "bitrate": 1055695,
+                "width": 854,
+                "height": 480
+              },
+              {
+                "index": 1,
+                "bitrate": 2317081,
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "index": 2,
+                "bitrate": 3969319,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        }
+      },
+      "final": {
+        "wallMs": 25722.400000000373,
+        "phase": "bandwidth-drop",
+        "time": 24.285298,
+        "duration": 463.166667,
+        "width": 854,
+        "height": 480,
+        "readyState": 4,
+        "paused": true,
+        "seeking": false,
+        "controls": true,
+        "bufferAhead": 15.734035000000002,
+        "buffered": [
+          [
+            0.083333,
+            40.019333
+          ]
+        ],
+        "error": null,
+        "hls": {
+          "currentLevel": 0,
+          "nextAutoLevel": 0,
+          "autoLevelEnabled": true,
+          "bandwidthEstimate": 803804.5657717277,
+          "levels": [
+            {
+              "index": 0,
+              "bitrate": 1055695,
+              "width": 854,
+              "height": 480
+            },
+            {
+              "index": 1,
+              "bitrate": 2317081,
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "index": 2,
+              "bitrate": 3969319,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        }
+      },
+      "audit": {
+        "events": [
+          {
+            "type": "loadedmetadata",
+            "wallMs": 1375.2000000001863,
+            "phase": "loading",
+            "time": 0,
+            "readyState": 1,
+            "error": null
+          },
+          {
+            "type": "canplay",
+            "wallMs": 1389.4000000003725,
+            "phase": "startup",
+            "time": 0,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "play",
+            "wallMs": 1394.9000000003725,
+            "phase": "startup",
+            "time": 0.000114,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "playing",
+            "wallMs": 1395.0999999996275,
+            "phase": "startup",
+            "time": 0.000268,
+            "readyState": 4,
+            "error": null
+          },
+          {
+            "type": "pause",
+            "wallMs": 25721.400000000373,
+            "phase": "bandwidth-drop",
+            "time": 24.285298,
+            "readyState": 4,
+            "error": null
+          }
+        ],
+        "hlsErrors": [
+          {
+            "wallMs": 11871.200000000186,
+            "fatal": false,
+            "type": "networkError",
+            "details": "aborted",
+            "message": "Aborted"
+          }
+        ],
+        "levelChanges": [
+          {
+            "wallMs": 1395.2999999998137,
+            "level": 0
+          },
+          {
+            "wallMs": 5481.799999999814,
+            "level": 2
+          },
+          {
+            "wallMs": 25481.299999999814,
+            "level": 0
+          }
+        ],
+        "phase": "bandwidth-drop",
+        "startedAt": 188.90000000037253,
+        "finishedAt": 25723.099999999627
+      },
+      "waiting": {
+        "count": 0,
+        "totalMs": 0,
+        "longestMs": 0,
+        "intervals": []
+      }
+    }
+  ],
+  "failures": []
+}

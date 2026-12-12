@@ -1,0 +1,8 @@
+ippo seed=22 steps=131072 validation_auc=0.8092 best=0.8092 seconds=4.9
+ippo seed=22 steps=262144 validation_auc=0.8114 best=0.8114 seconds=9.8
+ippo seed=22 steps=393216 validation_auc=0.8358 best=0.8358 seconds=14.8
+ippo seed=22 steps=524288 validation_auc=0.8460 best=0.8460 seconds=19.7
+ippo seed=22 steps=655360 validation_auc=0.8414 best=0.8460 seconds=24.8
+ippo seed=22 steps=786432 validation_auc=0.8509 best=0.8509 seconds=29.7
+ippo seed=22 steps=917504 validation_auc=0.8479 best=0.8509 seconds=34.5
+ippo seed=22 steps=1048576 validation_auc=0.8510 best=0.8510 seconds=39.6

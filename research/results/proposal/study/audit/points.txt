@@ -1,0 +1,17 @@
+contrasts in protocol: 73 in result.json: 73
+contrast point estimates: max |mine - result.json| over difference/first_mean/second_mean = 0.00e+00
+maps used per contrast: [('G', 128), ('L', 128), ('M1', 256), ('M2', 256), ('M3', 256), ('M4', 256), ('M5', 256), ('M6', 256), ('M7', 256), ('M8', 256), ('M9', 256), ('S1', 256), ('S2', 256), ('S4', 256), ('S5', 256), ('S6', 256), ('S7', 256), ('S8', 256), ('S9', 256)]
+factorial: 12 effects, max |mine - result.json| = 0.00e+00
+means: max scaled |mine - result.json| = 0.00e+00
+validation curves: max |mine - result.json| = 0.000
+labels from result.json intervals: {'held': 19, 'contradicted': 16, 'not shown': 14} total 49
+predicted contrasts with an interval end closest to 0: [(0.0022322829956506166, 'M1-overlap', 0.0022322829956506166, 2.9392911325009883), (0.026602310071580905, 'S1-coverage_auc', -0.6543335822361923, 0.026602310071580905), (0.08899539552259639, 'S4-coverage_auc', -0.08899539552259639, 0.509409431449758), (0.14228515624997584, 'S6-steps', -2.453925781249988, 0.14228515624997584), (0.2942938713496768, 'G-dense64-shared', -1.6262848187624073, -0.2942938713496768)]
+markdown header counts: (49, 19, 16, 14)
+markdown contrast rows parsed: 73; missing: []
+markdown factorial rows parsed: 12
+markdown means rows parsed: 71
+markdown curve rows parsed: 14
+result.json protocol_sha256 matches: True derived_sha256 matches: True
+M1-overlap exact: 1.4814493316653687 0.0022322829956506166 2.9392911325009883
+
+TOTAL MISMATCHES: 0

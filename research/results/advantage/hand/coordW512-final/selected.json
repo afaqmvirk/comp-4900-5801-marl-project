@@ -1,0 +1,460 @@
+{
+  "search": "results\\advantage\\hand\\coordW512",
+  "search_selected_sha256": "d5d3cbbc05cf712297ff809e83fd0c8f2ed27f60d29b6af9538470c5509f19d8",
+  "extra_pool": "data/train64.npz",
+  "extra_maps": 768,
+  "extra_start": 256,
+  "search_pool": "data/train64.npz",
+  "search_full_maps": 256,
+  "horizon": 512,
+  "draw_seed": 61513,
+  "metric": "coverage_auc",
+  "rescored": [
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4994707644828454,
+        "radius": 28.98676004361979,
+        "extra": 0.6641710482605006,
+        "q_send": 61,
+        "q_peer": 6,
+        "q_home": 2033,
+        "sweep_k": 6,
+        "commit": 2,
+        "send_gap": 10,
+        "id": "coord-10734"
+      },
+      "validation": 0.5245550023605685,
+      "extra": 0.5160110234718287,
+      "pooled": 0.5181470181940137
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.48158425139547606,
+        "radius": 28.671777323425413,
+        "extra": 0.6648472897622714,
+        "q_send": 63,
+        "q_peer": 6,
+        "q_home": 2078,
+        "sweep_k": 6,
+        "commit": 2,
+        "send_gap": 10,
+        "id": "coord-09995"
+      },
+      "validation": 0.5237323264043477,
+      "extra": 0.5161115452343451,
+      "pooled": 0.5180167405268458
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.48329507230166874,
+        "radius": 29.702757061115694,
+        "extra": 0.5646419887270248,
+        "q_send": 65,
+        "q_peer": 7,
+        "q_home": 2018,
+        "sweep_k": 6,
+        "commit": 3,
+        "send_gap": 10,
+        "id": "coord-10726"
+      },
+      "validation": 0.5250792925471373,
+      "extra": 0.5145980098640092,
+      "pooled": 0.5172183305347913
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4330780699193816,
+        "radius": 29.885546150941707,
+        "extra": 0.48985331744266325,
+        "q_send": 59,
+        "q_peer": 7,
+        "q_home": 2087,
+        "sweep_k": 6,
+        "commit": 3,
+        "send_gap": 10,
+        "id": "coord-10718"
+      },
+      "validation": 0.5250934502476583,
+      "extra": 0.5144947147854472,
+      "pooled": 0.5171443986509999
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4325134399918421,
+        "radius": 30.107969669539486,
+        "extra": 0.6032912836076834,
+        "q_send": 64,
+        "q_peer": 7,
+        "q_home": 2143,
+        "sweep_k": 6,
+        "commit": 3,
+        "send_gap": 10,
+        "id": "coord-10769"
+      },
+      "validation": 0.5239859955513356,
+      "extra": 0.5147412375375712,
+      "pooled": 0.5170524270410123
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4645121051062259,
+        "radius": 28.759557276454256,
+        "extra": 0.6487573877874516,
+        "q_send": 66,
+        "q_peer": 6,
+        "q_home": 2011,
+        "sweep_k": 6,
+        "commit": 2,
+        "send_gap": 9,
+        "id": "coord-10732"
+      },
+      "validation": 0.5229720118216995,
+      "extra": 0.5147019556954792,
+      "pooled": 0.5167694697270342
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4128256433207575,
+        "radius": 30.101997741833138,
+        "extra": 0.6282983975121869,
+        "q_send": 63,
+        "q_peer": 6,
+        "q_home": 2116,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 10,
+        "id": "coord-10388"
+      },
+      "validation": 0.5230707095203265,
+      "extra": 0.5144946162785814,
+      "pooled": 0.5166386395890177
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.47275715030237897,
+        "radius": 30.090209930662567,
+        "extra": 0.5881724344226137,
+        "q_send": 65,
+        "q_peer": 7,
+        "q_home": 2143,
+        "sweep_k": 6,
+        "commit": 3,
+        "send_gap": 10,
+        "id": "coord-10766"
+      },
+      "validation": 0.524206852938859,
+      "extra": 0.5140164684140465,
+      "pooled": 0.5165640645452496
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.48305830968060776,
+        "radius": 29.858436763916842,
+        "extra": 0.5260216223055824,
+        "q_send": 62,
+        "q_peer": 7,
+        "q_home": 1987,
+        "sweep_k": 6,
+        "commit": 3,
+        "send_gap": 10,
+        "id": "coord-09714"
+      },
+      "validation": 0.5241748376713686,
+      "extra": 0.5137364236989471,
+      "pooled": 0.5163460271920525
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4360809039657155,
+        "radius": 30.320842038670516,
+        "extra": 0.4635730012587244,
+        "q_send": 46,
+        "q_peer": 5,
+        "q_home": 1701,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 10,
+        "id": "coord-10781"
+      },
+      "validation": 0.5246491030031316,
+      "extra": 0.5135379221372978,
+      "pooled": 0.5163157173537563
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4150906231061297,
+        "radius": 30.071999576392304,
+        "extra": 0.6026547086036967,
+        "q_send": 63,
+        "q_peer": 6,
+        "q_home": 2100,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 10,
+        "id": "coord-10746"
+      },
+      "validation": 0.5232515133259672,
+      "extra": 0.513891505083696,
+      "pooled": 0.5162315071442638
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4679583032296311,
+        "radius": 29.99435485531045,
+        "extra": 0.5565390564758484,
+        "q_send": 61,
+        "q_peer": 7,
+        "q_home": 2111,
+        "sweep_k": 6,
+        "commit": 3,
+        "send_gap": 10,
+        "id": "coord-10335"
+      },
+      "validation": 0.5257879724380518,
+      "extra": 0.5126451087096995,
+      "pooled": 0.5159308246417875
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4130644606976944,
+        "radius": 29.95935400884008,
+        "extra": 0.5466519957646648,
+        "q_send": 57,
+        "q_peer": 7,
+        "q_home": 2045,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 13,
+        "id": "coord-11026"
+      },
+      "validation": 0.5231612747096017,
+      "extra": 0.5133602297104062,
+      "pooled": 0.515810490960205
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4526624049818891,
+        "radius": 34.3367131981656,
+        "extra": 0.41100087091602355,
+        "q_send": 64,
+        "q_peer": 6,
+        "q_home": 1985,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 11,
+        "id": "coord-11087"
+      },
+      "validation": 0.522810771890424,
+      "extra": 0.5133593767914794,
+      "pooled": 0.5157222255662155
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4451104392434499,
+        "radius": 32.91920703797946,
+        "extra": 0.43541716882686243,
+        "q_send": 43,
+        "q_peer": 4,
+        "q_home": 1791,
+        "sweep_k": 7,
+        "commit": 2,
+        "send_gap": 10,
+        "id": "coord-10907"
+      },
+      "validation": 0.5230714471633175,
+      "extra": 0.5132417339530366,
+      "pooled": 0.5156991622556069
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.34480176193225337,
+        "radius": 37.01857546597821,
+        "extra": 1.6547663976112044,
+        "q_send": 35,
+        "q_peer": 5,
+        "q_home": 1920,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 8,
+        "id": "coord-10757"
+      },
+      "validation": 0.524402575617539,
+      "extra": 0.512176347240299,
+      "pooled": 0.5152329043346091
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.46396928676530763,
+        "radius": 32.43706967366196,
+        "extra": 1.696440428365231,
+        "q_send": 42,
+        "q_peer": 6,
+        "q_home": 1602,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 7,
+        "id": "coord-10688"
+      },
+      "validation": 0.5233508718048574,
+      "extra": 0.5122192671401137,
+      "pooled": 0.5150021683062996
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4920789104739612,
+        "radius": 32.62429114819719,
+        "extra": 1.713202571471486,
+        "q_send": 44,
+        "q_peer": 6,
+        "q_home": 1625,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 7,
+        "id": "coord-11081"
+      },
+      "validation": 0.5227731306272805,
+      "extra": 0.51203551478438,
+      "pooled": 0.5147199187451051
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.40964022623996293,
+        "radius": 31.202640244779687,
+        "extra": 0.468965830459734,
+        "q_send": 46,
+        "q_peer": 5,
+        "q_home": 1739,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 10,
+        "id": "coord-10779"
+      },
+      "validation": 0.5230739268946003,
+      "extra": 0.5117747886456202,
+      "pooled": 0.5145995732078652
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4580967527927495,
+        "radius": 32.21097074744205,
+        "extra": 1.7165590227823886,
+        "q_send": 42,
+        "q_peer": 6,
+        "q_home": 1533,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 7,
+        "id": "coord-10735"
+      },
+      "validation": 0.5238394101888135,
+      "extra": 0.5113828871769523,
+      "pooled": 0.5144970179299176
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4709685443442554,
+        "radius": 32.77850681910411,
+        "extra": 1.768854248089391,
+        "q_send": 44,
+        "q_peer": 6,
+        "q_home": 1603,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 7,
+        "id": "coord-11080"
+      },
+      "validation": 0.5229464596662221,
+      "extra": 0.5113758581850766,
+      "pooled": 0.514268508555363
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.46715751105960684,
+        "radius": 35.95248175333162,
+        "extra": 1.509420993847922,
+        "q_send": 32,
+        "q_peer": 5,
+        "q_home": 1864,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 9,
+        "id": "coord-10683"
+      },
+      "validation": 0.5230399013938258,
+      "extra": 0.5105407960609515,
+      "pooled": 0.5136655723941701
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.4639200880531347,
+        "radius": 36.009408027537866,
+        "extra": 1.5194007616092298,
+        "q_send": 32,
+        "q_peer": 5,
+        "q_home": 1867,
+        "sweep_k": 6,
+        "commit": 1,
+        "send_gap": 9,
+        "id": "coord-10751"
+      },
+      "validation": 0.5247736538578155,
+      "extra": 0.5096924129790877,
+      "pooled": 0.5134627231987697
+    },
+    {
+      "spec": {
+        "family": "coord",
+        "beta": 0.36919204362324465,
+        "radius": 34.31881000075227,
+        "extra": 1.4186927949555077,
+        "q_send": 46,
+        "q_peer": 6,
+        "q_home": 2294,
+        "sweep_k": 6,
+        "commit": 2,
+        "send_gap": 7,
+        "id": "coord-10855"
+      },
+      "validation": 0.5231409109797058,
+      "extra": 0.5095608599160842,
+      "pooled": 0.5129558726819896
+    }
+  ],
+  "winner": {
+    "family": "coord",
+    "beta": 0.4994707644828454,
+    "radius": 28.98676004361979,
+    "extra": 0.6641710482605006,
+    "q_send": 61,
+    "q_peer": 6,
+    "q_home": 2033,
+    "sweep_k": 6,
+    "commit": 2,
+    "send_gap": 10,
+    "id": "coord-10734"
+  },
+  "evaluations_in_search": 12380
+}

@@ -1,0 +1,472 @@
+{
+ "schema": "lunar-film-trace/1",
+ "study": {
+  "path": "research/results/proposal/study",
+  "commit": "cc05234128c986edb85a9fdff44a65d340fe3618",
+  "draw_seed": 326595916,
+  "horizon": 512,
+  "protocol_sha256": "8fff8dcdd4cbfacd063f6c83de6791ab1385ba1d4eb6c061eb786de011dcfbc1"
+ },
+ "reproduction": "Each episode is the frozen test run itself, re-run as lunar.proposal_study ran it: same environment class and env_args, horizon 512, derived draw_seed via lunar.evaluate.uniforms_for, the whole 64-map chunk holding the map, the test's device (cpu; cuda for F-cnn); only that lane is recorded. test_row_match means all 13 recorded final metrics equal the study's episodes CSV row exactly.",
+ "selection": {
+  "map_rule": "Among the setting's test maps (256 std64, 256 std32), the map index m minimizing the sum over controllers c of ((x[c,m] - mean_c) / sd_c)^2, where x[c,m] is controller c's frozen test coverage_auc on map m (averaged over its 5 seeds for a learned arm) and mean_c, sd_c are the mean and population standard deviation over the maps. Controllers: std64 {hand:relay64, hand:best64, F-full, F-shared, F-cnn}; std32 {hand:relay32, S-full, S-shared}. Ties go to the lowest index.",
+  "seed_rule": "Each learned arm uses the seed whose mean test coverage_auc over its setting's maps (std64 for F arms, std32 for S arms) is closest to the arm's mean over its 5 seeds (ties go to the lower seed). F-full's std64 seed is reused in listen_nopeer and listen_blackout, which are exported only when the std64 map index is below 128 (those settings use std64 maps 0-127).",
+  "maps": {
+   "std64": {
+    "map_index": 233,
+    "maps": 256,
+    "score": 0.23604624855922524,
+    "median_score": 2.800159283701281,
+    "controllers": {
+     "hand:relay64": {
+      "coverage_auc": 0.3610851094470046,
+      "map_mean": 0.35375679507726093,
+      "map_sd": 0.07188423347048187,
+      "z": 0.10194605987908238
+     },
+     "hand:best64": {
+      "coverage_auc": 0.5230380994383641,
+      "map_mean": 0.5239856755688672,
+      "map_sd": 0.06130795689205301,
+      "z": -0.015456005688976768
+     },
+     "F-full": {
+      "coverage_auc": 0.5087320213493663,
+      "map_mean": 0.5130326777506937,
+      "map_sd": 0.060155007879418625,
+      "z": -0.0714929072895824
+     },
+     "F-shared": {
+      "coverage_auc": 0.5487337314588133,
+      "map_mean": 0.5335286964469805,
+      "map_sd": 0.057606441669006477,
+      "z": 0.263946783923879
+     },
+     "F-cnn": {
+      "coverage_auc": 0.5365198372695852,
+      "map_mean": 0.556238218089055,
+      "map_sd": 0.05080517898219751,
+      "z": -0.3881175347572207
+     }
+    }
+   },
+   "std32": {
+    "map_index": 243,
+    "maps": 256,
+    "score": 0.015380842785354464,
+    "median_score": 0.6874624408449268,
+    "controllers": {
+     "hand:relay32": {
+      "coverage_auc": 0.7715841862659698,
+      "map_mean": 0.7820441186917972,
+      "map_sd": 0.09439162740596684,
+      "z": -0.11081419733172461
+     },
+     "S-full": {
+      "coverage_auc": 0.8627018909698027,
+      "map_mean": 0.8623028932607109,
+      "map_sd": 0.04899692522006835,
+      "z": 0.008143321388019964
+     },
+     "S-shared": {
+      "coverage_auc": 0.8682223613530778,
+      "map_mean": 0.8655291908846322,
+      "map_sd": 0.04888807092670614,
+      "z": 0.05508849945180465
+     }
+    }
+   }
+  },
+  "seeds": {
+   "F-full": {
+    "setting": "std64",
+    "seed": 4774786,
+    "seed_auc": 0.5124060755382164,
+    "arm_auc": 0.5130326777506935,
+    "per_seed": {
+     "1215109": 0.5151015707905211,
+     "1878422": 0.5149718390071959,
+     "3576877": 0.516383724480997,
+     "4774786": 0.5124060755382164,
+     "5084006": 0.5063001789365378
+    }
+   },
+   "F-shared": {
+    "setting": "std64",
+    "seed": 5488489,
+    "seed_auc": 0.5333456783595529,
+    "arm_auc": 0.5335286964469805,
+    "per_seed": {
+     "1040971": 0.5380391240120389,
+     "1762913": 0.5343297256019576,
+     "3267957": 0.5384974162255248,
+     "5488489": 0.5333456783595529,
+     "6458523": 0.5234315380358285
+    }
+   },
+   "F-cnn": {
+    "setting": "std64",
+    "seed": 2745135,
+    "seed_auc": 0.556814385035076,
+    "arm_auc": 0.556238218089055,
+    "per_seed": {
+     "2745135": 0.556814385035076,
+     "3106819": 0.5590469213693348,
+     "5386531": 0.5602485942654578,
+     "7147177": 0.548183370482597,
+     "8932041": 0.5568978192928093
+    }
+   },
+   "F-lander": {
+    "setting": "std64",
+    "seed": 2854376,
+    "seed_auc": 0.4911427359369459,
+    "arm_auc": 0.49059890453755495,
+    "per_seed": {
+     "2854376": 0.4911427359369459,
+     "7198470": 0.4850531973275486,
+     "7275184": 0.48938009071662325,
+     "8420636": 0.4983651771398302,
+     "8785913": 0.4890533215668268
+    }
+   },
+   "S-full": {
+    "setting": "std32",
+    "seed": 8711165,
+    "seed_auc": 0.8618982699413883,
+    "arm_auc": 0.862302893260711,
+    "per_seed": {
+     "2888525": 0.8631703710231193,
+     "5877284": 0.8636872349157858,
+     "7632971": 0.8627498924007856,
+     "7800980": 0.8600086980224757,
+     "8711165": 0.8618982699413883
+    }
+   },
+   "S-shared": {
+    "setting": "std32",
+    "seed": 6230595,
+    "seed_auc": 0.8651364296361739,
+    "arm_auc": 0.8655291908846323,
+    "per_seed": {
+     "2226327": 0.8691688398253135,
+     "4055654": 0.8645595526492964,
+     "6230595": 0.8651364296361739,
+     "6763297": 0.8676474380643094,
+     "6913073": 0.8611336942480678
+    }
+   }
+  }
+ },
+ "traces": [
+  {
+   "id": "std64-m233-hand-relay64",
+   "file": "std64-m233-hand-relay64.json",
+   "controller": "hand:relay64",
+   "label": "Handwritten relay strategy",
+   "seed": null,
+   "setting": "std64",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.3610851094470071,
+    "coverage": 0.5898617511520737,
+    "complete": 0,
+    "steps": 512,
+    "relay_cells": 846,
+    "sends": 72,
+    "useful_send_fraction": 0.875
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64-m233-hand-best64",
+   "file": "std64-m233-hand-best64.json",
+   "controller": "hand:best64",
+   "label": "Best hand-written rule",
+   "seed": null,
+   "setting": "std64",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.5230380994383611,
+    "coverage": 0.9372119815668203,
+    "complete": 0,
+    "steps": 512,
+    "relay_cells": 1839,
+    "sends": 83,
+    "useful_send_fraction": 0.9397590361445783
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64-m233-F-full-4774786",
+   "file": "std64-m233-F-full-4774786.json",
+   "controller": "F-full",
+   "label": "Learned: per-rover credit",
+   "seed": 4774786,
+   "setting": "std64",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.4961438157042047,
+    "coverage": 0.7580645161290323,
+    "complete": 0,
+    "steps": 512,
+    "relay_cells": 1466,
+    "sends": 138,
+    "useful_send_fraction": 0.7246376811594203
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64-m233-F-shared-5488489",
+   "file": "std64-m233-F-shared-5488489.json",
+   "controller": "F-shared",
+   "label": "Learned: shared team score",
+   "seed": 5488489,
+   "setting": "std64",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.5589582733294935,
+    "coverage": 0.8738479262672811,
+    "complete": 0,
+    "steps": 512,
+    "relay_cells": 1302,
+    "sends": 123,
+    "useful_send_fraction": 0.7479674796747967
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64-m233-F-cnn-2745135",
+   "file": "std64-m233-F-cnn-2745135.json",
+   "controller": "F-cnn",
+   "label": "Learned: CNN map reader",
+   "seed": 2745135,
+   "setting": "std64",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.45345295848934186,
+    "coverage": 0.6368087557603687,
+    "complete": 0,
+    "steps": 512,
+    "relay_cells": 1166,
+    "sends": 135,
+    "useful_send_fraction": 0.6666666666666666
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64-m233-F-lander-2854376",
+   "file": "std64-m233-F-lander-2854376.json",
+   "controller": "F-lander",
+   "label": "Learned: lander-only radio",
+   "seed": 2854376,
+   "setting": "std64",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.4965522168418765,
+    "coverage": 0.7667050691244239,
+    "complete": 0,
+    "steps": 512,
+    "relay_cells": 0,
+    "sends": 61,
+    "useful_send_fraction": 0.7213114754098361
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std32-m243-hand-relay32",
+   "file": "std32-m243-hand-relay32.json",
+   "controller": "hand:relay32",
+   "label": "Handwritten relay strategy (32×32)",
+   "seed": null,
+   "setting": "std32",
+   "map_index": 243,
+   "side": 32,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.7715841862659705,
+    "coverage": 1.0,
+    "complete": 1,
+    "steps": 319,
+    "relay_cells": 275,
+    "sends": 37,
+    "useful_send_fraction": 0.9459459459459459
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std32-m243-S-full-8711165",
+   "file": "std32-m243-S-full-8711165.json",
+   "controller": "S-full",
+   "label": "Learned: per-rover credit (32×32)",
+   "seed": 8711165,
+   "setting": "std32",
+   "map_index": 243,
+   "side": 32,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.884017040505229,
+    "coverage": 1.0,
+    "complete": 1,
+    "steps": 381,
+    "relay_cells": 292,
+    "sends": 97,
+    "useful_send_fraction": 0.6288659793814433
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std32-m243-S-shared-6230595",
+   "file": "std32-m243-S-shared-6230595.json",
+   "controller": "S-shared",
+   "label": "Learned: shared team score (32×32)",
+   "seed": 6230595,
+   "setting": "std32",
+   "map_index": 243,
+   "side": 32,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.8616457063008122,
+    "coverage": 1.0,
+    "complete": 1,
+    "steps": 414,
+    "relay_cells": 339,
+    "sends": 131,
+    "useful_send_fraction": 0.6030534351145038
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64long-m233-hand-best64",
+   "file": "std64long-m233-hand-best64.json",
+   "controller": "hand:best64",
+   "label": "Tuned heuristic",
+   "seed": null,
+   "setting": "std64long",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.7394637006768339,
+    "coverage": 1.0,
+    "complete": 1,
+    "steps": 970,
+    "relay_cells": 1965,
+    "sends": 105,
+    "useful_send_fraction": 0.8666666666666667
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64long-m233-H-shared-3648696",
+   "file": "std64long-m233-H-shared-3648696.json",
+   "controller": "H-shared",
+   "label": "MAPPO · shared team reward",
+   "seed": 3648696,
+   "setting": "std64long",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.7144131286902341,
+    "coverage": 0.9622695852534562,
+    "complete": 0,
+    "steps": 1024,
+    "relay_cells": 1656,
+    "sends": 214,
+    "useful_send_fraction": 0.6401869158878505
+   },
+   "test_row_match": true
+  },
+  {
+   "id": "std64long-m233-H-full-4177805",
+   "file": "std64long-m233-H-full-4177805.json",
+   "controller": "H-full",
+   "label": "MAPPO · difference rewards + shaping",
+   "seed": 4177805,
+   "setting": "std64long",
+   "map_index": 233,
+   "side": 64,
+   "team": 3,
+   "metrics": {
+    "coverage_auc": 0.7164860738587312,
+    "coverage": 0.9691820276497696,
+    "complete": 0,
+    "steps": 1024,
+    "relay_cells": 1614,
+    "sends": 192,
+    "useful_send_fraction": 0.78125
+   },
+   "test_row_match": true
+  }
+ ],
+ "long_missions": {
+  "path": "results/proposal/addendum2",
+  "commit": "e42b5d9160dd3bab77926c84f6f6a86e8bfd83b0",
+  "draw_seed": 326595916,
+  "horizon": 1024,
+  "protocol_sha256": "e651fb8e49a757c24260504a74f912466ab26f7326aa55c91aa91a96ced3815d",
+  "map_rule": "Among the 256 std64long test maps, the map index m minimizing the sum over controllers c of ((x[c,m] - mean_c) / sd_c)^2, where x[c,m] is controller c's frozen test coverage_auc on map m (averaged over its 5 seeds for a learned arm) and mean_c, sd_c are the mean and population standard deviation over the maps. Controllers: hand:relay64, hand:best64, H-full, H-shared. Ties go to the lowest index. (lunar.film_traces's rule, applied to the second addendum's long missions.)",
+  "seed_rule": "Each learned arm uses the seed whose mean std64long test coverage_auc is closest to the arm's mean over its 5 seeds (ties go to the lower seed).",
+  "map": {
+   "map_index": 233,
+   "score": 0.017228255106174442,
+   "median_score": 1.8574591195469037,
+   "controllers": {
+    "hand:relay64": {
+     "coverage_auc": 0.5356690015661002,
+     "map_mean": 0.5484334949885907
+    },
+    "hand:best64": {
+     "coverage_auc": 0.7394637006768433,
+     "map_mean": 0.7400027443561299
+    },
+    "H-full": {
+     "coverage_auc": 0.7201318696896601,
+     "map_mean": 0.7198640947000776
+    },
+    "H-shared": {
+     "coverage_auc": 0.7422114077800981,
+     "map_mean": 0.7441965422856616
+    }
+   }
+  },
+  "seeds": {
+   "H-full": {
+    "seed": 4177805,
+    "arm_auc": 0.7198640947000775,
+    "per_seed": {
+     "4177805": 0.7168947671199233,
+     "4917756": 0.7268207739469803,
+     "7140499": 0.7168058303347589,
+     "7854256": 0.7157381889601968,
+     "8435009": 0.7230609131385282
+    }
+   },
+   "H-shared": {
+    "seed": 3648696,
+    "arm_auc": 0.7441965422856617,
+    "per_seed": {
+     "1272342": 0.7434590669325434,
+     "2121493": 0.7447619228898505,
+     "3287254": 0.7450451184676169,
+     "3648696": 0.7441855480830369,
+     "8844267": 0.7435310550552608
+    }
+   }
+  },
+  "exported_by": "lunar.film_traces_long"
+ }
+}

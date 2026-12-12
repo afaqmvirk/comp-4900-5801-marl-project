@@ -1,0 +1,682 @@
+{
+  "repository": "afaqmvirk/comp-4900-5801-marl-project",
+  "sourceCommit": "e48058162d590f5077d6b6e3333d93d88b659a98",
+  "people": {
+    "Ian": {
+      "name": "Ian Abcarius",
+      "login": "IanAbcarius"
+    },
+    "Afaq": {
+      "name": "Afaq Virk",
+      "login": "afaqmvirk"
+    },
+    "Raiqah": {
+      "name": "Raiqah Islam",
+      "login": "raiqahislam"
+    }
+  },
+  "milestones": [
+    {
+      "key": "M1",
+      "title": "W7 — Decisions and experiment contract",
+      "description": "Exit: record design approval status, freeze simulator/learner interfaces, define counterfactual semantics and evaluation/compute protocol. Course-week targets from the proposal; calendar dates remain unset."
+    },
+    {
+      "key": "M2",
+      "title": "W7–W8 — Tested environment",
+      "description": "Exit by W8: deterministic map generation, transitions, vision, communication, provenance and replay pass the environment acceptance suite; measured throughput is recorded."
+    },
+    {
+      "key": "M3",
+      "title": "W8–W9 — Baselines and learning gate",
+      "description": "Exit by W9: flat-reward MAPPO and heuristic run on small maps, pilots show whether learning progresses, and the team records any justified fallback before expensive runs."
+    },
+    {
+      "key": "M4",
+      "title": "W9–W10 — Main experiments",
+      "description": "Exit: frozen full-size comparisons completed with matched learner step budgets, at least five training seeds per learned condition, and the same 100 held-out maps."
+    },
+    {
+      "key": "M5",
+      "title": "W10–W11 — Ablations and analysis",
+      "description": "Exit: smaller-grid component comparisons, generalisation, listening intervention, behaviour audit and seed-level statistical analysis are complete, with failed and null results retained."
+    },
+    {
+      "key": "M6",
+      "title": "W11–W12 — Reproducibility and submission",
+      "description": "Exit: another teammate reproduces the pipeline, final report/slides/recording agree with actual results, and the course submission package is verified."
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "owner": "Ian",
+      "reviewer": "Afaq",
+      "milestone": "M1",
+      "label": "planning",
+      "title": "Freeze current rules, interfaces and remaining design decisions",
+      "effort": "M",
+      "source": "§2–3; §8; final proposal review",
+      "depends": [],
+      "deliverables": [
+        "A versioned rules/API document and decision table linked from the master issue.",
+        "Schemas for reset/step, actor observations, critic-only state, masks, transition events, reward inputs, episode endings and seeded map identifiers."
+      ],
+      "done": [
+        "Record evidence of the instructor's Complete mark or explicitly keep implementation gated; record actual course submission requirements and dates when available.",
+        "Use the latest credit-assignment proposal on main. Record superseded rules explicitly: no 20% visibility constraint, packet capacity, radio range limit, multi-step sends or wait action.",
+        "Specify step ordering: movement/turns, sensing, pre-merge outgoing map snapshot, end-of-step delivery/merge and next observation; prevent same-step multi-hop forwarding.",
+        "Resolve simultaneous first arrivals, reset observations/reward timing, time index and time-limit semantics, direct-to-lander sent mask versus peer handoffs, and whether overlap counts direct sightings or copied knowledge.",
+        "Resolve spawn/known-start cells and ID/recipient encoding for testing 2, 4 and 5 rovers, including the >4-rover adjacency ambiguity.",
+        "The base rules/API are reviewed by all three teammates. Record links for later P02/P03 decisions in the master issue; P01 can close before P02/P03, so downstream protocol work does not block the initial interface freeze."
+      ]
+    },
+    {
+      "id": 2,
+      "owner": "Afaq",
+      "reviewer": "Ian",
+      "milestone": "M1",
+      "label": "planning",
+      "title": "Define the difference-reward counterfactual and fair reward control",
+      "effort": "L",
+      "source": "§4–5; final PDF review",
+      "depends": [],
+      "deliverables": [
+        "A mathematical and executable toy specification for G(z), z_-i, credit timing and the reward blend.",
+        "A decision on a full-size same-team-reward control, recorded separately from proposal commitments."
+      ],
+      "done": [
+        "Explain what removing a rover removes: its observations, relays and alternative information paths, and whether trajectories/actions are fixed or re-simulated.",
+        "Specify step reward versus trajectory return, delayed credit, simultaneous routes, duplicate sources and the completion/POI/early-report terms.",
+        "Compare intended provenance calculation with brute-force reference examples: sole discoverer, sole relay, independent alternative routes, duplicate first arrivals and redundant sends. A union of contributor IDs alone is insufficient evidence of an exact counterfactual.",
+        "State precisely whether the implemented result is exact for the defined counterfactual or an approximation; do not claim physical alternate-trajectory equivalence without evidence.",
+        "Decide whether to add full-size MAPPO with the same enriched team reward but w=0 and no shaping. This is a proposed control from the review, not an already approved proposal change; record team/instructor approval if substantive.",
+        "Record how this control separates changes in mission incentives from changes in credit assignment; no stronger causal claim than the actual controls support."
+      ]
+    },
+    {
+      "id": 3,
+      "owner": "Raiqah",
+      "reviewer": "Afaq",
+      "milestone": "M1",
+      "label": "planning",
+      "title": "Freeze experiment matrix, compute budget and evaluation protocol",
+      "effort": "M",
+      "source": "§6–8",
+      "depends": [
+        1,
+        2
+      ],
+      "deliverables": [
+        "A machine-readable run matrix and written protocol with condition IDs, map scales, seeds, budgets, validation choices and held-out evaluation.",
+        "A compute estimate and prioritised execution queue based on measured pilot throughput."
+      ],
+      "done": [
+        "Include full-size proposed method, flat-reward MAPPO, learned lander-only variant and handwritten relay strategy; include the extra same-reward control if approved in P02.",
+        "Include all proposal ablations, the full 2×2 difference/shaping factorial, listening intervention and grid/hazard/team-size generalisation. Reuse identical conditions rather than training duplicates.",
+        "Assign equal environment-step budgets to comparable learners, at least five training seeds per learned condition, and the same 100 held-out maps within each evaluation setting; define an environment step independently of agent count.",
+        "Predeclare validation-only selection for w in {0.5,0.75,1}, heuristic Q, potential scale and pilot settings; keep test maps out of tuning/checkpoint selection.",
+        "Budget total steps = sum over conditions and seeds of each run's steps, plus pilots/tuning; estimate wall time, storage and compute owner. Do not revive the older two-million-step cap as an approved current number.",
+        "Define paired comparisons, seed as the training replication unit, 95% bootstrap intervals over seeds, failure handling, checkpoint selection and multiple-comparison reporting.",
+        "Keep all proposal experiments in scope; any compute-driven reduction is an explicit team decision, with instructor approval for substantive changes."
+      ]
+    },
+    {
+      "id": 4,
+      "owner": "Ian",
+      "reviewer": "Raiqah",
+      "milestone": "M2",
+      "label": "environment",
+      "title": "Build seeded map generation and map-validity checks",
+      "effort": "M",
+      "source": "§2.1; initial settings",
+      "depends": [
+        1,
+        9
+      ],
+      "deliverables": [
+        "Configurable map generator, serialised layouts and a small suite of hand-built geometry fixtures.",
+        "Validation/rejection statistics for standard and generalisation settings."
+      ],
+      "done": [
+        "Default configuration reproduces initial 64×64 grid, 3 rovers, 512-step limit, sensing range 4, 15% hazards and 5% POIs; values remain pilot settings.",
+        "Generate varied connected hazard shapes and clustered walkable POIs; place random lander with clear 3×3 neighbourhood and outward-facing adjacent starts.",
+        "Reject unreachable walkable cells and every target cell that no reachable rover pose can ever observe, including hidden interior hazards.",
+        "Define U as all cells except lander and known rover-start cells; support the resolved 2/4/5-rover spawn rules.",
+        "Same map seed/config/version yields identical layout and starts; tests cover impossible layouts, rejection limits and descriptive failure output.",
+        "No historical map-family or 20% lander-disconnection rule reappears."
+      ]
+    },
+    {
+      "id": 5,
+      "owner": "Ian",
+      "reviewer": "Afaq",
+      "milestone": "M2",
+      "label": "environment",
+      "title": "Implement simultaneous movement, sensing and line of sight",
+      "effort": "L",
+      "source": "§2.2–2.3",
+      "depends": [
+        1,
+        9
+      ],
+      "deliverables": [
+        "Simulator transition kernel and a shared geometric visibility/link routine.",
+        "Executable fixtures for movement conflicts, all headings, cones and obstacle boundaries."
+      ],
+      "done": [
+        "Actions are left/right 90°, forward and one send per recipient, with no wait action in the standard environment.",
+        "Forward fails outside bounds, into hazards/lander, into cells occupied at step start, and on competing targets; swaps and moves into just-vacated cells fail.",
+        "Observe own cell and the forward 90° cone with 1≤f≤Rs and |l|≤f; cover all headings and exact range/cone edges.",
+        "A segment touching a hazard blocks beyond it while the first hazard remains visible; include corner-touching and multi-hazard cases.",
+        "Rovers do not block sight/radio; radio has no distance or heading limit and requires clear hazard-free line of sight.",
+        "Deterministic outcome is independent of the order in which rover actions are enumerated."
+      ]
+    },
+    {
+      "id": 6,
+      "owner": "Ian",
+      "reviewer": "Afaq",
+      "milestone": "M2",
+      "label": "environment",
+      "title": "Implement rover maps, observations and end-of-step communication",
+      "effort": "L",
+      "source": "§2.2–2.3",
+      "depends": [
+        4,
+        5
+      ],
+      "deliverables": [
+        "Internal-map/inbox data model, observation builder, action masks and whole-map message transport.",
+        "Transition logs and regression scenarios for direct sends, relays and simultaneous delivery."
+      ],
+      "done": [
+        "Each actor receives exactly the proposal information: ID, relative pose/heading, current view and visible rover IDs/positions, last-step inbox with sender IDs, internal map, link bits and cells not directly sent to lander.",
+        "Whole-map send targets one reachable recipient; sender cannot move that step, reception is free/reliable, and many senders may be received without interference.",
+        "Outgoing snapshots and end-of-step merge follow P01; a new receipt can be forwarded at t+1, never recursively in the same step.",
+        "Lander never sends acknowledgements or its true global map back; peer handoff does not falsely mark cells as directly sent to lander.",
+        "Merge by coordinate without duplicate delivery reward; initialise shared known cells consistently and test redundant sends/inaccessible recipient masks.",
+        "Actor outputs remain unchanged when hidden true-map, teammate-map or lander-map state changes without changing permitted observations; critic-only information stays out of actor history."
+      ]
+    },
+    {
+      "id": 7,
+      "owner": "Ian",
+      "reviewer": "Afaq",
+      "milestone": "M2",
+      "label": "environment",
+      "title": "Track cell provenance and verify alternative delivery routes",
+      "effort": "L",
+      "source": "§5 difference rewards; P02 counterfactual",
+      "depends": [
+        2,
+        6
+      ],
+      "deliverables": [
+        "Provenance/event representation that retains discovery and relay alternatives across merges and deliveries.",
+        "Counterfactual query API and reference fixtures consumed by the reward module."
+      ],
+      "done": [
+        "Preserve independent observation paths, repeated handoffs, cycles, redundant copies and simultaneous direct/relay arrivals instead of collapsing all evidence into one contributor set.",
+        "Implement the counterfactual selected in P02 and compare against its independent brute-force/reference calculation on small maps.",
+        "Cover essential discoverer, essential relay, two independent routes, a route containing repeated IDs, and removal that changes completion reward.",
+        "Correctly handle initial shared cells, delayed deliveries and provenance across whole-map forwarding.",
+        "Log provenance CPU/memory cost on standard maps and expose explicit limits; any compression keeps the chosen counterfactual semantics or is recorded as an approximation."
+      ]
+    },
+    {
+      "id": 8,
+      "owner": "Ian",
+      "reviewer": "Raiqah",
+      "milestone": "M2",
+      "label": "environment",
+      "title": "Build simulator replay, renderer and communication diagnostics",
+      "effort": "M",
+      "source": "§5 backup diagnostics; §6 behaviour",
+      "depends": [
+        6
+      ],
+      "deliverables": [
+        "A replay/debug viewer driven by real simulator events and saved episode traces.",
+        "Views for true map, each rover's knowledge, lander map, paths, heading/cone, sends/links and provenance."
+      ],
+      "done": [
+        "Replay a seeded episode deterministically from recorded actions without rerunning a learned policy.",
+        "Visually distinguish knowledge held by rovers from information actually delivered to the lander.",
+        "A two-hop example shows discovery at t, receipt at end of send step and later lander delivery; failed/redundant sends remain inspectable.",
+        "Export frames/video and machine-readable events for behaviour analysis, including exploration coverage, delivered coverage and overlap.",
+        "Existing presentation animation is labelled as illustration; experimental videos come from simulator traces/checkpoints and include condition/seed/map IDs."
+      ]
+    },
+    {
+      "id": 9,
+      "owner": "Afaq",
+      "reviewer": "Ian",
+      "milestone": "M1",
+      "label": "learning",
+      "title": "Set up the research package, configuration and CI smoke path",
+      "effort": "M",
+      "source": "Implementation support for §2, §5–6",
+      "depends": [],
+      "deliverables": [
+        "A proposed research package layout separate from presentation/, reproducible dependencies and config schema.",
+        "One documented install/test/smoke command and CI checks."
+      ],
+      "done": [
+        "Select and pin the learning/runtime stack and environment adapter; record versions and platform assumptions.",
+        "Separate env/, policies/, rewards/, baselines/, experiments/, analysis/ and tests/ responsibilities, adapting names to the chosen stack.",
+        "Define independent map/training/evaluation RNG seeds, config validation and run directories that do not overwrite prior runs.",
+        "Clean checkout installs and runs deterministic dummy-policy reset/step through a temporary minimal fixture before the full environment lands.",
+        "CI executes geometry/reward unit tests and a short CPU rollout/learner smoke test as those modules land; no long training jobs required in CI.",
+        "Preserve existing proposal/presentation assets and document that implementation starts after the proposal approval gate."
+      ]
+    },
+    {
+      "id": 10,
+      "owner": "Afaq",
+      "reviewer": "Ian",
+      "milestone": "M3",
+      "label": "learning",
+      "title": "Build shared map actor, per-rover critic and variable-team inputs",
+      "effort": "L",
+      "source": "§5 actor and critic; §6 generalisation",
+      "depends": [
+        1,
+        9
+      ],
+      "deliverables": [
+        "Egocentric map-crop/coarse-map encoder, shared actor, centralised per-rover critic and observation adapters.",
+        "Architecture/config documentation including dimensions and actor/critic separation."
+      ],
+      "done": [
+        "Actor uses internal-map crop plus coarse whole-map view, permitted local features, ID and link/action masks; critic additionally uses true map, all poses/internal maps and lander map with agent ID.",
+        "A single checkpoint can handle train-n=3 and test-n=2/4/5 via a documented padded or variable-recipient design, with no retraining for the transfer test.",
+        "Mask absent/self/unreachable recipients and test action probabilities, valid forward/backward pass and variable map sizes.",
+        "Critic predicts the matching rover's return; rewards/critic truth do not leak into actor features or inference state.",
+        "Retain the current internal-map actor for the main method; recurrence is conditional there and mandatory only for the local-view recurrent ablation."
+      ]
+    },
+    {
+      "id": 11,
+      "owner": "Afaq",
+      "reviewer": "Raiqah",
+      "milestone": "M3",
+      "label": "learning",
+      "title": "Implement MAPPO training and matched IPPO ablation",
+      "effort": "L",
+      "source": "§5 method; §6 no-centralised-critic ablation",
+      "depends": [
+        9,
+        10
+      ],
+      "deliverables": [
+        "Train/evaluate/checkpoint interfaces for MAPPO and an IPPO configuration sharing the same actor/reward stack.",
+        "Short learning sanity report plus unit/integration checks for rollouts and optimisation."
+      ],
+      "done": [
+        "Handle simultaneous multi-agent rollouts, per-rover rewards/values, masks, GAE/return computation and the resolved true-terminal/time-limit bootstrap semantics.",
+        "Implement clipped PPO, minibatching, entropy/value terms, gradient clipping and logged hyperparameters with reproducible config.",
+        "Save/restore optimiser, model, RNG and environment-step counters; evaluation disables learning and uses declared action-selection semantics.",
+        "IPPO replaces critic information with local inputs while holding actor, reward, step budget and other comparable settings fixed.",
+        "Run a small independently checkable learning problem/simplified map to detect sign, mask or batching errors before full pilots; record loss/value/entropy diagnostics."
+      ]
+    },
+    {
+      "id": 12,
+      "owner": "Afaq",
+      "reviewer": "Ian",
+      "milestone": "M3",
+      "label": "learning",
+      "title": "Implement team, difference and potential-shaped rewards",
+      "effort": "L",
+      "source": "§3; §5 method",
+      "depends": [
+        2,
+        7
+      ],
+      "deliverables": [
+        "Composable reward module with flat, enriched team, difference blend and shaping switches.",
+        "Per-step decomposed reward logs and independent hand-calculated reference tests."
+      ],
+      "done": [
+        "Implement r=alpha[1+eta(1-t/T)]ΔL+betaΔP+B·1[complete] with initial alpha=1,beta=5,eta=.05,B=500; POIs earn the ordinary cell term plus POI bonus.",
+        "Only newly delivered target cells count, duplicates are zero and completion pays once; flat baseline is exactly ΔL with none of the other bonuses.",
+        "Compute D_i using P02's explicit counterfactual; do not label provenance-based credit exact beyond that definition.",
+        "Blend (1-w)r+wD_i and add F_i=gamma Phi_i(s')-Phi_i(s), logging each component separately. Use the learner's gamma and Phi=0 on the defined episode end.",
+        "Specify weights for uniquely known cells/POIs and potential scale via validation; calculate teammate-unique knowledge only in training reward code.",
+        "Test telescoping on toy trajectories, delayed relay credit, zero-contribution D_i and terminal correction. Distinguish zero D_i from nonzero shared-blend or shaping reward."
+      ]
+    },
+    {
+      "id": 13,
+      "owner": "Raiqah",
+      "reviewer": "Afaq",
+      "milestone": "M3",
+      "label": "evaluation",
+      "title": "Implement flat-reward MAPPO and handwritten relay baselines",
+      "effort": "L",
+      "source": "§4 baseline and further comparisons",
+      "depends": [
+        6,
+        11
+      ],
+      "deliverables": [
+        "Flat-reward training config reusing Afaq's learner plus an independent handwritten relay controller.",
+        "Validation Q sweep and baseline demonstration traces."
+      ],
+      "done": [
+        "Flat baseline uses the same actor/network/observations/communication as the method with only ΔL reward, w=0 and shaping off; no bonus leaks.",
+        "Heuristic selects nearest unexplored frontier, sends to reachable lander when carrying undelivered cells, otherwise to a reachable teammate last observed closer to lander, and returns when backlog>Q and no recipient qualifies.",
+        "Implement navigation/tie-breaking/deadlock handling explicitly using only permitted local knowledge and legal primitive actions; do not read simulator truth.",
+        "Tune Q on validation maps only and freeze it for test; record unavailable/stale teammate-position behaviour and backlog semantics from P01.",
+        "Both controllers use the same rollout/evaluation interface and metric/event schema as the learned method; random policy is only a diagnostic, not a substitute for either promised baseline."
+      ]
+    },
+    {
+      "id": 14,
+      "owner": "Afaq",
+      "reviewer": "Raiqah",
+      "milestone": "M3",
+      "label": "learning",
+      "title": "Automate resumable sweeps, checkpoints and run provenance",
+      "effort": "M",
+      "source": "§6 matched-budget protocol",
+      "depends": [
+        3,
+        9,
+        11
+      ],
+      "deliverables": [
+        "Manifest-driven run launcher, resumable jobs, checkpoint registry and evaluation entry point.",
+        "Status summary with seed/config/commit/checkpoint/budget/failure/artifact provenance."
+      ],
+      "done": [
+        "Launch every frozen condition from P03 without hand-editing source; count environment steps consistently across team sizes.",
+        "Support at least five seeds per learned condition and validation-only selection of w/settings/checkpoints.",
+        "Persist exact config, code version, dependency/hardware info, split/map IDs, RNG seeds, wall time, steps, logs and hashes.",
+        "Interrupted run resumes without silently restarting its budget; completed jobs are not overwritten or retrained inadvertently.",
+        "Failed/divergent runs are visible and retained with a declared rerun policy; plotting never silently drops poor seeds.",
+        "One dry-run manifest exercises train→checkpoint→evaluation→raw results→analysis handoff on tiny settings."
+      ]
+    },
+    {
+      "id": 15,
+      "owner": "Afaq",
+      "reviewer": "Raiqah",
+      "milestone": "M3",
+      "label": "learning",
+      "title": "Run small-map pilots and record the Week 9 go/no-go decision",
+      "effort": "M",
+      "source": "§5 backup plans; §8 checkpoints",
+      "depends": [
+        12,
+        13,
+        14,
+        16,
+        20
+      ],
+      "deliverables": [
+        "Pilot results, measured throughput/memory, proposed frozen settings and a documented learning/fallback decision.",
+        "An updated compute estimate before main runs launch."
+      ],
+      "done": [
+        "Run flat MAPPO, proposed rewards and heuristic on simple maps; include a diagnostic random policy.",
+        "Log cells known by any rover, cells known by lander and overlap, plus completion/coverage, entropy, value/loss and useful sends.",
+        "Define the evidence threshold/learning window before judging success; inspect multiple pilot seeds and traces, not one flattering episode.",
+        "If no progress use curriculum; if explore/no delivery consider automatic-send warm start; if herding adjust w/starts; if navigation stalls consider planner macro-actions; unstable learning may justify QMIX/VDN; unreliable D_i may justify shared blend/COMA.",
+        "Select only the fallback supported by observed symptoms. QMIX, VDN, COMA, macro-actions and automatic-send warm starts are conditional work, not mandatory implementations.",
+        "Record all changes and required instructor approval, revise budgets and retain matched controls; do not claim pilots validate full-size performance."
+      ]
+    },
+    {
+      "id": 16,
+      "owner": "Raiqah",
+      "reviewer": "Ian",
+      "milestone": "M2",
+      "label": "evaluation",
+      "title": "Create held-out map suites and independently checked metrics",
+      "effort": "L",
+      "source": "§6 metrics and protocol",
+      "depends": [
+        1,
+        6,
+        9
+      ],
+      "deliverables": [
+        "Disjoint train/validation/test seed manifests with 100 fixed held-out maps per frozen evaluation setting.",
+        "Metric reducer and synthetic traces with hand-derived expected outputs."
+      ],
+      "done": [
+        "Primary completion time is first full-U delivery step, otherwise T; also report completion rate to distinguish failures from late successes.",
+        "Implement coverage at T with early-completed episodes held at 100%, normalised delivered-coverage area, POI delivery time, overlap and useful-send fraction.",
+        "Resolve undelivered-POI censoring, zero-send/zero-seen denominators and simultaneous duplicates in P03; report missingness/undelivered fractions without rewarding failures.",
+        "Separate direct observation overlap from copied map knowledge using the agreed definition.",
+        "Compute listening effect from paired blanked/unblanked evaluation under identical checkpoint/map seeds.",
+        "Verify metrics on empty, no-send, redundant-send, partial, last-step completion and early-completion traces; no test-map leakage through tuning."
+      ]
+    },
+    {
+      "id": 17,
+      "owner": "Raiqah",
+      "reviewer": "Afaq",
+      "milestone": "M4",
+      "label": "evaluation",
+      "title": "Run the full-size matched-budget comparison",
+      "effort": "L",
+      "source": "§4; §6 main comparison",
+      "depends": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "deliverables": [
+        "Complete full-size run manifest and raw per-seed/per-map outputs for the proposed method, flat MAPPO, learned lander-only and handwritten relay strategy.",
+        "Comparison tables/learning curves and a run-completeness audit."
+      ],
+      "done": [
+        "Freeze pilot settings and use 64×64/3-rover/512-step standard setting unless a documented approved pilot change replaces it.",
+        "Train every learned condition for matched environment-step budgets with at least five seeds; heuristic has no training budget but validation effort is recorded.",
+        "Evaluate the same 100 held-out maps with frozen checkpoint selection; include the enriched-team/no-difference/no-shaping control if P02 approved it.",
+        "Lander-only changes permitted send recipients while preserving method reward and comparable learning settings.",
+        "Keep all raw outputs, seed failures, runtime and config/checkpoint IDs; follow the predeclared rerun policy.",
+        "Done means a complete auditable comparison, including null/worse outcomes; outperforming the baseline is a hypothesis, not an issue-closing condition."
+      ]
+    },
+    {
+      "id": 18,
+      "owner": "Raiqah",
+      "reviewer": "Afaq",
+      "milestone": "M5",
+      "label": "evaluation",
+      "title": "Run smaller-grid reward factorial and component ablations",
+      "effort": "L",
+      "source": "§6 Are all components necessary?",
+      "depends": [
+        11,
+        12,
+        14,
+        15,
+        16
+      ],
+      "deliverables": [
+        "Ablation configs, complete run matrix and diagnostic comparisons on the frozen smaller grid.",
+        "2×2 reward-factorial plots and a record of which components have evidence of benefit."
+      ],
+      "done": [
+        "Run all four on/off combinations of difference rewards and shaping using the same enriched team objective; do not substitute the flat-reward baseline for the no-difference/no-shaping control.",
+        "Include IPPO with same rewards, no agent ID, local-view recurrent actor without internal-map inputs, and free automatic sending to every reachable recipient.",
+        "Automatic sending occurs without consuming a move as specified for this ablation; label it as a privileged communication comparator, not a proven theoretical upper bound.",
+        "Hold scale, budgets, seeds, map splits and evaluation settings fixed within the ablation comparison; at least five seeds and 100 shared held-out maps per setting.",
+        "For each ablation report completion plus predicted diagnostic, uncertainty and paired difference; no requirement to manufacture statistical significance.",
+        "Reuse the full-method and w=0/no-shaping runs across tables when identical. Record any decision to drop a term based on validation/declared analysis rather than test cherry-picking."
+      ]
+    },
+    {
+      "id": 19,
+      "owner": "Raiqah",
+      "reviewer": "Ian",
+      "milestone": "M5",
+      "label": "evaluation",
+      "title": "Evaluate generalisation, message use and rover behaviour",
+      "effort": "L",
+      "source": "§6 metrics, generalisation and behaviour",
+      "depends": [
+        8,
+        10,
+        16,
+        17
+      ],
+      "deliverables": [
+        "Frozen-checkpoint grid-size/hazard-density/team-size sweeps and paired message-blanking results.",
+        "Heatmaps, representative/failure replays and trace-based relay/useful-send analysis."
+      ],
+      "done": [
+        "Test train-3 checkpoints with 2,4,5 rovers using P10's compatible interface, without retraining for the transfer result.",
+        "Use predeclared grid sizes/hazard densities and 100 held-out maps shared across methods within each setting.",
+        "Blank incoming peer message content at test time and prevent that content from entering internal maps while preserving other intervention settings; document inbox/merge semantics and any separate lander intervention.",
+        "Report completion-time change together with completion/coverage and uncertainty for paired maps/checkpoints.",
+        "Inspect terrain splitting, overlap, relay events, redundant sends and where useful transmissions occur, using actual event traces.",
+        "Predefine representative/failure replay selection; retain counterexamples. If baseline matches method, additional larger-scale comparisons are a recorded budgeted follow-up, not a changed primary test."
+      ]
+    },
+    {
+      "id": 20,
+      "owner": "Ian",
+      "reviewer": "Raiqah",
+      "milestone": "M2",
+      "label": "environment",
+      "title": "Pass environment acceptance and profile standard-size rollouts",
+      "effort": "M",
+      "source": "§2; §5 diagnostics; §8 Week 8 gate",
+      "depends": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "deliverables": [
+        "Environment release checklist, CI acceptance report and CPU/memory/throughput measurements.",
+        "One deterministic end-to-end scenario from discovery through peer relay to lander completion."
+      ],
+      "done": [
+        "Exercise generator→actions→sensing→map merge→provenance→lander events across hand-built and seeded maps.",
+        "Include collision order independence, corner occlusion, impossible sends, simultaneous duplicate first delivery and no same-step relay.",
+        "Verify no actor access to true unseen cells/teammate maps/lander knowledge and correct termination/U bookkeeping.",
+        "Run standard 64×64 settings plus 2/4/5-rover reset/step paths with bounded runtime and memory; benchmark provenance separately.",
+        "Supply Afaq/Raiqah the actual API, config and measured steps/sec for pilots/budgeting; describe any remaining limitations.",
+        "Another teammate runs the acceptance command from a clean install and signs off before expensive learning."
+      ]
+    },
+    {
+      "id": 21,
+      "owner": "Afaq",
+      "reviewer": "Ian",
+      "milestone": "M6",
+      "label": "delivery",
+      "title": "Package reproducible code, checkpoints and artifact handoff",
+      "effort": "M",
+      "source": "§6 reproducibility; §8 final deliverables",
+      "depends": [
+        17,
+        18,
+        19
+      ],
+      "deliverables": [
+        "Pinned runnable research release with scripts, configs, manifests, selected checkpoints and artifact index.",
+        "Reproduction guide and a clean-environment reproduction record from another teammate."
+      ],
+      "done": [
+        "One documented command runs a tiny train/evaluate/analyse path; full experiment commands and compute requirements are provided separately.",
+        "Ian independently reloads a saved checkpoint and reproduces at least one reported evaluation subset/metric within declared determinism tolerance.",
+        "Link every final table/figure to raw outputs, exact code/config/split/checkpoint identifiers and scripts; archive failed seeds and decisions.",
+        "Large checkpoints/data use a documented stable artifact location with integrity checks and no credentials in the repository.",
+        "Verify distributed code/assets licences and remove machine-specific paths from runnable configs.",
+        "Reproduction evidence and limitations are attached; tests/build alone do not establish learned behaviour or statistical claims."
+      ]
+    },
+    {
+      "id": 22,
+      "owner": "Raiqah",
+      "reviewer": "Afaq",
+      "milestone": "M5",
+      "label": "evaluation",
+      "title": "Produce seed-level statistics, figures and claim audit",
+      "effort": "M",
+      "source": "§6 metrics, protocol and expected effects",
+      "depends": [
+        17,
+        18,
+        19
+      ],
+      "deliverables": [
+        "Reproducible analysis script/notebook and publication figures/tables with uncertainty.",
+        "A claim-to-evidence table covering the research question, ablations, relay behaviour and failure cases."
+      ],
+      "done": [
+        "Aggregate maps within each training seed and report means with 95% bootstrap intervals over training seeds; preserve paired method/map comparisons where applicable.",
+        "Avoid treating the 100 maps as 100 independent training runs; label the heuristic's map-only uncertainty separately.",
+        "Report censored completion at T, completion rate, coverage, delivered-coverage area, POI delivery, overlap, useful sends and listening effect.",
+        "Show full seed spread/learning curves and all frozen conditions, including null results and interventions that do not help.",
+        "Separate flat-reward outcome differences from credit-assignment effects; use the matched enriched-reward control only if actually run.",
+        "State that the automatic-send comparator and provenance counterfactual support only their defined claims; no unsupported optimality, exactness or novelty claim."
+      ]
+    },
+    {
+      "id": 23,
+      "owner": "Raiqah",
+      "reviewer": "Ian",
+      "milestone": "M6",
+      "label": "delivery",
+      "title": "Integrate and verify the final report",
+      "effort": "M",
+      "source": "§8 report deliverable",
+      "depends": [
+        21,
+        22
+      ],
+      "deliverables": [
+        "Final report source/PDF, references and a checklist against the actual course instructions.",
+        "Named section contributions and final all-team review."
+      ],
+      "done": [
+        "Raiqah writes/integrates protocol, baselines, results, statistics and discussion; Ian supplies environment/communication/provenance correctness; Afaq supplies architectures, optimisation, rewards and compute/reproduction.",
+        "State research question, environment, baselines, exact implemented counterfactual, shaping, protocol, ablations, behaviour and limitations in terms supported by the recorded evidence.",
+        "Replace predictions with measured findings; describe pilot changes/fallbacks and any instructor-approved scope changes.",
+        "Every result is traceable through P21/P22; reference literature accurately and distinguish illustrations from learned-policy trajectories.",
+        "Compile and visually inspect every page, tables, captions and references; all three teammates review conclusions and contributions.",
+        "Confirm current page/format/deadline/submission requirements from course instructions instead of inventing them; package the exact final version for submission."
+      ]
+    },
+    {
+      "id": 24,
+      "owner": "Ian",
+      "reviewer": "Raiqah",
+      "milestone": "M6",
+      "label": "delivery",
+      "title": "Prepare final slides, simulator demo, recording and submission checklist",
+      "effort": "M",
+      "source": "§8 slides and recording deliverables",
+      "depends": [
+        8,
+        21,
+        22,
+        23
+      ],
+      "deliverables": [
+        "Final slides, simulator-driven demo clips, accessible recording and delivery checklist.",
+        "A concise talk script with a substantive speaking/demo contribution from each teammate."
+      ],
+      "done": [
+        "Ian explains environment/communication and demonstrates replay; Afaq explains method/reward and training; Raiqah explains comparisons, findings and limits.",
+        "Use actual held-out checkpoint replays labelled with condition/seed/map and include a useful relay plus a failure/counterexample.",
+        "Show the research question, baseline/control, main result/uncertainty and ablation findings clearly; old preliminary video is not evidence of learned results.",
+        "Check course-specific duration/format requirements before recording; do not assume the prior preliminary 5–8 minute request governs the final presentation.",
+        "Verify slide legibility, audio/captions, playback, file permissions and final links from a teammate's machine.",
+        "All three sign off that report/slides/recording match; record submitted filenames/versions and course receipt when submitted. A prepared package is not proof of submission."
+      ]
+    }
+  ]
+}

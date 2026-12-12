@@ -1,0 +1,40 @@
+[OK  ] addendum3_study verify passes -- frozen inputs verified
+[OK  ] independent re-hash of 25 code files and 73 inputs matches protocol.json -- mismatches: []
+[OK  ] protocol.json in the working tree equals the freeze commit's (line endings normalised)
+[OK  ] 9cb1553 is the only commit (any ref) that adds protocol.json -- adds: ['9cb155313f4265fe73e871c6607ec36cfb80ad7b']
+[OK  ] no later commit (any ref) modifies protocol.json -- touching commits: ['9cb155313f4265fe73e871c6607ec36cfb80ad7b']
+[OK  ] derived.json names the freeze commit
+[OK  ] freeze commit is an ancestor of HEAD
+  files in the freeze commit: ['research/PROPOSAL_ADDENDUM3_PROTOCOL.md', 'research/lunar/addendum3_study.py', 'research/lunar/addendum3_train.py', 'research/results/proposal/addendum3/protocol.json']
+[OK  ] research/PROPOSAL_ADDENDUM3_PROTOCOL.md unchanged since the freeze
+[OK  ] research/lunar/addendum3_study.py unchanged since the freeze
+[OK  ] research/lunar/addendum3_train.py unchanged since the freeze
+[OK  ] research/results/proposal/addendum3/protocol.json unchanged since the freeze
+[OK  ] no commit after the freeze touches research/ (before the results commit) -- []
+[OK  ] no tracked file under research/ is modified in the working tree
+[NOTE] HEAD is on branch 'film/defence-slides' at 9cb1553
+[OK  ] protocol's round_time_utc = genesis + (round-1)*period -- 2026-12-07T05:07:30+00:00
+[OK  ] freeze commit (author and committer) time precedes the round -- commit 2026-12-07T04:57:48+00:00 vs round 2026-12-07T05:07:30+00:00 (lead 582 s)
+[OK  ] derived.json commit_time matches git
+[OK  ] derived.json was written after the round time -- 2026-12-07T05:07:44.600724+00:00
+[NOTE] Git and file times are local and self-reported (the branch is local only), so the ordering rests on that metadata, not on an external timestamp.
+[OK  ] chain info: genesis 1595431050, period 30 s, hash matches the protocol's chain
+[OK  ] round 6706301 fetched from 2 relays -- https://api.drand.sh, https://api2.drand.sh
+[OK  ] relays agree on round and randomness
+[OK  ] randomness equals derived.json's -- 2a6dca2cf1710dbc957e661791294da9250812ada283b2b9d098cdf6881d74ff
+[OK  ] randomness = SHA-256(signature)
+[NOTE] BLS signature itself not verified (no pairing library in the venv; nothing installed)
+[OK  ] re-derived learner seeds equal derived.json -- {"F-ippo": [4535225, 4988894, 5662035, 6526333, 8377958], "F-shared-ippo": [2122957, 3849469, 5195994, 6629828, 7456621], "S-shared-ippo": [2454714, 5500215, 5666591, 5740238, 8244057]}
+[OK  ] re-derived bootstrap seed equals derived.json -- 87631368
+[OK  ] sanity: a different beacon gives different seeds
+[OK  ] run folders are exactly the derived seeds -- {"F-ippo": [4535225, 4988894, 5662035, 6526333, 8377958], "F-shared-ippo": [2122957, 3849469, 5195994, 6629828, 7456621], "S-shared-ippo": [2454714, 5500215, 5666591, 5740238, 8244057]}
+[OK  ] no extra arm folders under runs/ -- []
+[OK  ] episode CSVs are exactly the 15 learned runs in their settings (15 files)
+[OK  ] draw seed equals the main study's -- 326595916
+[NOTE] addendum-3 seeds shared with the main study's seeds: []
+[OK  ] copied maps/std64.npz = main study's = frozen input hash -- c752a80700f37968de90d0a2c7df2691fc62cbd41901fdcf8cc4fdac39aa5bca
+[OK  ] copied std64 map array equals the main study's (256, 64, 64)
+[OK  ] copied maps/std32.npz = main study's = frozen input hash -- 35640edc44efc76d22a19636e48504c27a2b6c11874d05a4be6365f8e0cf0ed8
+[OK  ] copied std32 map array equals the main study's (256, 32, 32)
+
+PROBLEMS: 0
